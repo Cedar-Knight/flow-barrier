@@ -1,0 +1,10 @@
+{
+  "task_id": "20261102-github-sync",
+  "repository": "Cedar-Knight/Tidal",
+  "branch": "main",
+  "source_commit": "4f8b436ec2e3158135e469a16b82b50943f09347",
+  "remote_commit": "4f8b436ec2e3158135e469a16b82b50943f09347",
+  "matched": true,
+  "visibility": "private",
+  "scope": "Initial source snapshot upload verified; subsequent closeout-only commit will be verified separately in final delivery report."
+}

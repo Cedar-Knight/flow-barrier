@@ -144,3 +144,5 @@ Task `20261102-github-sync`.
 - What I can now do: no new learner capability was assessed.
 - Still dependent on AI: release preparation and verification.
 - Next task: retain the existing simulation capability check after source publication.
+
+Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Tidal, source snapshot `4f8b436ec2e3158135e469a16b82b50943f09347`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.

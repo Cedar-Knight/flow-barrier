@@ -34,3 +34,5 @@
 ## Source publication — 2026-11-02
 
 Task `20261102-github-sync`: current project materials prepared for GitHub. See [publication record](docs/github-sync-2026-11-02.md) for scope, verified shared-source hashes, checks and upload outcome. Simulation and hardware statuses are unchanged.
+
+Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Tidal, source snapshot `4f8b436ec2e3158135e469a16b82b50943f09347`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.

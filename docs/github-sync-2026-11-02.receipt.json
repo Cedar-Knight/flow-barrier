@@ -1,0 +1,36 @@
+{
+  "task_id": "20261102-github-sync",
+  "project_status": "pass",
+  "artifacts": [
+    {
+      "path": "docs/github-sync-2026-11-02.md",
+      "sha256": "a4082833b2ed5f96fcb359f1ad7387070db2bca88068f2edc461b3bec3663ba0"
+    },
+    {
+      "path": "docs/github-sync-2026-11-02.remote.json",
+      "sha256": "ce03d38d989c2ecfb829ebc01aa167441f1f9f42275bc7245fa460040742928f"
+    },
+    {
+      "path": "docs/session-log.md",
+      "sha256": "94678116c37a97d90942900bfd704298c8acabcdedf2b9aa06803bce705c5ee8"
+    },
+    {
+      "path": "docs/Tidal-plan.md",
+      "sha256": "c774ff156a73626efeff564089dc57f165ca689240f44bc77e61ac2cf0937e5b"
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "f00476ca6c7023d7a9b251f0a2ce8ca0b5119d8d3455cab3f9627964be6bb0e0"
+    }
+  ],
+  "checks": [
+    {
+      "path": "docs/github-sync-2026-11-02.check.json",
+      "sha256": "52b8d10ba78991134a78a34e79e3339f87f3b8d26ee2147284f0f2ce3bb57c51"
+    }
+  ],
+  "temporary_artifacts": {
+    "status": "none_created",
+    "basis": "No temporary runtime, disposable clone or database was created; existing ignored frontend/dist and backend/target hold rebuildable artifacts."
+  }
+}

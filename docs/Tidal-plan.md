@@ -156,8 +156,10 @@ markmap:
 - 一代测试存档中先核对单段道路的方向分配与观测能力，再进入区域对照验收
 - 按新目标重新界定范围与计划，不继续旧恢复任务
 
-## GitHub source synchronization [In progress · 2026-11-02]
+## GitHub source synchronization [Verified · 2026-11-02]
 
 - Task `20261102-github-sync`: [publication evidence](github-sync-2026-11-02.md).
 - Next: finish source publication; then retain the existing simulation capability check as the next engineering task.
 - Learning checks remain unassessed; no hardware or simulation execution in this release task.
+
+Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Tidal, source snapshot `4f8b436ec2e3158135e469a16b82b50943f09347`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.

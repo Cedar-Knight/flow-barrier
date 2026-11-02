@@ -30,4 +30,8 @@ Review the tracked manifest and secret findings, perform appropriate packaging/b
 - No temporary runtime, disposable clone or database was created. Build outputs remain in ignored directories. Source and archives remain in their own original project directory.
 - Historical `潮汐车道.py` line 13 contains unfilled UART parameters and fails Python syntax parsing. The other two Python files parse. No device code, simulation, hardware or UI preview was executed. The README identifies these scripts as reference material.
 
-Markmap verification in this task is source-only; remote SHA verification follows upload.
+Markmap verification in this task is source-only; initial source snapshot `4f8b436ec2e3158135e469a16b82b50943f09347` was uploaded and verified against remote main.
+
+## Publication outcome
+
+Task `20261102-github-sync`: PASS for source synchronization. Repository: https://github.com/Cedar-Knight/Tidal. Source commit `4f8b436ec2e3158135e469a16b82b50943f09347` equals the remote main SHA read back through Git. The closeout documentation is an ordinary follow-up commit; final synchronization is checked again after that push. Learning remains not_assessed.

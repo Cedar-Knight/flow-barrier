@@ -1,0 +1,11 @@
+{
+  "task_id": "20261102-github-sync",
+  "command": "git -C D:/PROGRAM/Tidal ls-remote origin refs/heads/main; compare with git rev-parse HEAD",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "terminal_state": "completed",
+  "output": {
+    "path": "docs/github-sync-2026-11-02.remote.json",
+    "sha256": "ce03d38d989c2ecfb829ebc01aa167441f1f9f42275bc7245fa460040742928f"
+  }
+}
