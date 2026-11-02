@@ -1,0 +1,22 @@
+[
+  {
+    "width": 736,
+    "interaction": "passed",
+    "bounds": {
+      "width": 704,
+      "overflow": false,
+      "clipped": []
+    },
+    "errors": []
+  },
+  {
+    "width": 320,
+    "interaction": "passed",
+    "bounds": {
+      "width": 288,
+      "overflow": false,
+      "clipped": []
+    },
+    "errors": []
+  }
+]

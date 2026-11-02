@@ -1,0 +1,163 @@
+{
+  "project": "Tidal",
+  "tracked_files": 29,
+  "total_bytes": 48212543,
+  "json_parsed": 2,
+  "python_syntax_parsed": 2,
+  "historical_syntax_limitations": [
+    {
+      "path": "潮汐车道.py",
+      "line": 13,
+      "error": "invalid syntax"
+    }
+  ],
+  "secret_scan_scope": "Common token/private-key signatures and exact existing Cagora database passwords; not an exhaustive security audit",
+  "findings": [],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 142,
+      "sha256": "eb5561f6d95d96f1f226ce5886b18da2b64c601b80894f8edc8c8b3be86a264b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1025,
+      "sha256": "1dbffbf5b6bd24658f54357840e0032abfeb3fd1688e795baedf190eaf63b04c"
+    },
+    {
+      "path": "SAM Projcet 1.pdf",
+      "bytes": 44962522,
+      "sha256": "cfea98f5f74a1c9b2e1e4c69abfabadb3cd6f9b3c22261c76166edd9eed146d9"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 3633,
+      "sha256": "baf32b64dd1e8abed5a7d44fa99c0f2db714208eb0b063859c48a978fb323874"
+    },
+    {
+      "path": "docs/Tidal-plan.md",
+      "bytes": 11305,
+      "sha256": "3de188bde2831fe2d2d9ca4f99203f63a32df72bc56ebaed33e7e9f38cba9b2e"
+    },
+    {
+      "path": "docs/architecture-draft.md",
+      "bytes": 3874,
+      "sha256": "9068f51902d7c53f3b461025b142dcaa811f55c11ef450129f103f787afb7e16"
+    },
+    {
+      "path": "docs/evidence/Tidal-plan-2026-10-06-before-redesign.md",
+      "bytes": 6389,
+      "sha256": "d5f768c10a975bc234f90d6288437896355e00204ca905022a4b587e43c82e21"
+    },
+    {
+      "path": "docs/evidence/road-model-320.png",
+      "bytes": 23485,
+      "sha256": "cd3f8ca8da07155df8a3989032f0c7c70bf9b2fd5038ce119d42792f4e3a3da5"
+    },
+    {
+      "path": "docs/evidence/road-model-736.png",
+      "bytes": 25794,
+      "sha256": "d9744d3249e9ccbf058cd1ef89583a4756df54af018b57b9c2ce23b18580fb78"
+    },
+    {
+      "path": "docs/evidence/road-model-check.json",
+      "bytes": 324,
+      "sha256": "4b77f1f38afb5dedcd9eb9db402fce747ee1ee3b15abd2fe6465bb8f83e76e91"
+    },
+    {
+      "path": "docs/evidence/source-page-1.png",
+      "bytes": 561397,
+      "sha256": "24b2e1c31ce3c64707acd67bc38a3772d8e7ec592c9be524516b2968b47ad966"
+    },
+    {
+      "path": "docs/evidence/source-page-2.png",
+      "bytes": 502803,
+      "sha256": "9e447dfc6e27452a7613a73c550bffb2cf2194a8621946a8fb5e2ae2f209def9"
+    },
+    {
+      "path": "docs/evidence/source-page-3.png",
+      "bytes": 750703,
+      "sha256": "f2ab5738e7520f7e8339680dd64e3d9374a185bda03602d4fed6218648407d50"
+    },
+    {
+      "path": "docs/evidence/source-page-4.png",
+      "bytes": 675135,
+      "sha256": "a87e13a15bf9f02bab5f43820077341a7358a2d56194df938d0858e31ccbb4e3"
+    },
+    {
+      "path": "docs/evidence/source-page-5.png",
+      "bytes": 551592,
+      "sha256": "a4812b445fed78fccc0f67b1d5dac53368cc37ff16ba9080e567cfcd45643692"
+    },
+    {
+      "path": "docs/evidence/tidal-road-model-preview.html",
+      "bytes": 76675,
+      "sha256": "ae250f8f8a9af3b7d2a7c5e8ae120b8a479bf02ac1faa79c62134e35e0284d69"
+    },
+    {
+      "path": "docs/evidence/verify-road-model.cjs",
+      "bytes": 2267,
+      "sha256": "d9b3ac748ddcaddbbde1cb1271ff8fc9f50ed39f7409b6cce8729ea668b9e4c3"
+    },
+    {
+      "path": "docs/game-environment.md",
+      "bytes": 2959,
+      "sha256": "8d13e0a7d098def3ca0e6cfdc3742253d3b579502423c979a78aebfb1ac43f56"
+    },
+    {
+      "path": "docs/github-sync-2026-11-02.md",
+      "bytes": 1668,
+      "sha256": "5aabe7edc3f39fd30047c2f5517bfd0c02df20dd20399d11b0544158121f13a9"
+    },
+    {
+      "path": "docs/github-sync-2026-11-02.task.json",
+      "bytes": 4023,
+      "sha256": "bb9b25427477a9be21bdc0df47fc43872bde7c871fe3110118741275771688cf"
+    },
+    {
+      "path": "docs/minimal-road-model.md",
+      "bytes": 4294,
+      "sha256": "d9572598c0347d032fc9bec8ef44d2bdaa2aa2a4a48c43d5a1e4ae87d96ade3f"
+    },
+    {
+      "path": "docs/session-log.md",
+      "bytes": 13301,
+      "sha256": "9f54adb317aab66def68181b4173b5c070c934cdec66faeecfb3a00694015fc1"
+    },
+    {
+      "path": "docs/simulation-validation.md",
+      "bytes": 4369,
+      "sha256": "a4903c0df4c28a70744830316156149968cda10b356fcc71adb6f50dbe9adb95"
+    },
+    {
+      "path": "docs/source-review.md",
+      "bytes": 4883,
+      "sha256": "4a9baf21abb2f10ad38c76138bbfcf07fc27b9c1523a01af08d848fc6f7cff3e"
+    },
+    {
+      "path": "docs/sync-stage-log.py",
+      "bytes": 2764,
+      "sha256": "268072fb5cf63e515737b2fe5115c724a5a1dc88f41cd5aace49c35e759858b1"
+    },
+    {
+      "path": "docs/system-definition.md",
+      "bytes": 3700,
+      "sha256": "e25b6316a2eec32d8739cb17aaf5f2bb3b1dafa3112b690dc36c2a69a2522639"
+    },
+    {
+      "path": "sketch_mar9a/sketch_mar9a.ino",
+      "bytes": 521,
+      "sha256": "e6e24ace82e89751e2f8bfd44580e671acfdd19f719bb27969504f896ae04267"
+    },
+    {
+      "path": "潮汐车道.py",
+      "bytes": 2088,
+      "sha256": "177648f5173aaf2b27d00efc7a1fa262d911408b18c884de899672401ef45aec"
+    },
+    {
+      "path": "潮汐车道2.py",
+      "bytes": 8908,
+      "sha256": "382b740cb7c48d656ba6ebf332288c598d7268c42691508ebef9488b01a2bf86"
+    }
+  ]
+}
