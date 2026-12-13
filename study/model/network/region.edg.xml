@@ -1,0 +1,20 @@
+<edges>
+    <!-- A. Four shared strips between W and J. -->
+    <edge id="in" from="W" to="J" numLanes="3" speed="15" width="3.2">
+        <lane index="0" shape="0,-4.8 586,-4.8" changeLeft="authority" changeRight="authority"/>
+        <lane index="1" shape="0,-1.6 586,-1.6" changeLeft="authority" changeRight="authority"/>
+        <lane index="2" shape="0,1.6 586,1.6" changeLeft="authority" changeRight="authority" allow="authority"/>
+    </edge>
+    <edge id="out" from="J" to="W" numLanes="3" speed="15" width="3.2">
+        <lane index="0" shape="586,4.8 0,4.8" changeLeft="authority" changeRight="authority"/>
+        <lane index="1" shape="586,1.6 0,1.6" changeLeft="authority" changeRight="authority"/>
+        <lane index="2" shape="586,-1.6 0,-1.6" changeLeft="authority" changeRight="authority" allow="authority"/>
+    </edge>
+    <edge id="C" from="S" to="J" numLanes="1" speed="15" width="3.2"/>
+    <edge id="B" from="J" to="P" numLanes="3" speed="15" width="3.2"/>
+    <edge id="exit" from="P" to="E" numLanes="2" speed="15" width="3.2"/>
+    <edge id="return" from="E" to="J" numLanes="2" speed="15" width="3.2">
+        <lane index="0" changeLeft="authority" changeRight="authority"/>
+        <lane index="1" changeLeft="authority" changeRight="authority"/>
+    </edge>
+</edges>

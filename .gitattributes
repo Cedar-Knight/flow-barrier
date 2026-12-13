@@ -1,0 +1,9 @@
+# Preserve the exported study records across Windows and Unix checkouts.
+/study/** text=auto eol=lf
+/study/data/game/**/*.csv text eol=crlf
+/study/data/merge/**/*.csv text eol=crlf
+/study/data/calibration/**/*.csv text eol=crlf
+/study/data/diagnostics/**/*.csv text eol=crlf
+/study/data/rejected/**/*.csv text eol=crlf
+/study/data/city/census.csv text eol=crlf
+/output/pdf/Tidal-Lane-Study.pdf binary

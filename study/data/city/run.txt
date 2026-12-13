@@ -1,0 +1,17 @@
+2026-12-13T12:27:46 Starting 1.21.2-f5-steam-win
+2026-12-13T12:27:47 Driver ready census seed 1
+2026-12-13T12:28:21 Mass Transit available True
+2026-12-13T12:28:21 Scenario Fix the Traffic.Fix the Traffic environment Europe
+2026-12-13T12:29:05 Map loaded, mode NewGameFromScenario frame 7122687
+2026-12-13T12:29:07 First census frame 7122688 segments 2610
+2026-12-13T12:29:07 Frame 0 cars 2256 stationary 366
+2026-12-13T12:29:16 Frame 512 cars 2218 stationary 208
+2026-12-13T12:29:23 Frame 1024 cars 2192 stationary 275
+2026-12-13T12:29:30 Frame 1536 cars 2210 stationary 299
+2026-12-13T12:29:35 Frame 2048 cars 2253 stationary 202
+2026-12-13T12:29:40 Frame 2560 cars 2278 stationary 253
+2026-12-13T12:29:44 Frame 3072 cars 2293 stationary 236
+2026-12-13T12:29:49 Frame 3584 cars 2288 stationary 292
+2026-12-13T12:29:55 Frame 4096 cars 2311 stationary 391
+2026-12-13T12:29:55 COMPLETE frame 4096
+2026-12-13T12:29:55 Exit after 513 observations

@@ -1,0 +1,23 @@
+2026-12-13T12:49:39 Starting 1.21.2-f5-steam-win
+2026-12-13T12:49:40 Driver ready trial seed 1
+2026-12-13T12:50:14 Mass Transit available True
+2026-12-13T12:50:14 Scenario Fix the Traffic.Fix the Traffic environment Europe
+2026-12-13T12:51:01 Map loaded, mode NewGameFromScenario frame 7122687
+2026-12-13T12:51:03 Bench start 7122688 substep 1
+2026-12-13T12:51:03 Vehicle Sedan controller PassengerCarAI
+2026-12-13T12:51:03 Created 64 isolated rigs, 256 physical tracks
+2026-12-13T12:51:10 All route lengths verified
+2026-12-13T12:51:11 Trial frame 0 checked trips 0
+2026-12-13T12:51:22 Trial frame 1024 checked trips 336
+2026-12-13T12:51:32 Trial frame 2048 checked trips 1126
+2026-12-13T12:51:42 Trial frame 3072 checked trips 2604
+2026-12-13T12:51:53 Trial frame 4096 checked trips 4236
+2026-12-13T12:52:05 Trial frame 5120 checked trips 5625
+2026-12-13T12:52:15 Trial frame 6144 checked trips 6584
+2026-12-13T12:52:24 Trial frame 7168 checked trips 7892
+2026-12-13T12:52:33 Trial frame 8192 checked trips 9495
+2026-12-13T12:52:42 Trial frame 9216 checked trips 11106
+2026-12-13T12:52:53 Trial frame 10240 checked trips 12250
+2026-12-13T12:53:02 Trial frame 11264 checked trips 13084
+2026-12-13T12:53:05 COMPLETE trial frame 11633 checked trips 13312
+2026-12-13T12:53:05 Exit after 0 observations
