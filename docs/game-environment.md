@@ -1,8 +1,42 @@
-# 游戏环境核对
+# Cities: Skylines 一代环境与复用证据
 
-2026-10-06，只读检查；未启动游戏、订阅模组、修改配置或存档。
+## 2026-12-13 只读复核
 
-## 当前证据
+**直接从独立测试存档做读数检查。** 本机已经有两个工坊包，先核对实际版本和开关。今天没有启动游戏、安装模组、修改 Steam、游戏配置或存档。
+
+| 位置 | 查到的证据 | 仍需在存档验证 |
+| --- | --- | --- |
+| `D:/steam/steamapps/appmanifest_255710.acf` | buildid 22724702，TargetBuildID 25432556，StateFlags 6。两构建号不同 | 下次运行重新读取实际补丁号，不把目标构建当成已运行版本 |
+| `common/Cities_Skylines/Cities_Data/output_log.txt`，2026-10-06 | 第 60 行为 1.21.1-f9-steam-win。763、813、833 行分别记录 CitiesHarmony、TMPE.API、TrafficManager 程序集加载。849 行记录 Harmony 安装成功 | 日志来自旧会话。1104 行有 TMPE_Keybinds 设置提示，不能据此推断成功或失败。需验证界面、开关、读数更新与重载 |
+| `workshop/content/255710/1637663252` | TMPE.API.dll 与 TrafficManager.dll 的文件版本均为 11.9.4.25100 | 文件版本不等同于发行标签。下文用 11.9.4.1 源码作接口参考，未验证二进制与标签一一对应 |
+| `workshop/content/255710/2040656402` | CitiesHarmony.dll 和 CitiesHarmony.Harmony.dll 已在磁盘 | 保留现有依赖。首轮无须为 Tidal 添加运行时补丁 |
+| 游戏用户目录 | 扫描的本地 Saves 目录当时为空 | 未检查云端存档，不推断玩家没有城市。新建隔离测试存档，保留未动的母档 |
+
+路径后两项相对 `D:/steam/steamapps/`。SHA-256 指纹用于下次识别变化，不分发专有游戏文件。
+
+```text
+247C1B4061C8E9F4EC7D1870FC9E8AD41182D28D8F297B0640CA15761410F127  TMPE.API.dll
+2CD504E24B4D89A7361E037610BD5A6BFFC8C2184BF62094F9D3F32CE86A52DF  TrafficManager.dll
+6C9B1B24D024DAC943A0B71F415516BFF5B15DCF872BB218CD6DE669FF894FE1  CitiesHarmony.dll
+466586ADB50DCC2E1382D9F7683FA50FEBA82A376D736FB65F1C34A53D0B9C90  ICities.dll
+```
+
+### 可从哪里接入
+
+本机只核对了文件和符号字符串。ICities.dll 可见 `ThreadingExtensionBase`、`OnAfterSimulationFrame`，TMPE.API.dll 可见 `IManagerFactory`、`GetLaneTrafficData`、`AreLanesConnected` 等。以下链接核对至作者发行源码。Context7 未匹配 TM:PE，实际兼容性和调用时机仍需测试。
+
+1. C# 只读插件从加载完成后的模拟帧开始采集，按路段 ID、车道索引和方向缓存映射。先试 [Implementations.ManagerFactory](https://github.com/CitiesSkylinesMods/TMPE/blob/11.9.4.1/TLM/TMPE.API/Implementations.cs) 与 [ITrafficMeasurementManager](https://github.com/CitiesSkylinesMods/TMPE/blob/11.9.4.1/TLM/TMPE.API/Manager/ITrafficMeasurementManager.cs)。优先读缓存，失效时明确标缺测。
+2. [LaneTrafficData](https://github.com/CitiesSkylinesMods/TMPE/blob/11.9.4.1/TLM/TMPE.API/Traffic/Data/LaneTrafficData.cs) 的速度是相对量。[实现](https://github.com/CitiesSkylinesMods/TMPE/blob/11.9.4.1/TLM/TLM/Manager/Impl/TrafficMeasurementManager.cs)会缩减或重置 trafficBuffer。用车辆过线事件另算去重流量和畅通时间，禁止把缓冲值当辆/分钟或把缺数据当畅通。
+3. [ILaneConnectionManager](https://github.com/CitiesSkylinesMods/TMPE/blob/11.9.4.1/TLM/TMPE.API/Manager/ILaneConnectionManager.cs) 可查连接。[IVehicleRestrictionsManager](https://github.com/CitiesSkylinesMods/TMPE/blob/11.9.4.1/TLM/TMPE.API/Manager/IVehicleRestrictionsManager.cs) 有车型权限操作。这两个接口都未给出直接、安全的整段换向动作。[限制](https://doc.tmpe.me/vehicle-restrictions.html)存在寻路惩罚和例外，[连接](https://doc.tmpe.me/lane-connectors.html)受已有路径和紧急车辆影响。必须独立验证旧路径、入口和在途车辆。
+4. [关闭拥堵消车](https://doc.tmpe.me/toggle-despawn.html)并核对过滤类别。保留逐车去向核账，监测绕行、寻路失败和提前消失。设置开关本身不构成零消车证据。
+
+下一步见[当前实验方案](simulation-validation.md)。下方为旧查验记录，安装和模组状态由以上新证据更新。
+
+## 2026-10-06 历史记录
+
+当时未启动游戏、订阅模组、修改配置或存档。
+
+### 当时证据
 
 - 本人提供路径：D:/steam/steamapps/common/Cities_Skylines。
 - 已确认 Cities.exe、Cities_Data/Managed/Assembly-CSharp.dll 等游戏文件存在；Steam appmanifest_255710.acf 名称为 Cities: Skylines，StateFlags=4，buildid=22724702。
@@ -11,19 +45,19 @@
 - 本人随后提供主菜单游戏版本：1.21.1-f9；来源为本人观察，本轮未直接查看游戏画面。
 - Steam 库文件列出的库路径为 D:/steam；此前注册入口查找失败已由本轮明确路径弥补，不再作为安装缺失线索。
 
-## 工具候选与未验证能力
+### 当时的工具候选与未验证能力
 
 TM:PE 作者 [主项目](https://github.com/CitiesSkylinesMods/TMPE) 与 [安装说明](https://doc.tmpe.me/installation.html)支持 Steam 订阅和主菜单 Content Manager → Mods 启用。当前 [稳定版页面](https://steamcommunity.com/sharedfiles/filedetails/?id=1637663252)列出 Harmony 依赖。此为工具候选，未替本人订阅或安装。
 
 TM:PE 的转向/连接工具不作为真正动态潮汐方向切换的证明。道路布局工具/资产与交通记录方式必须在实际版本核实后选择；避免先装一批模组再找可行性。
 
-## 下一实际检查
+### 当时计划的下一次检查
 
 本人打开游戏到主菜单，确认游戏版本和内容管理中的实际模组/资产。当前可调用 UI 工具只支持浏览器，不能直接操作本机游戏画面。
 
 随后在独立测试存档检查一段道路的同总车道数不同方向分配，区分静态布局比较与运行中切换；观察车辆是否保留、连接是否正确、结果是否可记录。通过该能力门槛后再搭区域实验。
 
-## 当前工具选择：最小启动候选
+### 当时的最小启动候选
 
 候选为 TM:PE 11.9.4.1 STABLE 与其 Harmony 依赖。作者 [变更日志](https://raw.githubusercontent.com/CitiesSkylinesMods/TMPE/master/CHANGELOG.md)明确 11.9.4.0 内部版本检查适配 1.21.1-f5，随后 11.9.4.1 修复路径查找问题；本轮未找到作者明确针对 f9 的实测结论，不能写成已确认完全兼容。
 

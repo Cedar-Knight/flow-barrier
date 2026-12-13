@@ -1,0 +1,14 @@
+<edges>
+    <!-- The inner two pairs share geometry. The controller admits only one
+         direction per strip. Vehicles stay on the lane assigned at entry. -->
+    <edge id="in" from="W" to="E" numLanes="3" speed="15" width="3.2">
+        <lane index="0" shape="0,-4.8 600,-4.8" changeLeft="authority" changeRight="authority"/>
+        <lane index="1" shape="0,-1.6 600,-1.6" changeLeft="authority" changeRight="authority"/>
+        <lane index="2" shape="0,1.6 600,1.6" changeLeft="authority" changeRight="authority" allow="authority"/>
+    </edge>
+    <edge id="out" from="E" to="W" numLanes="3" speed="15" width="3.2">
+        <lane index="0" shape="600,4.8 0,4.8" changeLeft="authority" changeRight="authority"/>
+        <lane index="1" shape="600,1.6 0,1.6" changeLeft="authority" changeRight="authority"/>
+        <lane index="2" shape="600,-1.6 0,-1.6" changeLeft="authority" changeRight="authority" allow="authority"/>
+    </edge>
+</edges>

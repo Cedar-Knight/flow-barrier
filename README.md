@@ -1,14 +1,13 @@
 # Tidal Lane
 
-Multi-road traffic observation and tidal-lane capacity allocation project. The current direction is simulation first, with physical implementation deferred until the simulation evidence supports it.
+A simulation-first study of reversible lanes. The goal is to reduce total time spent travelling and queuing across a corridor, including traffic travelling in the opposite direction and on adjacent roads.
 
-- [Current status](STATUS.md)
-- [Project plan](docs/Tidal-plan.md)
-- [Current system definition](docs/system-definition.md)
-- [Simulation validation plan](docs/simulation-validation.md)
-- [Source review](docs/source-review.md)
-- [Publication record](docs/github-sync-2026-11-02.md)
+- [Cities: Skylines 1 experiment plan](docs/simulation-validation.md)
+- [SUMO pilot, results and reproduction](docs/evidence/sumo-pilot/README.md)
+- [Game environment and TM:PE interfaces](docs/game-environment.md)
+- [Current status](STATUS.md) · [Project map](docs/Tidal-plan.md) · [System definition](docs/system-definition.md)
+- [Historical source review](docs/source-review.md) · [Publication record](docs/github-sync-2026-11-02.md)
 
-The two Python scripts and Arduino sketch are preserved reference implementations. Their device SDKs, hardware behavior and traffic results have not been validated for the new direction. There is no verified application startup command or completed simulation experiment in this snapshot.
+The pilot uses a single synthetic corridor. It does not establish an in-game benefit, validate video sensing or control hardware. From the repository root, run `python docs/evidence/sumo-pilot/summarize.py` to check the recorded experiments without installing SUMO.
 
-`SAM Projcet 1.pdf` is the original project material; `docs/evidence/` contains supporting historical review artifacts. Read `STATUS.md` for the latest confirmed decisions rather than inferring completion from old examples.
+The original Python and Arduino scripts remain reference material. See the source review for historical evidence and limitations.

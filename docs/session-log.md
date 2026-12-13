@@ -146,3 +146,18 @@ Task `20261102-github-sync`.
 - Next task: retain the existing simulation capability check after source publication.
 
 Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Tidal, source snapshot `4f8b436ec2e3158135e469a16b82b50943f09347`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.
+
+## 2026-12-13｜一代游戏实验规划与单段可行性
+
+本次为方案交付。工作范围包含开源技术核对、一次合成预实验及复核，没有启动游戏、改动存档、订阅模组、运行旧硬件或对外发布。沿用 [项目导图](Tidal-plan.md)，未创建新 Work 或并行代理。共享来源哈希与 11 月接入记录一致。跨系统实验设计建议高推理，实际推理档位及本人时长未记录。
+
+- 决策依据　TM:PE 和 Harmony 已在本机，旧日志有程序集加载记录。官方接口支持若干观测与查询，未证实动态反向或当前存档可用。先从可计量的固定 2/2 出发。SUMO 负责低成本筛选，游戏承担独立复核，不能交换证据等级。
+- 试跑修正　一次试跑将到达时刻记在模拟步末，逐车比对发现每车多记 0.5 秒。改为步首，并在批量运行前加入 TripInfo 校验和恢复 2/2 的结束条件。正式收录的先导 CSV 全部按修正后口径生成。独立窗口、C 干扰和 B 受限仍须另测。
+- 复核　180 次均对账，18 次复跑字段一致。临时副本中的缺行、重复、配对不符、丢车、总时长错误、无清空间隔均被汇总脚本拒绝。Markmap CLI 1.1.2 离线生成，Edge 预览和 5 个可见文档链接已核对。本机导图副本在 `build/Tidal-plan.html`，Git 跟踪源文件。
+- 复用与清理　大文件直接下载超时，改用分段获取并比对 PyPI SHA-256。自动审批返回 blocked by policy，拒绝递归清理和系统临时目录删除。已按文件清除工作区重复分片、试跑与调试产物，相关进程已结束。保留项目内隔离环境 `.venv-tidal-check`、`build/tidal-plan-preview/` 中导图工具及校验过的离线安装包，合计约 798 MB，均未入库。系统临时目录另有约 8.9 MB 的未完成下载。可按[复跑说明](evidence/sumo-pilot/README.md)重建。未更改工作区原先缺失的 PDF。
+
+- Changed　形成[游戏实验方案](simulation-validation.md)并提供可复用的合成单段对照。
+- Evidence　[本机核对](game-environment.md)、[预实验结果](evidence/sumo-pilot/README.md)和[逐次数据](evidence/sumo-pilot/runs.csv)。
+- What I can now do　本次未新增本人独立实施或解释证据。
+- Still dependent on AI　接口查验、脚本与统计复核由 AI 完成。阈值和架构均为提案。
+- Next task　游戏测试副本中核准双向过线、队尾、下游实际到达和重载，不动正式城市。
