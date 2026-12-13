@@ -1,5 +1,7 @@
 """Rebuild the exact paired SUMO request XML from public counts and synthetic seeds offline."""
 from collections import Counter
+import argparse
+import csv
 import hashlib
 from pathlib import Path
 import field_replay as field
@@ -10,6 +12,35 @@ import region
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'study/results'
 pilot = field.pilot
+
+
+def source_files(second=None):
+    manifest=OUT/'source-checks.csv'
+    records=[]
+    names=('mta-hourly.csv','mta-check.csv','nov-hourly.csv','nov-check.csv','nov-ten.csv','bqe.csv')
+    for name in names:
+        path=ROOT/'study/data'/name
+        original=path.read_bytes()
+        raw=hashlib.sha256(original).hexdigest()
+        copy=raw
+        if second is not None:
+            candidate=second/name
+            if candidate.resolve()==path.resolve():
+                raise ValueError('Use a separate copy')
+            copy=hashlib.sha256(candidate.read_bytes()).hexdigest()
+            if raw!=copy:
+                raise ValueError('A source changed. Keep the original and inspect '+name)
+        dataset='7ym2-wayt' if name=='bqe.csv' else 't6yz-b64h' if name=='nov-ten.csv' else 'ebfx-2m7v'
+        records.append(dict(file=name,dataset=dataset,rows=str(sum(1 for r in plans.read(path))),
+                            size=str(len(original)),sha256=raw,check_copy_sha256=copy))
+    if second is not None and not manifest.exists():
+        with manifest.open('x',encoding='ascii',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(records)
+    if list(plans.read(manifest))!=records:
+        raise ValueError('Check count-source fingerprints')
+    print('Matched six count-source fingerprints')
 
 
 def verify(path, plans_by_key, key):
@@ -54,6 +85,7 @@ def repeats():
 
 
 def check():
+    source_files()
     repeats()
     checks = {(scene,k):digest(pilot.demand(scene,k)) for scene in pilot.SCENES for k in range(11,31)}
     def scene(row):
@@ -95,4 +127,10 @@ def check():
 
 
 if __name__=='__main__':
-    check()
+    cli=argparse.ArgumentParser()
+    cli.add_argument('--compare-sources',type=Path)
+    arg=cli.parse_args()
+    if arg.compare_sources:
+        source_files(arg.compare_sources)
+    else:
+        check()

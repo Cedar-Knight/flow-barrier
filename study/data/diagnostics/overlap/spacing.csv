@@ -1,0 +1,13 @@
+seed,scene,rule,length_cm,min_cm,pair_frames,overlap_frames
+581,peak,aware,435,6,2051784,1349
+581,peak,fixed,435,90,1573311,184
+581,peak,clock,435,34,2102295,510
+581,side,fixed,435,11,2687719,944
+581,side,clock,435,8,3435177,1701
+581,side,aware,435,12,3375241,1448
+581,balanced,clock,435,11,1136847,269
+581,balanced,aware,435,51,1247056,134
+581,balanced,fixed,435,23,1274545,352
+581,light,aware,435,13,672422,518
+581,light,fixed,435,51,659954,146
+581,light,clock,435,10,667157,52

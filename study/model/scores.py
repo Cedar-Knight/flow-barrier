@@ -227,7 +227,12 @@ def sumo_sets():
                 deviations = [100*abs(1-b/a) for a,b in zip(tolls,zone)]
                 result['alignment'] = dict(bins=6*len(keys),toll_in=sum(tolls),zone_in=sum(zone),
                                             med_abs_pct=st.median(deviations),max_abs_pct=max(deviations))
-            if shape=='uniform':
+                # Descriptive strata only. The schedule predates this replay.
+                result['by_timetable']={}
+                for allocation in (1,2,3):
+                    subset=[k for k in keys if ideal[k][2]==allocation]
+                    result['by_timetable'][str(allocation)]=sumo_group(groups,subset,[k[1] for k in subset])
+            if shape in ('uniform','inbound10'):
                 result[label+'_sites'] = {}
                 for s,h in itertools_pairs((27,28),(8,17)):
                     selection = [k for k in keys if k[0]==s and k[2]==h]
@@ -328,6 +333,11 @@ def signals():
 
 
 def compute(export=True):
+    import diagnostics
+    import engine_checks
+    import junction_ledger
+    import merge
+    import reference
     writer=write_rows if export else verify_rows
     check([dict((k,str(v)) for k,v in r.items()) for r in plans.profiles()]==
           list(plans.read(OUT / "profile-map.csv")), "Profile export stale")
@@ -340,8 +350,10 @@ def compute(export=True):
                 native=native(plans.NATIVE,'native-summary.csv',writer),spacing=spacing(plans.NATIVE),
                 calibration=dict(distance=distance,grid=grid),
                 rejected={key:spacing([key],rejected=True) for key in plans.REJECTED},
-                regional=regional(),public=sumo_sets(),
-                signals=signals())
+                regional=regional(),public=sumo_sets(),junction_ledger=junction_ledger.verify(),
+                signals=signals(),diagnostics=diagnostics.summarize(),sparse=reference.summary(),
+                engine=engine_checks.check_frozen(connected=True),
+                merge=merge.summarize(export=export,check_table=not export))
 
 
 def check_row(r, baseline, controller, cutoff, region=False):
@@ -357,6 +369,10 @@ def check_row(r, baseline, controller, cutoff, region=False):
         check(int(r['n_in'])+int(r['n_out'])==n and
               abs(float(r['in_s'])*int(r['n_in'])+float(r['out_s'])*int(r['n_out'])-
                   float(r['total_s'])) <= 0.00051*n, "Directional totals disagree")
+    else:
+        waits=[float(r[k+'_entry_s']) for k in 'ARC']
+        check(all(0<=w<float(r[d+'_s']) for d,w in zip('ARC',waits)) and
+              abs(sum(waits)/n-float(r['entry_wait_s']))<=0.00051,'Approach delays disagree')
     events = r['trace'].split('|') if r['trace'] else []
     check(len(events)==int(r['changes']) and (controller!='fixed' or not events), "Bad changes")
     before = 2
@@ -390,6 +406,12 @@ def sumo_group(data, labels, paired_by, region=False):
                 alt_rows = [data[k][alt] for k in labels]
                 stats["vs_"+alt] = pair(totals(alt_rows),totals(rows),paired_by)
         if region:
+            def driving(group):
+                return [float(r['total_s'])-sum(float(r[d+'_entry_s']) for d in 'ARC') for r in group]
+            on_road=driving(rows)
+            stats['wait']=(sum(totals(rows))-sum(on_road))/count
+            stats['after_entry']=sum(on_road)/count
+            stats['after_entry_vs_fixed']=pair(driving(baseline),on_road,paired_by)
             for field in ('A_p95','R_p95','C_p95','C_s','b_busy_s','b_stopped_s','c_stopped_s',
                           'max_b','peak_pending','borrowed'):
                 stats[field] = st.mean(float(r[field]) for r in rows)
@@ -409,6 +431,6 @@ if __name__=='__main__':
     with (OUT / 'summary.json').open('w', encoding='utf-8', newline='\n') as f:
         json.dump(summary,f,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)
         f.write("\n")
-    for section in ("main","profiles","gap12","gap27","native"):
+    for section in ("main","profiles","gap12","gap27","native","merge"):
         print(section,summary[section]['counts'])
     print("All game records and SUMO summaries verified.")

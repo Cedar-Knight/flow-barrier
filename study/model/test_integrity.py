@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 import re
 import unittest
+from unittest.mock import patch
 
 import game_audit as ga
 import scores
@@ -114,6 +115,65 @@ class NativeLedger(unittest.TestCase):
                 self.assertEqual(trips[:208],schedule[seed,scene[:-3],rule])
 
 
+class ConnectedLedger(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import merge
+        cls.engine=merge
+        cls.key = (601,'peak','clock')
+        folder=merge.ARCHIVE/'merge1'
+        cls.requests=dict(merge.cases('merge1'))[cls.key]
+        cls.ledger=[ga.groups(folder/(f+'.csv'))[cls.key] for f in
+                    ('trips','switches','decisions','spacing')]
+        cls.end=int(re.search(r'COMPLETE merge frame (\d+)',(folder/'run.txt').read_text()).group(1))
+
+    def setUp(self):
+        self.cars,self.events,self.decisions,self.spacing=copy.deepcopy(self.ledger)
+
+    def verify(self):
+        return self.engine.check_case(self.key,self.requests,self.cars,self.events,
+                                      self.decisions,self.spacing,self.end)
+
+    def test_clean_exit(self):
+        self.verify()
+        self.assertTrue(any(r['channel']==2 for r in self.cars))
+
+    def test_bad_exit(self):
+        next(r for r in self.cars if r['channel']==5)['exit']=65534
+        with self.assertRaisesRegex(ValueError,'Common exit'):
+            self.verify()
+
+    def test_bad_destination(self):
+        next(r for r in self.cars if r['channel']==5)['destination_lane']=0
+        with self.assertRaisesRegex(ValueError,'Exit lane'):
+            self.verify()
+
+    def test_missing_checker_frame(self):
+        self.spacing[0]['pair_frames']-=1
+        with self.assertRaisesRegex(ValueError,'distance checks'):
+            self.verify()
+
+    def test_close_pass(self):
+        self.spacing[0]['overlap_frames']=1
+        with self.assertRaisesRegex(ValueError,'Center separation'):
+            self.verify()
+
+    def test_wrong_front_gate(self):
+        next(r for r in self.cars if r['ahead_cm']>=600)['ahead_cm']=599
+        with self.assertRaisesRegex(ValueError,'Entry gap'):
+            self.verify()
+
+    def test_feeder_changed(self):
+        self.events[-1]['feeder']=65534
+        with self.assertRaisesRegex(ValueError,'Reversible strip'):
+            self.verify()
+
+    def test_unfinished_clearance(self):
+        self.events[-1]['empty']-=1
+        with self.assertRaisesRegex(ValueError,'Bad clearance'):
+            self.verify()
+
+
 class MicroLedger(unittest.TestCase):
     def setUp(self):
         with (scores.OUT/'replay.csv').open(newline='') as f:
@@ -163,6 +223,22 @@ class MicroLedger(unittest.TestCase):
         rows[0]['seed']='401'
         with self.assertRaisesRegex(ValueError,'training seeds'):
             scores.signal_check.choose(rows)
+
+    def test_reference_interaction(self):
+        import reference
+        rows=list(ga.plans.read(reference.FILE))
+        rows[0]['arrived']=rows[1]['planned']
+        with patch.object(ga.plans,'read',return_value=rows):
+            with self.assertRaisesRegex(ValueError,'sequence mismatch'):
+                reference.summary()
+
+    def test_wrong_side_wait(self):
+        rows=iter(ga.plans.read(scores.OUT/'region.csv'))
+        baseline=next(rows)
+        rule=next(rows)
+        rule['C_entry_s']=str(float(rule['C_entry_s'])+10)
+        with self.assertRaisesRegex(ValueError,'Approach delays'):
+            scores.check_row(rule,baseline,rule['rule'],1560,True)
 
 
 if __name__ == "__main__":

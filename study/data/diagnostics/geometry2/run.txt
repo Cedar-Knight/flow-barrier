@@ -1,0 +1,68 @@
+2026-12-13T14:30:53 Starting 1.21.2-f5-steam-win
+2026-12-13T14:30:54 Driver ready trial seed 200
+2026-12-13T14:31:28 Mass Transit available True
+2026-12-13T14:31:28 Scenario Fix the Traffic.Fix the Traffic environment Europe
+2026-12-13T14:32:26 Map loaded, mode NewGameFromScenario frame 7122687
+2026-12-13T14:32:30 Bench start 7122688 substep 1
+2026-12-13T14:32:30 Vehicle Sedan controller PassengerCarAI
+2026-12-13T14:32:30 Created 48 two-merge networks, entry gap 6
+2026-12-13T14:32:47 Merge routes ready
+2026-12-13T14:32:47 Merge frame 0 checked trips 0
+2026-12-13T14:32:58 Merge frame 1024 checked trips 266
+2026-12-13T14:33:10 Merge frame 2048 checked trips 965
+2026-12-13T14:33:24 Merge frame 3072 checked trips 3173
+2026-12-13T14:33:38 Merge frame 4096 checked trips 5656
+2026-12-13T14:33:52 Merge frame 5120 checked trips 7809
+2026-12-13T14:34:04 Merge frame 6144 checked trips 8985
+2026-12-13T14:34:15 Merge frame 7168 checked trips 9537
+2026-12-13T14:34:25 Merge frame 8192 checked trips 9612
+2026-12-13T14:34:31 Contact 585,peak,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,peak,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,peak,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,side,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,side,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,side,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,balanced,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,balanced,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,balanced,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,light,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,light,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 585,light,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,peak,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,peak,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,peak,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,side,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,side,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,side,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,balanced,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,balanced,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,balanced,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,light,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,light,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 586,light,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,peak,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,peak,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,peak,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,side,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,side,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,side,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,balanced,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,balanced,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,balanced,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,light,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,light,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 587,light,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,peak,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,peak,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,peak,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,side,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,side,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,side,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,balanced,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,balanced,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,balanced,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,light,aware same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,light,fixed same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 Contact 588,light,clock same 0 other 0 approach 0 exit 0
+2026-12-13T14:34:31 COMPLETE merge frame 8757 checked trips 9648
+2026-12-13T14:34:31 Exit after 0 observations

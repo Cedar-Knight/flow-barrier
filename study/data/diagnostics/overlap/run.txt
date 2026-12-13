@@ -1,0 +1,18 @@
+2026-12-13T14:16:06 Starting 1.21.2-f5-steam-win
+2026-12-13T14:16:07 Driver ready trial seed 200
+2026-12-13T14:16:41 Mass Transit available True
+2026-12-13T14:16:41 Scenario Fix the Traffic.Fix the Traffic environment Europe
+2026-12-13T14:17:25 Map loaded, mode NewGameFromScenario frame 7122687
+2026-12-13T14:17:27 Bench start 7122688 substep 1
+2026-12-13T14:17:27 Vehicle Sedan controller PassengerCarAI
+2026-12-13T14:17:27 Created 12 two-merge networks, entry gap 6
+2026-12-13T14:17:32 Merge routes ready
+2026-12-13T14:17:34 Merge frame 0 checked trips 0
+2026-12-13T14:17:45 Merge frame 1024 checked trips 72
+2026-12-13T14:17:54 Merge frame 2048 checked trips 242
+2026-12-13T14:18:03 Merge frame 3072 checked trips 816
+2026-12-13T14:18:13 Merge frame 4096 checked trips 1490
+2026-12-13T14:18:23 Merge frame 5120 checked trips 2060
+2026-12-13T14:18:33 Merge frame 6144 checked trips 2295
+2026-12-13T14:18:41 COMPLETE merge frame 7061 checked trips 2412
+2026-12-13T14:18:41 Exit after 0 observations

@@ -1,0 +1,16 @@
+2026-12-13T14:13:27 Starting 1.21.2-f5-steam-win
+2026-12-13T14:13:28 Driver ready trial seed 200
+2026-12-13T14:14:02 Mass Transit available True
+2026-12-13T14:14:02 Scenario Fix the Traffic.Fix the Traffic environment Europe
+2026-12-13T14:14:52 Map loaded, mode NewGameFromScenario frame 7122687
+2026-12-13T14:14:54 Bench start 7122688 substep 1
+2026-12-13T14:14:54 Vehicle Sedan controller PassengerCarAI
+2026-12-13T14:14:54 Created 12 two-merge networks, entry gap 6
+2026-12-13T14:14:58 Merge routes ready
+2026-12-13T14:15:00 Merge frame 0 checked trips 0
+2026-12-13T14:15:09 Merge frame 1024 checked trips 72
+2026-12-13T14:15:12 Bench FAILED System.Exception: Lost or stalled 581,peak,clock ch 1 at 130.2842 t=1360
+  at TidalStudy.Bench.ObserveMerge (TidalStudy.Merge m, Int32 channel, Int32 t) [0x00000] in <filename unknown>:0
+  at TidalStudy.Bench.MergeStep () [0x00000] in <filename unknown>:0
+  at TidalStudy.Bench.SimulationStep (Int32 subStep) [0x00000] in <filename unknown>:0
+2026-12-13T14:15:12 Exit after 0 observations

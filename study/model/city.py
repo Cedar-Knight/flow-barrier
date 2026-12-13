@@ -97,9 +97,14 @@ def summarize():
                                 mean_cars=statistics.mean(cars[k] for k in keys),
                                 mean_near_still=statistics.mean(near[k] for k in keys),
                                 frames_with_still=sum(near[k] > 0 for k in keys)))
+    multi=Counter(sum(near[s,'toward',t]>0 for s in ARMS) for t in PERIOD)
+    if sum(multi.values())!=len(observed):
+        raise ValueError("Incomplete approach coverage")
     return dict(samples=len(observed), population=mean('population'), active=mean('active_cars'),
                 tracked=mean('tracked_cars'), tracked_pct=100*mean('tracked_cars')/mean('active_cars'),
-                slow=mean('standing_cars'), legs=results)
+                slow=mean('standing_cars'), legs=results,
+                approaches_with_near_still={str(i):multi[i] for i in range(len(ARMS)+1)},
+                three_or_more=sum(n for i,n in multi.items() if i>=3))
 
 
 if __name__ == '__main__':

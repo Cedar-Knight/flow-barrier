@@ -150,7 +150,7 @@ class Monitor:
         return 3 if a >= 80 and r <= 26 else 2
 
 
-def simulate(job, *, rules=RULES, network=None):
+def simulate(job, *, rules=RULES, network=None, ledger=None):
     scene, seed = job
     trips = traffic(scene, seed)
     routes = xml_routes(trips)
@@ -177,6 +177,9 @@ def simulate(job, *, rules=RULES, network=None):
                 row[leg+"_entry_s"] = sum(entered[vid]-tick*0.5 for tick, _, vid in trips if vid[0] == leg)
             if sum(row[k+"_s"] for k in "ARC") != row["total_s"]:
                 raise ValueError("Trip time accounting mismatch")
+            if ledger is not None:
+                ledger.extend((seed,rule,vid,tick*pilot.STEP,entered[vid],arrivals[vid])
+                              for tick,_,vid in trips)
             rows.append(row)
     return rows
 

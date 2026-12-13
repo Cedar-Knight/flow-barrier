@@ -21,8 +21,10 @@ namespace TidalStudy {
         private VehicleInfo car;
         private NetInfo road;
         private Randomizer random;
+#if !TIDAL_MERGE
         private ushort carId;
         private Route track;
+#endif
         public Bench(Driver driver, int seed, bool probe) {
             batch = seed;
             isProbe = probe;
@@ -51,8 +53,15 @@ namespace TidalStudy {
                     }
                     if (car == null) throw new InvalidOperationException("No car");
                     Driver.Log("Vehicle " + car.name + " controller " + car.m_vehicleAI.GetType().Name);
+#if TIDAL_MERGE
+                    BuildMerges();
+#else
                     if (isProbe) track = MakeTrack(0); else BuildCases();
+#endif
                 }
+#if TIDAL_MERGE
+                MergeStep();
+#else
                 if (!isProbe) { TestStep(); return; }
                 if (tick == 96) Ready(track);
                 if (tick == 100) carId = Admit(track);
@@ -64,6 +73,7 @@ namespace TidalStudy {
                     if ((v.m_flags & Vehicle.Flags.Created) == 0) Done = true;
                 }
                 if (tick >= 2400) Done = true;
+#endif
             } catch (Exception ex) { Driver.Log("Bench FAILED " + ex); CloseData(); Done = true; }
         }
 
