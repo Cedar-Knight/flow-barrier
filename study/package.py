@@ -8,6 +8,7 @@ DEST = ROOT / 'output/Tidal-Evidence.zip'
 START = """TIDAL   |   SIMULATION STUDY
 
 Open output/pdf/Tidal-Lane-Study.pdf to read the English report.
+Open study/results/key-results.csv for paired comparisons, including adverse outcomes.
 See study/README.md for sources, field definitions, exclusions, software and rerun steps.
 The SHA256SUMS file fingerprints everything in this package except itself.
 

@@ -74,7 +74,7 @@ namespace TidalStudy {
                     if (loader.m_currentlyLoading || !loader.m_loadingComplete) return;
                     var sm = Singleton<SimulationManager>.instance;
                     Log("Map loaded, mode " + sm.m_metaData.m_updateMode + " frame " + sm.m_currentFrameIndex);
-                    if (mode == "census") {
+                    if (mode == "census" || mode == "watch") {
                         SimulationManager.RegisterSimulationManager(new Census(this));
                     } else {
                         bench = new Bench(this, seed, mode == "probe");
@@ -82,7 +82,7 @@ namespace TidalStudy {
                     }
                     sm.SimulationPaused = false;
                     sm.SelectedSimulationSpeed = 3;
-                    stage = mode == "census" ? 2 : 3;
+                    stage = (mode == "census" || mode == "watch") ? 2 : 3;
                 } else if (stage == 3 && bench != null) {
                     if (bench.Done) finished = true;
                     if (Singleton<SimulationManager>.instance.SimulationPaused)
@@ -144,7 +144,8 @@ namespace TidalStudy {
                 uint frame = Singleton<SimulationManager>.instance.m_currentFrameIndex;
                 if (host.samples > 0 && frame - host.last < Stride) return;
                 host.busy = true;
-                host.Observe();
+                if(host.mode=="watch") host.WatchJunction();
+                else host.Observe();
             }
         }
 

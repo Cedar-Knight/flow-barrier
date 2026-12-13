@@ -1,0 +1,25 @@
+2026-12-13T15:36:49 Starting 1.21.2-f5-steam-win
+2026-12-13T15:36:51 Driver ready watch seed 1
+2026-12-13T15:37:25 Mass Transit available True
+2026-12-13T15:37:25 Scenario Fix the Traffic.Fix the Traffic environment Europe
+2026-12-13T15:38:23 Map loaded, mode NewGameFromScenario frame 7122687
+2026-12-13T15:38:26 Junction 12489 frame 7122688 stride 8
+2026-12-13T15:39:10 Watch 4096 selected 33 signal True
+2026-12-13T15:39:20 Watch 5120 selected 26 signal True
+2026-12-13T15:39:30 Watch 6144 selected 36 signal True
+2026-12-13T15:39:41 Watch 7168 selected 26 signal True
+2026-12-13T15:39:51 Watch 8192 selected 32 signal True
+2026-12-13T15:40:00 Watch 9216 selected 19 signal True
+2026-12-13T15:40:10 Watch 10240 selected 16 signal True
+2026-12-13T15:40:19 Watch 11264 selected 20 signal True
+2026-12-13T15:40:28 Watch 12288 selected 19 signal True
+2026-12-13T15:40:38 Watch 13312 selected 44 signal True
+2026-12-13T15:40:48 Watch 14336 selected 35 signal True
+2026-12-13T15:40:57 Watch 15360 selected 35 signal True
+2026-12-13T15:41:07 Watch 16384 selected 32 signal True
+2026-12-13T15:41:16 Watch 17408 selected 23 signal True
+2026-12-13T15:41:25 Watch 18432 selected 32 signal True
+2026-12-13T15:41:34 Watch 19456 selected 29 signal True
+2026-12-13T15:41:44 Watch 20480 selected 25 signal True
+2026-12-13T15:41:44 COMPLETE watch 20480
+2026-12-13T15:41:44 Exit after 2561 observations

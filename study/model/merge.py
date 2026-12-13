@@ -54,7 +54,7 @@ def generate(folder):
         print(name,len(items),sum(len(x) for _,x in items))
 
 
-def check_case(key, expected, trips, events, decisions, distances, end):
+def check_case(key, expected, trips, events, decisions, distances, end, horizon=END):
     """Rebuild schedules, detector coverage, travel direction and dispatch timing from event logs."""
     rule = key[2]
     actual = sorted((tr['trip'],tr['direction'],tr['request']) for tr in trips)
@@ -110,19 +110,20 @@ def check_case(key, expected, trips, events, decisions, distances, end):
     require(occupied==0 and pairs>0 and pairs==distances[0]['pair_frames'], f'Missing distance checks {key}')
     require([r['time'] for r in decisions]==list(range(0,end+1,256)), f'Decision gap {key}')
     actual_targets={}
-    target=2
+    first=3 if rule=='fixed3' else 2
+    target=first
     for r in decisions:
         t=r['time']
         recent=[sum(t-512<=time<t for time,_,_ in q) for q in queues[:2]]
         waiting=[sum(time<t<=a for time,_,a in q) for q in queues]
         proposal=game.proposed(rule,t,recent,waiting[:2],0,target,3,2)
-        target=max(2,proposal) if t<END else 2
+        target=max(2,proposal) if t<horizon else first
         actual_targets[t]=target
-        layout=next((e['new_in'] for e in events[::-1] if e['opened']<t),2)
+        layout=next((e['new_in'] for e in events[::-1] if e['opened']<t),first)
         recorded=[r[k] for k in ('n_in','n_out','q_in','q_out','q_side','current','target')]
         require(recorded==recent+waiting+[layout,target], f'Merge decision mismatch {key} {t}')
     previous_close=-1
-    layout=2
+    layout=first
     strip=None
     required=[]
     indexed={r['closed']:r for r in events}
@@ -148,18 +149,18 @@ def check_case(key, expected, trips, events, decisions, distances, end):
                 f'Entry on closed track {key}')
         layout=5-layout
         require(e['new_in']==layout,f'Bad reopening {key}')
-    require(required==[r['closed'] for r in events] and layout==2,f'Switch order {key}')
+    require(required==[r['closed'] for r in events] and layout==first,f'Switch order {key}')
     for tr in trips:
         if tr['channel'] in (2,4):
-            l=next((e['new_in'] for e in events[::-1] if e['opened']<=tr['admit']),2)
+            l=next((e['new_in'] for e in events[::-1] if e['opened']<=tr['admit']),first)
             require((tr['channel']==2)==(l==3),f'Wrong-way entry {key}')
     return links.union(strip or ())
 
 
-def audit(folder, name):
+def audit(folder, name, schedules=cases, horizon=END):
     log=(folder/'run.txt').read_text(encoding='utf-8-sig')
     tag=re.findall(r'COMPLETE merge frame (\d+) checked trips (\d+)',log)
-    expected=dict(cases(name))
+    expected=dict(schedules(name))
     count=sum(map(len,expected.values()))
     require('FAILED' not in log and len(tag)==1 and int(tag[0][1])==count and
             '1.21.2-f5-steam-win' in log and 'Sedan controller PassengerCarAI' in log and
@@ -167,14 +168,14 @@ def audit(folder, name):
             f'Created {len(expected)} connected networks, entry gap 6, two wide exits, layout 585' in log and
             'NewGameFromScenario' in log, 'Incomplete merge run')
     end=int(tag[0][0])
-    require(END<=end<=17344,'Invalid stop time')
+    require(horizon<=end<=17344,'Invalid stop time')
     trips,events,decisions,spacing = [game.groups(folder/(s+'.csv')) for s in
                                       ['trips','switches','decisions','spacing']]
     require(set(expected)==set(trips)==set(decisions)==set(spacing) and set(events)<=set(expected),
             'Incomplete coverage')
     scope=set()
     for key,original in expected.items():
-        links=check_case(key,original,trips[key],events[key],decisions[key],spacing[key],end)
+        links=check_case(key,original,trips[key],events[key],decisions[key],spacing[key],end,horizon)
         require(links.isdisjoint(scope),'Shared links between trials')
         scope.update(links)
     return trips,events,spacing

@@ -1,11 +1,13 @@
 # Cities: Skylines 一代环境与复用证据
 
-## 2026-12-13 实验运行
+## 2026-12-13 至 14 日实验运行
 
 Steam 客户端启动后完成游戏更新，实测为 1.21.2-f5-steam-win，Steam build 25432556。运行日志显示 TM:PE 11.9.4.1 STABLE / 11.9.4.25100 和寻路补丁已加载。直接用 C# 读取游戏管理器和模拟帧。没有修改共享道路模板，也未使用视频或图像输入。测试需要已安装的 Mass Transit 和内置 Fix the Traffic 场景。
 
 - 每次从内置场景全新加载，创建独立实验道路，仅在进程内运行。研究插件不写入存档。记录[城市观测](../study/data/city/run.txt)、[首批正式试验](../study/data/game/main1/run.txt)和[复跑步骤](../study/README.md)。游戏原场景有旧资源缺失警告，包括 Two Lane Highway 及其高架版，原城市的交通诊断有此限制。受控轨道另外创建 HighwayRamp，车辆为 Sedan / PassengerCarAI。
 - 联通试验使用两条 Highway 作为下游，各有三条汽车车道。反转三段 HighwayRamp，保留接入路口的连接段不变。每次分配主路和支路车辆到不同的外侧车道。核对接入段 ID、共享段 ID、目标车道、路径车道、通过时刻和车距，见[联通试验复核](../study/model/merge.py)。不能由此估算单车道强制合流、开放城市动态绕路或公共车辆优先权的效果。
+- [定周期信号试验](../study/game/connected/Signals.cs)只设置新建试验路口，用游戏自带的 RoadBaseAI 信号状态，主路、支路绿灯分别为 144 和 96 帧，中间各隔 8 帧全红。两种布局共用时序。每帧记录写入前后的回读，不把当前信号等同于驾驶员实际看到的灯色。参考 [TM:PE 信号补丁](https://github.com/CitiesSkylinesMods/TMPE/blob/11.9.4.1/TLM/TLM/Patch/_RoadBaseAI/SetTrafficLightStatePatch.cs)和[车辆行为](https://github.com/CitiesSkylinesMods/TMPE/blob/11.9.4.1/TLM/TLM/Manager/Impl/VehicleBehaviorManager.cs#L1360-L1376)。没有为玩家道路启用自定义配时。
+- [延长原城观测](../study/game/Watch.cs)只读取节点 12489 和五条接路的路径、方向、速度及信号。将道路 ID、车辆 ID 和相邻样本匹配，用真实游戏路径转移验证流向。该模式没有借道控制和视觉输入。
 - 不假定全局自动消车开关或特殊车辆豁免。受控实验检查每辆车逐帧连续、出口前存在、出口后回收及换向互斥。原有城市车辆没有同等级记录。部分退出阶段日志含寻路或对象清理错误，按退出标记分开统计，见[检查记录](../study/results/engine-checks.csv)。
 - SHA-256 为 `3D8F659993C54BA0444136ABBB8C3B07FBF10786337DC0F1CAA9BC5E3275A74C`（场景）和 `EA319CA84D96EA004FC413762370AE32F08279ED9EE6B164BE97016B05265FAD`（Assembly-CSharp.dll）。复查两项 TM:PE 组件与下文相同。不分发游戏资产、DLL 或包含个人路径的日志。
 

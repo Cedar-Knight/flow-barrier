@@ -336,14 +336,17 @@ def compute(export=True):
     import diagnostics
     import engine_checks
     import junction_ledger
+    import key_results
+    import lights
     import merge
     import reference
+    import watch
     writer=write_rows if export else verify_rows
     check([dict((k,str(v)) for k,v in r.items()) for r in plans.profiles()]==
           list(plans.read(OUT / "profile-map.csv")), "Profile export stale")
     game.audit(game.location('space0'))
     distance,grid=plans.calibrated_gap()
-    return dict(census=city.summarize(), dev=native(['develop01']),
+    summary=dict(census=city.summarize(), dev=native(['develop01']),
                 main=native([f'main{i}' for i in range(1,6)],'game-summary.csv',writer),
                 profiles=native(list(plans.EXTRA[:3]),'profile-summary.csv',writer),
                 gap12=native(['gap12']),gap27=native(['gap27']),
@@ -352,8 +355,15 @@ def compute(export=True):
                 rejected={key:spacing([key],rejected=True) for key in plans.REJECTED},
                 regional=regional(),public=sumo_sets(),junction_ledger=junction_ledger.verify(),
                 signals=signals(),diagnostics=diagnostics.summarize(),sparse=reference.summary(),
-                engine=engine_checks.check_frozen(connected=True),
+                engine=engine_checks.check_frozen(connected=True,signals=True,loads=True,observe=True),
+                watch=watch.summarize(export=export,check_table=not export),
+                loads=lights.summarize(names=lights.LOADS,export=export,check_table=not export),
+                speeds=reference.speeds(),
+                signal_setup=lights.summarize(names=['lamp'])['counts'],
+                lights=lights.summarize(export=export,check_table=not export),
                 merge=merge.summarize(export=export,check_table=not export))
+    writer(OUT/'key-results.csv',key_results.rows(summary))
+    return summary
 
 
 def check_row(r, baseline, controller, cutoff, region=False):
@@ -431,6 +441,6 @@ if __name__=='__main__':
     with (OUT / 'summary.json').open('w', encoding='utf-8', newline='\n') as f:
         json.dump(summary,f,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)
         f.write("\n")
-    for section in ("main","profiles","gap12","gap27","native","merge"):
+    for section in ("main","profiles","gap12","gap27","native","merge","lights","loads"):
         print(section,summary[section]['counts'])
     print("All game records and SUMO summaries verified.")

@@ -1,0 +1,13 @@
+seed,scene,rule,length_cm,min_cm,pair_frames,overlap_frames
+781,on_time,fixed3,435,533,1814221,0
+781,on_time,clock,435,535,1915082,0
+781,on_time,aware,435,547,1919476,0
+781,on_time,fixed,435,523,1960739,0
+781,late,clock,435,522,1919794,0
+781,late,aware,435,557,1907384,0
+781,late,fixed,435,537,1917083,0
+781,late,fixed3,435,516,1775665,0
+781,balanced,aware,435,524,1802889,0
+781,balanced,fixed,435,576,1737354,0
+781,balanced,fixed3,435,541,1701307,0
+781,balanced,clock,435,598,1722178,0

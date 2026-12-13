@@ -1,6 +1,7 @@
 """Separate low-load reference for the 600 m SUMO count replay."""
 import argparse
 import csv
+import datetime as dt
 import hashlib
 from pathlib import Path
 import statistics as st
@@ -13,6 +14,30 @@ from field_replay import pilot,ROOT
 SEEDS=range(701,721)
 N=120
 FILE=ROOT/'study/results/sparse-trips.csv'
+
+
+def speeds():
+    """A scale check against probe speeds. The reporting windows and links are different."""
+    source=ROOT/'study/data/speeds.csv'
+    obs=list(plans.read(source))
+    if [(r['site'],r['speed_mph']) for r in obs]!=[('27','18.6'),('28','23.8')]:
+        raise ValueError('Check the transcription of Table 2-5')
+    result={}
+    for r in obs:
+        site=r['site']
+        if (r['direction']!='inbound' or r['days']!='weekday' or r['start_hour']!='6'
+                or r['end_hour']!='10' or r['first_month']!='2025-01' or r['last_month']!='2025-10'
+                or r['table']!='2-5' or r['page']!='23'):
+            raise ValueError('Different measurement window')
+        rows=[x for x in plans.read(FILE.with_name('replay.csv')) if x['site']==site and x['hour']=='8'
+              and x['policy']=='clock' and dt.date.fromisoformat(x['date']).weekday()<5]
+        if len({x['date'] for x in rows})!=23 or len(rows)!=23 or any(x['clock_in']!='3' for x in rows):
+            raise ValueError('Changed peak allocation')
+        n=sum(int(x['n_in']) for x in rows)
+        seconds=sum(int(x['n_in'])*float(x['in_s']) for x in rows)
+        result[site]=dict(site=r['name'],reported_mph=float(r['speed_mph']),n=n,days=len(rows),
+                          seconds=seconds/n,nominal_mph=600*n/seconds*3600/1609.344,source=r['source'])
+    return result
 
 
 def scheduled():

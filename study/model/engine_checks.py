@@ -11,16 +11,25 @@ from game_audit import ROOT, BATCHES, require, plans
 def kind(name):
     if name in plans.REJECTED:
         return 'rejected'
-    return {'space0':'calibration','census03':'observation','develop01':'development'}.get(name,'evaluation')
+    return {'space0':'calibration','census03':'observation','develop01':'development',
+            'lamp':'development','watch':'observation'}.get(name,'evaluation')
 
 
-def check_frozen(connected=False):
+def check_frozen(connected=False,signals=False,loads=False,observe=False):
     path=ROOT/'study/results/engine-checks.csv'
     rows=list(plans.read(path))
     expected=['census03']+BATCHES+['space0',*plans.REJECTED]
     if connected:
         import merge
         expected+=list(merge.BATCHES)
+    if signals:
+        import lights
+        expected+=['lamp',*lights.BATCHES]
+    if loads:
+        import lights
+        expected.extend(lights.LOADS)
+    if observe:
+        expected.append('watch')
     require([r['run'] for r in rows]==expected, 'Runtime coverage changed')
     require(len({r['player_log_sha256'] for r in rows})==len(rows), 'Duplicate runtime record')
     totals={k:0 for k in ('missing_prefab_messages','after_quit_path_errors','after_quit_simulation_errors')}
@@ -73,6 +82,9 @@ if __name__=="__main__":
     p.add_argument("--out",type=Path,default=ROOT / "study/results/engine-checks.csv")
     p.add_argument("--skip-rejected",action='store_true')
     p.add_argument("--connected",action='store_true')
+    p.add_argument("--lights",action='store_true')
+    p.add_argument("--loads",action='store_true')
+    p.add_argument("--watch",action='store_true')
     args=p.parse_args()
     names=['census03']+BATCHES+['space0']
     if not args.skip_rejected:
@@ -80,6 +92,14 @@ if __name__=="__main__":
     if args.connected:
         import merge
         names.extend(merge.BATCHES)
+    if args.lights:
+        import lights
+        names.extend(['lamp',*lights.BATCHES])
+    if args.loads:
+        import lights
+        names.extend(lights.LOADS)
+    if args.watch:
+        names.append('watch')
     rows=[record(name) for name in args.inspect or names]
     if args.inspect:
         for r in rows:

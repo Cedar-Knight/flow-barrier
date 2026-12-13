@@ -14,12 +14,12 @@ namespace TidalStudy {
         private readonly List<Merge> networks = new List<Merge>();
         private int laneIdx;
 
-        private sealed class Journey : Trip {
+        private sealed partial class Journey : Trip {
             public int approach = -1, downstream = -1, stopped;
             public int ahead = -1, actualLane = -1;
         }
 
-        private sealed class Merge {
+        private sealed partial class Merge {
             public Test test = new Test();
             public List<Trip> side = new List<Trip>();
             public Queue<Trip> waitSide = new Queue<Trip>();
@@ -157,7 +157,13 @@ namespace TidalStudy {
                     test.label=row[1];
                     test.rule=Array.IndexOf(Rules,row[2]);
                     test.am=3; test.pm=2; test.entryGap=6;
-                    if(!diagnostic) {
+                    if(SignalTest) {
+                        if(batch==300 ? test.seed!=781 : test.seed<801 || test.seed>820)
+                            throw new Exception("Unexpected signal demand");
+                        m.wide=true;
+                        m.mirror=true;
+                        test.current=test.target=test.Initial;
+                    } else if(!diagnostic) {
                         if(batch==200 ? test.seed!=581 : test.seed<601 || test.seed>620)
                             throw new Exception("Unknown connected trial");
                         m.wide=true;
@@ -170,13 +176,13 @@ namespace TidalStudy {
                     } else if(test.seed==587 || test.seed==588) {
                         m.join=test.seed==587 ? 0 : 2; m.branchClearance=100;
                     }
-                    if ((test.rule!=0 && test.rule!=1 && test.rule!=3) || networks.Count>=48)
+                    if ((test.rule!=0 && test.rule!=1 && test.rule!=3 && !(SignalTest && test.rule==4)) || networks.Count>=48)
                         throw new Exception("Malformed merge input");
                     Roads(m,networks.Count);
                     networks.Add(m);
                 }
                 var tr=new Journey {idx=int.Parse(row[3]),d=int.Parse(row[4]),request=int.Parse(row[5])};
-                if (tr.d<0 || tr.d>2 || tr.request<0 || tr.request>=ReleaseEnd || tr.idx!=m.count)
+                if (tr.d<0 || tr.d>2 || tr.request<0 || tr.request>=DemandEnd || tr.idx!=m.count)
                     throw new Exception("Invalid demand");
                 if (tr.d==2) m.side.Add(tr); else m.test.calls.Add(tr);
             }
@@ -186,7 +192,8 @@ namespace TidalStudy {
                 g.side.Sort(Order);
             }
             journeys=new StreamWriter(Path.Combine(Driver.Folder,"trips.csv"));
-            journeys.WriteLine("seed,scene,rule,trip,direction,request,admit,spawn,approach,shared,finish,retire,channel,arm,exit,end_cm,slow,ahead_cm,exit_lane,destination_lane");
+            journeys.WriteLine("seed,scene,rule,trip,direction,request,admit,spawn,approach,shared,finish,retire,channel,arm,exit,end_cm,slow,ahead_cm,exit_lane,destination_lane"+
+                (SignalTest ? ",crossing,held,held_red,first_hold,last_hold" : ""));
             swaps=new StreamWriter(Path.Combine(Driver.Folder,"switches.csv"));
             swaps.WriteLine("seed,scene,rule,old_in,new_in,closed,empty,opened,from_channel,to_channel,segment1,segment2,segment3,feeder");
             decisions=new StreamWriter(Path.Combine(Driver.Folder,"decisions.csv"));
@@ -235,6 +242,7 @@ namespace TidalStudy {
                 if (!west && d>270 && Math.Abs(pos.z-route.end.z)>6)
                     throw new Exception("Wrong shared exit "+test.Key);
                 if (v.GetLastFrameVelocity().sqrMagnitude<0.01f) tr.stopped++;
+                if (SignalTest && !west) NoteSignal(tr,t,d,v.GetLastFrameVelocity().sqrMagnitude);
                 PathUnit.Position here;
                 if (v.m_path!=0 && v.m_pathPositionIndex!=255 &&
                     paths[v.m_path].GetPosition(v.m_pathPositionIndex>>1,out here)) {
@@ -256,7 +264,8 @@ namespace TidalStudy {
                     journeys.WriteLine(test.Key+","+tr.idx+","+tr.d+","+tr.request+","+tr.admit+","+tr.enter+
                         ","+tr.approach+","+tr.downstream+","+tr.finish+","+t+","+channel+","+route.segments[1]+
                         ","+m.exitSegment[channel]+","+Mathf.RoundToInt(100*d)+","+tr.stopped+
-                        ","+tr.ahead+","+tr.actualLane+","+(west?-1:(int)route.b.m_lane));
+                        ","+tr.ahead+","+tr.actualLane+","+(west?-1:(int)route.b.m_lane)+
+                        (SignalTest ? SignalFields(tr) : ""));
                     route.active.RemoveAt(k);
                     test.complete++;
                     continue;
@@ -284,7 +293,7 @@ namespace TidalStudy {
             var routes=test.routes;
             if (t%256==0) {
                 int[] recent=test.Recent(t);
-                test.target=t>=ReleaseEnd ? 2 : Math.Max(2,test.Proposal(t,recent));
+                test.target=t>=DemandEnd ? test.Initial : Math.Max(2,test.Proposal(t,recent));
                 decisions.WriteLine(test.Key+","+t+","+recent[0]+","+recent[1]+","+test.waiting[0].Count+
                                     ","+test.waiting[1].Count+","+m.waitSide.Count+","+test.current+","+test.target);
             }
@@ -372,18 +381,21 @@ namespace TidalStudy {
                 foreach (var m in networks) {
                     var routes=m.test.routes;
                     for (int j=0;j<6;j++) Prepare(routes[j],j==3 || j==4);
-                    Reverse(routes[2],routes[4]);
+                    if(m.test.Initial!=3) Reverse(routes[2],routes[4]);
+                    if(SignalTest) FindLights(m);
                 }
             }
             if (tick==StartFrame-16) {
                 // Record the reference on the actual outbound curve after inversion.
                 // The inward reference above was recorded on the inward curve.
                 foreach(var m in networks) {
+                    if(m.test.Initial==3) continue;
                     var reverse=m.test.routes[4];
                     CheckDirection(reverse);
                     Prepare(reverse,true);
                 }
                 Driver.Log("Merge routes ready");
+                if(SignalTest) Driver.Log("Fixed signals cycle 256 main 144 side 96 all-red 8+8");
             }
             int t=tick-StartFrame;
             if (t<0) return;
@@ -397,9 +409,10 @@ namespace TidalStudy {
                 if (test.routes[2].active.Count!=0 && test.routes[4].active.Count!=0)
                     throw new Exception("Two-way occupation");
                 SwitchMerge(m,t);
+                if(SignalTest) SetLights(m,t);
                 ReleaseMerge(m,t);
                 count+=test.complete;
-                if (test.complete!=m.count || test.current!=2 || test.close!=-1) done=false;
+                if (test.complete!=m.count || test.current!=test.Initial || test.close!=-1) done=false;
             }
             if (t%1024==0) {
                 Driver.Log("Merge frame "+t+" checked trips "+count);
@@ -407,8 +420,9 @@ namespace TidalStudy {
                 swaps.Flush();
                 decisions.Flush();
             }
-            if (t>=ReleaseEnd && done) {
+            if (t>=DemandEnd && done) {
                 CloseData();
+                if(SignalTest) SaveSignals();
                 using (var writer=new StreamWriter(Path.Combine(Driver.Folder,"spacing.csv"))) {
                     writer.WriteLine("seed,scene,rule,length_cm,min_cm,pair_frames,overlap_frames");
                     foreach (var m in networks) {

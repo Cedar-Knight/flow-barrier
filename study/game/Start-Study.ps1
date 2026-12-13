@@ -1,5 +1,5 @@
 param([Parameter(Mandatory)][ValidatePattern('^[a-z0-9_-]{1,32}$')][string]$Run,
-      [ValidateSet('census','probe','trial')][string]$Mode='census',
+      [ValidateSet('census','watch','probe','trial')][string]$Mode='census',
       [int]$Seed=1,
       [string]$InputPlan,
       [string]$Game='D:\steam\steamapps\common\Cities_Skylines')
@@ -36,6 +36,7 @@ if ($Seed -ge 200) {
     if ($Mode -ne 'trial') {throw 'Connected roads require trial mode'}
     $src += '/define:TIDAL_MERGE'
     $src += (Join-Path $PSScriptRoot 'connected\Merge.cs')
+    $src += (Join-Path $PSScriptRoot 'connected\Signals.cs')
 }
 & $compiler /nologo /target:library /noconfig /nostdlib /optimize+ /out:$dll $references $src
 if ($LASTEXITCODE -ne 0) {throw 'Build failed'}

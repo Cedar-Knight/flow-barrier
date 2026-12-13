@@ -1,8 +1,12 @@
 # Tidal lane experiment
 
-[English report](../output/pdf/Tidal-Lane-Study.pdf) · [Design and decision history](design.md) · [Machine-readable results](results/summary.json)
+[English report](../output/pdf/Tidal-Lane-Study.pdf) · [Comparisons as CSV](results/key-results.csv) · [Design and decision history](design.md) · [Machine-readable results](results/summary.json)
 
 The report uses three kinds of evidence. Native Cities: Skylines tests changed lane direction on isolated tracks and on roads leading to shared highways. A separate Eclipse SUMO network followed traffic through a signal and a shared exit. Two transport agencies supplied observed volumes. All travel times were simulated. No camera, video, hardware or private city save was used as input.
+
+The comparison CSV has one row per contrast against fixed 2/2. Positive values in `saved_pct` mean shorter trips. `low_95` and `high_95` give the paired interval in percent. A blank means unavailable. `road_saved_pct` excludes the wait for physical entry. The matching interval and win count use the same pairs. Reverse and side P95 columns average the run percentiles. `policy_changes` counts lane changes in direction across all runs in a row. Time units differ between simulators. Do not add rows, since several comparisons reuse the same trips. Policy names are defined under each experiment below.
+
+The [independent signal check](model/check_signals.py) uses the raw trip rows alone. It recomputes the means, reconstructs the savings and enumerates all 3,125 possible draws of five launches with replacement. The printed ranges can be compared with the 10,000 random draws in the report. Both use the same five launch blocks, so this is a numerical check only.
 
 ## Verify without installing a simulator
 
@@ -17,7 +21,9 @@ python study/model/scores.py
 
 The third command regenerates the exact request XML in memory and checks its SHA-256 against all 2,608 SUMO result rows, including the original 180-run pilot. It also checks the [97 repeat signatures](results/repeat-checks.csv) against their source rows. Each signature covers every field, including the route digest. The last command regenerates summaries and the JSON used for the report. These commands never start a game or contact a server.
 
-For a quick check, compare the `aware` and `fixed` rows of [game-summary.csv](results/game-summary.csv) for `on_time` and `late` only. Add each policy's total frames, then divide by its total trip count. Time saved is 100 × (1 − policy total / baseline total).
+To check page one, use [lights-launches.csv](results/lights-launches.csv) for the main comparison. Select the five rows with `peak=108`. Sum `aware_total` and divide by the sum of `fixed_total`. Subtract the ratio from one and multiply by 100 for the percent saved. Repeat with `aware_road` and `fixed_road` for time after spawn. The `wait` and `road` fields add up to the total. [Load totals](results/load-launches.csv) use the same units. The other rows in the first file check balanced demand.
+
+The original isolated-track test uses [game-summary.csv](results/game-summary.csv). Compare the `aware` and `fixed` rows for `on_time` and `late` only. Add each policy's total frames, then divide by its total trip count.
 
 - The 40 high-pressure pairs each contain the same 208 requests per policy. There are 8,320 trips per policy in the primary comparison. It excludes balanced traffic, entry caps and all development data.
 - We chose the baseline on [three development seeds](data/game/develop01/). Across both peak schedules, permanent 2/2 averaged 661.51 frames, 3/1 averaged 1,264.05 and 1/3 averaged 1,467.65. The asymmetric layouts lost time when the peak reversed. The separate one-peak experiments use 2/2 as their reference. They cannot establish the best permanent layout for a one-way peak.
@@ -32,7 +38,9 @@ For a quick check, compare the `aware` and `fixed` rows of [game-summary.csv](re
 | [Game data](data/game/) | Trips, decisions, switches and short run records. `develop01` has three development seeds. `main1` to `main5` are the primary trials. `profile1` to `profile3` use scaled November counts. `gap12` and `gap27` change the entrance gap. |
 | [Spacing checks](results/native-summary.csv) | Five `short` batches at six units with three pressure levels and the same scaled counts. [Calibration](data/calibration/space0/) and [excluded trials](data/rejected/) stay out of the estimates. |
 | [Shared exits](data/merge/) | Connected game-road ledgers and a [summary by policy and demand](results/merge-summary.csv). [Development records](data/diagnostics/) show incomplete runs and alternative exit layouts. |
+| [Fixed signals](data/lights/) | The engineering run `lamp`, [108/12 and balanced comparisons](results/lights-summary.csv) and [separate 72/12 and 144/12 checks](results/load-summary.csv). There is a record for every trip, decision, change, spacing check total and signal program. |
 | [Census](data/city/) | Original city totals and the selected junction's vehicle observations, lane map and source digest. The full-city 1,156,526-row trace was reduced to these fields to keep the archive small. |
+| [Longer observation](data/watch/) | A new unmodified run at the same junction. [Linked movements](results/watch-transitions.csv) use adjacent samples and matching game identifiers. |
 | [Runtime review](results/engine-checks.csv) | Game version, TM:PE version, prefab warnings and error counts on either side of Unity's shutdown marker. Unity logs with local paths and game files are excluded. |
 | [Game inputs](results/profile-map.csv) | Source and scaled totals by tunnel, date and direction. [Profile results](results/profile-summary.csv) use the same seed keys. |
 | [Junction results](results/region.csv) | One row per seed, scene and policy with route totals for A, R (reverse) and C. Separate [signal tuning](results/signal-train.csv) and [evaluation](results/signal-eval.csv) use fresh seeds. |
@@ -40,6 +48,7 @@ For a quick check, compare the `aware` and `fixed` rows of [game-summary.csv](re
 | [Public input fingerprints](results/source-checks.csv) | Dataset IDs, byte counts, rows and SHA-256 values of two downloads of each source extract. |
 | [October](results/replay.csv) · [November](results/november.csv) · [10-minute](results/ten.csv) · [15-minute](results/quarter.csv) | Run totals, paired request digests, P95, entry wait and transition times. November has three replays of the same crossings. Count actual volume only once. |
 | [Light-traffic reference](results/sparse-trips.csv) | A separate set of 2,400 noninteracting trips over 20 runs on the same generic SUMO road. |
+| [Speed reference](data/speeds.csv) | Two published estimates for inbound weekday mornings. They are an external check on scale, never a model input. |
 
 ### Game measurements
 
@@ -48,6 +57,23 @@ The installed game was Cities: Skylines 1.21.2-f5, Steam build 25432556, with TM
 The original roads were observed only. In a separate census following an exploratory selection, one of the five arms of node 12489 was segment 103. The sample covers frames 1,032 to 4,096 every eight frames, including zeros. We assign a vehicle to its current path segment and lane. This may differ from the exact position near a junction. Near-stationary means rounded game velocity magnitude × 100 below 10. A snapshot is an occupancy estimate. It cannot identify unconstrained demand, a queue's exact length or its cause.
 
 All five arms had two lanes each way. At least three approaches had a near-stationary vehicle in 347 of 384 snapshots. Exactly two, three, four and five approaches showed this condition in 37, 229, 115 and 3 snapshots. The original city averaged 2,287.25 active cars. A current road and lane could be assigned to 99.14% across the observation period. These adjacent samples are correlated.
+
+#### Why road 103 needs a signal check
+
+A separate read-only launch followed the same five arms with the same lane map. [Watch.cs](game/Watch.cs) sampled the native traffic light states and vehicles at eight-frame intervals. We kept one boundary sample at frame 4,096 and scored the next 2,048. We could assign paths for 99.45% of the car observations across the city. The five arms provided 57,863 vehicle observations, including repeats. A linked movement requires the same ID and unchanged source and destination values, an inbound path in one sample and an outbound path in the next. Position on the path can move ahead of the car. IDs may be reused and endpoint fields may be zero. Counts below omit ambiguous movements.
+
+Of 303 linked movements, 293 kept the same path ID. All 44 movements from road 103 had an unchanged path ID and 30 had both endpoint fields present. Of these 44, 42 went to road 15853 and two to road 10430. The other approaches contributed 156 more movements to 15853. Near-stationary cars appeared on inbound road 103 in 1,837 samples. Both inbound lanes had such cars at once in 251 samples. The outbound part of road 15853 and inbound 103 had them simultaneously in 750. We never assume that a lane with no observed stops can take another flow.
+
+| Relative frames | Samples | Road 103 with a near stop | Both inbound lanes | 103 to any exit | 103 to 15853 | Both roads with near stops |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4,104–8,192 | 512 | 510 | 0 | 1 | 1 | 286 |
+| 8,200–12,288 | 512 | 507 | 0 | 0 | 0 | 47 |
+| 12,296–16,384 | 512 | 427 | 20 | 23 | 22 | 328 |
+| 16,392–20,480 | 512 | 393 | 231 | 20 | 19 | 89 |
+
+On road 103, 1,529 of 1,536 red samples and none of 128 green samples had at least one near stop. The other 384 signal samples were transitions. All green readings fell in the later half. This association does not isolate a signal effect. Inspect signal service, turn permissions and the receiving road before considering another inbound lane here. There was no intervention in the original network.
+
+#### Separate tracks
 
 Four disconnected, parallel one-way tracks per test case provide four physical channels. Cars never change tracks in motion. The two inner tracks can change direction by reversing the same three segment IDs. No vehicle follows a route on the new side until the old side is clear. The controller stops admission, waits for the last vehicle to exit, inverts the segments, waits 64 empty frames and reads back the direction and centerline. The 150-unit finish line sets the trip time. At or beyond 165 units the open boundary retires each completed vehicle. Earlier removal fails the batch. There are no city junctions, merges or uncontrolled users on these tracks.
 
@@ -97,6 +123,44 @@ The [connected experiment](game/connected/Merge.cs) uses a single inward peak. A
 
 In row one, the queue rule beat fixed lanes and lost to the timetable in every pair. Waiting before physical entry fell from 388.2 to 57.6 frames. Travel after entry rose from 599.5 to 604.1. Mean run-specific P95 went from 319.1 to 319.4 on the reverse road and from 692.1 to 688.8 on the side road. Neither P95 rose by more than 10% in any of the 80 queue comparisons. With balanced flow, the queue rule kept 2/2. Timed control increased the reverse P95 by more than 10% in all 20 balanced pairs.
 
+### Fixed traffic lights in the game
+
+The [signal experiment](game/connected/Signals.cs) reuses both highways and the six-unit gap. We changed only generated junctions. Both permanent approaches and the borrowed lane share the same green interval, frames 0–143 in every 256-frame cycle. The side movement has green on frames 152–247. There are eight all-red frames between phases. The second junction also holds main traffic during the side phase. The outbound roads bypass the signals. The same phases apply under all lane policies. These are artificial test settings.
+
+For the 108/12 trial, each of the three movements receives one background request per 256 frames for 11,264 frames. A 3,072-frame morning peak adds 96 main trips. A second peak adds 96 reverse trips. The baseline schedule starts these peaks at 1,280 and 5,888. The shifted condition delays both by 1,024 frames. Each of the two balanced peaks adds 48 trips per direction. With background traffic, every case has 324 trips from all three approaches. The 20 seeds 801–820 were run in five groups of four. The engineering probe on seed 781 demonstrated that vehicles came to a stop under red and was excluded from all estimates.
+
+The queue rule checks requests and queues every 256 frames. It can lend one lane inward after at least eight requests in the preceding 512 frames, at most three in reverse, an imbalance of at least three to one and no reverse queue. It holds the lane if there are at most four recent reverse requests and either six recent main requests or an existing main queue. The timetable lends during the original morning window. Both start in 2/2 and return to it. The permanent 3/1 comparison starts with three lanes inward. These tests do not permit 1/3. No future request list is available to either reactive rule. Admission remains subject to the same spacing constraint and choice of approach.
+
+The [auditor](model/lights.py) reconstructs the two demand schedules, including the background, from the seed. The 72 and 144 tests reuse the same first 60 or 96 directional requests. They respectively remove or add 36 trips in each peak. The extra draws use a distinct random stream, with the same 1,024-frame offset in the delayed case. These follow-ups compare 2/2, the timetable and the unchanged queue rule. Separate launches and the same demand seeds make this a sensitivity analysis. The two schedules are combined by summing trip times before taking ratios. Balanced cases are separate.
+
+Each game launch records both signal state buffers at every update. The controller writes them on all four inbound approaches, then reads them back. A mismatch at that point aborts the run. The game can also change a state between updates. The `prior_changed` field counts approach updates at which either buffer differed from the previous command before the new command was written. It counts one observation per approach, not one per buffer. `lost_flag` tracks loss of the traffic light flag. We allowed at most one prior change per approach per native 256-frame group on average. This procedure checks the requested phases and the response to them. It cannot establish the light seen by each driver at every instant.
+
+The `crossing` field records the first observation at 242 units of longitudinal progress. `held` counts frames with game speed under 0.1 between 20 units of progress and that line. `held_red` counts those frames during the preceding red command. `first_hold` and `last_hold` bound them. The outbound lanes bypass the lights. Time on the road is finish minus physical spawn, including every stop. The P95s in the report use the full request-to-finish time for each direction, calculated separately within each case and then averaged. A paired comparison exceeds the 10% limit when either reverse or side-road P95 exceeds 110% of its 2/2 value.
+
+#### Main signal results
+
+At 108/12, all 77,760 scheduled trips including the balanced tests finished. We checked 200 changes. Of 44,160 journeys through the junctions, none used a different receiving lane from the assigned one. The minimum center distance was 5.12 units across 443,323,660 simultaneous vehicle-pair observations. All 26,256,000 buffer readbacks matched the commands immediately after writing them. The game had changed at least one buffer at 21,450 of 13,127,040 approach checks before the next update (0.16%). No traffic light flag disappeared.
+
+All 40 queue runs at 108/12 recorded three stages of use on the same reversible approach. Across these runs, 160 trips used the lane outbound before the loan, 1,204 inbound during it and 2,384 outbound after its return. Of 80 closures, 74 had to wait for the lane to drain. The auditor matches the middle segment with the observed approach, cross-checks all three segment IDs across switches and counts actual trips in the [run table](results/lights-summary.csv). The fields are `out_before`, `use`, `out_after`, `reused` and `drain_needed`. The first and last periods end at the first closure and start at the last reopening. They exclude intermediate returns if the policy switches more than twice.
+
+Mean total time went from 643.01 to 598.07 frames. Of the 44.95 frames saved per trip, 83.6% came before spawn. The remaining 7.36 frames came after entry. In the five launches the total fell by 5.54% to 9.78% and on-road time fell by 0.76% to 1.60%. Relative to the timetable, the queue rule saved 0.12% overall (95% interval −0.49% to 0.57%). It lost 0.54% on time and saved 0.77% with a late peak. The fixed 3/1 layout gave the reverse direction only one lane during the second peak. Its reverse P95 averaged 3,171.9 frames, compared with 541.9 for 2/2.
+
+The queue rule kept 2/2 in all 20 balanced runs. Although both policies used the same allocation, time under the queue rule was 0.18% longer (95% interval for time saved −0.59% to 0.22%). On-road time rose 0.16%. This gives a sense of the variation from placement and game order. The 108/12 total effect missed the 10% target, with no reverse or side-road P95 increase above 10% in the 40 matched comparisons. These results do not justify preferring a more complex controller to a reliable timetable for predictable peaks.
+
+#### Demand sensitivity under the same lights
+
+These [five additional launches](results/load-launches.csv) reused the main demand seeds. We checked 72/12 and 144/12 separately. The middle row is the original test. Mean times are in frames per trip. The last column counts on-road wins over fixed 2/2. The intervals are paired 95% bootstrap intervals by launch.
+
+| Peak | Fixed 2/2 | Timed | Queue | Total saved vs 2/2 | After entry vs 2/2 | Faster after entry |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 72/12 | 572.56 | 565.60 | 566.11 | 1.13% (0.88% to 1.35%) | 0.39% (0.20% to 0.54%) | 27/40 |
+| 108/12 | 643.01 | 598.77 | 598.07 | 6.99% (5.76% to 8.49%) | 1.33% (1.03% to 1.54%) | 36/40 |
+| 144/12 | 958.79 | 781.10 | 782.35 | 18.40% (17.54% to 19.13%) | 0.87% (0.21% to 1.47%) | 28/40 |
+
+At 144/12, 97.3% of the saving came before physical entry. The estimated on-road benefit was much smaller than the total. The queue rule beat 2/2 on total time in 40 of 40 heavy pairs and 38 of 40 light pairs. Neither side nor reverse P95 rose more than 10% in any of these 80 comparisons. At 72/12 there were 84 changes under the queue rule, compared with 80 on the timetable. In 2 runs the queue rule switched more than twice. The small gain at low load makes these extra changes hard to justify.
+
+All 77,760 additional trips finished. The checks covered 324 reversals and 44,160 arrivals at the two receiving roads. Every arrival used its assigned lane. Minimum center distance was 5.12 units over 481,026,207 paired vehicle observations. All 23,259,264 immediate signal readbacks matched. Before rewriting, 18,857 of 11,628,672 approach checks differed from the last command (0.16%). No traffic light flag disappeared.
+
 ### Junction measurements
 
 [The SUMO network](model/network/) feeds A and C through J into B and its exit. Reverse traffic R approaches J from the east and travels out on A. Only the inward loan on A is tested. C has an inbound movement only. The third outbound path on A is deliberately inactive, which explains the unused connection warning from netconvert. This is a separate synthetic experiment with no conversion to game units.
@@ -118,6 +182,8 @@ The separate [signal comparison](model/signal_check.py) tested eight green split
 | 20 s | 169.99 s | 99.11 s | 190.5 s | 190.6 s | 92.6 s | 93.1 s |
 
 ### Public sources and limits
+
+The public replay uses separate, minute-based rules. The timetable uses the September mean for that site, hour and day type (weekday or weekend). It lends a lane when hourly volume is at least 2,700 one way and at most 1,350 the other. The live rule uses these thresholds twice on successive five-minute windows and holds at 2,300 or more versus 1,500 or fewer. The guard requires a stronger imbalance, at least 3,150 versus at most 1,080 in both windows, and at least six requests waiting. It gives the lane back when the high flow drops below 2,600, the low flow exceeds 1,200 or three requests are waiting in the other direction. It can lend only once per hour. All rates are hourly equivalents. These thresholds were selected for the study and are not operating recommendations.
 
 [MTA Bridges and Tunnels Hourly Crossings](https://data.ny.gov/Transportation/MTA-Bridges-and-Tunnels-Hourly-Crossings-Beginning/ebfx-2m7v) supplies facilities 27 and 28. The study sums all classes and payment methods. The agency date and hour define the windows. Inbound means toward Manhattan. September averages are separate for weekdays and weekends. Missing rows at facility 28 on September 28, hours 08–12 in both directions, were excluded without imputation. Separate aggregate queries reconcile 524,516 October crossings from 2,539 source records and 481,536 November crossings from 2,315. Each month uses 08–09 and 17–18 local time every day.
 
@@ -142,6 +208,12 @@ For the 10-minute replay, the live rule improved 44 of 120 site-hours, tied in 6
 | Three lanes inbound | 40 | 166,410 | 2.60% | 2.97% | 6 |
 | Two lanes each way | 60 | 235,191 | 0.00% | 0.00% | 0 |
 | Three lanes outbound | 20 | 79,935 | 0.13% | −1.16% | 3 |
+
+#### How far is the model from measured speeds?
+
+MTA Bridges & Tunnels reports HERE probe speeds for inbound weekday mornings, 6–10 am, January–October 2025. They were 18.6 mph at Queens Midtown and 23.8 mph at Hugh L. Carey. See the [first evaluation report](https://www.mta.info/document/195631), [Table 2-5, printed page 23](https://www.railwayage.com/wp-content/uploads/2026/01/CBDTP_evaluationreport_FIN_v1-1_123125.pdf#page=31). We transcribed the two values from the text of the mirrored report. They are separate from the six downloaded count extracts. Automated requests for the PDF itself were blocked. No local copy of that document is included.
+
+For scale, select the 23 October weekdays at 8–9 am in the timetable simulation. All had a third inbound lane scheduled. The inbound totals were 77,553 and 72,052 trips. Divide 600 m by the trip-weighted mean time, including entry wait, then convert to mph. The nominal speeds are 32.7 mph at both sites. We used the rounded direction means in the results. The real links, time spans and speed definitions differ. The simulation is much closer to free flow. This check gives no estimate of the impact of a lane or a toll in New York.
 
 ## Reproduction
 
@@ -171,6 +243,8 @@ A licensed Cities: Skylines 1 installation with Mass Transit, Steam running, the
 
 ```powershell
 ./study/game/Start-Study.ps1 -Run census03 -Mode census
+# After the first census exits, take a longer passive sample.
+./study/game/Start-Study.ps1 -Run watch -Mode watch
 # Once that session exits, start the comparison of permanent splits.
 ./study/game/Start-Study.ps1 -Run develop01 -Mode trial -Seed -1
 # After development exits, the batch runner waits for each game to close.
@@ -185,7 +259,13 @@ python study/model/merge.py --plans build/study/merge-plans
 ./study/game/Invoke-Merges.ps1 -Names probe
 python study/model/merge.py --probe build/study/probe
 ./study/game/Invoke-Merges.ps1
-python study/model/engine_checks.py --connected --skip-rejected --out build/study/rerun-logs.csv
+python study/model/lights.py --plans build/study/light-plans
+./study/game/Invoke-Merges.ps1 -Lights -Names lamp
+python study/model/lights.py --probe build/study/lamp
+./study/game/Invoke-Merges.ps1 -Lights
+python study/model/lights.py --load-plans build/study/light-plans
+./study/game/Invoke-Merges.ps1 -Lights -Names load1,load2,load3,load4,load5
+python study/model/engine_checks.py --connected --lights --loads --watch --skip-rejected --out build/study/rerun-logs.csv
 ./study/game/Remove-Study.ps1
 ```
 

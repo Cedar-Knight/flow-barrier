@@ -55,6 +55,7 @@ def main():
     manifest()
     sys.path.insert(0,str(ROOT/'study/model'))
     import check_inputs
+    import check_signals
     import test_integrity
     import scores
     suite=unittest.defaultTestLoader.loadTestsFromModule(test_integrity)
@@ -65,6 +66,7 @@ def main():
     reference=json.loads((scores.OUT/'summary.json').read_text(encoding='utf8'))
     rebuilt=scores.compute(export=False)
     compare(reference,rebuilt)
+    check_signals.check()
     print('Verified all summary sections',', '.join(sorted(reference)))
 
 
