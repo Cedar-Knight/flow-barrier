@@ -26,6 +26,8 @@ namespace TidalStudy {
 
         private class Test {
             public int seed, condition, rule, meterInterval;
+            public int pairFrames, overlaps;
+            public float closest = 1000f;
             public int am = 3, pm = 1;
             public float entryGap = EntrySpace;
             public string label;
@@ -115,8 +117,11 @@ namespace TidalStudy {
                     test = new Test {seed=int.Parse(row[0]), label=row[1], rule=Array.IndexOf(Rules,row[2]),
                         am=int.Parse(row[3]), pm=int.Parse(row[4]), entryGap=int.Parse(row[5])};
                     if (test.rule < 0 || test.rule > 3 || test.am < 1 || test.am > 3 ||
-                        test.pm < 1 || test.pm > 3 || test.entryGap < 12 || test.entryGap > 27 ||
+                        test.pm < 1 || test.pm > 3 || test.entryGap > 27 ||
+                        (batch<106 ? test.entryGap<12 : batch>=120 ? test.entryGap<6 :
+                         test.entryGap!=(batch<111 ? 0 : -1)) ||
                         cases.Count >= 80) throw new Exception("Invalid replay configuration");
+                    if (test.entryGap < 0) test.entryGap = car.m_generatedInfo.m_size.z;
                     AssignTracks(test,ref ordinal);
                 }
                 Trip tr = new Trip {idx=int.Parse(row[6]), d=int.Parse(row[7]), request=int.Parse(row[8])};
@@ -178,6 +183,7 @@ namespace TidalStudy {
             int complete = 0;
             foreach (var test in cases) {
                 for (int j = 0; j < 6; j++) ReadCars(test, test.routes[j], t);
+                if (batch >= 106) MeasureSpacing(test);
                 if ((test.routes[1].active.Count != 0 && test.routes[5].active.Count != 0) ||
                     (test.routes[2].active.Count != 0 && test.routes[4].active.Count != 0))
                     throw new Exception(test.Key + " conflicting vehicle occupancy");
@@ -198,10 +204,31 @@ namespace TidalStudy {
             }
             if (t >= Horizon && all) {
                 CloseData();
+                if (batch >= 106) {
+                    using (var output = new StreamWriter(Path.Combine(Driver.Folder,"spacing.csv"))) {
+                        output.WriteLine("seed,scene,rule,length_cm,min_cm,pair_frames,overlap_frames");
+                        foreach (var test in cases)
+                            output.WriteLine(test.Key + "," + Mathf.RoundToInt(car.m_generatedInfo.m_size.z*100f) +
+                                "," + Mathf.RoundToInt(test.closest*100f) + "," + test.pairFrames + "," + test.overlaps);
+                    }
+                }
                 Driver.Log("COMPLETE trial frame " + t + " checked trips " + complete);
                 Done = true;
             }
             if (t > Horizon + 8192) throw new Exception("Incomplete experiment at common cutoff");
+        }
+
+        private void MeasureSpacing(Test test) {
+            float length = car.m_generatedInfo.m_size.z;
+            foreach (var r in test.routes) for (int i=1; i<r.active.Count; i++) {
+                Trip leader = r.active[i-1], follower = r.active[i];
+                if (follower.enter < 0) continue;
+                if (leader.enter < 0) throw new Exception("Spawn order " + test.Key);
+                float gap = leader.progress - follower.progress;
+                if (gap < test.closest) test.closest = gap;
+                test.pairFrames++;
+                if (gap < length) test.overlaps++;
+            }
         }
 
         private void ReadCars(Test test, Route route, int t) {
@@ -298,7 +325,9 @@ namespace TidalStudy {
                         if (j == test.close) continue;
                         var route = test.routes[j];
                         int n = route.active.Count;
-                        if (n > 0 && route.active[n-1].progress < test.entryGap) continue;
+                        // With no imposed spacing, queue a single vehicle pending game spawn.
+                        if (n > 0 && (test.entryGap == 0 ? route.active[n-1].enter < 0 :
+                                     route.active[n-1].progress < test.entryGap)) continue;
                         if (selected < 0 || route.used < test.routes[selected].used) selected = j;
                     }
                     if (selected < 0) break;
