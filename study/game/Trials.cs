@@ -26,6 +26,9 @@ namespace TidalStudy {
 
         private class Test {
             public int seed, condition, rule, meterInterval;
+            public int am = 3, pm = 1;
+            public float entryGap = EntrySpace;
+            public string label;
             public Route[] routes = new Route[6];
             public List<Trip> calls = new List<Trip>();
             public Queue<Trip>[] waiting = {new Queue<Trip>(), new Queue<Trip>()};
@@ -34,7 +37,7 @@ namespace TidalStudy {
             public int current = 2, target = 2, proposed = 2;
             public int Initial { get { return rule == 4 ? 3 : rule == 5 ? 1 : 2; } }
             public int close = -1, open, commanded, emptyAt = -1, delta;
-            public string Key { get { return seed + "," + Names[condition] + "," + Rules[rule]; } }
+            public string Key { get { return seed + "," + (label ?? Names[condition]) + "," + Rules[rule]; } }
             public void Demand(int seedId, int conditionId, int policyId) {
                 seed = seedId;
                 condition = conditionId;
@@ -66,8 +69,8 @@ namespace TidalStudy {
             public int Proposal(int t, int[] recent) {
                 if (rule >= 4 || rule == 0 || t >= Horizon) return Initial;
                 if (rule == 1) {
-                    if (t >= First && t < First + Block) return 3;
-                    if (t >= Second && t < Second + Block) return 1;
+                    if (t >= First && t < First + Block) return am;
+                    if (t >= Second && t < Second + Block) return pm;
                     return 2;
                 }
                 // A binding receiving meter is visible to the regional controller.
@@ -92,11 +95,48 @@ namespace TidalStudy {
             }
         }
 
+        private void AssignTracks(Test test, ref int ordinal) {
+            test.routes[0] = MakeTrack(ordinal++);
+            test.routes[1] = MakeTrack(ordinal++);
+            test.routes[4] = MakeTrack(ordinal++);
+            test.routes[3] = MakeTrack(ordinal++);
+            test.routes[5] = Opposite(test.routes[1]);
+            test.routes[2] = Opposite(test.routes[4]);
+            cases.Add(test);
+        }
+
+        private void ReadPlans(ref int ordinal) {
+            Test test = null;
+            string[] lines = File.ReadAllLines(Path.Combine(Driver.Folder, "requests.csv"));
+            for (int i=1; i<lines.Length; i++) {
+                string[] row = lines[i].Split(',');
+                string key = row[0] + "," + row[1] + "," + row[2];
+                if (test == null || test.Key != key) {
+                    test = new Test {seed=int.Parse(row[0]), label=row[1], rule=Array.IndexOf(Rules,row[2]),
+                        am=int.Parse(row[3]), pm=int.Parse(row[4]), entryGap=int.Parse(row[5])};
+                    if (test.rule < 0 || test.rule > 3 || test.am < 1 || test.am > 3 ||
+                        test.pm < 1 || test.pm > 3 || test.entryGap < 12 || test.entryGap > 27 ||
+                        cases.Count >= 80) throw new Exception("Invalid replay configuration");
+                    AssignTracks(test,ref ordinal);
+                }
+                Trip tr = new Trip {idx=int.Parse(row[6]), d=int.Parse(row[7]), request=int.Parse(row[8])};
+                if (tr.idx != test.calls.Count || tr.d < 0 || tr.d > 1 || tr.request < 0 || tr.request >= Horizon)
+                    throw new Exception("Invalid replay input");
+                test.calls.Add(tr);
+            }
+            if (cases.Count == 0) throw new Exception("No cases");
+            foreach (var c in cases) c.calls.Sort(delegate(Trip a, Trip b) {
+                int order = a.request.CompareTo(b.request);
+                return order == 0 ? a.idx.CompareTo(b.idx) : order;
+            });
+        }
+
         private void BuildCases() {
             int repeats = batch == 0 ? 1 : batch < 0 ? 3 : 4;
             int variants = batch < 0 ? Rules.Length : 4;
             int ordinal = 0;
-            for (int i = 0; i < repeats; i++) {
+            if (batch >= 101) ReadPlans(ref ordinal);
+            else for (int i = 0; i < repeats; i++) {
                 int seed = batch == 0 ? 29 : batch < 0 ? 50 + i : 1000 + (batch-1) * repeats + i;
                 for (int condition = 0; condition < Names.Length; condition++) {
                     for (int k = 0; k < variants; k++) {
@@ -104,13 +144,7 @@ namespace TidalStudy {
                         int rule = (seed + k + condition) % variants;
                         var test = new Test();
                         test.Demand(seed,condition,rule);
-                        test.routes[0] = MakeTrack(ordinal++);
-                        test.routes[1] = MakeTrack(ordinal++);
-                        test.routes[4] = MakeTrack(ordinal++);
-                        test.routes[3] = MakeTrack(ordinal++);
-                        test.routes[5] = Opposite(test.routes[1]);
-                        test.routes[2] = Opposite(test.routes[4]);
-                        cases.Add(test);
+                        AssignTracks(test, ref ordinal);
                     }
                 }
             }
@@ -264,7 +298,7 @@ namespace TidalStudy {
                         if (j == test.close) continue;
                         var route = test.routes[j];
                         int n = route.active.Count;
-                        if (n > 0 && route.active[n-1].progress < EntrySpace) continue;
+                        if (n > 0 && route.active[n-1].progress < test.entryGap) continue;
                         if (selected < 0 || route.used < test.routes[selected].used) selected = j;
                     }
                     if (selected < 0) break;
