@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Tidal Sight · 查看留出城市中的相机观测</title>
+<style>
+:root{color-scheme:dark;background:#0b171e;color:#f0f6f4;font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;--rule:#2b414b;--grey:#a9bdc7;--teal:#67f5cf;--gold:#ffce75;--blue:#91cafe}
+*{box-sizing:border-box}body{width:min(95vw,1560px);margin:0 auto}p,h1,h2{margin:0}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal)}
+button,select{border:1px solid #3b535e;border-radius:6px;padding:6px 11px;background:#142832;line-height:1.5}
+button:hover,select:hover{background:#224350}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{color:#041b1b;background:var(--teal);border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
+a{color:var(--teal);text-underline-offset:3px}
+header,nav,.row,footer,.filters,.strip,.legend{display:flex;align-items:center;gap:10px}
+header,footer,.between{justify-content:space-between}
+header{padding:20px 0 17px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+h1{font-size:22px;font-weight:620;letter-spacing:-.02em}h1 em{color:var(--teal);font-size:25px;margin-right:10px;font-style:normal}
+h1 small{font-weight:450;letter-spacing:0;margin-left:14px}small,footer{font-size:13px;color:var(--grey)}nav select{min-width:220px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,24vw,365px);gap:clamp(17px,2.1vw,34px)}
+.monitor{position:relative;aspect-ratio:16/9;background:#030c12;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+video,canvas{display:block;width:100%;height:100%;position:absolute;inset:0}video{cursor:pointer}canvas{pointer-events:none}
+#missing{position:absolute;inset:16%;background:#0a1f2def;padding:6%;color:var(--gold);border-radius:8px}
+.strip{padding:13px 0 10px}.strip button{min-width:36px}.strip input{flex:1;min-width:36px;width:100%}.strip span{font:14px/1.55 Consolas,monospace;white-space:nowrap}
+#play{background:var(--teal);font-weight:bold;color:#001d1c;min-width:78px}
+.legend{border-top:1px solid var(--rule);flex-wrap:wrap;padding:11px 0;gap:16px;font-size:14px}
+.legend label{display:flex;gap:6px;align-items:center;cursor:pointer}.legend input{width:16px;height:16px;margin:0}
+.green{color:var(--teal)}.yellow{color:var(--gold)}.blue{color:var(--blue)}
+#clean{font-size:13px;margin-left:auto}
+.metrics{display:grid;gap:6px;grid-template-columns:repeat(5,1fr);padding:14px 0 10px;border-top:1px solid var(--rule)}
+.metrics small,.stats small{display:block;font-size:12px}.metrics b{font-size:19px;font-weight:600}
+h2{font-size:21px;font-weight:600}
+aside .line{font-size:13px;color:var(--grey);padding-bottom:14px}
+#mount{font-size:14px;line-height:1.8;color:var(--grey);min-height:52px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 0;gap:8px;border-bottom:1px solid var(--rule)}
+.stats b{font-size:26px;font-weight:550}.filters{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.filters button{padding:5px 9px;font-size:13px}
+#events{height:clamp(180px,24vw,365px);overflow-y:auto;scrollbar-color:#466572 #0a1821}
+.event{width:100%;display:grid;grid-template-columns:21% 18% 28% 33%;padding:8px 6px;text-align:left;border:none;background:none;border-radius:0;font-size:14px;border-bottom:1px solid #233b47}
+.event.current{background:#1e3b49;box-shadow:inset 3px 0 0 var(--teal)}
+.event span:last-child{font-size:12px;text-align:right;color:var(--grey);padding-right:4px}
+tr,td{padding:0}
+.note{font-size:13px;color:var(--grey);margin-top:9px}
+footer{border-top:1px solid var(--rule);padding:17px 0 24px;margin-top:18px;gap:30px;align-items:flex-start}
+footer a{white-space:nowrap}
+@media(max-width:1020px){body{font-size:14px}.legend{gap:9px;font-size:13px}h1 small{display:none}.metrics b{font-size:16px}main{grid-template-columns:minmax(0,1fr) 285px;gap:17px}.strip{gap:6px}.strip button,.strip select{padding:5px}.strip #play{min-width:64px}.filters button{padding:4px 6px}#mount{font-size:13px}}
+@media(max-width:835px){main{display:block}.stats{margin:0}.metrics{margin-bottom:12px}#events{height:256px}footer{flex-direction:column;gap:10px}aside{border-top:1px solid var(--rule);padding-top:9px}.note{font-size:13px}.metrics{gap:3px;grid-template-columns:repeat(5,1fr)}}
+@media(max-width:580px){header{flex-wrap:wrap;gap:12px;margin-bottom:12px;padding:12px 0}h1 small{display:inline;font-size:12px;margin-left:10px}nav{width:100%}nav select{flex:1;min-width:100px}.strip{flex-wrap:wrap;justify-content:space-between}.strip input{flex:0 0 98%;order:-1;margin:3px 1% 6px}.legend{gap:9px;justify-content:space-between}.legend label{font-size:13px}.metrics b{font-size:14px}.metrics small{font-size:11px}#clean{margin-left:0}#missing{inset:3%;font-size:13px}.event{font-size:13px}footer{font-size:12px}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1><em>⇄</em>Tidal Sight<small>留出城市 · 相机回放</small></h1><nav><button id="left" aria-label="上一镜位">←</button><select id="view" aria-label="选择镜位"></select><button id="right" aria-label="下一镜位">→</button></nav></header>
+<main>
+<section>
+<div class="monitor"><video src="Tidal-Camera-Lab.mp4" id="feed" aria-label="来自游戏独立相机的原始彩色画面" playsinline preload="auto" muted></video><canvas id="marks" width="1280" height="720" aria-label="模型、参考框和双检测线"></canvas><div id="missing" role="alert" hidden>录像不可用。将 Tidal-Camera-Lab.mp4 放到此 HTML 文件旁，再用 Edge 或 Chrome 打开。事件记录仍可查阅。</div></div>
+<div class="strip">
+<button id="play">▶ 播放</button><button id="back" aria-label="退一帧">−1</button><button id="step" aria-label="进一帧">+1</button>
+<input type="range" id="position" min="0" step="1" value="0" aria-label="本段相机帧">
+<span id="clock"></span><select id="speed" aria-label="回放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</div>
+<div class="legend">
+<label class="green"><input type="checkbox" checked id="pred">模型框</label>
+<label class="yellow"><input type="checkbox" id="truth">参考框</label>
+<label class="blue"><input type="checkbox" checked id="lines">检测线</label>
+<label><input type="checkbox" id="errors">只标未配对框</label>
+<button id="clean">原画</button></div>
+<div class="metrics">
+<div><small>参考时钟</small><b id="stamp"></b></div>
+<div><small>镜头偏移</small><b id="offset"></b></div>
+<div><small>引擎光照</small><b id="day"></b></div>
+<div><small>雨 / 雾</small><b id="wet"></b></div>
+<div><small>模型 / 参考框</small><b id="boxes"></b></div>
+</div>
+</section>
+<aside>
+<div class="row between"><h2 id="city"></h2><b class="green" id="id"></b></div>
+<p id="mount"></p>
+<div class="stats">
+<div><small>过车</small><b id="actual"></b></div><div><small>匹配</small><b id="hits" class="green"></b></div>
+<div><small>漏计</small><b id="misses" class="yellow"></b></div><div><small>误计</small><b id="extras" class="blue"></b></div>
+</div>
+<div class="row between" style="margin:12px 0 2px"><b>双线事件</b><span id="f1"></span></div>
+<p class="note">点击事件跳到通过第二条线的采样帧。误计定位到模型报告帧。方向相对相机。</p>
+<div class="filters" id="filters"></div>
+<div id="events" aria-label="本段全部过车事件"></div>
+<p id="count" class="note"></p>
+</aside></main>
+<footer>
+<div><p>两座城市只用于图像留出测试。记录全部镜位，保留遮挡、雨雾、夜景及计数错误。彩色画面由游戏渲染，播放按每秒 24 张排序。计量采用各自的原始时钟。</p>
+<p>模型框为置信度至少 0.30 的检测，参考框由可见轮廓自动生成。图像框按 IoU ≥ 0.50 匹配。过车使用跨帧跟踪，高低阈值为 0.55 和 0.13。缺框不等于漏计。</p>
+<p>窗口误差按完整的 256 帧分方向计算。面板与参考框仅供离线核验，城市原有车流未做换向。左右键逐帧，按空格播放。</p></div>
+<div class="row"><a href="Tidal-Vision.html">观看换向</a><a href="pdf/Tidal-Vision-Results.pdf">英文报告</a></div>
+</footer>
+<script id="data" type="application/json">__JOURNAL__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),text=(id,s)=>{$(id).textContent=s};
+const pack=JSON.parse($('data').textContent),scenes=pack.scenes,rate=pack.fps,v=$('feed'),c=$('marks').getContext('2d');
+c.scale(2,2);
+const green='#45ffce',yellow='#ffce69',blue='#83c6ff',kinds={hit:'匹配',miss:'漏计',false:'误计'};
+const groups=[['全部',()=>true],['漏计',e=>e[1]==='miss'],['误计',e=>e[1]==='false'],['遮挡',e=>e[4]],['挂车',e=>e[5]],['大车',e=>e[6]]];
+let current=0,active=-1,scene,local=0,filter=0,els=[],last=0,clean=false;
+const pct=n=>n==null?'—':(n*100).toFixed(1)+'%';
+for(const [i,r] of scenes.entries())$('view').add(new Option(r.name+' · '+r.key.toUpperCase(),i));
+function go(n){
+ v.pause();const j=Math.max(0,Math.min(pack.n-1,Math.round(n)));
+ v.currentTime=(j+.25)/rate;paint(j);
+}
+function list(){
+ $('events').replaceChildren();els=[];
+ const items=scene.events.filter(groups[filter][1]);
+ for(const e of items){
+  const b=document.createElement('button');b.className='event';b.dataset.pos=e[0];
+  b.innerHTML='<span>#'+e[0]+'</span><span class="'+({hit:'green',miss:'yellow',false:'blue'}[e[1]])+'">'+kinds[e[1]]+'</span><span>'+(e[2]>0?'远离':'迎面')+'</span><span>'+([e[4]?'遮挡':'',e[5]?'挂车':e[6]?'大车':''].filter(Boolean).join(' · ')||e[3].toFixed(1)+' m')+'</span>';
+  b.onclick=()=>go(scene.start+e[0]);b.title='横向坐标 '+e[3].toFixed(1)+' m';
+  els.push([e[0],b]);$('events').appendChild(b);
+ }
+ if(!items.length)text('events','这个镜位没有此类事件。');
+ for(const [j,b] of [...$('filters').children].entries())b.setAttribute('aria-pressed',String(j===filter));
+ text('count','当前分类 '+items.length+' 条 · 窗口车流误差 '+pct(scene.stats.volume_wape));
+ $('events').scrollTop=0;highlight();
+}
+function highlight(){
+ for(const [t,el] of els)el.classList.toggle('current',t===local);
+}
+for(const [i,[label]] of groups.entries()){
+ const e=document.createElement('button');e.textContent=label;e.onclick=()=>{filter=i;list()};$('filters').appendChild(e)
+}
+function set(i){
+ active=i;scene=scenes[i];local=0;
+ $('left').disabled=!i;$('right').disabled=i===scenes.length-1;$('view').value=i;
+ text('city',scene.name);text('id',scene.key.toUpperCase());
+ text('mount','安装高度 '+scene.height+' m，俯角 '+scene.pitch+'°。沿中心视线近端约 '+scene.near+' m 的路面在画外。');
+ const q=scene.stats;
+ text('actual',q.true);text('hits',q.matched);text('misses',q.missed);text('extras',q.false);text('f1','F1 '+(q.f1===null?'—':q.f1.toFixed(3)));
+ $('position').max=scene.n-1;list();
+}
+function line(y,m){
+ c.beginPath();c.moveTo(0,y);c.lineTo(640,y);c.strokeStyle=blue;c.lineWidth=1;c.setLineDash([6,4]);c.stroke();c.setLineDash([]);
+ c.fillStyle='#061924dd';c.fillRect(591,y-10,43,18);c.font='bold 12px Segoe UI';c.fillStyle=blue;c.fillText(m+' m',597,y+4)
+}
+function overlay(){
+ c.clearRect(0,0,640,360);if(clean)return;
+ c.shadowColor='#071119';c.shadowBlur=2;
+ if($('lines').checked){line(scene.gates[0],20);line(scene.gates[1],30)}
+ const det=scene.model[local],ref=scene.reference[local],unmatched=$('errors').checked;
+ const found=new Set(det.map(b=>b[5]));
+ function draw(r,color,dashed){
+   c.strokeStyle=color;c.lineWidth=dashed?1.4:1.1;
+   c.setLineDash(dashed?[4,2]:[]);
+   c.strokeRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);
+ }
+ if($('pred').checked)for(const b of det)if(!unmatched||b[5]<0)draw(b,green,false);
+ if($('truth').checked)for(const [i,b] of ref.entries())if(!unmatched||!found.has(i))draw(b,yellow,true);
+ c.setLineDash([])
+}
+function paint(n){
+ current=Math.min(pack.n-1,Math.max(0,n));
+ const which=scenes.findIndex(s=>s.start+s.n>current);
+ if(active!==which)set(which);
+ local=current-scene.start;
+ $('position').value=local;
+ const tick=scene.ticks[local];
+ text('stamp',tick[0].toFixed(1));text('offset',tick[1].toFixed(2)+' m');text('day',tick[2]?'白天':'夜间');
+ text('wet',tick[3].toFixed(2)+' / '+tick[4].toFixed(2));text('boxes',scene.model[local].length+' / '+scene.reference[local].length);
+ text('clock','#'+local+' / '+(scene.n-1));highlight();overlay()
+}
+function play(){
+ if(v.paused){
+  if(v.ended||current===pack.n-1)go(0);
+  v.play().catch(e=>{if(e.name!=='AbortError')$('missing').hidden=false})
+ }else v.pause();
+}
+function sync(){if(!v.seeking)paint(Math.floor(v.currentTime*rate+.0001))}
+function next(t,m){
+ if(!v.paused&&!v.seeking)paint(Math.round(m.mediaTime*rate));v.requestVideoFrameCallback(next)
+}
+$('view').onchange=()=>{filter=0;go(scenes[Number($('view').value)].start)};
+$('left').onclick=()=>{filter=0;go(scenes[active-1].start)};
+$('right').onclick=()=>{filter=0;go(scenes[active+1].start)};
+$('position').oninput=()=>go(scene.start+Number($('position').value));
+$('back').onclick=()=>go(current-1);$('step').onclick=()=>go(current+1);
+$('play').onclick=v.onclick=play;v.onplay=()=>text('play','Ⅱ 暂停');v.onpause=()=>{sync();text('play','▶ 播放')};
+v.onended=()=>paint(pack.n-1);v.onseeked=sync;
+v.onerror=()=>{$('missing').hidden=false};if(v.error)$('missing').hidden=false;
+$('speed').onchange=()=>{v.playbackRate=Number($('speed').value)};
+function mark(x){clean=x;$('clean').setAttribute('aria-pressed',String(clean));text('clean',clean?'恢复标注':'原画');overlay()}
+$('clean').onclick=()=>mark(!clean);
+for(const label of ['truth','pred','lines','errors'])$(label).onchange=()=>mark(false);
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||/^(SELECT|INPUT)$/.test(e.target.tagName))return;
+ if(e.code==='Space'&&e.target.tagName==='BUTTON')return;
+ if(e.code==='Space')play();else if(e.key==='ArrowLeft')go(current-1);else if(e.key==='ArrowRight')go(current+1);else return;
+ e.preventDefault()
+});
+paint(0);if('requestVideoFrameCallback' in v)v.requestVideoFrameCallback(next);else v.ontimeupdate=sync;
+</script></body></html>
