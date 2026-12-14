@@ -1,0 +1,418 @@
+{
+  "audit": "e1fbf443a44ca0ba78c396ecd88fe9934968576f4aad6acee98b9bceea711cd0",
+  "data": "f7308921bdb8c996575d772e658e9a30dcdb786ba089a6dd86be168ebcb56056",
+  "key": {
+    "crew01": {
+      "both_supported": 41,
+      "events": 43,
+      "far": {
+        "bracketing_labels": 82,
+        "clipped": 0,
+        "scene_loss": 0.06509232873153999,
+        "seen_pixels": 122371,
+        "static_lost": 8520,
+        "unusable": 2,
+        "zero_pixels": 0
+      },
+      "matched": 41,
+      "near": {
+        "bracketing_labels": 82,
+        "clipped": 0,
+        "scene_loss": 0.028569368589916905,
+        "seen_pixels": 323364,
+        "static_lost": 9510,
+        "unusable": 2,
+        "zero_pixels": 0
+      },
+      "occluded": 3
+    },
+    "crew02": {
+      "both_supported": 27,
+      "events": 27,
+      "far": {
+        "bracketing_labels": 54,
+        "clipped": 0,
+        "scene_loss": 0.010668196157155148,
+        "seen_pixels": 51747,
+        "static_lost": 558,
+        "unusable": 0,
+        "zero_pixels": 0
+      },
+      "matched": 27,
+      "near": {
+        "bracketing_labels": 54,
+        "clipped": 0,
+        "scene_loss": 0.025138713476847974,
+        "seen_pixels": 137395,
+        "static_lost": 3543,
+        "unusable": 0,
+        "zero_pixels": 0
+      },
+      "occluded": 0
+    },
+    "crew03": {
+      "both_supported": 19,
+      "events": 19,
+      "far": {
+        "bracketing_labels": 38,
+        "clipped": 0,
+        "scene_loss": 0.054029570122211774,
+        "seen_pixels": 55344,
+        "static_lost": 3161,
+        "unusable": 0,
+        "zero_pixels": 0
+      },
+      "matched": 19,
+      "near": {
+        "bracketing_labels": 38,
+        "clipped": 0,
+        "scene_loss": 0.05396333782842578,
+        "seen_pixels": 127679,
+        "static_lost": 7283,
+        "unusable": 0,
+        "zero_pixels": 0
+      },
+      "occluded": 4
+    },
+    "crew04": {
+      "both_supported": 16,
+      "events": 17,
+      "far": {
+        "bracketing_labels": 32,
+        "clipped": 0,
+        "scene_loss": 0.006256350993245532,
+        "seen_pixels": 49875,
+        "static_lost": 314,
+        "unusable": 1,
+        "zero_pixels": 0
+      },
+      "matched": 16,
+      "near": {
+        "bracketing_labels": 32,
+        "clipped": 0,
+        "scene_loss": 0.006752359258054019,
+        "seen_pixels": 134299,
+        "static_lost": 913,
+        "unusable": 1,
+        "zero_pixels": 0
+      },
+      "occluded": 2
+    },
+    "crew05": {
+      "both_supported": 40,
+      "events": 42,
+      "far": {
+        "bracketing_labels": 79,
+        "clipped": 0,
+        "scene_loss": 0.03123962919533618,
+        "seen_pixels": 87574,
+        "static_lost": 2824,
+        "unusable": 2,
+        "zero_pixels": 0
+      },
+      "matched": 41,
+      "near": {
+        "bracketing_labels": 80,
+        "clipped": 0,
+        "scene_loss": 0.017276169704879746,
+        "seen_pixels": 228898,
+        "static_lost": 4024,
+        "unusable": 2,
+        "zero_pixels": 0
+      },
+      "occluded": 4
+    },
+    "dam01": {
+      "both_supported": 108,
+      "events": 119,
+      "far": {
+        "bracketing_labels": 205,
+        "clipped": 0,
+        "scene_loss": 0.30171204916142624,
+        "seen_pixels": 224082,
+        "static_lost": 96820,
+        "unusable": 11,
+        "zero_pixels": 0
+      },
+      "matched": 82,
+      "near": {
+        "bracketing_labels": 224,
+        "clipped": 0,
+        "scene_loss": 0.03742621927660713,
+        "seen_pixels": 809693,
+        "static_lost": 31482,
+        "unusable": 6,
+        "zero_pixels": 0
+      },
+      "occluded": 70
+    },
+    "dam02": {
+      "both_supported": 60,
+      "events": 69,
+      "far": {
+        "bracketing_labels": 118,
+        "clipped": 0,
+        "scene_loss": 0.09490065656131697,
+        "seen_pixels": 179073,
+        "static_lost": 18776,
+        "unusable": 9,
+        "zero_pixels": 0
+      },
+      "matched": 59,
+      "near": {
+        "bracketing_labels": 125,
+        "clipped": 0,
+        "scene_loss": 0.08083178095437253,
+        "seen_pixels": 479110,
+        "static_lost": 42133,
+        "unusable": 6,
+        "zero_pixels": 0
+      },
+      "occluded": 28
+    },
+    "dam03": {
+      "both_supported": 0,
+      "events": 102,
+      "far": {
+        "bracketing_labels": 0,
+        "clipped": 0,
+        "scene_loss": 1.0,
+        "seen_pixels": 0,
+        "static_lost": 260985,
+        "unusable": 102,
+        "zero_pixels": 102
+      },
+      "matched": 0,
+      "near": {
+        "bracketing_labels": 181,
+        "clipped": 0,
+        "scene_loss": 0.37591210803387504,
+        "seen_pixels": 408996,
+        "static_lost": 246354,
+        "unusable": 6,
+        "zero_pixels": 0
+      },
+      "occluded": 102
+    },
+    "dam04": {
+      "both_supported": 52,
+      "events": 59,
+      "far": {
+        "bracketing_labels": 104,
+        "clipped": 0,
+        "scene_loss": 0.026983270372369132,
+        "seen_pixels": 137028,
+        "static_lost": 3800,
+        "unusable": 7,
+        "zero_pixels": 0
+      },
+      "matched": 52,
+      "near": {
+        "bracketing_labels": 108,
+        "clipped": 0,
+        "scene_loss": 0.03339987167605333,
+        "seen_pixels": 352521,
+        "static_lost": 12181,
+        "unusable": 5,
+        "zero_pixels": 0
+      },
+      "occluded": 16
+    },
+    "dam05": {
+      "both_supported": 71,
+      "events": 99,
+      "far": {
+        "bracketing_labels": 81,
+        "clipped": 0,
+        "scene_loss": 0.708964234029357,
+        "seen_pixels": 70387,
+        "static_lost": 171463,
+        "unusable": 28,
+        "zero_pixels": 0
+      },
+      "matched": 0,
+      "near": {
+        "bracketing_labels": 185,
+        "clipped": 0,
+        "scene_loss": 0.07789477759906041,
+        "seen_pixels": 571566,
+        "static_lost": 48283,
+        "unusable": 5,
+        "zero_pixels": 0
+      },
+      "occluded": 99
+    },
+    "garden01": {
+      "both_supported": 26,
+      "events": 33,
+      "far": {
+        "bracketing_labels": 52,
+        "clipped": 0,
+        "scene_loss": 0.07697936871803915,
+        "seen_pixels": 104689,
+        "static_lost": 8731,
+        "unusable": 7,
+        "zero_pixels": 0
+      },
+      "matched": 32,
+      "near": {
+        "bracketing_labels": 54,
+        "clipped": 0,
+        "scene_loss": 0.0640756664987336,
+        "seen_pixels": 271229,
+        "static_lost": 18569,
+        "unusable": 5,
+        "zero_pixels": 0
+      },
+      "occluded": 10
+    },
+    "garden02": {
+      "both_supported": 38,
+      "events": 48,
+      "far": {
+        "bracketing_labels": 76,
+        "clipped": 0,
+        "scene_loss": 0.05872308005543259,
+        "seen_pixels": 143316,
+        "static_lost": 8941,
+        "unusable": 10,
+        "zero_pixels": 0
+      },
+      "matched": 41,
+      "near": {
+        "bracketing_labels": 83,
+        "clipped": 0,
+        "scene_loss": 0.0505236140432167,
+        "seen_pixels": 364748,
+        "static_lost": 19409,
+        "unusable": 5,
+        "zero_pixels": 0
+      },
+      "occluded": 15
+    },
+    "garden03": {
+      "both_supported": 45,
+      "events": 48,
+      "far": {
+        "bracketing_labels": 90,
+        "clipped": 0,
+        "scene_loss": 0.026924147076409402,
+        "seen_pixels": 164371,
+        "static_lost": 4548,
+        "unusable": 3,
+        "zero_pixels": 0
+      },
+      "matched": 48,
+      "near": {
+        "bracketing_labels": 94,
+        "clipped": 0,
+        "scene_loss": 0.0023525383020443396,
+        "seen_pixels": 425345,
+        "static_lost": 1003,
+        "unusable": 1,
+        "zero_pixels": 0
+      },
+      "occluded": 6
+    },
+    "garden04": {
+      "both_supported": 23,
+      "events": 32,
+      "far": {
+        "bracketing_labels": 46,
+        "clipped": 0,
+        "scene_loss": 0.06198275488539365,
+        "seen_pixels": 86594,
+        "static_lost": 5722,
+        "unusable": 9,
+        "zero_pixels": 0
+      },
+      "matched": 30,
+      "near": {
+        "bracketing_labels": 53,
+        "clipped": 0,
+        "scene_loss": 0.04554920076257516,
+        "seen_pixels": 227794,
+        "static_lost": 10871,
+        "unusable": 4,
+        "zero_pixels": 0
+      },
+      "occluded": 11
+    },
+    "garden05": {
+      "both_supported": 26,
+      "events": 30,
+      "far": {
+        "bracketing_labels": 52,
+        "clipped": 0,
+        "scene_loss": 0.03554109306821904,
+        "seen_pixels": 91287,
+        "static_lost": 3364,
+        "unusable": 4,
+        "zero_pixels": 0
+      },
+      "matched": 25,
+      "near": {
+        "bracketing_labels": 56,
+        "clipped": 0,
+        "scene_loss": 0.028780913895481697,
+        "seen_pixels": 220154,
+        "static_lost": 6524,
+        "unusable": 2,
+        "zero_pixels": 0
+      },
+      "occluded": 5
+    }
+  },
+  "method": "Lead vehicle, two recorded positions bracketing each fixed line. Descriptive only.",
+  "script": "89463b3918698e33ff2f2c533e05a1104063170d8bd9898f726e16fd95823ca1",
+  "split": {
+    "dev": {
+      "both_supported": 158,
+      "events": 191,
+      "far": {
+        "bracketing_labels": 316,
+        "clipped": 0,
+        "scene_loss": 0.050366575874046554,
+        "seen_pixels": 590257,
+        "static_lost": 31306,
+        "unusable": 33,
+        "zero_pixels": 0
+      },
+      "matched": 176,
+      "near": {
+        "bracketing_labels": 340,
+        "clipped": 0,
+        "scene_loss": 0.03600813977105936,
+        "seen_pixels": 1509270,
+        "static_lost": 56376,
+        "unusable": 17,
+        "zero_pixels": 0
+      },
+      "occluded": 47
+    },
+    "test": {
+      "both_supported": 434,
+      "events": 596,
+      "far": {
+        "bracketing_labels": 793,
+        "clipped": 0,
+        "scene_loss": 0.3672041597667382,
+        "seen_pixels": 977481,
+        "static_lost": 567221,
+        "unusable": 162,
+        "zero_pixels": 102
+      },
+      "matched": 337,
+      "near": {
+        "bracketing_labels": 1109,
+        "clipped": 0,
+        "scene_loss": 0.10195598290823821,
+        "seen_pixels": 3573521,
+        "static_lost": 405706,
+        "unusable": 33,
+        "zero_pixels": 0
+      },
+      "occluded": 328
+    }
+  }
+}
