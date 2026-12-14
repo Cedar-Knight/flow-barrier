@@ -94,6 +94,38 @@ namespace TidalSight {
             if(restore)return 2;
             return pending==0?request:width+pending;
         }
+        private readonly LocalDemand[] interior={new LocalDemand(),new LocalDemand(),new LocalDemand()};
+        internal int EvaluateArray(int time,int width,bool moving,CounterWindow[] readings){
+            if(readings.Length==1)return Evaluate(time,width,moving,readings[0],null,true);
+            if(readings.Length==2)return Evaluate(time,width,moving,readings[0],readings[1],false);
+            if(readings.Length!=5||width<1||width>3)throw new ArgumentException("Camera rig");
+            // Same per-site estimator as the one and two location trials.
+            // A local ballot requires two consecutive votes. A chain of five
+            // tolerates at most one abstention. The receiving end must confirm
+            // space, and a contrary recommendation prevents a new loan.
+            West=west.Observe(time,readings[0],width,moving);
+            East=east.Observe(time,readings[1],width,moving);
+            int live=0,left=0,right=0,rejectLeft=0,rejectRight=0,release=0;
+            for(int j=0;j<5;j++){
+                Advice v=j==0?West:j==1?East:interior[j-2].Observe(time,readings[j],width,moving);
+                if(!v.Valid)continue;
+                live++;
+                if(v.Desired>0)rejectLeft++;
+                if(v.Desired<0)rejectRight++;
+                if(Math.Abs(v.Level)<2)continue;
+                if(v.Desired==0)release++;
+                if(v.Confidence<.5)continue;
+                if(v.Desired>0)right++;
+                if(v.Desired<0)left++;
+            }
+            Usable=live>=4;
+            Target=width;
+            if(!Usable||moving)return Target;
+            if(width!=2){if(release>=3)Target=2;return Target;}
+            if(right>=4&&rejectRight==0&&East.Valid&&East.Confidence>=.5&&East.ForwardRoom>=.2)Target=3;
+            if(left>=4&&rejectLeft==0&&West.Valid&&West.Confidence>=.5&&West.BackwardRoom>=.2)Target=1;
+            return Target;
+        }
         internal int Evaluate(int time,int width,bool moving,CounterWindow first,CounterWindow second,bool single){
             if(width<1||width>3)throw new ArgumentOutOfRangeException("width");
             West=west.Observe(time,first,width,moving);

@@ -4,12 +4,14 @@ using UnityEngine;
 namespace TidalSight {
     public sealed partial class Host {
         private OpticalPipe optics;
-        private readonly MedianView[] views=new MedianView[2];
-        private bool picture=true;
+        private MedianView[] views;
+        private bool picture=true,large;
         private int displayed;
         private Texture2D image;
         private Preview shown;
         private void SetupOptics(){
+            Profile.Read();
+            views=new MedianView[Profile.Multiple];
             optics=new OpticalPipe();
             for(int i=0;i<views.Length;i++){
                 var holder=new GameObject("Tidal / finite field "+i);
@@ -24,7 +26,7 @@ namespace TidalSight {
             for(int i=0;i<views.Length;i++)views[i].Aim(s,running);
         }
         private void CloseOptics(){
-            foreach(var view in views)if(view!=null){view.Close();Destroy(view.gameObject);}
+            if(views!=null)foreach(var view in views)if(view!=null){view.Close();Destroy(view.gameObject);}
             if(optics!=null)optics.Dispose();
             if(image!=null)Destroy(image);
         }
@@ -34,17 +36,23 @@ namespace TidalSight {
             float h=OpticalPipe.Mount;
             return 180+fy*(h*Mathf.Cos(pitch)-z*Mathf.Sin(pitch))/(h*Mathf.Sin(pitch)+z*Mathf.Cos(pitch));
         }
+        private void Enlarge(){
+            if(home||Changing||Complete)return;
+            large=!(picture&&large);picture=true;
+        }
         private void Viewfinder(){
             if(!picture||!Painting||s.Round==0||Changing)return;
             int site=s.SingleCamera?0:displayed;
             var p=optics.Image(s.Round,site);
-            float w=352,h=w*9/16;
-            float x=wide?edge+1155:edge+23,y=112;
+            float w=large?(wide?552f:640f):352f,h=w*9/16;
+            float x=wide?edge+1507-w:edge+23,y=112;
             Sheet(x,y,w+24,h+84,14,.984f);
-            string label=s.SingleCamera?"中央相机":site==0?"西侧相机":"东侧相机";
-            Text(x+13,y+3,175,33,label+(s.SingleCamera?"":"   ·   Tab"),17,Paper,-1,true);
+            string label=Profile.Caption(s.SingleCamera,site);
+            Text(x+13,y+3,185,33,label+(s.SingleCamera?"":"   ·   Tab"),17,Paper,-1,true);
+            if(large)Text(x+177,y+3,w-337,33,"Z  缩小   /   M  隐藏",16,Muted,0);
             bool ok=p!=null&&p.Total.Valid(s.Time);
-            Text(x+159,y+3,w-148,33,p==null?"连接中":(ok?"实况":"采样中")+"   "+p.Total.Values[17].ToString("F0",Inv)+" ms",16,ok?Mint:Orange,1,true);
+            string stateLabel=p==null?"连接中":p.Total.Values[17]<0?"画面中断":(ok?"实况":"采样中")+"   "+p.Total.Values[17].ToString("F0",Inv)+" ms";
+            Text(x+159,y+3,w-148,33,stateLabel,16,ok?Mint:Orange,1,true);
             float left=x+12,top=y+40;
             Box(left,top,w,h,0x06141F);
             if(p==null)return;
@@ -53,7 +61,7 @@ namespace TidalSight {
             }
             GUI.color=Color.white;
             GUI.DrawTexture(new Rect(left,top,w,h),image);
-            const float ratio=.55f;
+            float ratio=w/640f;
             for(int j=0;j<2;j++){
                 float yc=top+LineY(j==0?20:30)*ratio;
                 int c=j==0?Mint:Orange;
@@ -76,6 +84,7 @@ namespace TidalSight {
             }
             Text(x+13,top+h+3,234,36,"进城  "+p.Total.Crossed(0)+"     出城  "+p.Total.Crossed(1)+"     / 128 帧",16,Paper);
             Text(x+233,top+h+3,w-220,36,"横移  "+Math.Abs(p.Offset).ToString("F1",Inv)+" m",16,Mint,1);
+            if(large)Text(x+220,top+h+3,w-385,36,"两线依次通过才计数",16,Muted,0);
         }
     }
 }

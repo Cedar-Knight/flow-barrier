@@ -22,7 +22,7 @@ WINDOW=128
 KEYS='trips changes decisions samples result setup envelope interlock motion votes reference'.split()
 SENSOR='span valid gap pairs_f in_f out_f stock_f stopped_f speed_f quality_f pairs_b in_b out_b stock_b stopped_b speed_b quality_b model_ms'.split()
 VOTES='valid vote streak f b room_f room_b conf'.split()
-WORDS={'stage','source','mechanism','e_at','w_at'}
+WORDS={'stage','source','mechanism','e_at','w_at','m1_at','m2_at','m3_at'}
 REALS=set(FLOATS)|{'x','z'}|{side+'_'+v for side in ('w','e') for v in VOTES[3:]}
 
 
@@ -65,7 +65,7 @@ def exposures(session):
     previous={}
     for r in rows(session/'optical.csv'):
         key=int(r['round']),int(r['site'])
-        check(key[0]>=1 and key[1] in (0,1),'camera key')
+        check(key[0]>=1 and key[1] in range(5),'camera key')
         check_packet(r)
         m=records[key]
         check(int(r['frame'])==len(m) and r['t'] not in m,'frame sequence')
@@ -98,7 +98,8 @@ def drive(a,cams,end,exe,blackout):
         check((width,int(pending!=0),source)==(z['width'],z['moving'],z['source']),f'actuator state at {t}')
         if not pending and z['target']!=width:predicted.append((t,z['target']))
         msg=[str(t),str(width),str(pending),str(restore)]
-        for j,side in enumerate(('w','e')):
+        if len(cams)<5:check(not any(v.get(k+'_at') for k in ('m1','m2','m3')),'unassigned site')
+        for j,side in enumerate(('w','e','m1','m2','m3') if len(cams)==5 else ('w','e')):
             at=v[side+'_at']
             if at=='':
                 msg.append('-')
@@ -168,7 +169,7 @@ def road(a,tidal,by_id,injected):
 def paired(a):
     cfg,=a['setup']
     profile=cfg['profile']
-    check(cfg['mechanism']=='Spine' and cfg['policy'] in ('Vision1','Vision2') and
+    check(cfg['mechanism']=='Spine' and cfg['policy'] in ('Vision1','Vision2','Vision5') and
           (cfg['transfer'],cfg['interval'],cfg['hold'])==(TRANSIT,WINDOW,HOLD),'setup')
     check([r['policy'] for r in a['result']]==list(POLICIES),'paired results')
     check([r['swaps'] for r in a['result']]==[0,len(a['changes'])],'count of switches')
@@ -249,6 +250,10 @@ def audit(session,exe):
     dark=(session/'drop-camera.txt').is_file()
     interaction=(session/'exercise.txt').is_file()
     opt=exposures(session)
+    slot,count=(map(int,(session/'rig.txt').read_text(encoding='ascii').splitlines())
+                if (session/'rig.txt').is_file() else (2,2))
+    seed=int((session/'seed.txt').read_text(encoding='ascii')) if (session/'seed.txt').is_file() else 3917
+    check(slot in range(5) and count in (2,5) and 1<=seed<=1000000,'camera layout')
     summaries=[];cancelled=[]
     ident=[]
     for num,p in enumerate(sorted(session.glob('run-*-*')),1):
@@ -261,6 +266,7 @@ def audit(session,exe):
         profile=cfg['profile']
         check(p.name==f'run-{num:02d}-{profile}' and num==cfg['round'] and
               f'COMPLETE round={num} ' in log,'unlogged or unordered round')
+        check(n==1 or n==count,'wrong active sensor rig')
         cams=[opt[num,j] for j in range(n)]
         check(all(cams) and {j for r,j in opt if r==num}==set(range(n)),'camera count')
         groups,last=paired(a)
@@ -268,7 +274,8 @@ def audit(session,exe):
         positions=road(a,groups['tidal'],{t['id']:t for t in groups['tidal']},injected)
         detail=stats(a,groups)
         detail.update(diagnostics(cams));detail.update(drive_result)
-        detail.update(session=session.name,number=num,profile=profile,sites=n,blackout=dark,interruption=injected,
+        detail.update(session=session.name,number=num,profile=profile,sites=n,slot=slot if n==1 else None,seed=seed,
+                      blackout=dark,interruption=injected,
                       rows=sum(map(len,positions.values())),last=last,files={k:sha(p/(k+'.csv')) for k in KEYS})
         summaries.append(detail);ident.append(profile+','+str(n))
         print(session.name,num,profile,n,'arms',detail['completed'],'changes',detail['swaps'],

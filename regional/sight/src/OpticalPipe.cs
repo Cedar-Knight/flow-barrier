@@ -28,8 +28,8 @@ namespace TidalSight {
             internal byte[] Rgb;
         }
         private readonly Queue<Job> pending=new Queue<Job>();
-        private readonly bool[] waiting=new bool[2];
-        private readonly Preview[] latest=new Preview[2];
+        private readonly bool[] waiting=new bool[5];
+        private readonly Preview[] latest=new Preview[5];
         private readonly Thread thread;
         private readonly object gate=new object();
         private readonly bool record;

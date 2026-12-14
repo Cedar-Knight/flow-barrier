@@ -3,6 +3,9 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Name,
     [Parameter(Mandatory=$true)][ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Model,
     [string]$Cases='Morning,1',
+    [ValidateRange(1,1000000)][int]$Seed=3917,
+    [ValidateRange(0,4)][int]$Slot=2,
+    [switch]$Dense,
     [string]$Game='D:\steam\steamapps\common\Cities_Skylines',
     [ValidateRange(1,8)][int]$Threads=2,
     [double]$High=.28,[double]$Low=.09,
@@ -21,7 +24,10 @@ $camera=Join-Path $root 'regional\vision'
 $folder=Join-Path $base $Name
 $settings=$Cases.Split(';')
 if(!$settings.Count -or $settings.Count -gt 12 -or ($Movie -and $settings.Count -gt 1)){throw 'Count'}
-foreach($c in $settings){if($c -notmatch '^(Morning|Evening|Balanced),[12]$'){throw "Invalid run $c"}}
+$multiple=if($Dense){5}else{2}
+foreach($c in $settings){
+    if($c -notmatch '^(Morning|Evening|Balanced),[125]$' -or [int]$c.Split(',')[1] -notin @(1,$multiple)){throw "Invalid run $c"}
+}
 if(Test-Path -LiteralPath $folder){throw 'Choose a fresh run folder.'}
 if(!($High -gt $Low -and $Low -ge .045 -and $High -lt 1)){throw 'Invalid confidence gates'}
 $weights=Join-Path $root "build\regional\vision\models\$Model\lens.onnx"
@@ -41,6 +47,7 @@ if((Get-FileHash -LiteralPath $installed).Hash -ne (Get-FileHash -LiteralPath $d
 $src=Join-Path $PSScriptRoot '..\src'
 $log=@('file,sha256')
 $local=@((Get-Item -LiteralPath $dll),(Get-Item -LiteralPath (Join-Path $PSScriptRoot 'Playback.cs')),
+         (Get-Item -LiteralPath (Join-Path $PSScriptRoot 'ExposureCheck.cs')),
          (Get-Item -LiteralPath (Join-Path $base 'generated\manifest.json')),
          (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..\compose.py')),
          (Get-Item -LiteralPath (Join-Path $base "$Runtime\inventory.csv")))+
@@ -55,6 +62,8 @@ foreach($lib in 'ICities','UnityEngine','ColossalManaged','Assembly-CSharp','Ass
 Set-Content -LiteralPath (Join-Path $folder 'build-id.csv') -Value $log -Encoding ascii
 Set-Content -LiteralPath (Join-Path $folder 'launch.txt') -Value 'TidalSight.v3' -Encoding ascii
 Set-Content -LiteralPath (Join-Path $folder 'lineup.txt') -Value $settings -Encoding ascii
+Set-Content -LiteralPath (Join-Path $folder 'seed.txt') -Value $Seed -Encoding ascii
+Set-Content -LiteralPath (Join-Path $folder 'rig.txt') -Value @($Slot,$multiple) -Encoding ascii
 $initial=$settings[0].Split(',')
 Set-Content -LiteralPath (Join-Path $folder 'options.txt') -Value @($initial[0],'Spine',('Vision'+$initial[1])) -Encoding ascii
 $inv=[Globalization.CultureInfo]::InvariantCulture

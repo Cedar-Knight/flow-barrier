@@ -21,6 +21,10 @@ REPLY=struct.Struct('<4sI18fI')
 DRAW=struct.Struct('<5f')
 PERIOD=128.
 OVERLAYS=20
+# Dedicated road only. Physical lane centres are at ±2.5 and ±7.5 m.
+# Guard rails and the painted shoulder do not belong to the travel lanes.
+# This is static surveyed geometry in the road frame, independent of traffic.
+TRIAL_LIMIT=8.75
 
 
 class Station:
@@ -89,7 +93,7 @@ def serve(net,stream,sink,settings):
         if first==b'QUIT':return
         if first!=b'CAM3':raise ValueError('Optical stream header '+first.hex())
         site=struct.unpack('<I',exact(stream,4))[0]
-        if site>=3:raise ValueError('Camera address')
+        if site>=5:raise ValueError('Camera address')
         packet=Packet.from_bytes(exact(stream,PACKET.size))
         raw=exact(stream,BYTES)
         rgb=np.frombuffer(raw,np.uint8).reshape((H,W,3))[::-1]
@@ -100,7 +104,11 @@ def serve(net,stream,sink,settings):
         usable=bool(np.std(sample)>=5.0 and 3.0<sample.mean()<252.)
         det=net(rgb) if usable else np.zeros((0,10),np.float32)
         stats=state[site].read(packet,det,usable)
-        overlays=det[det[:,4]>=settings.high][:OVERLAYS,:5]
+        candidates=det[det[:,4]>=settings.high]
+        if len(candidates):
+            x,z=packet.camera.intersect(candidates[:,5:7]).T
+            candidates=candidates[(np.abs(x)<=settings.outer)&(z>=8.)&(z<=52.)]
+        overlays=candidates[:OVERLAYS,:5]
         delay=(time.perf_counter_ns()-begin)*1.e-6
         sink.write(REPLY.pack(b'OBS3',packet.frame,*stats,delay if usable else -1.,len(overlays)))
         sink.write(np.ascontiguousarray(overlays,dtype='<f').tobytes())
@@ -117,4 +125,4 @@ if __name__=='__main__':
     if not 1<=opts.threads<=8:raise ValueError('CPU threads')
     detector=Detector(opts.model,opts.threads)
     for _ in range(3):detector(np.full((H,W,3),127,np.uint8))
-    serve(detector,sys.stdin.buffer,sys.stdout.buffer,Settings(opts.high,opts.low))
+    serve(detector,sys.stdin.buffer,sys.stdout.buffer,Settings(opts.high,opts.low,outer=TRIAL_LIMIT))

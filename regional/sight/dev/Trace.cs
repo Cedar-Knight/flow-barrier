@@ -22,8 +22,9 @@ internal static class Replay {
             data.Add(v.ToString("R",Inv));
     }
     public static void Main(string[] args){
-        if(args.Length!=1||(args[0]!="1"&&args[0]!="2"))throw new ArgumentException("site count");
-        bool single=args[0]=="1";
+        if(args.Length!=1||(args[0]!="1"&&args[0]!="2"&&args[0]!="5"))throw new ArgumentException("site count");
+        int n=int.Parse(args[0],Inv);
+        bool single=n==1;
         var policy=new OpticalPolicy();
         string row;
         while((row=Console.ReadLine())!=null){
@@ -32,8 +33,12 @@ internal static class Replay {
             bool restore=s[3]=="1";
             var w=ReadWindow(s,ref k);
             var e=ReadWindow(s,ref k);
+            var input=new CounterWindow[n];
+            input[0]=w;
+            if(n>1)input[1]=e;
+            for(int j=2;j<n;j++)input[j]=ReadWindow(s,ref k);
             if(k!=s.Length||(single&&e!=null))throw new ArgumentException("unexpected field");
-            int ask=policy.Evaluate(time,width,pending!=0,w,e,single);
+            int ask=policy.EvaluateArray(time,width,pending!=0,input);
             int act=OpticalPolicy.Command(ask,width,pending,restore);
             var data=new List<string>{time.ToString(Inv),policy.Usable?"1":"0",ask.ToString(Inv),act.ToString(Inv)};
             Append(data,policy.West);Append(data,policy.East);

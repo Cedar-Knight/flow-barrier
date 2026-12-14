@@ -4,6 +4,8 @@ param(
     [string]$RunRoot,
     [switch]$AutoPlay,
     [switch]$Dual,
+    [switch]$Five,
+    [ValidateRange(0,4)][int]$Slot=2,
     [switch]$VerifyFiles,
     [ValidateRange(0,8)][int]$Threads=0,
     [ValidateSet('Morning','Evening','Balanced')][string]$Scene='Morning',
@@ -84,7 +86,9 @@ $stamp=(Get-Date).ToString('yyyyMMdd-HHmmss-fff')
 $runDir=Join-Path $RunRoot $stamp
 $runDir=(New-Item -ItemType Directory -Path $runDir -ErrorAction Stop).FullName
 Set-Content -LiteralPath (Join-Path $runDir 'launch.txt') -Value 'TidalSight.v3' -Encoding ascii
-Set-Content -LiteralPath (Join-Path $runDir 'options.txt') -Value @($Scene,'Spine',$(if($Dual){'Vision2'}else{'Vision1'})) -Encoding ascii
+$multiple=if($Five){5}else{2}
+Set-Content -LiteralPath (Join-Path $runDir 'rig.txt') -Value @($Slot,$multiple) -Encoding ascii
+Set-Content -LiteralPath (Join-Path $runDir 'options.txt') -Value @($Scene,'Spine',$(if($Dual -or $Five){'Vision'+$multiple}else{'Vision1'})) -Encoding ascii
 $inv=[Globalization.CultureInfo]::InvariantCulture
 Set-Content -LiteralPath (Join-Path $runDir 'lens.txt') -Value @($Threads,([double]$p.high).ToString($inv),([double]$p.low).ToString($inv)) -Encoding ascii
 Copy-Item -LiteralPath $spec -Destination $runDir

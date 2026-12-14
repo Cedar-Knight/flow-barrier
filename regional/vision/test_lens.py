@@ -108,6 +108,14 @@ class LensTests(unittest.TestCase):
         self.assertEqual(sink.read(),b'')
         with self.assertRaises(EOFError):serve(Stub(),io.BytesIO(b'CAM3'+b'\0'*4),io.BytesIO(),Settings())
 
+    def test_shoulder_and_stopped_vehicle(self):
+        path=[lambda t:(9.6,26.2,.95),lambda t:(7.5,23.0,.95)]
+        d,events=self.play(path,range(0,120,6),Settings(.65,.15,outer=8.75))
+        self.assertEqual(len(d[-1].objects),1)
+        self.assertTrue(d[-1].objects[0].stopped)
+        self.assertEqual(d[-1].objects[0].sign,1)
+        self.assertFalse(events)
+
     def test_peak(self):
         x=np.zeros((11,56,96),np.float32)
         x[0]=-10.

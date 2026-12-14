@@ -20,12 +20,14 @@ namespace TidalSight {
         private bool stopped;
 #if SHOW_TEST
         private bool blackout;
+        private ExposureCheck audit;
 #endif
         internal string Problem;
 
         internal void Setup(Camera primary,OpticalPipe pipe,int address){
             site=address;link=pipe;
 #if SHOW_TEST
+            audit=new ExposureCheck(site);
             blackout=System.IO.File.Exists(Host.FileAt("drop-camera.txt"));
             if(blackout)Host.Log("TEST camera blackout "+site+" full duration");
 #endif
@@ -83,7 +85,7 @@ namespace TidalSight {
             lens.enabled=false;
             if(Problem!=null)throw new Exception(Problem);
             if(!active||s.Round==0||s.Phase==Step.Complete||s.Phase==Step.Reset||s.Phase==Step.Setup||
-               (s.SingleCamera&&site==1)||!link.Available(site))return;
+               (site>=Profile.Count(s.SingleCamera))||!link.Available(site))return;
             if(round!=s.Round){round=s.Round;epoch=s.StartFrame;index=0;last=-100;}
             if(Now()<last+3.8)return;
             float x=Profile.At(s.SingleCamera,site);
@@ -117,13 +119,21 @@ namespace TidalSight {
                 if(blackout)System.Array.Clear(data,0,data.Length);
 #endif
                 if(Now()!=tick)throw new Exception("Optical exposure clock mismatch");
-                if(link.Offer(round,site,index,tick,offset,data)){last=tick;index++;}
+                if(link.Offer(round,site,index,tick,offset,data)){
+#if SHOW_TEST
+                    audit.Record(round,index,tick);
+#endif
+                    last=tick;index++;
+                }
             }catch(Exception e){Problem=e.ToString();}
             finally{GL.sRGBWrite=linear;RenderTexture.active=previous;}
         }
         internal void Close(){
             if(stopped)return;
             stopped=true;
+#if SHOW_TEST
+            if(audit!=null){audit.Dispose();audit=null;}
+#endif
             if(lens!=null){lens.enabled=false;lens.targetTexture=null;}
             if(rt!=null){rt.Release();Destroy(rt);}
             if(color!=null){color.Release();Destroy(color);}
@@ -133,8 +143,33 @@ namespace TidalSight {
     }
 
     internal static class Profile {
+        internal static int SingleSlot=2;
+        internal static int Multiple=2;
+        internal static int Count(bool single){return single?1:Multiple;}
+        internal static string Name(bool single){return "Vision"+Count(single);}
+        internal static void Read(){
+            SingleSlot=2;Multiple=2;
+            string path=Host.FileAt("rig.txt");
+            if(System.IO.File.Exists(path)){
+                string[] fields=System.IO.File.ReadAllLines(path);
+                int slot,n;
+                if(fields.Length!=2||!int.TryParse(fields[0],out slot)||slot<0||slot>4||
+                   !int.TryParse(fields[1],out n)||(n!=2&&n!=5))throw new Exception("Invalid camera rig");
+                SingleSlot=slot;Multiple=n;
+            }
+            Host.Log("Optical site "+SingleSlot+" array "+Multiple);
+        }
         internal static float At(bool single,int station){
-            return single?-25f:station==0?-61f:11f;
+            if(station<0||station>=Count(single))throw new ArgumentException("Unknown site");
+            // Physically use the same two endpoints for both arrays. Additional
+            // three addresses proceed left-to-right across the interior.
+            int slot=single?SingleSlot:station==0?0:station==1?4:station-1;
+            return -61f+18f*slot;
+        }
+        internal static string Caption(bool single,int station){
+            int position=(int)(At(single,station)+25f);
+            if(position==0)return "中央相机";
+            return (position<0?"西 ":"东 ")+Math.Abs(position)+" m";
         }
     }
 }

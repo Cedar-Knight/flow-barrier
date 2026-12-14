@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace TidalSight {
     internal sealed partial class Corridor {
-        private readonly Transform[] columns=new Transform[2];
+        private readonly Transform[] columns=new Transform[Profile.Multiple];
 
         private void BuildColumns(){
             for(int j=0;j<columns.Length;j++){
@@ -28,7 +28,7 @@ namespace TidalSight {
         }
         private void Columns(Snapshot s){
             for(int i=0;i<columns.Length;i++){
-                bool active=!s.Truck&&(!s.SingleCamera||i==0);
+                bool active=!s.Truck&&i<Profile.Count(s.SingleCamera);
                 if(active!=columns[i].gameObject.activeSelf)columns[i].gameObject.SetActive(active);
                 if(!active)continue;
                 float x=Profile.At(s.SingleCamera,i);

@@ -32,13 +32,17 @@ namespace TidalSight {
             // Read aggregate messages only. The road width and pending closure
             // are the actuator's own state. End-of-run restoration is separate.
             if(time%Interval!=0)return;
-            var w=sensor.Totals(round,0);
-            var e=singleCamera?null:sensor.Totals(round,1);
-            int pick=policy.Evaluate(time,a.current,a.close>=0,w,e,singleCamera);
+            int n=Profile.Count(singleCamera);
+            var input=new CounterWindow[n];
+            for(int j=0;j<n;j++)input[j]=sensor.Totals(round,j);
+            var w=input[0];
+            var e=singleCamera?null:input[1];
+            int pick=policy.EvaluateArray(time,a.current,a.close>=0,input);
             westIn=w==null?0:w.Crossed(0);westOut=w==null?0:w.Crossed(1);
             eastIn=e==null?0:e.Crossed(0);eastOut=e==null?0:e.Crossed(1);
             a.target=OpticalPolicy.Command(pick,a.current,a.close<0?0:a.delta,cancel||time>=Stage.End);
-            offers.WriteLine(time+","+Stamp(w)+","+Stamp(e)+","+Region(policy.West)+","+Region(policy.East));
+            string extra=n==5?Stamp(input[2])+","+Stamp(input[3])+","+Stamp(input[4]):",,";
+            offers.WriteLine(time+","+Stamp(w)+","+Stamp(e)+","+Region(policy.West)+","+Region(policy.East)+","+extra);
             decisions.WriteLine(time+","+a.current+","+(a.close>=0?1:0)+","+(policy.Usable?1:0)+","+
                 pick+","+a.target+","+(cancel?"cancel":time>=Stage.End?"end":a.close>=0?"hold":"sensor"));
         }

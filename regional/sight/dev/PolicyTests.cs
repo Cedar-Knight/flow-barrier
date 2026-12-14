@@ -34,9 +34,32 @@ internal static class PolicyTests {
         }
         var r=new OpticalPolicy();
         for(int t=128;t<128*30;t+=128)Need(r.Evaluate(t,2,false,Packet(t,2,2),null,true)==2);
+        foreach(int sign in new[]{-1,1}){
+            var a=new OpticalPolicy();
+            for(int i=1;i<=10;i++){
+                int t=i*128;
+                var support=Packet(t,sign>0?5:0,sign>0?0:5);
+                var opposite=Packet(t,sign<0?5:0,sign<0?0:5);
+                var input=new[]{support,support,support,support,support};
+                if(i<3)input[4]=opposite;
+                if(i>=3&&i<=4)input[sign>0?1:0]=null;
+                if(i==5||i==6){input[2]=null;input[4]=null;}
+                if(i==7||i==8)input[4]=null;
+                int proposal=a.EvaluateArray(t,2,false,input);
+                if(i<=6)Need(proposal==2);
+                if(i>=8)Need(proposal==2+sign);
+                if(i==6)Need(!a.Usable);
+            }
+            for(int i=11;i<=15;i++){
+                int t=i*128;
+                var v=Packet(t,1,1);
+                int proposed=a.EvaluateArray(t,2+sign,false,new[]{v,v,v,v,v});
+                if(i==15)Need(proposed==2);
+            }
+        }
         bool failed=false;
         try{Packet(128,1,2,float.NaN);}catch(ArgumentException){failed=true;}
         Need(failed);
-        Console.WriteLine("Passed two directions, one and two sites, stale, absent, conflicting, low exposure, balance and release");
+        Console.WriteLine("Passed two directions, one, two and five sites, stale, absent, conflicting, low exposure, balance and release");
     }
 }

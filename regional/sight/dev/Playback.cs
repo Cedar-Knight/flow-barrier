@@ -64,10 +64,13 @@ namespace TidalSight {
                     holdAt=now;stepQA=1;
                 }
                 if(stepQA==1&&now>holdAt+.5f){
-                    holdFrame=s.Time;StartCoroutine(Capture("pause"));stepQA=2;
+                    holdFrame=s.Time;Enlarge();
+                    if(!large||!picture)throw new Exception("Camera zoom");
+                    StartCoroutine(Capture("pause"));stepQA=2;
                 }
                 if(stepQA==2&&now>holdAt+1.3f){
                     if(!paused||s.Time!=holdFrame)throw new Exception("Pause");
+                    Enlarge();if(large)throw new Exception("Camera shrink");
                     Press(Button.Camera);Press(Button.Hide);
                     if(lens!=1||!hide)throw new Exception("Camera toggle");
                     stepQA=3;
@@ -84,10 +87,12 @@ namespace TidalSight {
                 }
                 if(stepQA==5&&now>holdAt+3.1f){
                     Press(Button.Exit);Press(Button.Camera);
-                    Press(Button.Speed);Press(Button.Speed);Press(Button.Speed);
+                    Press(Button.Speed);
+                    if(pace!=2)throw new Exception("Speed toggle");
+                    Press(Button.Speed);
                     Press(Button.Play);
                     if(paused||confirm||pace!=0||lens!=0)throw new Exception("Resume");
-                    stepQA=6;Log("CHECK pause, panel, clean, camera, exit cancel and resume");
+                    stepQA=6;Log("CHECK pause, panel, zoom, clean, camera, exit cancel and resume");
                 }
             }
             if(qa&&!stoppedOnce&&s.Round==1&&s.Phase==Step.Transfer&&s.Motion>=.33f){

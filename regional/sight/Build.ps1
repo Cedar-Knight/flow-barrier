@@ -19,7 +19,7 @@ $src=Join-Path $PSScriptRoot 'src'
 $local=@(Get-ChildItem -LiteralPath $src -Filter '*.cs' -File|Sort-Object Name|ForEach-Object FullName)
 $generated=@(Get-ChildItem -LiteralPath (Join-Path $folder 'generated') -Filter '*.cs' -File|Sort-Object Name|ForEach-Object FullName)
 $opts=@()
-if($Mode -eq 'Test'){$opts+=@('/define:SHOW_TEST',(Join-Path $PSScriptRoot 'dev\Playback.cs'))}
+if($Mode -eq 'Test'){$opts+=@('/define:SHOW_TEST',(Join-Path $PSScriptRoot 'dev\Playback.cs'),(Join-Path $PSScriptRoot 'dev\ExposureCheck.cs'))}
 & $compiler /nologo /target:library /noconfig /nostdlib /codepage:65001 /optimize+ "/out:$dll" $refs $local $generated $opts
 if($LASTEXITCODE){throw 'Camera mod compilation failed.'}
 $test=Join-Path $folder 'PolicyTests.exe'
@@ -28,4 +28,6 @@ if($LASTEXITCODE){throw 'Policy compilation failed.'}
 & $test
 if($LASTEXITCODE){throw 'Policy test failed.'}
 Write-Output "$Mode $((Get-Item -LiteralPath $dll).Length) bytes $((Get-FileHash -LiteralPath $dll).Hash)"
+& $compiler /nologo /target:exe /codepage:65001 /optimize+ "/out:$folder\Trace.exe" (Join-Path $src 'OpticalPolicy.cs') (Join-Path $PSScriptRoot 'dev\Trace.cs')
+if($LASTEXITCODE){throw 'Standalone command replay compilation failed.'}
 if($Install){& (Join-Path $PSScriptRoot 'Install.ps1') -Dll $dll}
