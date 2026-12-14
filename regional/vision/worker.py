@@ -121,8 +121,24 @@ if __name__=='__main__':
     cli.add_argument('--threads',type=int,default=2)
     cli.add_argument('--high',type=float,default=.28)
     cli.add_argument('--low',type=float,default=.09)
+    cli.add_argument('--device',choices=('cpu','npu','igpu','auto'),default='cpu')
     opts=cli.parse_args()
     if not 1<=opts.threads<=8:raise ValueError('CPU threads')
-    detector=Detector(opts.model,opts.threads)
-    for _ in range(3):detector(np.full((H,W,3),127,np.uint8))
+    device=opts.device
+    frame=np.full((H,W,3),127,np.uint8)
+    if device!='cpu':
+        try:
+            from fast import Accelerator
+            chosen='npu' if device=='auto' else device
+            detector=Accelerator(opts.model,chosen)
+            for _ in range(3):detector(frame)
+            print('device',chosen,detector.device,file=sys.stderr,flush=True)
+        except Exception:
+            if device!='auto':raise
+            print('NPU unavailable. Starting CPU.',file=sys.stderr,flush=True)
+            device='cpu'
+    if device=='cpu':
+        detector=Detector(opts.model,opts.threads)
+        for _ in range(3):detector(frame)
+        print('device cpu',file=sys.stderr,flush=True)
     serve(detector,sys.stdin.buffer,sys.stdout.buffer,Settings(opts.high,opts.low,outer=TRIAL_LIMIT))

@@ -47,19 +47,25 @@ def main():
     cli.add_argument('--kind',choices=['lens','nano'],default='lens')
     cli.add_argument('--out',type=Path,required=True)
     cli.add_argument('--threads',type=int,default=2)
+    cli.add_argument('--device',choices=('cpu','igpu','npu'),default='cpu')
     cli.add_argument('feeds',type=Path,nargs='+')
     args=cli.parse_args()
     dest=args.out
     dest.mkdir(parents=True,exist_ok=False)
     if args.kind=='nano':
+        if args.device!='cpu':raise ValueError('Generic reference requires CPU')
         from nano import Nano
         engine=Nano(args.model,args.threads)
+    elif args.device!='cpu':
+        from fast import Accelerator
+        engine=Accelerator(args.model,args.device)
     else:engine=Detector(args.model,args.threads)
     warm=Feed(args.feeds[0])
     for i in range(min(12,len(warm))):engine(warm[i][1])
     sources=('detect.py','optics.py','frames.py','replay.py')+(('nano.py',) if args.kind=='nano' else ())
+    if args.device!='cpu':sources+=('fast.py',)
     src=Path(__file__).parent
-    note=dict(model=fingerprint(args.model),kind=args.kind,threads=args.threads,field=FIELD,
+    note=dict(model=fingerprint(args.model),kind=args.kind,device=args.device,threads=args.threads,field=FIELD,
               code={k:fingerprint(src/k) for k in sources},captures=[])
     for feed in args.feeds:
         output=dest/(feed.name+'.npz')

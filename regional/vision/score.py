@@ -2,7 +2,7 @@
 import argparse
 import json
 from collections import Counter
-from dataclasses import asdict
+from dataclasses import asdict,replace
 import time
 import numpy as np
 from scipy.optimize import linear_sum_assignment
@@ -82,9 +82,9 @@ def results(n):
         freight=n['articulated'],freight_recall=pct(n['articulated_hit'],n['articulated']),truncated_windows=n['partial'])
 
 
-def report_clip(ref,cfg,items,save=False):
+def report_clip(ref,cfg,items,save=False,sensor=None):
     timebase=ref.times
-    state,pred,times,lines,elapsed,tracks=infer(ref.feed.ticks,items,cfg,save)
+    state,pred,times,lines,elapsed,tracks=infer(ref.feed.ticks,items,sensor or cfg,save)
     # Only after the prediction process has finished are the observations joined
     # to the reference. Engine-only windows follow the same sampling clock.
     true,stock,active,visible=ref.counts(cfg)
@@ -147,13 +147,13 @@ def timing(ms):
     return dict(samples=int(len(a)),mean_ms=float(a.mean()),p50_ms=float(np.percentile(a,50)),p95_ms=float(np.percentile(a,95)))
 
 
-def evaluate(split,run,cfg,tag,save=True):
+def evaluate(split,run,cfg,tag,save=True,survey=False):
     roster=inventory()
     clips=[key for key,v in roster.items() if v['split']==split]
     if split not in ('dev','test') or not clips:raise ValueError('Evaluation set')
     if split=='test':
         from freeze import approved
-        approved(run,cfg,tag)
+        approved(run,cfg,tag,survey)
     inbox=WORK/'predictions'/run
     prediction=json.loads((inbox/'run.json').read_text(encoding='ascii'))
     file_info={r['key']:r for r in prediction['captures']}
@@ -169,7 +169,10 @@ def evaluate(split,run,cfg,tag,save=True):
               and q['output']==digest(inbox/(key+'.npz')),'Replay or input changed')
         dets,ms=cache(inbox,src)
         forward.extend(ms)
-        n,d=report_clip(src,cfg,dets,save)
+        # One static number from the pre-image road survey. Never crop
+        # the truth to the predictions or to the narrower detection gate.
+        sensor=replace(cfg,outer=info['outer']+1.25) if survey else cfg
+        n,d=report_clip(src,cfg,dets,save,sensor)
         alg.extend(d['ms']);dur.extend(np.array(ms)+d['ms'])
         phase='night' if int(src.exposure[len(src.exposure)//2]['day'])==0 else 'day'
         moving='moving' if float(info['offset0'])!=float(info['offset1']) else 'fixed'
@@ -188,7 +191,7 @@ def evaluate(split,run,cfg,tag,save=True):
             bad.append((key,i,focus,missed,false))
             if save:
                 for o in d['tracks'][i]:tracks.append((key,i,*o))
-        entries[key]=dict(summary=results(n),denominators=dict(n),detection=single.metrics(),view=info['view'],
+        entries[key]=dict(summary=results(n),denominators=dict(n),detection=single.metrics(),view=info['view'],lateral_gate=sensor.outer,
             conditions=phase,ref=digest(WORK/'corpus/score'/key/'summary.json'),timing=timing(ms+d['ms']))
         print(key,n['true'],n['pred'],n['tp'],round(single.metrics()['ap50'],3),flush=True)
         directions.extend(d['directions'])
@@ -200,7 +203,7 @@ def evaluate(split,run,cfg,tag,save=True):
         for i,e in enumerate(d['pred']):events.append((key,i,*e,d['observed'][i],rev.get(i,'')))
     groups={k:dict(summary=results(combine(batch)),denominators=dict(combine(batch)),
                    detection=images[k].metrics()) for k,batch in group.items() if k not in clips and batch}
-    result=dict(parameters=asdict(cfg),split=split,prediction=run,tag=tag,sequences=entries,
+    result=dict(parameters=asdict(cfg),split=split,prediction=run,tag=tag,survey=survey,sequences=entries,
         outputs=digest(inbox/'run.json'),combined=groups,total_ms=timing(dur),detect_ms=timing(forward),
         track_ms=timing(alg),protocol=dict(period=PERIOD,time_gate=TIME_TOL,lateral_gate=LATERAL_TOL))
     if save:
@@ -226,5 +229,6 @@ if __name__=='__main__':
     parser.add_argument('--high',default=.28,type=float)
     parser.add_argument('--low',default=.09,type=float)
     parser.add_argument('--stale',action='store_true')
+    parser.add_argument('--survey',action='store_true')
     opts=parser.parse_args()
-    evaluate(opts.split,opts.run,Settings(opts.high,opts.low,stale=opts.stale),opts.tag)
+    evaluate(opts.split,opts.run,Settings(opts.high,opts.low,stale=opts.stale),opts.tag,survey=opts.survey)

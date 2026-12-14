@@ -27,6 +27,9 @@ if($Stage -in 'development','recovery'){
     Invoke-OpticalSequenceGroup 'garden' 4 5 'dev'
 }
 if($Stage -eq 'evaluation'){
+    $python=Join-Path $PSScriptRoot '..\..\.venv-tidal-vision\Scripts\python.exe'
+    & $python -B (Join-Path $PSScriptRoot 'freeze.py')
+    if($LASTEXITCODE){throw 'Record the optical configuration before collecting the reserved scenes.'}
     foreach($city in 'crew','dam'){
         Invoke-OpticalSequenceGroup $city 1 3 'test'
         Invoke-OpticalSequenceGroup $city 4 5 'test'
