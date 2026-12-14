@@ -1,0 +1,62 @@
+[
+  {
+    "aborted": 847,
+    "cases": 120,
+    "cases_sha": "6d58dbd351fc83cc4825ee3e4c2b2ca12b47d0a00087d60c467745e3e5b20d83",
+    "gates": "d8bb01b8db7efa279250d0ed1dbbcb53d2826afac417c8028043ddaafcbf6acc",
+    "map": "fix",
+    "replayed": 173280,
+    "results": "c86daef800ddd07caaf3a7f7bb9b7df05cc13356c610366daa00284153b1cd6e",
+    "runs": 2640,
+    "switched": 9390,
+    "trips": 12460866
+  },
+  {
+    "aborted": 454,
+    "cases": 120,
+    "cases_sha": "cbbfd82a2c9a5569d2affeb259a9cd990e3a4fff4559205446aeb893dd915833",
+    "gates": "6a676fbaf22f9990b7b996a576942a4197918df6950919d3322b6b239692c448",
+    "map": "ferry",
+    "replayed": 173280,
+    "results": "715cdcaa0d87ac488132e97cbe3df1e0d3110dcbc9864ff2518e47cd17b0bae9",
+    "runs": 2640,
+    "switched": 10418,
+    "trips": 3832972
+  },
+  {
+    "aborted": 2227,
+    "cases": 120,
+    "cases_sha": "9537d68fe467ec980271cb4671ea33de9b8a1e8b64214d0e749c4410e9a78097",
+    "gates": "ce654d203396d660315eea16580e412da2f8d31a436e89400dece908b70d6b94",
+    "map": "garden",
+    "replayed": 173280,
+    "results": "50db4c2246bde991640d7ccda23a03aaa2b8abbfc4049c3a07812ba33485bd5e",
+    "runs": 2640,
+    "switched": 9070,
+    "trips": 7312866
+  },
+  {
+    "aborted": 2013,
+    "cases": 120,
+    "cases_sha": "57cbcaabd629a2a24c368a4c56cd61b17511f68739e05bc8a29ef75b9ee824f0",
+    "gates": "5b7059a089309809122151849d20e8d3414503a0b2476673094317cd297cd95c",
+    "map": "crew",
+    "replayed": 173280,
+    "results": "3cf6f63f4ce3279c8e25d6dd4e5ec86db5d56a1b95d07be79519b7ca5a4cf505",
+    "runs": 2640,
+    "switched": 8524,
+    "trips": 7798626
+  },
+  {
+    "aborted": 2081,
+    "cases": 120,
+    "cases_sha": "ddbd51faa1856de85369a147c61b2d17e214dcebde2469a111dde4778cb4746c",
+    "gates": "a54402525c993fb332273357260f21b3b65dcb728aab48ce0099575902ad9dae",
+    "map": "dam",
+    "replayed": 173280,
+    "results": "9c098f15e3a4334b7ba0166c76494a95ca2e4d98d98be33530a618c08988717b",
+    "runs": 2640,
+    "switched": 8318,
+    "trips": 8899506
+  }
+]

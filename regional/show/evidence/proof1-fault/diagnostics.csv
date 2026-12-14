@@ -1,0 +1,4 @@
+phase,road_path_errors,simulation_errors,tmpe_thread,audio_null,exceptions,unknown_prefabs,localization,component,log_sha256
+before_shutdown,0,0,0,0,0,133,10,0,11c05d499bf4d01680effc780508c08f2f21de9142a9f7be1f47a82cdd4178a6
+shutdown,0,0,0,0,0,0,0,0,11c05d499bf4d01680effc780508c08f2f21de9142a9f7be1f47a82cdd4178a6
+after_quit_request,0,0,0,0,0,0,0,4,11c05d499bf4d01680effc780508c08f2f21de9142a9f7be1f47a82cdd4178a6

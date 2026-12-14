@@ -47,6 +47,18 @@ def decisions(server,path,r):
     return approved
 
 
+def expected_start(last,layout,approved):
+    # pilot.simulate refreshes the target every minute, including while another
+    # transfer is draining. A pending transfer must finish first. The next
+    # command can start on that very tick, under the latest sampled target.
+    tick=int(last//60)*60
+    while tick<=max(1560,last):
+        target=3 if tick in approved else 2
+        if target!=layout:return max(tick,last)
+        tick+=60
+    return None
+
+
 def transfers(r,approved):
     before=2
     log=r['trace'].split('|') if r['trace'] else []
@@ -57,10 +69,14 @@ def transfers(r,approved):
         start,finish=map(float,times.split('>'))
         new=int(opened)
         check(new==5-before and start>=last and finish-start>=5,'Clearance trace')
-        if new==3 and approved is not None:check(start in approved,'Unrequested expansion')
+        check(start*2==int(start*2) and finish*2==int(finish*2),'Sub-tick operation')
+        if approved is not None:
+            check(start==expected_start(last,before,approved),'Unexpected or delayed command')
         before=new
         last=finish
     check(before==2,'No restoration')
+    if approved is not None:
+        check(expected_start(last,before,approved) is None,'Missing command')
 
 
 def validate(folder,holdout):

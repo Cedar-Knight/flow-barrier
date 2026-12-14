@@ -1,0 +1,5 @@
+control,device,peaks,trips_per_arm,fixed_mean,tidal_mean,gain_pct,entry_delta,road_delta,reverse_pct,fixed_peak_mean,tidal_peak_mean,borrowed,motion_frames,mean_closed,balanced_gain_pct,balanced_reversals
+Pair,Spine,2,400,584.505,410.803,29.7179,-172.542,-1.16,-0.2141,30,15,72,416,791.5,-0.7504,0
+Pair,Truck,2,400,567.07,434.613,23.3582,-130.817,-1.64,0.0256,28.5,17,69,576,917.75,-0.0383,0
+Entry,Truck,2,400,575.88,431.55,25.0625,-144.97,0.64,0.0998,29.5,16.5,55,576,920.75,-0.1487,0
+Entry,Spine,2,400,582.81,407.27,30.1196,-175.62,0.08,-0.5571,30.5,14.5,57,416,761.75,-0.5639,0

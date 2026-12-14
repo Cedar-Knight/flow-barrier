@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tidal 2 | Lane reversal replay</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#142e39;--sub:#48606a;--teal:#006e64;--mint:#99f3d9;--blue:#396da2;--warm:#ab431f;--fine:#cbdad6;--pale:#e6f4ef;font:16px/1.45 'Segoe UI',sans-serif;color:var(--ink);background:#f5f7f4}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+.wrap{width:min(1392px,94vw);margin:auto}
+header{display:flex;gap:18px;align-items:center;justify-content:space-between;height:70px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;gap:12px;align-items:center;font-size:20px;font-weight:750;letter-spacing:.035em}
+.brand span,.kicker,small,.ref,.units{font:13px/1.35 Consolas,monospace;letter-spacing:.045em;text-transform:uppercase}
+.brand span{border-left:1px solid #adbfbd;padding:4px 0 4px 17px;margin-left:4px;color:var(--sub)}
+nav{display:flex;gap:24px;align-items:center}a{color:var(--teal);font-weight:600;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(31px,3.2vw,48px)}h2{font-size:clamp(26px,2.2vw,36px)}h3{font-size:17px;font-weight:650}
+.top{display:flex;align-items:end;justify-content:space-between;margin:26px 0 22px;gap:15px}
+.top p{margin-top:9px;color:var(--sub)}
+.group{display:flex;align-items:center;gap:2px;padding:3px;border-radius:8px;background:#e1eae7}
+button,input{font:inherit;cursor:pointer}
+button{border:0;border-radius:6px;color:var(--sub);background:transparent;padding:9px 19px;font-weight:600;white-space:nowrap}
+button:hover{background:#d0e4df;color:var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+:focus-visible{outline:3px solid #ce731d;outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(340px,1fr);background:white;border:1px solid var(--fine);border-radius:13px;overflow:hidden}
+.movie{background:#101f29;color:white;display:flex;flex-direction:column;justify-content:center;min-width:0;position:relative}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101f29}
+#offline{position:absolute;top:28%;padding:0 12%;color:#fff;text-align:center}
+#offline strong{font-size:20px;display:block;margin-bottom:.6em}
+.jumps{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:10px 13px 13px}
+.jumps button{background:#213744;color:#dfebe9;font-size:14px;padding:7px 11px}
+.jumps button span{color:#a4bdb9;font:12px Consolas,monospace;margin-right:8px}
+.jumps button:hover{background:#385765}
+.jumps button.active{background:var(--mint);color:#053e3a}.jumps button.active span{color:#07534d}
+.panel{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,1.9vw,30px);gap:16px;font-variant-numeric:tabular-nums}
+.kicker{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--teal);font-weight:bold}
+#frame{color:var(--sub);font-weight:400}
+#phase{font:normal clamp(25px,2vw,33px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:9px 0 8px}
+#detail{min-height:3em;color:var(--sub);font-size:15px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:600;color:var(--sub);text-align:right;white-space:nowrap}
+td{font-size:16px;text-align:right}
+th,td{padding:10px 6px;border-bottom:1px solid var(--fine)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+.panel td:not(:first-child){font-size:23px;font-weight:600;line-height:1.1}
+.panel tr:last-child{color:var(--teal)}
+.swatch{display:inline-block;width:12px;height:4px;border-radius:1px;background:var(--blue);margin-right:8px;vertical-align:middle}
+.rev{background:var(--teal)}
+#chart{width:100%;display:block;aspect-ratio:400/132;cursor:crosshair;touch-action:pan-y}
+.charthead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.charthead small{font-size:11px;color:var(--sub)}
+.tip{font-size:13px;color:var(--sub);margin-top:2px}
+#votes{padding-top:15px;border-top:1px solid var(--fine);display:flex;justify-content:space-between;gap:9px;font-size:14px}
+#votes b{font-weight:600;color:var(--teal)}
+#recap{font-size:15px;color:var(--sub);margin:13px 0}
+#recap strong{color:var(--ink)}
+#compare{margin:42px 0 34px;border-top:1px solid var(--ink)}
+#compare .top{margin:26px 0 15px}
+.ledger{overflow-x:auto}
+.ledger table{min-width:720px}
+.ledger td,.ledger th{padding:14px 12px}
+.ledger tr.picked{background:var(--pale)}
+.pos{color:var(--teal);font-weight:700}.neg{color:var(--warm);font-weight:700}
+.footnote{margin:16px 0 30px;color:var(--sub);max-width:1000px;font-size:14px}
+footer{border-top:1px solid var(--ink);padding:17px 0 35px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ref{font-size:12px;color:var(--sub)}
+@media(max-width:1060px){.layout{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 30px}.status,#votes{grid-column:1/-1}#detail{min-height:0}.top{align-items:start;flex-direction:column}.jumps{justify-content:center}}
+@media(max-width:670px){.brand span{display:none}header{height:auto;padding:14px 0;flex-wrap:wrap}nav{gap:16px;font-size:14px}.panel{display:flex;align-items:stretch}.wrap{width:93vw}.top{margin:20px 0 14px}.top p{font-size:15px}.jumps{flex-wrap:nowrap;justify-content:start;overflow-x:auto}.group button{padding:9px 15px}.panel td:not(:first-child){font-size:20px}#votes{flex-wrap:wrap}#compare{margin-top:30px}.panel{gap:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg viewBox="0 0 37 25" width="33" height="24" fill="none" stroke-width="3.4" aria-hidden="true"><path d="M2 7H32L26 1M32 7L26 13" stroke="#00786a"/><path d="M35 18H5L11 24M5 18L11 12" stroke="#142e39"/></svg>TIDAL <span>Traffic study / 02</span></div>
+<nav aria-label="Local files"><a href="pdf/Tidal-Regional-Results.pdf">Results PDF</a><a href="Tidal-Atlas.html">City maps</a><a href="Tidal-Regional.zip" download>Game mod ↓</a></nav>
+</header>
+<main>
+<div class="top">
+<div><h1>Watch the lane change direction</h1><p>Two roads run the same demand in Cities: Skylines. The upper road stays at 2+2.</p></div>
+<div class="group" id="shift" aria-label="Recorded scene" role="group"><button aria-pressed="true">Morning</button><button aria-pressed="false">Evening</button></div>
+</div>
+<section class="layout" aria-label="Recorded game and counters">
+<div class="movie">
+<video controls playsinline preload="metadata" id="video" src="Tidal-Regional.mp4" aria-label="Game recording with optional English captions"></video>
+<div id="offline" hidden><strong>The local video could not load</strong>Keep Tidal-Regional.mp4 beside this page to see the film. You can still explore the recorded counts.</div>
+<div class="jumps" id="chapters" aria-label="Skip to stage"></div>
+</div>
+<aside class="panel">
+<div class="status"><div class="kicker"><span id="period"></span><span id="frame"></span></div><h2 id="phase"></h2><p id="detail"></p></div>
+<table aria-label="Counts at the displayed game frame"><thead><tr><th>Road</th><th>Waiting</th><th>Passed</th></tr></thead><tbody>
+<tr><td><span class="swatch"></span>Fixed</td><td id="fw"></td><td id="fp"></td></tr>
+<tr><td><span class="swatch rev"></span>Reversible</td><td id="aw"></td><td id="ap"></td></tr></tbody></table>
+<div><div class="charthead"><h3>Entrance queue</h3><small>Vehicles</small></div>
+<svg viewBox="0 0 400 132" id="chart" role="slider" aria-label="Simulation frame" aria-valuemin="0" tabindex="0"></svg>
+<div class="tip">Select a point to seek. The shaded band shows the extra lane in use.</div>
+</div>
+<div id="votes"><span>Station proposals</span><b id="west"></b><b id="east"></b></div>
+</aside>
+</section>
+<p id="recap"></p>
+<section id="compare">
+<div class="top">
+<div><h2>Compare the twelve controlled trials</h2><p>Separate runs with the same request schedules. Each has its own fixed-road control.</p></div>
+<div class="group" id="demand" aria-label="Trial demand" role="group"><button aria-pressed="true">Morning</button><button aria-pressed="false">Evening</button><button aria-pressed="false">Balanced</button></div>
+</div>
+<div class="ledger"><table aria-label="Controlled comparisons"><thead><tr><th>Control</th><th>Barrier</th><th>Fixed mean</th><th>Reversible mean</th><th>Time saved</th><th>Peak queue</th><th>Lane uses</th></tr></thead><tbody id="trials"></tbody></table></div>
+<p class="footnote" id="source"></p></section>
+</main>
+<footer><span class="ref">Game recording / Simulated demand / Local files</span><span class="ref" id="hash"></span></footer>
+</div>
+<script>
+'use strict'
+const data=/*study*/null
+const el=id=>document.getElementById(id)
+const movie=el('video'), graph=el('chart')
+let active=-1,index=0,clip,peak,last=-1
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n))
+const format=n=>String(n).padStart(2,'0')
+const clock=f=>format(Math.floor(f/1800))+':'+format(Math.floor(f/30)%60)
+const share=n=>Number(n).toFixed(2)+'%'
+const write=(id,s)=>{if(el(id).textContent!==String(s))el(id).textContent=s}
+const mark=(group,i)=>Array.from(el(group).children).forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)))
+function interactions(id,callback){
+ Array.from(el(id).children).forEach((b,i)=>b.onclick=()=>callback(i))
+}
+function compare(i) {
+ mark('demand',i)
+ const group=data.cells.filter(r=>r.profile===['Morning','Evening','Balanced'][i])
+ group.sort((a,b)=>b.control.localeCompare(a.control)||a.device.localeCompare(b.device))
+ el('trials').innerHTML=group.map(r=>{
+  let twin=r.control==='Pair',spine=r.device==='Spine'
+  return '<tr class="'+(twin&&spine?'picked':'')+'"><td>'+(twin?'Two stations':'Entry counts')+'</td><td>'+(spine?'Articulated':'Truck')+'</td><td>'+Number(r.fixed_mean).toFixed(1)+'</td><td>'+Number(r.tidal_mean).toFixed(1)+'</td><td class="'+(Number(r.gain_pct)<0?'neg':'pos')+'">'+share(r.gain_pct)+'</td><td>'+r.fixed_peak+' → '+r.tidal_peak+'</td><td>'+r.borrowed+'</td></tr>'
+ }).join('')
+ write('source',group[0].trips_per_arm+' trips per road in each trial. Mean time runs from request to finish, in game frames. Peak queue compares waiting vehicles on fixed and reversible roads. Lane uses count passages in the new direction. The articulated barrier takes 416 frames to move and the truck takes 576 by design. '+(i===2?'No reversal was requested. Small differences show game timing variation.':'The peak shifts toward the '+(i===0?'inbound':'outbound')+' lanes.'))
+}
+function choose(k) {
+ active=k
+ clip=data.clips[k]
+ last=-1
+ mark('shift',k)
+ const q=clip.result
+ const n=clip.frames.length
+ peak=clip.frames[n-1][0]
+ const max=10*Math.ceil(Math.max(Number(q.fixed_peak),Number(q.tidal_peak),1)/10)
+ const x=t=>30+357*t/peak,y=q=>108-93*q/max
+ const path=j=>{
+  let prev=-1,line=''
+  for(const row of clip.frames)if(row[j]!==prev){
+   line+=(prev===-1?'M':'H')+x(row[0]).toFixed(2)+(prev===-1?' ':'V')+y(row[j]).toFixed(2)
+   prev=row[j]
+  }
+  return line+'H387'
+ }
+ const tick=(x1,y1,s,a)=>'<text x="'+x1+'" y="'+y1+'" font-family="Consolas, monospace" font-size="12" fill="#50656e" text-anchor="'+a+'">'+s+'</text>'
+ const start=x(clip.chapters[5].sim_frame),end=x(clip.chapters[6].sim_frame)
+ let svg='<rect x="'+start+'" y="9" width="'+(end-start)+'" height="99" fill="#def2eb"/>'
+ for(const t of [0,max/2,max])svg+='<path stroke="#c9d9d4" stroke-width=".7" d="M30 '+y(t)+'H387"/>'+tick(23,y(t)+4,t,'end')
+ for(const t of [0,1000,2000,3000,4000,5000])svg+=tick(x(t),127,t,'middle')
+ for(const j of [1,2])svg+='<path d="'+path(j)+'" fill="none" stroke="'+(j===1?'#396da2':'#006e64')+'" stroke-width="1.7"/>'
+ svg+='<path id="cursor" d="M0 6V112" stroke="#132e3e" stroke-width="1.6"/>'
+ graph.innerHTML=svg
+ graph.setAttribute('aria-valuemax',peak)
+ const jumps=[1,2,3,4,5,7,10],names=['Start','Drain','Move','Reverse','Open','Return','Results']
+ el('chapters').innerHTML=''
+ jumps.forEach((j,i)=>{
+   const b=document.createElement('button'),when=clip.chapters[j].start
+   b.innerHTML='<span>'+clock(when)+'</span>'+names[i]
+   b.dataset.chapter=j
+   b.title=clip.chapters[j].title
+   b.onclick=()=>seek(when)
+   el('chapters').append(b)
+ })
+ write('period',k?'PM recording':'AM recording')
+ el('recap').innerHTML='<strong>This run</strong> &nbsp; '+q.trips_per_arm+' trips per road. Mean time fell from <strong>'+Number(q.fixed_mean).toFixed(1)+'</strong> to <strong>'+Number(q.tidal_mean).toFixed(1)+'</strong> game frames. '+q.borrowed+' trips used the borrowed lane.'
+}
+function show(f) {
+ const k=f>=data.clips[1].start?1:0
+ if(active!==k)choose(k)
+ index=clamp(f,0,data.frames-1)
+ const [t,fw,rw,fp,rp,split,j,p]=clip.frames[index-clip.start]
+ write('frame','Frame '+t.toLocaleString('en-US'))
+ write('fw',fw);write('aw',rw);write('fp',fp);write('ap',rp)
+ graph.setAttribute('aria-valuenow',t)
+ el('cursor').setAttribute('transform','translate('+(30+357*t/peak)+',0)')
+ const vote=clip.votes[Math.floor(t/128)-1]
+ const label=i=>vote?(2+vote[i])+'+'+(2-vote[i]):'–'
+ write('west','West '+label(1));write('east','East '+label(2))
+ if(j===last)return
+ last=j
+ const ch=clip.chapters[j]
+ write('phase',ch.title.split(' / ')[1])
+ write('detail',ch.line)
+ const hi=Array.from(el('chapters').children).filter(b=>Number(b.dataset.chapter)<=Math.max(1,j)).pop()
+ for(const b of el('chapters').children)b.classList.toggle('active',b===hi)
+ if(hi&&hi.parentNode.scrollWidth>hi.parentNode.clientWidth)hi.parentNode.scrollLeft=hi.offsetLeft-hi.parentNode.offsetLeft-10
+}
+function seek(f){
+ f=clamp(f,0,data.frames-1)
+ if(!movie.error)movie.currentTime=(f+.18)/data.fps
+ show(f)
+}
+function findTick(t){
+ let lo=0,hi=clip.frames.length-1
+ while(lo<hi){const mid=(lo+hi)>>1;if(clip.frames[mid][0]<t)lo=mid+1;else hi=mid}
+ seek(clip.start+lo)
+}
+function scrubbing(event){
+ const b=graph.getBoundingClientRect()
+ movie.pause()
+ findTick(Math.round(clamp(((event.clientX-b.x)*400/b.width-30)/357,0,1)*peak))
+}
+graph.addEventListener('pointerdown',e=>{graph.setPointerCapture(e.pointerId);scrubbing(e)})
+graph.addEventListener('pointermove',e=>{if(e.buttons===1&&graph.hasPointerCapture(e.pointerId))scrubbing(e)})
+graph.onkeydown=e=>{
+ let next={ArrowLeft:index-15,ArrowRight:index+15,Home:clip.start,End:clip.start+clip.frames.length-1}[e.key]
+ if(next===undefined)return
+ e.preventDefault();movie.pause();seek(clamp(next,clip.start,clip.start+clip.frames.length-1))
+}
+function progress(){
+ if(!movie.error)show(Math.floor(movie.currentTime*data.fps+.0001))
+}
+if('requestVideoFrameCallback' in movie){
+ function paint(now,meta){
+    if(!movie.seeking)show(Math.round(meta.mediaTime*data.fps))
+    movie.requestVideoFrameCallback(paint)
+ }
+ movie.requestVideoFrameCallback(paint)
+}else movie.addEventListener('timeupdate',progress)
+movie.addEventListener('seeked',progress)
+movie.addEventListener('ended',()=>show(data.frames-1))
+movie.addEventListener('error',()=>{el('offline').hidden=false})
+if(movie.error)el('offline').hidden=false
+interactions('shift',i=>{seek(data.clips[i].start);compare(i)})
+interactions('demand',compare)
+write('hash','MP4 SHA-256 / '+data.sha.slice(0,16)+'…')
+el('hash').title=data.sha
+show(0);compare(0)
+</script>
+</body>
+</html>

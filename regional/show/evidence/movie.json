@@ -1,0 +1,246 @@
+{
+  "file": "Tidal-Regional.mp4",
+  "clip_sha256": "190d15db937c337c3b6aff7dee18d9055d727089847838847ff1751d92107213",
+  "fps": 30,
+  "decoded": 3158,
+  "size": "1600x900",
+  "seconds": 105.26666666666667,
+  "sources": [
+    {
+      "session": "proof2-am",
+      "frames": 1563,
+      "size": "1600x900",
+      "rgb_sha256": "99f1f6e7394f59d923c9e1b5cd5e4e9e05b1d5c81d99617effafce47e0a0f9e4",
+      "table_sha256": "b9b680b6246a9b83400f2609488e13cc0e7d9267fd28bfbf7182fe2844d9f532"
+    },
+    {
+      "session": "proof2-pm",
+      "frames": 1595,
+      "size": "1600x900",
+      "rgb_sha256": "37d6057e27bf10d072b14096c6a150ada411dd1bace2e18d13c1960e998e0580",
+      "table_sha256": "deea210d75617960d83b04fa8ea60372e286c93635c3ccbee13d1fede17c68c6"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "AM / Start",
+      "session": "proof2-am",
+      "phase": "Title",
+      "start": 0,
+      "end": 93,
+      "sim_frame": 0,
+      "line": "The inbound peak. Two roadside counters, one shared lane."
+    },
+    {
+      "title": "AM / Matched roads",
+      "session": "proof2-am",
+      "phase": "Open",
+      "start": 93,
+      "end": 276,
+      "sim_frame": 3,
+      "line": "The same requests enter each test. Fixed lanes are above, adaptive lanes below."
+    },
+    {
+      "title": "AM / Drain the lane",
+      "session": "proof2-am",
+      "phase": "Drain",
+      "start": 276,
+      "end": 301,
+      "sim_frame": 1155,
+      "line": "Close the lane and wait for two independent occupancy checks."
+    },
+    {
+      "title": "AM / Move the barrier",
+      "session": "proof2-am",
+      "phase": "Transfer",
+      "start": 301,
+      "end": 507,
+      "sim_frame": 1283,
+      "line": "Powered wheels shift the ends. The 68 linked sections follow."
+    },
+    {
+      "title": "AM / Check direction",
+      "session": "proof2-am",
+      "phase": "Check",
+      "start": 507,
+      "end": 571,
+      "sim_frame": 1696,
+      "line": "The original three road segments reverse. The gate stays closed."
+    },
+    {
+      "title": "AM / Three lanes inbound",
+      "session": "proof2-am",
+      "phase": "Open",
+      "start": 571,
+      "end": 937,
+      "sim_frame": 1824,
+      "line": "Three lanes now run inbound. Watch the two entry queues."
+    },
+    {
+      "title": "AM / Close the borrowed lane",
+      "session": "proof2-am",
+      "phase": "Drain",
+      "start": 937,
+      "end": 1009,
+      "sim_frame": 4224,
+      "line": "Peak demand has eased. Stop admissions to the borrowed lane."
+    },
+    {
+      "title": "AM / Return the barrier",
+      "session": "proof2-am",
+      "phase": "Transfer",
+      "start": 1009,
+      "end": 1216,
+      "sim_frame": 4537,
+      "line": "Both end units return the barrier to the centre."
+    },
+    {
+      "title": "AM / Verify restoration",
+      "session": "proof2-am",
+      "phase": "Check",
+      "start": 1216,
+      "end": 1280,
+      "sim_frame": 4952,
+      "line": "Recheck the original direction and confirm that the lane is clear."
+    },
+    {
+      "title": "AM / Two lanes each way",
+      "session": "proof2-am",
+      "phase": "Open",
+      "start": 1280,
+      "end": 1382,
+      "sim_frame": 5080,
+      "line": "Both directions have two lanes again."
+    },
+    {
+      "title": "AM / Results",
+      "session": "proof2-am",
+      "phase": "Complete",
+      "start": 1382,
+      "end": 1563,
+      "sim_frame": 5672,
+      "line": "200 trips per road. Time saved per trip was +29.0%, including entry delay."
+    },
+    {
+      "title": "PM / Start",
+      "session": "proof2-pm",
+      "phase": "Title",
+      "start": 1563,
+      "end": 1656,
+      "sim_frame": 0,
+      "line": "The outbound peak. Two roadside counters, one shared lane."
+    },
+    {
+      "title": "PM / Matched roads",
+      "session": "proof2-pm",
+      "phase": "Open",
+      "start": 1656,
+      "end": 1815,
+      "sim_frame": 2,
+      "line": "The same requests enter each test. Fixed lanes are above, adaptive lanes below."
+    },
+    {
+      "title": "PM / Drain the lane",
+      "session": "proof2-pm",
+      "phase": "Drain",
+      "start": 1815,
+      "end": 1848,
+      "sim_frame": 1024,
+      "line": "Close the lane and wait for two independent occupancy checks."
+    },
+    {
+      "title": "PM / Move the barrier",
+      "session": "proof2-pm",
+      "phase": "Transfer",
+      "start": 1848,
+      "end": 2055,
+      "sim_frame": 1179,
+      "line": "Powered wheels shift the ends. The 68 linked sections follow."
+    },
+    {
+      "title": "PM / Check direction",
+      "session": "proof2-pm",
+      "phase": "Check",
+      "start": 2055,
+      "end": 2119,
+      "sim_frame": 1594,
+      "line": "The original three road segments reverse. The gate stays closed."
+    },
+    {
+      "title": "PM / Three lanes outbound",
+      "session": "proof2-pm",
+      "phase": "Open",
+      "start": 2119,
+      "end": 2527,
+      "sim_frame": 1722,
+      "line": "Three lanes now run outbound. Watch the two entry queues."
+    },
+    {
+      "title": "PM / Close the borrowed lane",
+      "session": "proof2-pm",
+      "phase": "Drain",
+      "start": 2527,
+      "end": 2598,
+      "sim_frame": 4225,
+      "line": "Peak demand has eased. Stop admissions to the borrowed lane."
+    },
+    {
+      "title": "PM / Return the barrier",
+      "session": "proof2-pm",
+      "phase": "Transfer",
+      "start": 2598,
+      "end": 2805,
+      "sim_frame": 4535,
+      "line": "Both end units return the barrier to the centre."
+    },
+    {
+      "title": "PM / Verify restoration",
+      "session": "proof2-pm",
+      "phase": "Check",
+      "start": 2805,
+      "end": 2869,
+      "sim_frame": 4950,
+      "line": "Recheck the original direction and confirm that the lane is clear."
+    },
+    {
+      "title": "PM / Two lanes each way",
+      "session": "proof2-pm",
+      "phase": "Open",
+      "start": 2869,
+      "end": 2977,
+      "sim_frame": 5078,
+      "line": "Both directions have two lanes again."
+    },
+    {
+      "title": "PM / Results",
+      "session": "proof2-pm",
+      "phase": "Complete",
+      "start": 2977,
+      "end": 3158,
+      "sim_frame": 5675,
+      "line": "200 trips per road. Time saved per trip was +30.7%, including entry delay."
+    }
+  ],
+  "stills": {
+    "wheel": {
+      "encoded_frame": 343,
+      "seconds": 11.433333333333334,
+      "sha256": "34fa047bc60433f9be22972d1c852e2de69373626448fdbd47d8ecd00f27991b"
+    },
+    "curve": {
+      "encoded_frame": 439,
+      "seconds": 14.633333333333333,
+      "sha256": "99dc6d4f66d7553e55be723753951357fb243dcf96a8a66fcb70e533d8ef1550"
+    },
+    "traffic": {
+      "encoded_frame": 745,
+      "seconds": 24.833333333333332,
+      "sha256": "789884e8bb3cb2ebbdd7ae880932d6cfb174d9caf1ce94982f34f460cad5897a"
+    },
+    "return": {
+      "encoded_frame": 1119,
+      "seconds": 37.3,
+      "sha256": "d39ebfd4e0425e5f41c9f846170d8f825105f0cf2c80c4f2d819f2006a6ea33a"
+    }
+  }
+}

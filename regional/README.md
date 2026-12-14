@@ -67,3 +67,28 @@ $env:TIDAL_DEV_DEMAND='build/regional/new-dev/cases'
 ```
 
 Add `--holdout` and a fresh directory to run transfer cases. Add `--audit-only` with an existing run directory to verify trip records and replay its messages. The verifier recomputes individual and aggregate times, request inventories, gate timing and restoration. The SUMO check also compares arrivals with TripInfo. The controller assembly uses only math, primitive values and arrays. It has no file or simulator interface.
+
+## Independent runs on four maps
+
+[Video and paired trip viewer](../output/Tidal-Regional.html) · [In-game runs](show/README.md) · [Map transfer results](results/test/overview.csv) · [Event breakdown](results/test/effects.csv) · [Matched contrasts](results/additional/contrasts.csv) · [Failure cases](results/additional/exceptions.csv) · [SUMO](results/test/sumo-summary.csv)
+
+The test set used one topology-selected corridor per city. The intervention model combined unaltered game road geometry and observed path fragments with generated traffic and disruption clocks. Four maps were held out from policy tuning. Fix the Traffic was reported separately with fresh seeds. This experimental model does not change lane directions on open city saves. The live demonstration changes a lane on three connected, isolated game segments.
+
+| Policy | Time saved vs fixed | Opposite P95 > +10% | Side P95 > +10% | Higher total time |
+|---|---:|---:|---:|---:|
+| Known-direction schedule | 18.26% | 249 | 44 | 48 |
+| Random pair | 4.47% | 87 | 4 | 55 |
+| Ranked pair | 12.85% | 201 | 18 | 32 |
+| Ranked three | 14.19% | 208 | 38 | 18 |
+| Full sensor reference | 14.74% | 225 | 32 | 10 |
+
+Each row pools 1,265,635 trips in 480 matched cases. Positive gains include waiting to enter. Opposite and side columns count cases where the respective 95th-percentile trip time exceeded 110% of fixed. Fixed has zero changes by definition. Full means the same policy at every site, with no observation dropouts. It may still make poor decisions. For the ranked pair the worst opposite tail cost was +126.53%. It improved 393 cases, tied 55 and lost 32. The mean of case savings was 14.39%. The pooled gain was 12.85% with a 12-seed bootstrap interval of 12.26–13.45%. Intervals describe this demand generator on these maps.
+
+* The ranked pair reproduced 93.86% of district votes, including neutral votes, and 90.75% of nonzero reference requests on the same observed traffic state. It captured 87.17% of the full-site savings. A site covers 1 or 2 directions, depending on location. Two sites are 22.2–25% of the candidates. These input budgets count aggregate detectors. Camera measurements require their own evaluation.
+* Against fixed, the pair saved 18,335,485 seconds waiting for admission and 4,222,155 seconds after admission. It also added 257,900 seconds to opposing trips. It reduced the number of unfinished trips at the demand horizon by 26,482. All trips then drained. In each forward peak the end-of-corridor metric includes merging side traffic. For the opposite peak it counts the reverse stream.
+* A new stress alert began during 183 of 240 disruption periods. The median lag among those detections was 91 simulated seconds. There were 317 alert windows outside those periods. These are pressure and service warnings. The algorithm cannot identify an incident type reliably. [Costs by city](results/additional/costs.csv) include receiving-link blockage and spillback.
+* The frozen comparison includes 13,200 runs across five maps and 40,304,836 modelled trip records with repeated arms. There were 45,720 completed shifts, 7,622 aborted requests and 866,400 anonymous decisions replayed in a separate process. The [protocol](control/frozen.json) preceded the transfer run. A later [opposing traffic check](protection/README.md) uses different seeds on the same five maps.
+
+**Microscopic check.** SUMO ran 336 arms and 428,904 trips. A downstream speed reading left the road at 2+2 for all 12 slow-exit cases. Without it the upstream pair made 22 changes and lost time in 10 cases. The extra reading preserved 30.90% savings on the free-exit peak. The original verification script incorrectly required every move to start exactly at the one-minute policy update. Nine valid expansions began between updates when a prior move completed. For example, the approval at 1,440 s waited for a return at 1,451 s. The corrected verifier reconstructs both commands from the latest approval and earliest possible start, rejecting missed, early, delayed and stale commands. It rechecked the original records without changing any policy, trace or outcome. Run `python -B regional/control/test_schedule.py` for the eight clock regression tests.
+
+**Evidence.** The [evidence ZIP](../output/Tidal-Regional-Evidence.zip) includes the trip ledgers, gate traces, approved messages, input manifests and code needed for offline checks. The game launcher, video and report are separate deliveries. Verify the ZIP with `python -B regional/evidence.py --verify-only`. Use `build/regional/transfer` or `build/regional/repeatDev` from the extracted archive for the `--audit-only` instructions above. For the held-out reports, keep `--holdout` on both execution and replay.

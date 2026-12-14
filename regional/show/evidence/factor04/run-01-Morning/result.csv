@@ -1,0 +1,3 @@
+policy,profile,trips,total_frames,entry_frames,road_frames,peak_waiting,in_trips,in_frames,out_trips,out_frames,swaps,borrowed,gap_checks,min_gap,last_frame
+fixed,Morning,200,116254,57758,58496,30,155,102808,45,13446,0,0,44789,7.5000,5687
+tidal,Morning,200,82332,24140,58192,15,155,68888,45,13444,2,36,45646,7.5000,5687

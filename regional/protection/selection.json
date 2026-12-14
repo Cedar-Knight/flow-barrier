@@ -1,0 +1,39 @@
+{
+  "description": "Post hoc. All five previously studied maps with 10 disturbances and new paired demand seeds. No new map.",
+  "files": {
+    "regional/control/audit.py": "99d6c0defde032852d277a2f94ff676e679fa9c08643b36c3fc5908b2d5e3339",
+    "regional/control/frozen.json": "c235e9353c26a5d3a4d7a4c268e7cad1701c828063f532d099f89f9b6fd7fadc",
+    "regional/control/summarize.py": "4a0a29343f1332a8ca7eaeccf91505b6a06d152418900f65a06803a4c01b6fa4",
+    "regional/protection/Guard.cs": "6de09a20af95bfdb14fc63fc7db3eee996ba0b1b2dc5505e6f812e24d9e232f2",
+    "regional/protection/pilot/audit.json": "72b5b86e0569bc6ce86ac44f633747ee2af83d834c8115feda2034ab10f9fba4",
+    "regional/protection/pilot/overview.csv": "e2b31ee5d156b84b6a0913fcb4d0e1ac7440551112ee7ed07e5e0951bbc85230",
+    "regional/protection/score.py": "65c5b7043265d7d87e2f6236798afc79b57077c8c1b26bd3ade02d1f823f7264",
+    "regional/protection/trial.py": "b96c96e5404f8651492312654b108b63d53a488d90d40ef92fc65a767e145b0b"
+  },
+  "primary": "reserve/topo2 vs original/topo2. Total saved time vs fixed and cases with opposing P95 over 110% of fixed.",
+  "secondary": "early/topo2 and both three-site versions. Report losses and means in all arms. No automatic change to the released mod.",
+  "seeds": [
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106,
+    8107,
+    8108,
+    8109,
+    8110,
+    8111,
+    8112
+  ],
+  "settings": {
+    "early": [
+      0.13,
+      0
+    ],
+    "reserve": [
+      0.18,
+      0
+    ]
+  }
+}

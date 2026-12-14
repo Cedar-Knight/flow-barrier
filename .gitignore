@@ -17,3 +17,5 @@ dist/
 /output/Tidal-Show.mp4
 /output/Tidal-Regional*.zip
 /output/Tidal-Regional*.mp4
+
+!/regional/show/evidence/**/session.log

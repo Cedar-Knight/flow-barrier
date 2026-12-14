@@ -1,0 +1,61 @@
+2026-12-14T14:56:34 TidalBarrier 1.21.2-f5-steam-win fromMenu=False
+2026-12-14T14:56:35 Waiting for main menu
+2026-12-14T14:56:49 Bootstrap scene IntroScreen
+2026-12-14T14:56:49 Loading built-in Fix the Traffic.Fix the Traffic
+2026-12-14T14:57:44 Loaded Tidal Barrier NewGameFromScenario at 7122687
+2026-12-14T14:57:44 Display 1600x900 autoplay=False
+2026-12-14T14:57:46 Built two isolated roads at (-28.0, 284.8, -748.0) HighwayRamp Sedan PassengerCarAI size (2.0, 1.4, 4.3)
+2026-12-14T14:57:48 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:57:48 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:57:48 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:57:48 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:57:48 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:57:48 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:57:48 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:57:48 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:57:54 Request Morning round=1
+2026-12-14T14:57:54 START round=1 profile=Morning per_arm=200 mechanism=Spine rule=Pair
+2026-12-14T14:57:54 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:57:54 Phase Open at 3
+2026-12-14T14:57:59 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:58:03 t=1024 fixed=23 tidal=23 queued=6/6
+2026-12-14T14:58:04 DRAIN t=1152 active=1 strip=2 ids=29881,19361,26428
+2026-12-14T14:58:04 Phase Drain at 1155
+2026-12-14T14:58:05 TRANSFER t=1280 active=0
+2026-12-14T14:58:06 Phase Transfer at 1283
+2026-12-14T14:58:12 t=1536 fixed=43 tidal=43 queued=12/11
+2026-12-14T14:58:16 INVERT t=1696 verified on 29881,19361,26428
+2026-12-14T14:58:16 Phase Check at 1696
+2026-12-14T14:58:19 OPEN t=1824 split=3/1
+2026-12-14T14:58:19 Phase Open at 1824
+2026-12-14T14:58:21 t=2048 fixed=64 tidal=64 queued=17/13
+2026-12-14T14:58:26 t=2560 fixed=84 tidal=93 queued=23/9
+2026-12-14T14:58:30 t=3072 fixed=104 tidal=121 queued=29/6
+2026-12-14T14:58:34 t=3584 fixed=125 tidal=150 queued=17/0
+2026-12-14T14:58:39 t=4096 fixed=149 tidal=162 queued=5/0
+2026-12-14T14:58:40 DRAIN t=4224 active=4 strip=2 ids=29881,19361,26428
+2026-12-14T14:58:40 Phase Drain at 4224
+2026-12-14T14:58:43 TRANSFER t=4536 active=0
+2026-12-14T14:58:43 Phase Transfer at 4537
+2026-12-14T14:58:45 t=4608 fixed=173 tidal=174 queued=0/0
+2026-12-14T14:58:53 INVERT t=4952 verified on 29881,19361,26428
+2026-12-14T14:58:53 Phase Check at 4952
+2026-12-14T14:58:56 OPEN t=5080 split=2/2
+2026-12-14T14:58:56 Phase Open at 5080
+2026-12-14T14:58:56 t=5120 fixed=186 tidal=186 queued=0/0
+2026-12-14T14:59:01 t=5632 fixed=198 tidal=198 queued=0/0
+2026-12-14T14:59:02 fixed finished=200 total=116581 wait=58197 road=58384 peak=29 pair_checks=44759 min_gap=7.500 before=22 borrowed=0 after=0
+2026-12-14T14:59:02 tidal finished=200 total=82748 wait=24364 road=58384 peak=15 pair_checks=46031 min_gap=7.500 before=5 borrowed=36 after=3
+2026-12-14T14:59:02 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:59:02 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:59:02 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:59:02 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:59:02 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:59:02 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:59:02 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:59:02 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:59:02 COMPLETE round=1 t=5672 changes=2
+2026-12-14T14:59:02 Phase Complete at 5672
+2026-12-14T14:59:17 RECORD 1600x900 frames=1563 unique=1563 fps=30
+2026-12-14T14:59:17 Detached
+2026-12-14T14:59:17 Exit dedicated session

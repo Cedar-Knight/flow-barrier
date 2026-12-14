@@ -1,0 +1,475 @@
+2026-12-14T14:29:49 TidalBarrier 1.21.2-f5-steam-win fromMenu=False
+2026-12-14T14:29:50 Waiting for main menu
+2026-12-14T14:30:14 Bootstrap scene IntroScreen
+2026-12-14T14:30:14 Loading built-in Fix the Traffic.Fix the Traffic
+2026-12-14T14:30:54 Loaded Tidal Barrier NewGameFromScenario at 7122687
+2026-12-14T14:30:54 Display 1600x900 autoplay=False
+2026-12-14T14:30:56 Built two isolated roads at (-28.0, 284.8, -748.0) HighwayRamp Sedan PassengerCarAI size (2.0, 1.4, 4.3)
+2026-12-14T14:31:01 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:31:01 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:31:01 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:31:01 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:31:01 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:31:01 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:31:01 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:31:01 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:31:03 Request Morning round=1
+2026-12-14T14:31:03 START round=1 profile=Morning per_arm=200 mechanism=Spine rule=Pair
+2026-12-14T14:31:03 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:31:03 Phase Open at 2
+2026-12-14T14:31:08 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:31:12 DRAIN t=1024 active=1 strip=2 ids=29881,19361,26428
+2026-12-14T14:31:12 t=1024 fixed=23 tidal=24 queued=6/5
+2026-12-14T14:31:12 Phase Drain at 1026
+2026-12-14T14:31:15 TRANSFER t=1270 active=0
+2026-12-14T14:31:15 Phase Transfer at 1270
+2026-12-14T14:31:19 t=1536 fixed=43 tidal=45 queued=12/12
+2026-12-14T14:31:21 INVERT t=1686 verified on 29881,19361,26428
+2026-12-14T14:31:21 Phase Check at 1686
+2026-12-14T14:31:23 OPEN t=1814 split=3/1
+2026-12-14T14:31:23 Phase Open at 1815
+2026-12-14T14:31:25 t=2048 fixed=63 tidal=65 queued=17/11
+2026-12-14T14:31:29 t=2560 fixed=84 tidal=93 queued=23/10
+2026-12-14T14:31:33 t=3072 fixed=104 tidal=121 queued=29/5
+2026-12-14T14:31:37 t=3584 fixed=125 tidal=150 queued=17/0
+2026-12-14T14:31:41 t=4096 fixed=149 tidal=162 queued=6/0
+2026-12-14T14:31:43 DRAIN t=4224 active=4 strip=2 ids=29881,19361,26428
+2026-12-14T14:31:43 Phase Drain at 4227
+2026-12-14T14:31:46 TRANSFER t=4556 active=0
+2026-12-14T14:31:46 Phase Transfer at 4557
+2026-12-14T14:31:47 t=4608 fixed=172 tidal=174 queued=0/0
+2026-12-14T14:31:53 INVERT t=4972 verified on 29881,19361,26428
+2026-12-14T14:31:53 Phase Check at 4972
+2026-12-14T14:31:55 OPEN t=5100 split=2/2
+2026-12-14T14:31:55 Phase Open at 5100
+2026-12-14T14:31:55 t=5120 fixed=186 tidal=186 queued=0/0
+2026-12-14T14:31:59 t=5632 fixed=198 tidal=198 queued=0/0
+2026-12-14T14:32:00 fixed finished=200 total=116254 wait=57758 road=58496 peak=30 pair_checks=44789 min_gap=7.500 before=22 borrowed=0 after=0
+2026-12-14T14:32:00 tidal finished=200 total=82332 wait=24140 road=58192 peak=15 pair_checks=45646 min_gap=7.500 before=5 borrowed=36 after=3
+2026-12-14T14:32:00 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:32:00 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:32:00 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:32:00 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:32:00 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:32:00 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:32:00 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:32:00 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:32:00 COMPLETE round=1 t=5687 changes=2
+2026-12-14T14:32:00 Phase Complete at 5687
+2026-12-14T14:32:00 Request Evening round=2
+2026-12-14T14:32:00 START round=2 profile=Evening per_arm=200 mechanism=Spine rule=Pair
+2026-12-14T14:32:00 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:32:00 Phase Open at 3
+2026-12-14T14:32:05 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:32:10 DRAIN t=1024 active=1 strip=1 ids=4615,33832,30090
+2026-12-14T14:32:10 t=1024 fixed=23 tidal=22 queued=6/6
+2026-12-14T14:32:10 Phase Drain at 1025
+2026-12-14T14:32:11 TRANSFER t=1174 active=0
+2026-12-14T14:32:11 Phase Transfer at 1176
+2026-12-14T14:32:17 t=1536 fixed=44 tidal=44 queued=11/12
+2026-12-14T14:32:18 INVERT t=1590 verified on 4615,33832,30090
+2026-12-14T14:32:18 Phase Check at 1590
+2026-12-14T14:32:20 OPEN t=1718 split=1/3
+2026-12-14T14:32:20 Phase Open at 1718
+2026-12-14T14:32:23 t=2048 fixed=64 tidal=64 queued=18/12
+2026-12-14T14:32:27 t=2560 fixed=83 tidal=93 queued=24/9
+2026-12-14T14:32:32 t=3072 fixed=103 tidal=123 queued=30/5
+2026-12-14T14:32:36 t=3584 fixed=124 tidal=150 queued=18/0
+2026-12-14T14:32:41 DRAIN t=4096 active=4 strip=1 ids=4615,33832,30090
+2026-12-14T14:32:41 t=4096 fixed=148 tidal=162 queued=6/0
+2026-12-14T14:32:41 Phase Drain at 4096
+2026-12-14T14:32:43 TRANSFER t=4358 active=0
+2026-12-14T14:32:43 Phase Transfer at 4360
+2026-12-14T14:32:47 t=4608 fixed=173 tidal=174 queued=0/0
+2026-12-14T14:32:50 INVERT t=4774 verified on 4615,33832,30090
+2026-12-14T14:32:50 Phase Check at 4774
+2026-12-14T14:32:52 OPEN t=4902 split=2/2
+2026-12-14T14:32:52 Phase Open at 4903
+2026-12-14T14:32:54 t=5120 fixed=186 tidal=186 queued=0/0
+2026-12-14T14:32:58 t=5632 fixed=198 tidal=198 queued=0/0
+2026-12-14T14:32:59 fixed finished=200 total=117548 wait=58780 road=58768 peak=30 pair_checks=44917 min_gap=7.500 before=22 borrowed=0 after=0
+2026-12-14T14:32:59 tidal finished=200 total=81989 wait=23381 road=58608 peak=15 pair_checks=46022 min_gap=7.500 before=5 borrowed=36 after=5
+2026-12-14T14:32:59 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:32:59 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:32:59 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:32:59 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:32:59 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:32:59 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:32:59 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:32:59 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:32:59 COMPLETE round=2 t=5693 changes=2
+2026-12-14T14:32:59 Phase Complete at 5693
+2026-12-14T14:32:59 Request Balanced round=3
+2026-12-14T14:33:00 START round=3 profile=Balanced per_arm=148 mechanism=Spine rule=Pair
+2026-12-14T14:33:00 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:33:00 Phase Open at 5
+2026-12-14T14:33:04 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:33:10 t=1024 fixed=22 tidal=22 queued=0/0
+2026-12-14T14:33:14 t=1536 fixed=37 tidal=37 queued=0/0
+2026-12-14T14:33:18 t=2048 fixed=52 tidal=52 queued=0/0
+2026-12-14T14:33:23 t=2560 fixed=68 tidal=68 queued=0/0
+2026-12-14T14:33:27 t=3072 fixed=84 tidal=84 queued=0/0
+2026-12-14T14:33:32 t=3584 fixed=98 tidal=98 queued=0/0
+2026-12-14T14:33:37 t=4096 fixed=110 tidal=110 queued=0/0
+2026-12-14T14:33:41 t=4608 fixed=122 tidal=122 queued=0/0
+2026-12-14T14:33:46 t=5120 fixed=134 tidal=134 queued=0/0
+2026-12-14T14:33:50 t=5632 fixed=146 tidal=146 queued=0/0
+2026-12-14T14:33:51 fixed finished=148 total=45040 wait=1360 road=43680 peak=0 pair_checks=26447 min_gap=17.500 before=37 borrowed=0 after=0
+2026-12-14T14:33:51 tidal finished=148 total=45378 wait=1330 road=44048 peak=0 pair_checks=26971 min_gap=17.500 before=37 borrowed=0 after=0
+2026-12-14T14:33:51 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:33:51 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:33:51 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:33:51 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:33:51 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:33:51 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:33:51 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:33:51 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:33:51 COMPLETE round=3 t=5693 changes=0
+2026-12-14T14:33:51 Phase Complete at 5693
+2026-12-14T14:33:51 Choice drive=Truck policy=Pair
+2026-12-14T14:33:51 Request Morning round=4
+2026-12-14T14:33:52 START round=4 profile=Morning per_arm=200 mechanism=Truck rule=Pair
+2026-12-14T14:33:52 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:33:52 Phase Open at 3
+2026-12-14T14:33:56 t=512 fixed=6 tidal=5 queued=0/0
+2026-12-14T14:34:00 t=1024 fixed=23 tidal=22 queued=5/6
+2026-12-14T14:34:01 DRAIN t=1152 active=1 strip=2 ids=29881,19361,26428
+2026-12-14T14:34:01 Phase Drain at 1152
+2026-12-14T14:34:02 TRANSFER t=1280 active=0
+2026-12-14T14:34:02 Phase Transfer at 1281
+2026-12-14T14:34:06 t=1536 fixed=43 tidal=43 queued=11/11
+2026-12-14T14:34:12 INVERT t=1856 verified on 29881,19361,26428
+2026-12-14T14:34:12 Phase Check at 1857
+2026-12-14T14:34:14 OPEN t=1984 split=3/1
+2026-12-14T14:34:14 Phase Open at 1986
+2026-12-14T14:34:14 t=2048 fixed=64 tidal=64 queued=17/15
+2026-12-14T14:34:19 t=2560 fixed=85 tidal=90 queued=22/12
+2026-12-14T14:34:23 t=3072 fixed=106 tidal=118 queued=27/9
+2026-12-14T14:34:27 t=3584 fixed=127 tidal=148 queued=15/0
+2026-12-14T14:34:31 t=4096 fixed=151 tidal=162 queued=3/0
+2026-12-14T14:34:33 DRAIN t=4224 active=4 strip=2 ids=29881,19361,26428
+2026-12-14T14:34:33 Phase Drain at 4224
+2026-12-14T14:34:36 TRANSFER t=4575 active=0
+2026-12-14T14:34:36 Phase Transfer at 4576
+2026-12-14T14:34:36 t=4608 fixed=174 tidal=174 queued=0/0
+2026-12-14T14:34:44 Clock held at 7144985 t=5002 paused=False forced=True speed=0 won=False failed=False
+2026-12-14T14:34:44 Released private scenario clock at 7144985
+2026-12-14T14:34:46 t=5120 fixed=186 tidal=186 queued=0/0
+2026-12-14T14:34:47 INVERT t=5151 verified on 29881,19361,26428
+2026-12-14T14:34:47 Phase Check at 5151
+2026-12-14T14:34:49 OPEN t=5279 split=2/2
+2026-12-14T14:34:49 Phase Open at 5279
+2026-12-14T14:34:52 t=5632 fixed=198 tidal=198 queued=0/0
+2026-12-14T14:34:52 fixed finished=200 total=112689 wait=53009 road=59680 peak=28 pair_checks=46287 min_gap=7.500 before=22 borrowed=0 after=0
+2026-12-14T14:34:52 tidal finished=200 total=87556 wait=28148 road=59408 peak=17 pair_checks=47107 min_gap=7.500 before=5 borrowed=34 after=1
+2026-12-14T14:34:52 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:34:52 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:34:52 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:34:52 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:34:52 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:34:52 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:34:52 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:34:52 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:34:52 COMPLETE round=4 t=5670 changes=2
+2026-12-14T14:34:52 Phase Complete at 5670
+2026-12-14T14:34:53 Request Evening round=5
+2026-12-14T14:34:53 START round=5 profile=Evening per_arm=200 mechanism=Truck rule=Pair
+2026-12-14T14:34:53 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:34:53 Phase Open at 2
+2026-12-14T14:34:57 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:35:02 t=1024 fixed=23 tidal=23 queued=5/6
+2026-12-14T14:35:03 DRAIN t=1152 active=1 strip=1 ids=4615,33832,30090
+2026-12-14T14:35:03 Phase Drain at 1152
+2026-12-14T14:35:03 TRANSFER t=1184 active=0
+2026-12-14T14:35:03 Phase Transfer at 1190
+2026-12-14T14:35:09 t=1536 fixed=44 tidal=43 queued=12/12
+2026-12-14T14:35:13 INVERT t=1760 verified on 4615,33832,30090
+2026-12-14T14:35:13 Phase Check at 1762
+2026-12-14T14:35:15 OPEN t=1888 split=1/3
+2026-12-14T14:35:15 Phase Open at 1889
+2026-12-14T14:35:16 t=2048 fixed=64 tidal=63 queued=17/15
+2026-12-14T14:35:21 t=2560 fixed=84 tidal=91 queued=23/11
+2026-12-14T14:35:25 t=3072 fixed=105 tidal=118 queued=28/8
+2026-12-14T14:35:30 t=3584 fixed=126 tidal=150 queued=16/0
+2026-12-14T14:35:35 t=4096 fixed=150 tidal=162 queued=4/0
+2026-12-14T14:35:36 DRAIN t=4224 active=5 strip=1 ids=4615,33832,30090
+2026-12-14T14:35:36 Phase Drain at 4226
+2026-12-14T14:35:39 TRANSFER t=4568 active=0
+2026-12-14T14:35:39 Phase Transfer at 4570
+2026-12-14T14:35:40 t=4608 fixed=174 tidal=174 queued=0/0
+2026-12-14T14:35:48 t=5120 fixed=186 tidal=186 queued=0/0
+2026-12-14T14:35:48 INVERT t=5144 verified on 4615,33832,30090
+2026-12-14T14:35:48 Phase Check at 5144
+2026-12-14T14:35:51 OPEN t=5272 split=2/2
+2026-12-14T14:35:51 Phase Open at 5272
+2026-12-14T14:35:54 t=5632 fixed=198 tidal=198 queued=0/0
+2026-12-14T14:35:54 fixed finished=200 total=114139 wait=55195 road=58944 peak=29 pair_checks=45083 min_gap=7.500 before=22 borrowed=0 after=0
+2026-12-14T14:35:54 tidal finished=200 total=86289 wait=27729 road=58560 peak=17 pair_checks=46274 min_gap=7.500 before=5 borrowed=35 after=1
+2026-12-14T14:35:54 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:35:54 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:35:54 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:35:54 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:35:54 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:35:54 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:35:54 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:35:54 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:35:54 COMPLETE round=5 t=5683 changes=2
+2026-12-14T14:35:54 Phase Complete at 5683
+2026-12-14T14:35:55 Request Balanced round=6
+2026-12-14T14:35:55 START round=6 profile=Balanced per_arm=148 mechanism=Truck rule=Pair
+2026-12-14T14:35:55 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:35:55 Phase Open at 3
+2026-12-14T14:35:59 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:36:03 t=1024 fixed=22 tidal=21 queued=0/0
+2026-12-14T14:36:08 t=1536 fixed=37 tidal=37 queued=0/0
+2026-12-14T14:36:13 t=2048 fixed=52 tidal=52 queued=0/0
+2026-12-14T14:36:17 t=2560 fixed=69 tidal=68 queued=0/0
+2026-12-14T14:36:22 t=3072 fixed=84 tidal=84 queued=0/0
+2026-12-14T14:36:27 t=3584 fixed=98 tidal=98 queued=0/0
+2026-12-14T14:36:31 t=4096 fixed=110 tidal=110 queued=0/0
+2026-12-14T14:36:35 t=4608 fixed=122 tidal=122 queued=0/0
+2026-12-14T14:36:40 t=5120 fixed=134 tidal=134 queued=0/0
+2026-12-14T14:36:44 t=5632 fixed=146 tidal=146 queued=0/0
+2026-12-14T14:36:44 fixed finished=148 total=44426 wait=1242 road=43184 peak=0 pair_checks=26015 min_gap=17.500 before=37 borrowed=0 after=0
+2026-12-14T14:36:44 tidal finished=148 total=44443 wait=1259 road=43184 peak=0 pair_checks=25962 min_gap=17.500 before=37 borrowed=0 after=0
+2026-12-14T14:36:44 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:36:44 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:36:44 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:36:44 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:36:44 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:36:44 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:36:44 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:36:44 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:36:44 COMPLETE round=6 t=5677 changes=0
+2026-12-14T14:36:44 Phase Complete at 5677
+2026-12-14T14:36:45 Choice drive=Truck policy=Entry
+2026-12-14T14:36:45 Request Morning round=7
+2026-12-14T14:36:45 START round=7 profile=Morning per_arm=200 mechanism=Truck rule=Entry
+2026-12-14T14:36:45 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:36:45 Phase Open at 2
+2026-12-14T14:36:49 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:36:53 DRAIN t=1024 active=1 strip=2 ids=29881,19361,26428
+2026-12-14T14:36:53 t=1024 fixed=23 tidal=23 queued=6/6
+2026-12-14T14:36:53 Phase Drain at 1027
+2026-12-14T14:36:56 TRANSFER t=1267 active=0
+2026-12-14T14:36:56 Phase Transfer at 1270
+2026-12-14T14:37:00 t=1536 fixed=43 tidal=43 queued=12/11
+2026-12-14T14:37:05 INVERT t=1843 verified on 29881,19361,26428
+2026-12-14T14:37:05 Phase Check at 1843
+2026-12-14T14:37:07 OPEN t=1971 split=3/1
+2026-12-14T14:37:07 Phase Open at 1971
+2026-12-14T14:37:08 t=2048 fixed=65 tidal=64 queued=18/16
+2026-12-14T14:37:12 t=2560 fixed=84 tidal=88 queued=23/13
+2026-12-14T14:37:17 t=3072 fixed=104 tidal=117 queued=29/10
+2026-12-14T14:37:21 DRAIN t=3584 active=4 strip=2 ids=29881,19361,26428
+2026-12-14T14:37:21 t=3584 fixed=124 tidal=148 queued=17/0
+2026-12-14T14:37:21 Phase Drain at 3587
+2026-12-14T14:37:23 TRANSFER t=3842 active=0
+2026-12-14T14:37:23 Phase Transfer at 3842
+2026-12-14T14:37:27 t=4096 fixed=149 tidal=162 queued=5/0
+2026-12-14T14:37:32 INVERT t=4418 verified on 29881,19361,26428
+2026-12-14T14:37:32 Phase Check at 4418
+2026-12-14T14:37:34 OPEN t=4546 split=2/2
+2026-12-14T14:37:34 Phase Open at 4547
+2026-12-14T14:37:35 t=4608 fixed=174 tidal=174 queued=0/0
+2026-12-14T14:37:39 t=5120 fixed=186 tidal=186 queued=0/0
+2026-12-14T14:37:43 t=5632 fixed=198 tidal=198 queued=0/0
+2026-12-14T14:37:43 fixed finished=200 total=115698 wait=57410 road=58288 peak=30 pair_checks=44642 min_gap=7.500 before=22 borrowed=0 after=0
+2026-12-14T14:37:43 tidal finished=200 total=88740 wait=30292 road=58448 peak=17 pair_checks=45077 min_gap=7.500 before=5 borrowed=27 after=8
+2026-12-14T14:37:43 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:37:43 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:37:43 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:37:43 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:37:43 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:37:43 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:37:43 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:37:43 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:37:43 COMPLETE round=7 t=5684 changes=2
+2026-12-14T14:37:43 Phase Complete at 5684
+2026-12-14T14:37:44 Request Evening round=8
+2026-12-14T14:37:44 START round=8 profile=Evening per_arm=200 mechanism=Truck rule=Entry
+2026-12-14T14:37:44 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:37:44 Phase Open at 2
+2026-12-14T14:37:48 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:37:52 DRAIN t=1024 active=1 strip=1 ids=4615,33832,30090
+2026-12-14T14:37:52 t=1024 fixed=24 tidal=24 queued=6/6
+2026-12-14T14:37:52 Phase Drain at 1027
+2026-12-14T14:37:53 TRANSFER t=1185 active=0
+2026-12-14T14:37:54 Phase Transfer at 1190
+2026-12-14T14:37:59 t=1536 fixed=44 tidal=44 queued=11/11
+2026-12-14T14:38:03 INVERT t=1761 verified on 4615,33832,30090
+2026-12-14T14:38:03 Phase Check at 1761
+2026-12-14T14:38:05 OPEN t=1889 split=1/3
+2026-12-14T14:38:05 Phase Open at 1889
+2026-12-14T14:38:06 t=2048 fixed=64 tidal=63 queued=17/14
+2026-12-14T14:38:11 t=2560 fixed=84 tidal=91 queued=23/11
+2026-12-14T14:38:15 t=3072 fixed=105 tidal=121 queued=29/8
+2026-12-14T14:38:19 DRAIN t=3584 active=4 strip=1 ids=4615,33832,30090
+2026-12-14T14:38:19 t=3584 fixed=125 tidal=149 queued=17/0
+2026-12-14T14:38:19 Phase Drain at 3584
+2026-12-14T14:38:21 TRANSFER t=3789 active=0
+2026-12-14T14:38:21 Phase Transfer at 3790
+2026-12-14T14:38:26 t=4096 fixed=149 tidal=162 queued=5/0
+2026-12-14T14:38:30 INVERT t=4365 verified on 4615,33832,30090
+2026-12-14T14:38:30 Phase Check at 4366
+2026-12-14T14:38:33 OPEN t=4493 split=2/2
+2026-12-14T14:38:33 Phase Open at 4494
+2026-12-14T14:38:33 t=4608 fixed=173 tidal=174 queued=0/0
+2026-12-14T14:38:38 t=5120 fixed=186 tidal=186 queued=0/0
+2026-12-14T14:38:43 t=5632 fixed=198 tidal=198 queued=0/0
+2026-12-14T14:38:43 fixed finished=200 total=114654 wait=56574 road=58080 peak=29 pair_checks=44387 min_gap=7.500 before=22 borrowed=0 after=0
+2026-12-14T14:38:43 tidal finished=200 total=83880 wait=25704 road=58176 peak=16 pair_checks=44955 min_gap=7.500 before=5 borrowed=28 after=9
+2026-12-14T14:38:43 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:38:43 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:38:43 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:38:43 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:38:43 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:38:43 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:38:43 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:38:43 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:38:43 COMPLETE round=8 t=5676 changes=2
+2026-12-14T14:38:43 Phase Complete at 5676
+2026-12-14T14:38:44 Request Balanced round=9
+2026-12-14T14:38:44 START round=9 profile=Balanced per_arm=148 mechanism=Truck rule=Entry
+2026-12-14T14:38:44 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:38:44 Phase Open at 3
+2026-12-14T14:38:49 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:38:53 t=1024 fixed=22 tidal=22 queued=0/0
+2026-12-14T14:38:58 t=1536 fixed=36 tidal=37 queued=0/0
+2026-12-14T14:39:03 t=2048 fixed=52 tidal=52 queued=0/0
+2026-12-14T14:39:09 t=2560 fixed=69 tidal=69 queued=0/0
+2026-12-14T14:39:14 t=3072 fixed=84 tidal=84 queued=0/0
+2026-12-14T14:39:18 t=3584 fixed=98 tidal=98 queued=0/0
+2026-12-14T14:39:22 t=4096 fixed=110 tidal=110 queued=0/0
+2026-12-14T14:39:26 t=4608 fixed=122 tidal=122 queued=0/0
+2026-12-14T14:39:29 t=5120 fixed=134 tidal=134 queued=0/0
+2026-12-14T14:39:33 t=5632 fixed=146 tidal=146 queued=0/0
+2026-12-14T14:39:33 fixed finished=148 total=44371 wait=1171 road=43200 peak=0 pair_checks=25994 min_gap=17.500 before=37 borrowed=0 after=0
+2026-12-14T14:39:33 tidal finished=148 total=44437 wait=1237 road=43200 peak=0 pair_checks=25910 min_gap=17.500 before=37 borrowed=0 after=0
+2026-12-14T14:39:33 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:39:33 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:39:33 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:39:33 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:39:33 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:39:33 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:39:33 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:39:33 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:39:33 COMPLETE round=9 t=5674 changes=0
+2026-12-14T14:39:33 Phase Complete at 5674
+2026-12-14T14:39:34 Choice drive=Spine policy=Entry
+2026-12-14T14:39:34 Request Morning round=10
+2026-12-14T14:39:34 START round=10 profile=Morning per_arm=200 mechanism=Spine rule=Entry
+2026-12-14T14:39:34 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:39:34 Phase Open at 3
+2026-12-14T14:39:38 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:39:41 DRAIN t=1024 active=1 strip=2 ids=29881,19361,26428
+2026-12-14T14:39:41 t=1024 fixed=24 tidal=25 queued=5/4
+2026-12-14T14:39:41 Phase Drain at 1024
+2026-12-14T14:39:43 TRANSFER t=1260 active=0
+2026-12-14T14:39:43 Phase Transfer at 1260
+2026-12-14T14:39:48 t=1536 fixed=44 tidal=45 queued=11/11
+2026-12-14T14:39:50 INVERT t=1676 verified on 29881,19361,26428
+2026-12-14T14:39:50 Phase Check at 1676
+2026-12-14T14:39:52 OPEN t=1804 split=3/1
+2026-12-14T14:39:52 Phase Open at 1805
+2026-12-14T14:39:54 t=2048 fixed=64 tidal=65 queued=18/11
+2026-12-14T14:39:57 t=2560 fixed=83 tidal=93 queued=23/8
+2026-12-14T14:40:00 t=3072 fixed=105 tidal=122 queued=30/5
+2026-12-14T14:40:04 DRAIN t=3584 active=4 strip=2 ids=29881,19361,26428
+2026-12-14T14:40:04 t=3584 fixed=125 tidal=150 queued=18/0
+2026-12-14T14:40:04 Phase Drain at 3588
+2026-12-14T14:40:06 TRANSFER t=3846 active=0
+2026-12-14T14:40:06 Phase Transfer at 3846
+2026-12-14T14:40:10 t=4096 fixed=148 tidal=162 queued=6/0
+2026-12-14T14:40:13 INVERT t=4262 verified on 29881,19361,26428
+2026-12-14T14:40:13 Phase Check at 4263
+2026-12-14T14:40:15 OPEN t=4390 split=2/2
+2026-12-14T14:40:15 Phase Open at 4392
+2026-12-14T14:40:17 t=4608 fixed=172 tidal=174 queued=0/0
+2026-12-14T14:40:19 t=5120 fixed=186 tidal=186 queued=0/0
+2026-12-14T14:40:23 t=5632 fixed=198 tidal=198 queued=0/0
+2026-12-14T14:40:23 fixed finished=200 total=116477 wait=58061 road=58416 peak=30 pair_checks=44677 min_gap=7.500 before=22 borrowed=0 after=0
+2026-12-14T14:40:23 tidal finished=200 total=80333 wait=22125 road=58208 peak=15 pair_checks=45082 min_gap=7.500 before=5 borrowed=29 after=10
+2026-12-14T14:40:23 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:40:23 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:40:23 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:40:23 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:40:23 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:40:23 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:40:23 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:40:23 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:40:23 COMPLETE round=10 t=5684 changes=2
+2026-12-14T14:40:23 Phase Complete at 5684
+2026-12-14T14:40:24 Request Evening round=11
+2026-12-14T14:40:24 START round=11 profile=Evening per_arm=200 mechanism=Spine rule=Entry
+2026-12-14T14:40:24 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:40:24 Phase Open at 4
+2026-12-14T14:40:27 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:40:30 DRAIN t=1024 active=1 strip=1 ids=4615,33832,30090
+2026-12-14T14:40:30 t=1024 fixed=23 tidal=24 queued=6/6
+2026-12-14T14:40:30 Phase Drain at 1026
+2026-12-14T14:40:32 TRANSFER t=1176 active=0
+2026-12-14T14:40:32 Phase Transfer at 1177
+2026-12-14T14:40:37 t=1536 fixed=43 tidal=44 queued=12/12
+2026-12-14T14:40:38 INVERT t=1592 verified on 4615,33832,30090
+2026-12-14T14:40:38 Phase Check at 1592
+2026-12-14T14:40:40 OPEN t=1720 split=1/3
+2026-12-14T14:40:40 Phase Open at 1720
+2026-12-14T14:40:42 t=2048 fixed=63 tidal=64 queued=18/12
+2026-12-14T14:40:45 t=2560 fixed=84 tidal=92 queued=23/9
+2026-12-14T14:40:49 t=3072 fixed=104 tidal=122 queued=29/6
+2026-12-14T14:40:53 DRAIN t=3584 active=2 strip=1 ids=4615,33832,30090
+2026-12-14T14:40:53 t=3584 fixed=125 tidal=150 queued=17/0
+2026-12-14T14:40:53 Phase Drain at 3585
+2026-12-14T14:40:55 TRANSFER t=3805 active=0
+2026-12-14T14:40:55 Phase Transfer at 3806
+2026-12-14T14:41:00 t=4096 fixed=149 tidal=162 queued=5/0
+2026-12-14T14:41:02 INVERT t=4221 verified on 4615,33832,30090
+2026-12-14T14:41:02 Phase Check at 4222
+2026-12-14T14:41:04 OPEN t=4349 split=2/2
+2026-12-14T14:41:04 Phase Open at 4349
+2026-12-14T14:41:06 t=4608 fixed=173 tidal=174 queued=0/0
+2026-12-14T14:41:11 t=5120 fixed=186 tidal=186 queued=0/0
+2026-12-14T14:41:15 t=5632 fixed=198 tidal=198 queued=0/0
+2026-12-14T14:41:15 fixed finished=200 total=116647 wait=58359 road=58288 peak=31 pair_checks=44332 min_gap=7.500 before=22 borrowed=0 after=0
+2026-12-14T14:41:15 tidal finished=200 total=82575 wait=24047 road=58528 peak=14 pair_checks=45117 min_gap=7.500 before=5 borrowed=28 after=11
+2026-12-14T14:41:15 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:41:15 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:41:15 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:41:15 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:41:15 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:41:15 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:41:15 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:41:15 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:41:15 COMPLETE round=11 t=5690 changes=2
+2026-12-14T14:41:15 Phase Complete at 5690
+2026-12-14T14:41:16 Request Balanced round=12
+2026-12-14T14:41:16 START round=12 profile=Balanced per_arm=148 mechanism=Spine rule=Entry
+2026-12-14T14:41:16 t=0 fixed=0 tidal=0 queued=0/0
+2026-12-14T14:41:16 Phase Open at 2
+2026-12-14T14:41:21 t=512 fixed=6 tidal=6 queued=0/0
+2026-12-14T14:41:26 t=1024 fixed=22 tidal=22 queued=0/0
+2026-12-14T14:41:31 t=1536 fixed=36 tidal=37 queued=0/0
+2026-12-14T14:41:37 t=2048 fixed=52 tidal=52 queued=0/0
+2026-12-14T14:41:41 t=2560 fixed=68 tidal=68 queued=0/0
+2026-12-14T14:41:47 t=3072 fixed=84 tidal=84 queued=0/0
+2026-12-14T14:41:53 t=3584 fixed=98 tidal=98 queued=0/0
+2026-12-14T14:41:59 t=4096 fixed=110 tidal=110 queued=0/0
+2026-12-14T14:42:04 t=4608 fixed=122 tidal=122 queued=0/0
+2026-12-14T14:42:10 t=5120 fixed=134 tidal=134 queued=0/0
+2026-12-14T14:42:15 t=5632 fixed=146 tidal=146 queued=0/0
+2026-12-14T14:42:16 fixed finished=148 total=44509 wait=1373 road=43136 peak=0 pair_checks=25954 min_gap=17.500 before=37 borrowed=0 after=0
+2026-12-14T14:42:16 tidal finished=148 total=44760 wait=1416 road=43344 peak=0 pair_checks=26064 min_gap=17.500 before=37 borrowed=0 after=0
+2026-12-14T14:42:16 fixed channel=0 start=(-113.5, 284.8, -735.0) end=(62.7, 284.8, -735.0) ids=31805,11110,10831
+2026-12-14T14:42:16 fixed channel=1 start=(-113.5, 284.8, -730.0) end=(62.7, 284.8, -730.0) ids=21489,19280,35928
+2026-12-14T14:42:16 fixed channel=4 start=(57.5, 284.8, -725.0) end=(-118.7, 284.8, -725.0) ids=1201,32989,14615
+2026-12-14T14:42:16 fixed channel=3 start=(57.5, 284.8, -720.0) end=(-118.7, 284.8, -720.0) ids=5551,14149,1437
+2026-12-14T14:42:16 tidal channel=0 start=(-113.5, 284.8, -776.0) end=(62.7, 284.8, -776.0) ids=13782,33942,4900
+2026-12-14T14:42:16 tidal channel=1 start=(-113.5, 284.8, -771.0) end=(62.7, 284.8, -771.0) ids=4615,33832,30090
+2026-12-14T14:42:16 tidal channel=4 start=(57.5, 284.8, -766.0) end=(-118.7, 284.8, -766.0) ids=29881,19361,26428
+2026-12-14T14:42:16 tidal channel=3 start=(57.5, 284.8, -761.0) end=(-118.7, 284.8, -761.0) ids=8843,26121,23185
+2026-12-14T14:42:16 COMPLETE round=12 t=5691 changes=0
+2026-12-14T14:42:16 Phase Complete at 5691
+2026-12-14T14:42:17 CHECK full 2x2x3 factorial finished
+2026-12-14T14:42:17 Detached
+2026-12-14T14:42:17 Exit dedicated session

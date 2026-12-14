@@ -1,0 +1,188 @@
+{
+  "early": [
+    {
+      "aborted": 84,
+      "cases": 120,
+      "cases_sha": "b48069d6736ccbea8185ebc8c041590ce90dc8e62be4eb231b07ecdc057a5271",
+      "gates": "34c1889a267b1b5b920e31e7c5d10b47bd7c6fb3364eb21045af3937ba4d3507",
+      "map": "fix",
+      "replayed": 18240,
+      "results": "6896029d8092a78c63a51fafe69d65c45d3037fdd0ccd14074db1571e60ea6c0",
+      "runs": 240,
+      "switched": 638,
+      "trips": 1133328
+    },
+    {
+      "aborted": 29,
+      "cases": 120,
+      "cases_sha": "6c6561c16e175edb9e4a19c2ea67290d506f0272ef0d815df37a048f8def1dda",
+      "gates": "5b0c9e2e264a6b5982d9360251bfcafd585d48921995b0b22c8b39524ca0f839",
+      "map": "ferry",
+      "replayed": 18240,
+      "results": "ca31def6302eb097c63f1e22c9eb6b9a79696b073ccccf5dcecda2b0ad217f7f",
+      "runs": 240,
+      "switched": 560,
+      "trips": 348914
+    },
+    {
+      "aborted": 88,
+      "cases": 120,
+      "cases_sha": "6fa5208a82bbdf26f1224f9030b481b5a94edd6e5f6b9cd00f6718bf99f26d88",
+      "gates": "2b03f2e23a5318362d1795c86a09d6a5f39045c71d64441e2a1bc310f2929135",
+      "map": "garden",
+      "replayed": 18240,
+      "results": "b338a2957b6914a264ceba6c486972c0fbe6938db4e5893e4835a676d1ca3539",
+      "runs": 240,
+      "switched": 432,
+      "trips": 665328
+    },
+    {
+      "aborted": 114,
+      "cases": 120,
+      "cases_sha": "9baff4dc5563a8733901ab84b2aed88bf35cc359293e30e5bc181b065d9673cd",
+      "gates": "31cbb6de0b55e965af31dd1f40a718ff89377f317ad4970fe9c3b938e33bd41d",
+      "map": "crew",
+      "replayed": 18240,
+      "results": "0c2f60d3b96cf469dca89c4780b9db5fa8c861ab386247e54d451a689ceeb232",
+      "runs": 240,
+      "switched": 594,
+      "trips": 709488
+    },
+    {
+      "aborted": 17,
+      "cases": 120,
+      "cases_sha": "0fb3a605043c5e7671dc2a011882b9d5f7d4637d8b73946a662ffd57e9fbb7fe",
+      "gates": "41e12d6ed7331cc1ee01ef72cbca0ce867cf98f24c7ce2cab4e9eb4a06c38b3e",
+      "map": "dam",
+      "replayed": 18240,
+      "results": "96dd7f6e338cf60c073f4e8b5898ac1d4a5978fce1118cc37599412cdaf9c2d8",
+      "runs": 240,
+      "switched": 162,
+      "trips": 809568
+    }
+  ],
+  "original": [
+    {
+      "aborted": 137,
+      "cases": 120,
+      "cases_sha": "b48069d6736ccbea8185ebc8c041590ce90dc8e62be4eb231b07ecdc057a5271",
+      "gates": "95b5fac75836f25da8da5c3c8c40b08870f4b77971a5c239226460fa332f90a1",
+      "map": "fix",
+      "replayed": 27360,
+      "results": "46e7e2f2509954b3deaca5b90d40539285614fbb55fa5f1506e2fcd46ed599c6",
+      "runs": 480,
+      "switched": 1546,
+      "trips": 2266656
+    },
+    {
+      "aborted": 85,
+      "cases": 120,
+      "cases_sha": "6c6561c16e175edb9e4a19c2ea67290d506f0272ef0d815df37a048f8def1dda",
+      "gates": "f490f3b520c171cfc681f4c4b912f7eafc08a9c510f14474180e5d0aa2067938",
+      "map": "ferry",
+      "replayed": 27360,
+      "results": "fb2a0449dd92bd3c3afbefe0627f83b902609a5c9e73bcd2f6660b510d74cc7f",
+      "runs": 480,
+      "switched": 1744,
+      "trips": 697828
+    },
+    {
+      "aborted": 430,
+      "cases": 120,
+      "cases_sha": "6fa5208a82bbdf26f1224f9030b481b5a94edd6e5f6b9cd00f6718bf99f26d88",
+      "gates": "52d0b778ceda7590ffd7543dddde1344aa7fe2574c42f2c11f8b018eee376c07",
+      "map": "garden",
+      "replayed": 27360,
+      "results": "786e6b5c041f35e01a22bceb3f3d4eed1553fec9cddcdfa215bf91866a5fbf44",
+      "runs": 480,
+      "switched": 1512,
+      "trips": 1330656
+    },
+    {
+      "aborted": 433,
+      "cases": 120,
+      "cases_sha": "9baff4dc5563a8733901ab84b2aed88bf35cc359293e30e5bc181b065d9673cd",
+      "gates": "f631cffa25df7f86f52565fa9a29397b10bc64f7ed2b94a0b3fefb17d484aa7d",
+      "map": "crew",
+      "replayed": 27360,
+      "results": "9ec084c3896bcbd54d5b921b010308a13759c54763f0d6956c1267c496096893",
+      "runs": 480,
+      "switched": 1360,
+      "trips": 1418976
+    },
+    {
+      "aborted": 441,
+      "cases": 120,
+      "cases_sha": "0fb3a605043c5e7671dc2a011882b9d5f7d4637d8b73946a662ffd57e9fbb7fe",
+      "gates": "01b773ace57e765f379e1f388dd2452868180bf1a6e6c161dfc342e580c66e42",
+      "map": "dam",
+      "replayed": 27360,
+      "results": "235c9bb1f8cefc9f1b82ab8a899849809315aea8457f54c4d0b9a1af005ffada",
+      "runs": 480,
+      "switched": 1446,
+      "trips": 1619136
+    }
+  ],
+  "reserve": [
+    {
+      "aborted": 129,
+      "cases": 120,
+      "cases_sha": "b48069d6736ccbea8185ebc8c041590ce90dc8e62be4eb231b07ecdc057a5271",
+      "gates": "20a9921b66edfd041cae113b686e47256b07fd7a619be74122ca4f4e4c78f1bf",
+      "map": "fix",
+      "replayed": 18240,
+      "results": "f61d41e164d742e44125c6db42bfca555f5b9458f1bca9cc262780f88516feed",
+      "runs": 240,
+      "switched": 912,
+      "trips": 1133328
+    },
+    {
+      "aborted": 65,
+      "cases": 120,
+      "cases_sha": "6c6561c16e175edb9e4a19c2ea67290d506f0272ef0d815df37a048f8def1dda",
+      "gates": "6fce32d74dc71a688d5780bb4c8dcc0ee6d9612ec1d39a5b940e340cd46acf9c",
+      "map": "ferry",
+      "replayed": 18240,
+      "results": "e2f3fd52c6da1c2ef8dac1b2a5acb380d1bea965fae62ac29ace9df327237d92",
+      "runs": 240,
+      "switched": 956,
+      "trips": 348914
+    },
+    {
+      "aborted": 194,
+      "cases": 120,
+      "cases_sha": "6fa5208a82bbdf26f1224f9030b481b5a94edd6e5f6b9cd00f6718bf99f26d88",
+      "gates": "45a6862885a21163089953e9a21e402576a2b9a8fbdf76c4ff2a9ad9f87c3698",
+      "map": "garden",
+      "replayed": 18240,
+      "results": "be55821a5ead6712bcfb1547153eb9a5d38eca88d51465c30aab34b640cc6592",
+      "runs": 240,
+      "switched": 796,
+      "trips": 665328
+    },
+    {
+      "aborted": 193,
+      "cases": 120,
+      "cases_sha": "9baff4dc5563a8733901ab84b2aed88bf35cc359293e30e5bc181b065d9673cd",
+      "gates": "f8e336e747ebf39c9f3ea13631f3d6c881dbc68c8b375c428b87a29144476949",
+      "map": "crew",
+      "replayed": 18240,
+      "results": "deae86b0fb47f4313a7bdeb62a5b9017f5a0469cc97eba22d219ca2d4fdeb620",
+      "runs": 240,
+      "switched": 834,
+      "trips": 709488
+    },
+    {
+      "aborted": 110,
+      "cases": 120,
+      "cases_sha": "0fb3a605043c5e7671dc2a011882b9d5f7d4637d8b73946a662ffd57e9fbb7fe",
+      "gates": "6b65453f7793dbe36cf115831eb8cc4f1831a990c1ec6b223b17f5fd51035939",
+      "map": "dam",
+      "replayed": 18240,
+      "results": "d6c99b137ba1718d3bd3032a4e3931fb06680d5278c1c7b066e70fe28adf65e8",
+      "runs": 240,
+      "switched": 498,
+      "trips": 809568
+    }
+  ]
+}

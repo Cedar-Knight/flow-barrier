@@ -25,3 +25,15 @@
 /regional/**/*.cmd text eol=crlf
 /output/Tidal-Atlas.html text eol=lf
 /output/pdf/Tidal-Regional-Results.pdf binary
+/regional/results/*/*/runs.csv text eol=crlf
+/regional/results/*/*/changes.csv text eol=crlf
+/docs/evidence/sumo-pilot/pilot.py text eol=lf
+/regional/show/evidence/**/*.csv text eol=crlf
+
+/regional/show/evidence/**/envelope.csv text eol=lf
+/regional/show/evidence/**/setup.csv text eol=lf
+/regional/show/evidence/**/session.log text eol=lf
+/regional/show/evidence/**/*.txt text eol=crlf
+/regional/show/evidence/manifest.json text eol=lf
+
+/output/Tidal-Regional.html text eol=lf
