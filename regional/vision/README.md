@@ -35,11 +35,13 @@ Surveyed lane bounds reduced unnecessary suggestions to five and improved agreem
 
 [Episode review](evidence/onsets.json) found a matching demand indication within 25 of 41 runs of consecutive same-direction reference votes, including 23 with no extra window of delay. Of the 29 episodes away from both sequence boundaries, 18 were detected. This measures demand agreement, without identifying accidents or signal faults. [Per-clip, site and device results](evidence/performance.csv) include the zero-count clips. [Line-of-sight checks](sightlines.md) explain why a silent gate requires review.
 
+The [split audit](evidence/partitions.json) rehashed all original colour frames, including those excluded from fitting. None of the three partitions share a city, a capture session or a byte-identical colour image. Adjacent images within one clip are correlated. This audit cannot detect every possible near-duplicate across scenarios.
+
 The [capture audit](evidence/corpus.json) covers 32,064 frames and 248,030 accepted boxes in 40 clips, of which 16,800 **frames** were used for the final fit. The largest projection difference was 0.0262 pixels. The render-without-vehicles control changed 94.8% of sampled mask pixels on the held-out cities. Scenery and lighting can also affect this diagnostic. The 12 capture logs contain older resource and translation warnings. Simulation and road-path errors before shutdown were zero. Traffic Manager thread messages during shutdown are counted separately.
 
 ## Recheck the released measurements
 
-From the project root or the extracted numerical evidence, run `python -BS regional/vision/crosscheck.py`. This reconstructs passage matches, velocity error, directional count error and agreement from rows using the Python standard library. [The full review](review.py) also checks prediction caches, time causality, reference windows, engine and model versions. It needs the original local data. The optical worker shipped with the game is independent of the training environment.
+From the project root or the extracted numerical evidence, run `python -BS regional/vision/partitions.py` to verify the image inventory and `python -BS regional/vision/crosscheck.py` to recalculate the scores. This reconstructs passage matches, velocity error, directional count error and agreement from rows using the Python standard library. [The full review](review.py) also checks prediction caches, time causality, reference windows, engine and model versions. It needs the original local data. The optical worker shipped with the game is independent of the training environment.
 
 ## Reproduce the pipeline in a separate workspace
 

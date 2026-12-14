@@ -40,7 +40,7 @@ def image(ff,args,output):
     return sha256(data).hexdigest()
 
 
-def optical(ff,session='eye03'):
+def optical(ff,session='eye03',formal=False):
     p=S/session
     data=defaultdict(list)
     for r in table(p/'evaluation-0.csv'):
@@ -57,19 +57,63 @@ def optical(ff,session='eye03'):
     i=max((k for k in data if float(packets[k]['t'])<close),key=quality)
     if quality(i)[0]==0:raise ValueError('no bilateral traffic')
     name='camera-1-0.mkv'
-    check=load(p/'films.json')[name]
     proof=load(p/'proof.json')
-    if check['rgb']!=proof['rgb']['camera-1-0.raw'] or sha256((p/name).read_bytes()).hexdigest()!=check['compressed']:
-        raise ValueError('unverified frame source')
-    sha=image(ff,['-i',str(p/name),'-vf',r'select=eq(n\,'+str(i)+')'],'central')
+    title='central' if not formal else 'field'
+    if formal:
+        raw=p/'camera-1-0.raw'
+        check={'rgb':proof['rgb'][raw.name]}
+        h=sha256()
+        with raw.open('rb') as file:
+            for part in iter(lambda:file.read(1048576),b''):h.update(part)
+        if h.hexdigest()!=check['rgb']:raise ValueError('camera digest')
+        sha=image(ff,['-f','rawvideo','-video_size','640x360','-pixel_format','rgb24',
+                  '-skip_initial_bytes',str(i*BYTES),'-i',str(raw),'-vf','vflip'],title)
+        confirm(ff,title+'.png',raw,i)
+    else:
+        check=load(p/'films.json')[name]
+        if check['rgb']!=proof['rgb']['camera-1-0.raw'] or sha256((p/name).read_bytes()).hexdigest()!=check['compressed']:
+            raise ValueError('unverified frame source')
+        sha=image(ff,['-i',str(p/name),'-vf',r'select=eq(n\,'+str(i)+')'],title)
     c=Camera(9,24,45,float(packets[i]['offset']))
     gates=c.project([[0,0,20],[0,0,30]])[:,1]
     source=S/'readbacks'/session/'units02'/'r01s0.npz'
     with np.load(source) as v:
         a,b=v['offsets'][i:i+2]
         boxes=[r[:5].tolist() for r in v['boxes'][a:b] if r[4]>=.55 and r[7]<.5 and r[8]<.5]
-    return dict(still='central.png',sha=sha,frame=i,source=check['rgb'],session=session,box_threshold=.55,
+    return dict(still=title+'.png',sha=sha,frame=i,source=check['rgb'],session=session,box_threshold=.55,
          gates=gates.tolist(),boxes=boxes,clock=float(packets[i]['t']))
+
+
+def formal_stills(ff):
+    session='field01local'
+    p=S/session
+    picture=optical(ff,session,True)
+    home=p/'run-01-Morning'
+    first=next(table(home/'changes.csv'))
+    expected=load(p/'verified.json')[session]['rounds'][0]
+    if expected['files']['changes']!=sha256((home/'changes.csv').read_bytes()).hexdigest():
+        raise ValueError('action hash')
+    journal=(REG/'sight/dev/Playback.cs').read_text(encoding='utf8')
+    targets=list(map(int,journal.split('int[] targets={',1)[1].split('}',1)[0].split(',')))
+    shots=[picture]
+    for i,label in [(5,'drive'),(6,'spine'),(10,'borrow')]:
+        time=targets[i]
+        if not int(first['empty'])<time<int(first['inverted']) and label!='borrow':
+            raise ValueError('not a movement')
+        if label=='borrow' and not int(first['opened'])<time<int(expected['loans'][1][2]):
+            raise ValueError('not an open lane')
+        src=p/f'view-1-{i}.png'
+        raw=src.read_bytes()
+        import struct
+        if struct.unpack('>II',raw[16:24])!=(1600,900):raise ValueError('screenshot dimensions')
+        dest=TARGET/(label+'.png')
+        if dest.is_file():
+            if dest.read_bytes()!=raw:raise ValueError('unaltered player source')
+        else:
+            with dest.open('xb') as stream:stream.write(raw)
+        shots.append(dict(still=dest.name,source=src.name,session=session,clock=time,
+                          frame=i,sha=sha256(raw).hexdigest(),nominal_capture_tick=True))
+    return shots
 
 
 def confirm(ff,still,source,frame):
@@ -129,9 +173,11 @@ if __name__=='__main__':
     mode=p.add_mutually_exclusive_group()
     mode.add_argument('--city',action='store_true')
     mode.add_argument('--night',action='store_true')
+    mode.add_argument('--game',action='store_true')
     args=p.parse_args()
     TARGET.mkdir(parents=True,exist_ok=True)
-    if args.night:tag,result='night',night(args.ffmpeg)
+    if args.game:tag,result='field',formal_stills(args.ffmpeg)
+    elif args.night:tag,result='night',night(args.ffmpeg)
     elif args.city:tag,result='city',city(args.ffmpeg,args)
     else:tag,result='road',[optical(args.ffmpeg)]
     dest=TARGET/(tag+'.json')

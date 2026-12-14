@@ -24,6 +24,9 @@ The [city replay](evidence/watch-city.csv) recorded 43 near and zero far transit
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 15 city clips, including development | 9 | 2 | 2 | 2 | 2 |
 | 17 development road streams | 12 | 0 | 0 | 0 | 0 |
+| 27 formal road streams, first seed | 15 | 0 | 0 | 0 | 0 |
+
+The [one- and two-camera log](evidence/watch-field01local.csv) and [drawn and five-camera log](evidence/watch-field01dense.csv) cover all 19,203 original frames retained for the first seed. None of these views triggered the review at 12. The detector still missed 708 of 4,932 crossings across sites. A working pair of lines gives no guarantee of complete counts.
 
 The [interactive replay](../../output/Tidal-Camera-Lab.html) shows the two line totals, the separate engine-based obstruction estimate and the first warning for each flagged view. A circle on an event frame marks the second-line road point. It does not assert that pixels are visible there.
 

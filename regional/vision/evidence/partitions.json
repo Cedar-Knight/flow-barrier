@@ -1,0 +1,61 @@
+{
+  "all_frames": 32064,
+  "by_split": {
+    "dev": {
+      "distinct": 4480,
+      "frames": 4480,
+      "repeated": 0,
+      "sessions": 2,
+      "whole_cities": [
+        "garden"
+      ]
+    },
+    "test": {
+      "distinct": 8960,
+      "frames": 8960,
+      "repeated": 0,
+      "sessions": 4,
+      "whole_cities": [
+        "crew",
+        "dam"
+      ]
+    },
+    "train": {
+      "distinct": 18624,
+      "frames": 18624,
+      "repeated": 0,
+      "sessions": 6,
+      "whole_cities": [
+        "ferry",
+        "fix"
+      ]
+    }
+  },
+  "code": "34fab6c003009892e9abf98baed0f831d64ccbd02380efc91ce40f75e0d9eee1",
+  "comparison": [
+    {
+      "cities": 0,
+      "first": "dev",
+      "identical_rgb": 0,
+      "second": "test",
+      "sessions": 0
+    },
+    {
+      "cities": 0,
+      "first": "dev",
+      "identical_rgb": 0,
+      "second": "train",
+      "sessions": 0
+    },
+    {
+      "cities": 0,
+      "first": "test",
+      "identical_rgb": 0,
+      "second": "train",
+      "sessions": 0
+    }
+  ],
+  "hashes": "a25e2d5ea20515a46f00af11c519402f8c1b4812507bf0086c773489e19d84e1",
+  "index": "4d498e677845c8c4916fd58c0bbf238b2db2a9e11036e7f9e03d656bc7c504d4",
+  "limitation": "Exact bytes only. Similar roads, vehicles, textures and lighting can occur across groups."
+}
