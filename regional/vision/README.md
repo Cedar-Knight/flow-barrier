@@ -70,3 +70,7 @@ For the shipping model and runtime licenses, see [credits](../sight/CREDITS.md).
 ### Local road policy on the ten city recordings
 
 The [128-tick decision replay](../sight/shadow.md) keeps the image model and game rule fixed. The [viewer](../../output/Tidal-Camera-Lab.html#dam04-2432) can jump to any of the 391 decisions. The image and reference recommendations agreed 347 times, but only 33 of 72 reference requests got the right direction. There were 36 misses, three opposite requests and five extras. This separate, exploratory replay preserves the original 256-tick advisory results above. No city road changed.
+
+### Storage of local training layers
+
+The original 40 clips have 120 generated mask layers. Transparent NTFS compression reduced the space they occupy from 66,487,910,400 to 3,783,020,544 bytes. [The manifest](evidence/storage.json) lists the relative source paths, SHA-256 values and allocated bytes. The local maintenance script in `build/regional/vision/preserve_masks.py` measured each layer before and after and checked the file identity, logical size and digest. Paths and data are unchanged. Colour images are separate and were left alone. The raw game images and layers stay local.
