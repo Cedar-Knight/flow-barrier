@@ -156,6 +156,25 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 #inventory [hidden]{display:none}
 @media(max-width:920px){.stockLayout{grid-template-columns:minmax(0,1fr);gap:15px}.stockRead{border-left:none;border-top:1px solid var(--rule);padding:13px 0 0}}
 @media(max-width:630px){.stockStats{grid-template-columns:1fr;gap:6px;padding:10px 12px}.stockStats div{display:flex;justify-content:space-between;align-items:center;gap:6px}.stockStats b{font-size:16px}.stockStats span{text-align:right}#stockAt{order:-1;flex-basis:100%}#stockGraph{height:218px}#inventory .row{gap:8px}}
+#opening .row{display:flex;flex-wrap:wrap;gap:10px}
+#whichRush{max-width:100%;min-width:0}
+#opening .key i,.loanBar i{background:var(--blue);display:inline-block}
+#opening .key i{height:9px;width:16px;margin-right:6px;border-radius:2px}
+#opening i.drain{background:#cd7720}#opening i.drive{background:#714c98}#opening i.check{background:#17796b}
+#opening .key{display:inline-flex;align-items:center}
+#opening .sub{font-size:13px;line-height:1.7}
+#firstLoans{margin:12px 0;border-top:1px solid var(--rule)}
+#firstLoans button{display:grid;width:100%;grid-template-columns:150px 1fr 125px;gap:12px;align-items:center;padding:11px 5px;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--rule);background:transparent}
+#firstLoans button:hover,#firstLoans button:focus-visible{background:var(--mint)}
+#firstLoans b{color:#113347;font-size:14px;font-weight:550}
+#firstLoans small{font-weight:400;color:var(--grey);font-size:12px;display:block;padding-top:4px;white-space:normal}
+#firstLoans strong{font-size:14px;color:var(--green);font-weight:600;text-align:right}
+#firstLoans strong.cost{color:var(--coral)}
+.loanBar{font-weight:400;min-width:0}
+.loanBar span{display:flex;align-items:stretch;height:15px;border-radius:3px;background:#eaf0f2;overflow:hidden;position:relative}
+.loanBar span:after{content:"";width:1px;position:absolute;top:0;bottom:0;background:#0d2434;left:var(--cut)}
+@media(max-width:780px){#firstLoans button{grid-template-columns:1fr 120px;gap:8px}#firstLoans .loanBar{grid-column:1 / span 2;grid-row:2}}
+@media(max-width:470px){#firstLoans button{grid-template-columns:1fr 91px;padding:10px 0;gap:4px}#firstLoans strong,#firstLoans b{font-size:13px}#firstLoans small{font-size:11px}}
 </style>
 </head>
 <body>
@@ -225,6 +244,15 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 <div class="row spread"><h2>早晚高峰合计</h2><span class="totalToggle">点方案名查看对应记录 · 均衡车流独立保留</span></div>
 <div class="overflow"><table id="compare"><thead><tr><th>方案</th><th>每条路趟数</th><th>全程节时</th><th>95% 重抽区间</th><th>反向 P95 最大增幅</th><th>更快趟数</th><th>换向</th><th>借道通行</th></tr></thead><tbody id="methods"></tbody></table></div>
 <p class="sub" id="retention"></p>
+<details class="baseline" id="opening" hidden>
+<summary>同一波高峰，为什么有的路借道更晚？</summary>
+<p class="sub">同一组请求分别驱动五种配置。色条从开始计时到首次开放借道，黑线标出第 3,072 帧。右侧节时对应各自的固定车道对照。点任一行，查看封口前一次投票和现场车流。</p>
+<div class="row"><select aria-label="选择同一组早晚高峰" id="whichRush"></select><button id="slowest">看最晚开放的一轮</button></div>
+<div class="row sub" style="margin-top:12px"><span class="key"><i></i>等待指令</span><span class="key"><i class="drain"></i>清空</span><span class="key"><i class="drive"></i>护栏移动</span><span class="key"><i class="check"></i>复核</span></div>
+<div id="firstLoans"></div>
+<p class="sub" id="openNote"></p>
+<p class="sub">每个阶段的数字是模拟帧数。数据不足指当时有效测点未达要求的投票次数。镜位、可见性、协调规则和处理延迟都可能影响同一组高峰。各次实测无法单独分离这些因素。</p>
+</details>
 <details class="baseline" id="inventory" hidden>
 <summary>只看入口或两端，能估准区间里有几辆车吗？</summary>
 <p class="sub">每个方向取 72 米。区间起初为空，中间没有出入口，因此实际存量等于累计进入减累计离开。镜头可能漏计，差值会随时间漂移。下方用同一组车核对多种估法，点击图表可联动本轮回放。</p>
@@ -889,6 +917,47 @@ function inventory(){
  $('atStreet').onclick=()=>$('street').scrollIntoView({block:'center'});
 }
 
+function opening(){
+ const peaks=trials.filter(r=>r.profile!=='Balanced');
+ const pick=$('whichRush'),panel=$('opening');
+ if(!peaks.length||methods.length!==5||!peaks.every(r=>r.moves.length&&r.moves[0][0]===2))return;
+ const identity=r=>r.block+'-'+r.profile;
+ const sorted=peaks.slice().sort((a,b)=>a.block-b.block||b.profile.localeCompare(a.profile));
+ const last=peaks.reduce((a,b)=>b.moves[0][5]>a.moves[0][5]?b:a);
+ for(const key of new Set(sorted.map(identity))){
+  const r=sorted.find(x=>identity(x)===key);
+  pick.add(new Option('第 '+r.block+' 组 · '+(r.profile==='Morning'?'早':'晚')+'高峰 · '+r.seed,key));
+ }
+ const end=Math.max(3328,...peaks.map(r=>r.moves[0][5]+128));
+ function comparison(){
+  const rows=methods.map(m=>sorted.find(x=>x.method===m.id&&identity(x)===pick.value));
+  const section=$('firstLoans');section.replaceChildren();
+  for(const r of rows){
+   const [old,next,t,u,v,w]=r.moves[0];
+   const button=element(section,'button','');
+   button.dataset.id=r.method;
+   const type=element(button,'b',names[r.method]);
+   element(type,'small','第 '+t+' 帧封口');
+   const bar=element(button,'div','','loanBar');
+   const line=element(bar,'span','');line.style.setProperty('--cut',307200/end+'%');
+   for(const [length,css] of [[t,'waitFirst'],[u-t,'drain'],[v-u,'drive'],[w-v,'check']]){
+    element(line,'i','',css).style.width=100*length/end+'%';
+   }
+   const missing=r.ballots.filter(a=>a[0]>0&&a[0]<t&&!a[3]).length;
+   element(bar,'small',[t,u-t,v-u,w-v].join(' + ')+' 帧　数据不足 '+missing+' 次');
+   const out=element(button,'strong',ratio(r.gain),r.gain>=0?'':'cost');
+   element(out,'small','第 '+w+' 帧开放');
+   button.onclick=()=>{navigate(r.method,r.profile,r.block);show(Math.max(0,t-128));document.querySelector('.votes').scrollIntoView({block:'center'})};
+  }
+  const ranked=rows.slice().sort((a,b)=>a.moves[0][5]-b.moves[0][5]);
+  const a=ranked[0],b=ranked.at(-1);
+  const gap=b.moves[0][5]-a.moves[0][5],wait=b.moves[0][2]-a.moves[0][2];
+  write('openNote','最晚与最早相差 '+gap+' 帧。封口时刻相差 '+wait+' 帧，封口到开放的时长相差 '+(gap-wait)+' 帧。数字按最晚开放的一轮减去最早的一轮计算。');
+ }
+ pick.onchange=comparison;
+ $('slowest').onclick=()=>{pick.value=identity(last);comparison()};
+ panel.hidden=false;$('slowest').click()
+}
 function sensitivity(){
  const test=raw.sensitivity;
  if(!test)return;
@@ -908,7 +977,7 @@ function sensitivity(){
  }
 }
 function boot(){
- sensitivity();subsets();inventory();
+ sensitivity();subsets();inventory();opening();
  $('sample').classList.toggle('partial',!valid);
  if(!valid)document.querySelector('.links').style.display='none';
  write('sample',(valid?'':'预览 · ')+raw.rounds+' 轮 · '+fmt(raw.trips)+' 趟 · '+raw.swaps+' 次换向');
@@ -935,7 +1004,8 @@ function boot(){
  navigate(method,profile,block);
  function openMark(){
   const key=location.hash.slice(1);
-  if(key==='inventory'&&raw.stock){
+  if(key==='opening'&&!$('opening').hidden){$('opening').open=true;$('slowest').click()}
+  else if(key==='inventory'&&raw.stock){
    navigate('array','Morning',1);$('inventory').open=true;show(3072);stockDraw(true)
   }else if(key==='subset'&&raw.subset)$('subset').open=true;
   else if(key==='baseline'&&raw.sensitivity)$('baseline').open=true;

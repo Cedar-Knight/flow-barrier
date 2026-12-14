@@ -365,6 +365,35 @@ async function test(){
     await p.goto(pathToFileURL(file).href+'#baseline')
     await p.waitForFunction(()=>$('baseline').open)
     result.direct=3
+    if(!await p.locator('#opening').isHidden()){
+      await p.goto(pathToFileURL(file).href+'#opening')
+      await p.waitForFunction(()=>$('opening').open)
+      const sample=await p.evaluate(()=>trials.filter(x=>x.profile!=='Balanced').map(x=>({key:x.block+'-'+x.profile,id:x.method,day:x.profile,block:x.block,t:x.moves[0][2],opened:x.moves[0][5]})))
+      const max=sample.reduce((a,b)=>a.opened>b.opened?a:b)
+      const unique=new Set(sample.map(x=>x.key))
+      assert.equal(await p.locator('#whichRush option').count(),unique.size)
+      assert.equal(await p.locator('#firstLoans button').count(),5)
+      for(const key of unique){
+        await p.locator('#whichRush').selectOption(key)
+        for(const ref of sample.filter(t=>t.key===key)){
+          const row=p.locator('#firstLoans button[data-id="'+ref.id+'"]')
+          assert.equal(await row.locator('strong small').textContent(),'第 '+ref.opened+' 帧开放')
+          assert.equal(await row.locator('.loanBar i').count(),4)
+        }
+      }
+      await p.locator('#slowest').click()
+      assert.equal(await p.locator('#whichRush').inputValue(),max.key)
+      for(const width of [320,390,540,780,781,950,1420]){
+        await p.setViewportSize({width,height:950})
+        assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&$('firstLoans').getBoundingClientRect().right<=innerWidth&&
+           [...document.querySelectorAll('#firstLoans button')].every(b=>b.scrollWidth<=b.clientWidth+1)),'opening overflow '+width)
+        if([390,781,1420].includes(width))await p.locator('#opening').screenshot({path:path.join(work,'opening-'+width+'.png')})
+      }
+      await p.locator('#firstLoans button[data-id="'+max.id+'"]').click()
+      await p.waitForFunction(r=>method===r.id&&block===r.block&&profile===r.day&&seek===r.t-128,max)
+      result.direct++
+      result.timed=sample.length
+    }else if(live)throw new Error('missing opening inspection')
   }
   if(live)for(const ref of await p.locator('a').evaluateAll(el=>el.map(x=>x.getAttribute('href'))))assert(fs.existsSync(path.resolve(path.dirname(file),ref)),ref)
   assert.deepEqual(errors,[])
