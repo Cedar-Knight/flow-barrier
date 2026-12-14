@@ -1,0 +1,92 @@
+{
+  "city": "dam",
+  "network": {
+    "directed": 1339,
+    "edges": 493,
+    "including_relaxed": {
+      "max_cost_error_us": 0,
+      "pairs": 408321,
+      "reachability_errors": 0,
+      "reachable": 335945
+    },
+    "lanes": 3117,
+    "lanes_kept": 3117,
+    "max_chain": 96,
+    "nodes": 1074,
+    "ordinary": {
+      "max_cost_error_us": 0,
+      "pairs": 408321,
+      "reachability_errors": 0,
+      "reachable": 334817
+    },
+    "outside": 0,
+    "ports": 639,
+    "reasons": {
+      "capacity_or_rule": 10,
+      "junction_or_end": 111,
+      "merged": 846,
+      "signal": 9,
+      "turn_or_exception": 98
+    },
+    "retained": 228,
+    "segments": 1126,
+    "signals": 9,
+    "storage": 32406,
+    "turns": 9115
+  },
+  "observed": {
+    "adjacent_segment_changes": 117714,
+    "advanced_to_next_unit": 9520,
+    "at_end": 1717,
+    "boundary_flow_l1": 0,
+    "censored_after_entry": 695,
+    "changed_next_vehicles": 1,
+    "continued_existing_path": 117691,
+    "exited_observation": 787,
+    "followed_planned_next": 117587,
+    "forecast_candidates": 4693,
+    "forecast_count": 4437,
+    "forecast_mae_frames": 66.7852,
+    "forecast_p95_frames": 322.0,
+    "hot_cell": 35598,
+    "hot_samples": 13302,
+    "hot_segment": 17799,
+    "input_crossings": 12864,
+    "interior_skips": 0,
+    "mapped": 1744922,
+    "measured_spans": 10417,
+    "observed_turns": {
+      "Default": 117550,
+      "Relaxed": 18,
+      "no_forward_entry": 24,
+      "non_adjacent": 128
+    },
+    "other_path_changes": 35,
+    "output_crossings": 12864,
+    "replaced_with_different_next": 1,
+    "span_mismatch": 0,
+    "stop_cell_l1": 0,
+    "travel_time_l1": 0,
+    "unmapped_valid_path": 1,
+    "unmatched_stops": 5447,
+    "vehicles_changing_path": 30
+  },
+  "sample": {
+    "end": 8192,
+    "generations": 2504,
+    "observations": 1758034,
+    "population_end": 7181,
+    "population_start": 7073,
+    "preexisting": 1700,
+    "samples": 1025,
+    "still_present": 1717,
+    "subsample": 0,
+    "terminal_states": {
+      "present": 1717,
+      "released": 643,
+      "untracked": 144
+    },
+    "unmatched_path_records": 13111
+  },
+  "scenario": "By The Dam"
+}

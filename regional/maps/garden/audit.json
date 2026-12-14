@@ -1,0 +1,92 @@
+{
+  "city": "garden",
+  "network": {
+    "directed": 1108,
+    "edges": 552,
+    "including_relaxed": {
+      "max_cost_error_us": 0,
+      "pairs": 473344,
+      "reachability_errors": 0,
+      "reachable": 408175
+    },
+    "lanes": 2310,
+    "lanes_kept": 2310,
+    "max_chain": 78,
+    "nodes": 803,
+    "ordinary": {
+      "max_cost_error_us": 0,
+      "pairs": 473344,
+      "reachability_errors": 0,
+      "reachable": 405797
+    },
+    "outside": 0,
+    "ports": 688,
+    "reasons": {
+      "capacity_or_rule": 6,
+      "junction_or_end": 101,
+      "merged": 556,
+      "signal": 20,
+      "turn_or_exception": 120
+    },
+    "retained": 247,
+    "segments": 850,
+    "signals": 20,
+    "storage": 24487,
+    "turns": 6902
+  },
+  "observed": {
+    "adjacent_segment_changes": 87131,
+    "advanced_to_next_unit": 6903,
+    "at_end": 1202,
+    "boundary_flow_l1": 0,
+    "censored_after_entry": 607,
+    "changed_next_vehicles": 0,
+    "continued_existing_path": 87117,
+    "exited_observation": 686,
+    "followed_planned_next": 87047,
+    "forecast_candidates": 3142,
+    "forecast_count": 2799,
+    "forecast_mae_frames": 50.4046,
+    "forecast_p95_frames": 190.5714,
+    "hot_cell": 48592,
+    "hot_samples": 823,
+    "hot_segment": 24296,
+    "input_crossings": 8742,
+    "interior_skips": 0,
+    "mapped": 1170222,
+    "measured_spans": 6961,
+    "observed_turns": {
+      "Default": 87040,
+      "Relaxed": 11,
+      "no_forward_entry": 14,
+      "non_adjacent": 89
+    },
+    "other_path_changes": 26,
+    "output_crossings": 8742,
+    "replaced_with_different_next": 0,
+    "span_mismatch": 0,
+    "stop_cell_l1": 0,
+    "travel_time_l1": 0,
+    "unmapped_valid_path": 0,
+    "unmatched_stops": 3402,
+    "vehicles_changing_path": 22
+  },
+  "sample": {
+    "end": 8192,
+    "generations": 1888,
+    "observations": 1180267,
+    "population_end": 4990,
+    "population_start": 4926,
+    "preexisting": 1078,
+    "samples": 1025,
+    "still_present": 1202,
+    "subsample": 0,
+    "terminal_states": {
+      "present": 1202,
+      "released": 516,
+      "untracked": 170
+    },
+    "unmatched_path_records": 10045
+  },
+  "scenario": "City of Gardens"
+}

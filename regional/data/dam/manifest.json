@@ -1,0 +1,66 @@
+{
+  "after_quit": {
+    "Can't add component": 4,
+    "IndexOutOfRangeException": 0,
+    "InvalidOperationException": 0,
+    "NullReferenceException": 0,
+    "Path find error:": 0,
+    "Simulation error:": 15,
+    "Unknown prefab:": 0,
+    "was not found in the localization files": 0
+  },
+  "before_quit": {
+    "Can't add component": 0,
+    "IndexOutOfRangeException": 0,
+    "InvalidOperationException": 0,
+    "NullReferenceException": 0,
+    "Path find error:": 0,
+    "Simulation error:": 0,
+    "Unknown prefab:": 119,
+    "was not found in the localization files": 10
+  },
+  "binary_sha256": "6626f74dce4bc6f338509175d6f4c26ed26dfce852af5bacfa1abf1932e7a5cc",
+  "completion": "8192 identities=2504 records=1758034",
+  "dynamic_changes": {
+    "lanes": {},
+    "nodes": {},
+    "segments": {
+      "flags": 2
+    },
+    "turns": {}
+  },
+  "files": {
+    "cars.npz": "cc1bd167ef8bce809d5419bf73ea3ddbf0efefb1fdaa8ed5fc6eb08676a38b2b",
+    "census.csv": "a252c3b3e4f8bc37facb21d457d500595acc6683f0fe44a3eb9a903a4b2f61f3",
+    "fleet.csv": "e537ff20e9fd936e54f0a74cc9f9575b3059537eca15b42df7120e215515e280",
+    "lanes.csv": "9d36c7ab46b8a23080b0a632af8f656ab38dbf94d82ea508caaff1c6d410ea93",
+    "life.csv": "40b10d363b6bbdd0d144aeb8334121062a1d453a89e3deaad5275e03f0130e37",
+    "nodes.csv": "2c8b94fd356346430b92143a1f26b9872df67e14ae992445a0fc25802fc64a54",
+    "segments-end.csv": "21edf3c882616d704018f4830ec699f91a7f4afe260821c0c829a83d4cf53132",
+    "segments.csv": "0de4783c7fd07334040f4aafc0608cf24a27e6f7788743644ab162ec51589ffd",
+    "signals.csv.gz": "b1ce0e02cd64649cf8c958442b7d0c455886bcb3f62f1edae5bbeb00da13cc8b",
+    "terminals.csv": "18fa9230b160ba578ccdddc4761eb24f74c65b78959dc5b99eaf87f2f68c8c6d",
+    "turns.csv": "2057315e08869879e5a0ae988c70f684e78ace7e6ee645a9041a91ce4c5cb773",
+    "versions.csv": "9e428f188f7f93aada61ed22db3c7c953b11bdfa798325e9f9cd92de0eaff2c6"
+  },
+  "game": "1.21.2-f5-steam-win",
+  "scenario": "By The Dam",
+  "tmpe": "11.9.4.25100",
+  "vehicles": {
+    "end": 8192,
+    "generations": 2504,
+    "observations": 1758034,
+    "population_end": 7181,
+    "population_start": 7073,
+    "preexisting": 1700,
+    "samples": 1025,
+    "still_present": 1717,
+    "subsample": 0,
+    "terminal_states": {
+      "present": 1717,
+      "released": 643,
+      "untracked": 144
+    },
+    "unmatched_path_records": 13111
+  }
+}

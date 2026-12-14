@@ -1,0 +1,92 @@
+{
+  "city": "ferry",
+  "network": {
+    "directed": 670,
+    "edges": 464,
+    "including_relaxed": {
+      "max_cost_error_us": 0,
+      "pairs": 454276,
+      "reachability_errors": 0,
+      "reachable": 409834
+    },
+    "lanes": 1279,
+    "lanes_kept": 1279,
+    "max_chain": 101,
+    "nodes": 430,
+    "ordinary": {
+      "max_cost_error_us": 0,
+      "pairs": 454276,
+      "reachability_errors": 0,
+      "reachable": 399680
+    },
+    "outside": 0,
+    "ports": 674,
+    "reasons": {
+      "capacity_or_rule": 2,
+      "junction_or_end": 104,
+      "merged": 206,
+      "signal": 9,
+      "turn_or_exception": 109
+    },
+    "retained": 224,
+    "segments": 457,
+    "signals": 9,
+    "storage": 11882,
+    "turns": 4129
+  },
+  "observed": {
+    "adjacent_segment_changes": 12714,
+    "advanced_to_next_unit": 922,
+    "at_end": 189,
+    "boundary_flow_l1": 0,
+    "censored_after_entry": 228,
+    "changed_next_vehicles": 0,
+    "continued_existing_path": 12702,
+    "exited_observation": 351,
+    "followed_planned_next": 12632,
+    "forecast_candidates": 3193,
+    "forecast_count": 2969,
+    "forecast_mae_frames": 46.2733,
+    "forecast_p95_frames": 147.2,
+    "hot_cell": 52280,
+    "hot_samples": 3676,
+    "hot_segment": 26140,
+    "input_crossings": 7248,
+    "interior_skips": 0,
+    "mapped": 234330,
+    "measured_spans": 6649,
+    "observed_turns": {
+      "Default": 12646,
+      "Relaxed": 43,
+      "no_forward_entry": 4,
+      "non_adjacent": 82
+    },
+    "other_path_changes": 78,
+    "output_crossings": 7248,
+    "replaced_with_different_next": 0,
+    "span_mismatch": 0,
+    "stop_cell_l1": 0,
+    "travel_time_l1": 0,
+    "unmapped_valid_path": 4,
+    "unmatched_stops": 3382,
+    "vehicles_changing_path": 78
+  },
+  "sample": {
+    "end": 8192,
+    "generations": 540,
+    "observations": 240205,
+    "population_end": 5558,
+    "population_start": 5572,
+    "preexisting": 251,
+    "samples": 1025,
+    "still_present": 189,
+    "subsample": 0,
+    "terminal_states": {
+      "present": 189,
+      "released": 245,
+      "untracked": 106
+    },
+    "unmatched_path_records": 5871
+  },
+  "scenario": "Ferry Empire"
+}

@@ -16,3 +16,12 @@
 /demo/**/*.cmd text eol=crlf
 /*.cmd text eol=crlf
 /demo/**/*.png binary
+/regional/** text=auto eol=lf
+/regional/**/*.gz binary
+/regional/**/*.npz binary
+/regional/**/*.bin binary
+/regional/**/*.png binary
+/regional/**/*.jpg binary
+/regional/**/*.cmd text eol=crlf
+/output/Tidal-Atlas.html text eol=lf
+/output/pdf/Tidal-Regional-Results.pdf binary

@@ -1,0 +1,92 @@
+{
+  "city": "fix",
+  "network": {
+    "directed": 1782,
+    "edges": 1279,
+    "including_relaxed": {
+      "max_cost_error_us": 0,
+      "pairs": 3229209,
+      "reachability_errors": 0,
+      "reachable": 2861781
+    },
+    "lanes": 3198,
+    "lanes_kept": 3198,
+    "max_chain": 81,
+    "nodes": 1135,
+    "ordinary": {
+      "max_cost_error_us": 0,
+      "pairs": 3229209,
+      "reachability_errors": 0,
+      "reachable": 2834709
+    },
+    "outside": 0,
+    "ports": 1797,
+    "reasons": {
+      "capacity_or_rule": 18,
+      "junction_or_end": 278,
+      "merged": 503,
+      "signal": 63,
+      "turn_or_exception": 273
+    },
+    "retained": 632,
+    "segments": 1222,
+    "signals": 63,
+    "storage": 28198,
+    "turns": 9946
+  },
+  "observed": {
+    "adjacent_segment_changes": 112162,
+    "advanced_to_next_unit": 8711,
+    "at_end": 2313,
+    "boundary_flow_l1": 0,
+    "censored_after_entry": 688,
+    "changed_next_vehicles": 5,
+    "continued_existing_path": 112035,
+    "exited_observation": 1580,
+    "followed_planned_next": 111772,
+    "forecast_candidates": 15479,
+    "forecast_count": 14730,
+    "forecast_mae_frames": 97.2636,
+    "forecast_p95_frames": 422.1818,
+    "hot_cell": 48756,
+    "hot_samples": 10976,
+    "hot_segment": 24378,
+    "input_crossings": 37141,
+    "interior_skips": 13,
+    "mapped": 2322629,
+    "measured_spans": 33122,
+    "observed_turns": {
+      "Default": 111921,
+      "Relaxed": 160,
+      "no_forward_entry": 97,
+      "non_adjacent": 389
+    },
+    "other_path_changes": 245,
+    "output_crossings": 37141,
+    "replaced_with_different_next": 5,
+    "span_mismatch": 0,
+    "stop_cell_l1": 0,
+    "travel_time_l1": 0,
+    "unmapped_valid_path": 12,
+    "unmatched_stops": 11382,
+    "vehicles_changing_path": 233
+  },
+  "sample": {
+    "end": 8192,
+    "generations": 3893,
+    "observations": 2341393,
+    "population_end": 31566,
+    "population_start": 31139,
+    "preexisting": 2212,
+    "samples": 1025,
+    "still_present": 2313,
+    "subsample": 0,
+    "terminal_states": {
+      "present": 2313,
+      "released": 1365,
+      "untracked": 215
+    },
+    "unmatched_path_records": 18752
+  },
+  "scenario": "Fix the Traffic"
+}

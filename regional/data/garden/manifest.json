@@ -1,0 +1,66 @@
+{
+  "after_quit": {
+    "Can't add component": 4,
+    "IndexOutOfRangeException": 0,
+    "InvalidOperationException": 0,
+    "NullReferenceException": 0,
+    "Path find error:": 0,
+    "Simulation error:": 15,
+    "Unknown prefab:": 0,
+    "was not found in the localization files": 0
+  },
+  "before_quit": {
+    "Can't add component": 0,
+    "IndexOutOfRangeException": 0,
+    "InvalidOperationException": 0,
+    "NullReferenceException": 0,
+    "Path find error:": 0,
+    "Simulation error:": 0,
+    "Unknown prefab:": 134,
+    "was not found in the localization files": 10
+  },
+  "binary_sha256": "562ff2710e504ba0ca1437fb7ebac2ffc290764b409f02d8fbfe0da3f944a74f",
+  "completion": "8192 identities=1888 records=1180267",
+  "dynamic_changes": {
+    "lanes": {},
+    "nodes": {},
+    "segments": {
+      "flags": 9
+    },
+    "turns": {}
+  },
+  "files": {
+    "cars.npz": "425e473226b7c8b57e64fc59b7d8352126ac1b9f31160fae55b6e3e491a1a32f",
+    "census.csv": "f6cee93843b5ec66070317270d26e87262b4412c9b75000c7234da54571f0a4f",
+    "fleet.csv": "e98b31afb9c66b03948e61e8e8ed0f01b675fa1ba3155b148b6b55da7d20ef1a",
+    "lanes.csv": "5f6b26fe45817ed8b057418eabe0b19163a7f5eb01a5fbf495d37f0bcc8894f4",
+    "life.csv": "8f4b029a5d53db487d80b3de463bde4e007bb5b3b1d5079828d22dc1b8ec156c",
+    "nodes.csv": "dd598cfee9023e5d5f914c81e302b97c67fadc768abac0f9ba35c6fadbc6c0ad",
+    "segments-end.csv": "7b23a500eb630293a4f10dcc781d1c2e29655f8b71e44a9a5060f1367d3846b6",
+    "segments.csv": "4f043934bb44d834ce02bc4bee447f6fd8b156f3132a82ea8f508fb2a55eba59",
+    "signals.csv.gz": "9e78f0b091adbe8bbeba16452729a48953e9d0b77fa5b3f7fe99aa660960e9df",
+    "terminals.csv": "224cf655b03b5ec9202c285f72f88d74c69f21e72c7be45a266ed43eb360c5eb",
+    "turns.csv": "c2953a69f875930555a48c658086760518ed05a9c6049e0931cf41a8da0acf11",
+    "versions.csv": "79ca3a77f5712f0eae065484d9c6a88eed64b6c5b3c83484810acbfc268fbe65"
+  },
+  "game": "1.21.2-f5-steam-win",
+  "scenario": "City of Gardens",
+  "tmpe": "11.9.4.25100",
+  "vehicles": {
+    "end": 8192,
+    "generations": 1888,
+    "observations": 1180267,
+    "population_end": 4990,
+    "population_start": 4926,
+    "preexisting": 1078,
+    "samples": 1025,
+    "still_present": 1202,
+    "subsample": 0,
+    "terminal_states": {
+      "present": 1202,
+      "released": 516,
+      "untracked": 170
+    },
+    "unmatched_path_records": 10045
+  }
+}

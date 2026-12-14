@@ -1,0 +1,51 @@
+city,test,n,error,unit,comparison
+fix,ordinary_reachability,3229209,0,pairs,exact
+fix,ordinary_max_cost,2834709,0,microseconds,exact
+fix,including_relaxed_reachability,3229209,0,pairs,exact
+fix,including_relaxed_max_cost,2861781,0,microseconds,exact
+fix,unmapped_lane_ids,3198,0,lanes,exact
+fix,boundary_flow_l1,74282,0,crossings,reconstruction
+fix,observed_time_l1,33122,0,game frames,reconstruction
+fix,near_stop_location_l1,1782,0,observations,reconstruction
+fix,mean_travel_error,14730,97.2636,game frames,second half forecast
+fix,p95_travel_error,14730,422.1818,game frames,second half forecast
+ferry,ordinary_reachability,454276,0,pairs,exact
+ferry,ordinary_max_cost,399680,0,microseconds,exact
+ferry,including_relaxed_reachability,454276,0,pairs,exact
+ferry,including_relaxed_max_cost,409834,0,microseconds,exact
+ferry,unmapped_lane_ids,1279,0,lanes,exact
+ferry,boundary_flow_l1,14496,0,crossings,reconstruction
+ferry,observed_time_l1,6649,0,game frames,reconstruction
+ferry,near_stop_location_l1,670,0,observations,reconstruction
+ferry,mean_travel_error,2969,46.2733,game frames,second half forecast
+ferry,p95_travel_error,2969,147.2,game frames,second half forecast
+garden,ordinary_reachability,473344,0,pairs,exact
+garden,ordinary_max_cost,405797,0,microseconds,exact
+garden,including_relaxed_reachability,473344,0,pairs,exact
+garden,including_relaxed_max_cost,408175,0,microseconds,exact
+garden,unmapped_lane_ids,2310,0,lanes,exact
+garden,boundary_flow_l1,17484,0,crossings,reconstruction
+garden,observed_time_l1,6961,0,game frames,reconstruction
+garden,near_stop_location_l1,1108,0,observations,reconstruction
+garden,mean_travel_error,2799,50.4046,game frames,second half forecast
+garden,p95_travel_error,2799,190.5714,game frames,second half forecast
+crew,ordinary_reachability,470596,0,pairs,exact
+crew,ordinary_max_cost,400591,0,microseconds,exact
+crew,including_relaxed_reachability,470596,0,pairs,exact
+crew,including_relaxed_max_cost,405675,0,microseconds,exact
+crew,unmapped_lane_ids,2568,0,lanes,exact
+crew,boundary_flow_l1,15216,0,crossings,reconstruction
+crew,observed_time_l1,5638,0,game frames,reconstruction
+crew,near_stop_location_l1,1225,0,observations,reconstruction
+crew,mean_travel_error,2238,39.6408,game frames,second half forecast
+crew,p95_travel_error,2238,120.5333,game frames,second half forecast
+dam,ordinary_reachability,408321,0,pairs,exact
+dam,ordinary_max_cost,334817,0,microseconds,exact
+dam,including_relaxed_reachability,408321,0,pairs,exact
+dam,including_relaxed_max_cost,335945,0,microseconds,exact
+dam,unmapped_lane_ids,3117,0,lanes,exact
+dam,boundary_flow_l1,25728,0,crossings,reconstruction
+dam,observed_time_l1,10417,0,game frames,reconstruction
+dam,near_stop_location_l1,1339,0,observations,reconstruction
+dam,mean_travel_error,4437,66.7852,game frames,second half forecast
+dam,p95_travel_error,4437,322.0,game frames,second half forecast

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidal / 城市路网核验</title>
+<style>
+:root{color-scheme:dark;--ink:#e3eef0;--sub:#91abb6;--sea:#4ce2bb;--thin:#2b424d;--bg:#09161e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.row,.tools,.controls{display:flex;align-items:center;gap:12px}header{height:74px;border-bottom:1px solid var(--thin);justify-content:space-between;padding:0 28px}
+b.logo{letter-spacing:2px;font-size:20px;border-right:1px solid var(--thin);padding-right:20px}.logo i{font-style:normal;color:var(--sea);font-size:25px;vertical-align:-1px}header strong{font-size:17px}
+button,select,input{font:inherit;color:inherit;border-radius:6px;border:1px solid var(--thin);background:#10242f;padding:8px 14px;cursor:pointer;white-space:nowrap}input{width:115px;cursor:text}button:hover,select:hover{border-color:var(--sea)}button.active{background:var(--sea);color:#05261f;border-color:var(--sea);font-weight:650}
+main{height:calc(100dvh - 74px);display:grid;grid-template-columns:minmax(0,1fr) 345px}
+#map{position:relative;min-width:0;overflow:hidden;background-color:#08151f;background-image:linear-gradient(#1729346b 1px,transparent 1px),linear-gradient(90deg,#1729346b 1px,transparent 1px);background-size:60px 60px}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}nav,.tools,.controls,.legend{position:absolute;z-index:2}
+nav{left:22px;top:22px;gap:3px;border:1px solid var(--thin);border-radius:9px;padding:4px;background:#0b1b24f5}
+nav button{border:0;background:transparent;font-size:13px}
+.tools{top:22px;right:22px;gap:5px}.tools button{height:41px}
+.controls{bottom:26px;right:22px;gap:5px}.controls button{width:38px;height:38px;padding:0;font-size:19px}.controls button:nth-last-child(-n+2){width:auto;padding:0 12px;font-size:13px}
+.legend{left:22px;bottom:26px;background:#0d202bec;box-shadow:0 2px 8px #08151f;border:1px solid var(--thin);border-radius:7px;padding:9px 15px;color:#c0d6de;font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:8px;margin:0 6px 1px 13px}.dot:first-child{margin-left:0}
+aside{overflow:auto;border-left:1px solid var(--thin);background:#0d1d26;padding:23px 25px}
+h1{font-size:27px;line-height:1.2;letter-spacing:-.6px;margin:4px 0 20px;font-weight:600}h2{font-weight:550;font-size:17px;margin:0 0 11px}p{color:var(--sub);font-size:12.5px;margin:8px 0}
+small,.label{color:var(--sub);font-size:12px}.label{font:600 11px/1.4 Consolas,monospace;letter-spacing:1.4px;color:var(--sea);margin-bottom:8px}
+.stat{font:400 26px/1.45 'Segoe UI',sans-serif;letter-spacing:-.3px}.stat em{font-style:normal;color:var(--sea)}.line{display:flex;justify-content:space-between;gap:12px;padding:4px 0;color:var(--sub)}.line b{color:var(--ink);font-weight:550}
+section{border-bottom:1px solid var(--thin);padding:0 0 17px;margin-bottom:18px}
+#lanes{max-height:202px;overflow:auto;margin:12px 0}.chip{width:100%;padding:7px 10px;text-align:left;background:transparent;border:0;border-top:1px solid #223945;display:grid;grid-template-columns:72px 1fr;align-items:center;font:12px/1.5 Consolas,monospace;white-space:normal}
+.chip.on{background:#183e40;color:#76f4ce}.chip span{color:#b4c8d0}.chip.on span{color:var(--sea)}
+.chip:hover{background:#1b3640}.tip{position:absolute;pointer-events:none;display:none;border:1px solid #325262;border-radius:6px;padding:8px 12px;background:#102632f5;font-size:12px}
+#find{padding:8px 10px}#reverse{font-size:12px;padding:5px 10px}#reverse:disabled{opacity:.5;cursor:default}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr) 293px}aside{padding:17px}.tools{top:83px;right:auto;left:22px}header{padding:0 15px}header small{display:none}.controls{bottom:75px}.legend{font-size:11.5px;max-width:90%}}
+@media(max-width:740px){header{height:62px}header strong{display:none}b.logo{border:0;padding:0}main{display:block;height:auto}#map{height:62dvh;min-height:460px}nav,.tools,.legend{left:12px}nav{top:12px}.tools{top:69px}aside{border:0;border-top:1px solid var(--thin);padding:20px}nav button{padding:8px 12px}}
+</style>
+</head>
+<body>
+<header><div class="row"><b class="logo"><i>⇄</i> TIDAL</b><strong>城市路网核验</strong></div><div class="row"><small>游戏观测　/　非视觉</small><select id="city" aria-label="城市"></select></div></header>
+<main>
+<div id="map"><canvas id="canvas" aria-label="城市有向路网。点选任一路段可追溯至原车道"></canvas>
+<nav><button data-mode="0">原始路网</button><button data-mode="1" class="active">简化有向图</button><button data-mode="2">近停分布</button></nav>
+<form class="tools" id="search"><input type="search" inputmode="numeric" id="find" placeholder="路段编号" aria-label="路段编号"><button type="submit">定位</button></form>
+<div class="controls"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">+</button><button id="all">全图</button><button id="hot">近停热点</button></div>
+<div class="legend" id="legend"></div><div class="tip" id="tip"></div></div>
+<aside><section><div class="label" id="which"></div><h1 id="title"></h1>
+<small>有向路段 → 简化边</small><div class="stat" id="summary"></div><div id="metrics"></div></section>
+<section><div class="row" style="justify-content:space-between"><h2 id="edge" style="margin:0"></h2><button id="reverse">反向</button></div>
+<div id="detail"></div><div id="lanes"></div>
+<p>左列是原路段，右列为该方向的车道 ID。可点行定位，用鼠标拖动、滚轮缩放。</p></section>
+<div id="checks"></div><p id="foot"></p><p>近停指速度读数小于 0.1 的采样。一个车可能多次出现。热点是有可用路径的车道中近停采样数最多的位置。位置按路段两端示意。</p>
+</aside>
+</main>
+<script>
+'use strict';
+const cities=/*PAYLOAD*/[], q=s=>document.querySelector(s), canvas=q('#canvas'), ctx=canvas.getContext('2d'), count=n=>n.toLocaleString('en-US');
+const pair=(a,b)=>'<div class="line">'+a+'<b>'+b+'</b></div>';
+let m,mode=1,sx=0,sy=0,zoom=1,w,h,selected,drag=null,hit=[],ratio;
+const pos=n=>[(m.n[n][0]-sx)*zoom+w/2,(m.n[n][1]-sy)*zoom+h/2];
+function fit(all=false){
+ let nodes=Object.values(m.n).filter(n=>all||n[4]>2);if(!nodes.length)nodes=Object.values(m.n);
+ let x=nodes.map(n=>n[0]).sort((a,b)=>a-b),y=nodes.map(n=>n[1]).sort((a,b)=>a-b);
+ let i=all?0:Math.floor(nodes.length*.06),j=nodes.length-1-i;
+ sx=(x[i]+x[j])/2;sy=(y[i]+y[j])/2;zoom=Math.min(w/(x[j]-x[i]+140),h/(y[j]-y[i]+140))*.84;
+ draw()
+}
+function draw(){
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);ctx.lineCap='round';ctx.lineJoin='round';hit=[];
+ const max=m.info.observed.hot_samples;
+ for(let pass=0;pass<2;pass++)for(let id of Object.keys(m.c)){
+  const k=+id,v=m.c[id],on=(v[2]===m.c[selected][2]);
+  if(on!==!!pass)continue;
+  const [x,y]=pos(v[0]),[a,b]=pos(v[1]),L=Math.hypot(a-x,b-y)||1,dx=(a-x)/L,dy=(b-y)/L;
+  if(Math.max(x,a)<-10||Math.min(x,a)>w+10||Math.max(y,b)<-10||Math.min(y,b)>h+10)continue;
+  let off=m.c[k^1]?Math.min(6,Math.max(1.35,2.7*zoom)):0;
+  let x0=x-off*dy,y0=y+off*dx,x1=a-off*dy,y1=b+off*dx;
+  const t=Math.sqrt(v[4]/(max||1)),heat=t>.65?'#ff7358':t>.33?'#ffac58':t>.13?'#e9ce83':'#3a5766';
+  let col=on?(k===selected?'#f5fffe':'#64f2ce'):mode===2?heat:mode===1?(m.e[v[2]].length>1?'#258f86':'#466575'):'#506f80';
+  ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=on?3.8:Math.min(4,Math.max(.8,zoom*1.9))+(v[3]-1)*.35+(mode===2?t*3:0);
+  ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();hit.push([x0,y0,x1,y1,k]);
+  if((on&&L>9)||(L>34&&mode!==0)){
+   let mx=(x0+x1)/2,my=(y0+y1)/2,l=on?6:4;
+   ctx.beginPath();ctx.moveTo(mx+dx*l,my+dy*l);ctx.lineTo(mx-dx*l-dy*l*.72,my-dy*l+dx*l*.72);
+   ctx.lineTo(mx-dx*l+dy*l*.72,my-dy*l-dx*l*.72);ctx.closePath();ctx.fill();
+  }
+ }
+ for(const [id,n] of Object.entries(m.n)){
+  if(mode!==0&&!n[3]) continue;
+  let [x,y]=pos(id);if(x<0||y<0||x>w||y>h)continue;
+  let s=n[2]?3.4:1.8;ctx.fillStyle=n[2]?'#ffb35c':'#9fb7c6';ctx.strokeStyle='#0a1d27';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(x,y,s,0,Math.PI*2);ctx.fill();ctx.stroke()
+ }
+ const c=m.c[selected],a=pos(c[0]),b=pos(c[1]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
+ ctx.strokeStyle='#f6fffd';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,9,0,2*Math.PI);ctx.stroke();
+}
+function pick(k,center=false){
+ selected=k;let v=m.c[k],e=v[2],path=m.e[e],nodes=path.map(i=>m.c[i]),n1=nodes[0][0],n2=nodes.at(-1)[1];
+ q('#edge').textContent='有向边 '+e;q('#reverse').disabled=!m.c[k^1];
+ q('#detail').innerHTML=pair('端点',n1+' → '+n2)+pair('原路段数 / 长度',path.length+' / '+Math.round(nodes.reduce((s,r)=>s+r[6],0))+' m')+pair('选中段近停采样',count(v[4]));
+ q('#lanes').innerHTML=path.map(i=>'<button class="chip '+(i===k?'on':'')+'" data-cell="'+i+'">'+Math.floor(i/2)+'<span>'+m.c[i][5].join(' · ')+'</span></button>').join('');
+ let active=q('.chip.on');if(active)q('#lanes').scrollTop=active.offsetTop-q('#lanes').offsetTop-52;
+ if(center){let a=m.n[v[0]],b=m.n[v[1]];sx=(a[0]+b[0])/2;sy=(a[1]+b[1])/2;zoom=Math.min(w,h)/Math.max(375,Math.hypot(a[0]-b[0],a[1]-b[1])*4)}
+ draw()
+}
+function choose(i){
+ m=cities[i];const s=m.info,n=s.network,f=s.observed;
+ q('#title').textContent=s.scenario;q('#which').textContent='0'+(+i+1)+'  /  05     ·     CITIES: SKYLINES';
+ q('#summary').innerHTML=count(n.directed)+' → <em>'+count(n.edges)+'</em>';
+ q('#metrics').innerHTML=pair('原始节点 / 保留',count(n.nodes)+' / '+count(n.retained))+pair('原车道 / 信号节点',count(n.lanes)+' / '+n.signals)+pair('观测车辆代次',count(s.sample.generations));
+ q('#checks').innerHTML='<h2>核验结果</h2>'+pair('入口配对',count(n.ordinary.pairs))+pair('通达变化',n.ordinary.reachability_errors+n.including_relaxed.reachability_errors)+pair('连续行程',count(f.measured_spans))+pair('行程重建误差',f.travel_time_l1+' 帧')+pair('预测平均绝对误差',f.forecast_mae_frames===null?'—':f.forecast_mae_frames.toFixed(1)+' 帧');
+ q('#foot').textContent='预测使用前半段的完整行程均值。重建读取实测轨迹，与预测分开核验。';
+ q('#find').value='';q('#find').setCustomValidity('');pick(f.hot_cell||Number(Object.keys(m.c)[0]));fit()
+}
+function size(){let box=canvas.getBoundingClientRect();w=box.width;h=box.height;ratio=Math.min(2,devicePixelRatio||1);canvas.width=w*ratio;canvas.height=h*ratio;if(m)draw()}
+function closest(x,y){let d=11,best=0;for(let [a,b,c,e,k]of hit){let u=c-a,v=e-b,t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));let r=Math.hypot(a+t*u-x,b+t*v-y);if(r<d){d=r;best=k}}return best}
+function scale(z,x=w/2,y=h/2){let next=Math.max(.005,Math.min(14,zoom*z));sx+=(x-w/2)*(1/zoom-1/next);sy+=(y-h/2)*(1/zoom-1/next);zoom=next;draw()}
+canvas.onpointerdown=e=>{drag=[e.offsetX,e.offsetY,sx,sy];canvas.setPointerCapture(e.pointerId);q('#tip').style.display='none'};
+canvas.onpointermove=e=>{
+ let x=e.offsetX,y=e.offsetY;
+ if(drag){sx=drag[2]-(x-drag[0])/zoom;sy=drag[3]-(y-drag[1])/zoom;draw();return}
+ let k=closest(x,y),tip=q('#tip');tip.style.display=k?'block':'none';if(!k)return;
+ tip.style.left=Math.max(0,Math.min(w-208,x+14))+'px';tip.style.top=Math.max(0,y-44)+'px';
+ tip.textContent='路段 '+Math.floor(k/2)+'　边 '+m.c[k][2]+'　'+m.c[k][3]+' 道'
+};
+canvas.onpointerup=e=>{if(!drag)return;if(Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<5){let k=closest(e.offsetX,e.offsetY);if(k)pick(k)}drag=null};
+canvas.onpointercancel=()=>drag=null;canvas.onpointerleave=()=>q('#tip').style.display='none';
+canvas.addEventListener('wheel',e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0013),e.offsetX,e.offsetY)},{passive:false});
+q('#all').onclick=()=>fit(true);q('#hot').onclick=()=>pick(m.info.observed.hot_cell,true);q('#plus').onclick=()=>scale(1.5);q('#minus').onclick=()=>scale(1/1.5);
+q('#lanes').onclick=e=>{let b=e.target.closest('[data-cell]');if(b)pick(+b.dataset.cell,true)};q('#reverse').onclick=()=>{if(m.c[selected^1])pick(selected^1)};
+q('#find').oninput=e=>e.target.setCustomValidity('');
+q('#search').onsubmit=e=>{e.preventDefault();let x=q('#find'),n=Number(x.value)*2;
+ if(/^\d+$/.test(x.value.trim())&&(m.c[n]||m.c[n+1])){let j=m.c[n]&&(!m.c[n+1]||m.c[n][4]>=m.c[n+1][4])?n:n+1;pick(j,true)}
+ else{x.setCustomValidity('本图没有该路段');x.reportValidity()}};
+q('#city').innerHTML=cities.map((x,i)=>'<option value="'+i+'">'+x.info.scenario+'</option>').join('');
+q('#city').onchange=e=>choose(+e.target.value);
+function label(){let chips=mode===2?[['#e9ce83','近停较少'],['#ff7358','近停集中'],['#f5fffe','选中']]:[['#ffb35c','信号'],[mode?'#258f86':'#9fb7c6',mode?'合并路段':'原节点'],['#64f2ce','选中方向']];q('#legend').innerHTML=chips.map(([c,t])=>'<i class="dot" style="background:'+c+'"></i>'+t).join('')}
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{mode=+btn.dataset.mode;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b===btn);label();draw()};
+window.addEventListener('resize',size);size();choose(0);label()
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+city,scenario,raw_nodes,nodes,segments,directed_cells,edges,signal_nodes,lanes,turns,active_observations,valid_lane_samples,monitored_vehicles,followed_next,route_changes,new_next,complete_spans,hottest_segment
+fix,Fix the Traffic,1135,632,1222,1782,1279,63,3198,9946,2341393,2322629,3893,111772,245,5,33122,24378
+ferry,Ferry Empire,430,224,457,670,464,9,1279,4129,240205,234330,540,12632,78,0,6649,26140
+garden,City of Gardens,803,247,850,1108,552,20,2310,6902,1180267,1170222,1888,87047,26,0,6961,24296
+crew,Clean Up Crew,908,266,954,1225,583,10,2568,7516,1342199,1329021,2082,101038,40,0,5638,12300
+dam,By The Dam,1074,228,1126,1339,493,9,3117,9115,1758034,1744922,2504,117587,35,1,10417,17799

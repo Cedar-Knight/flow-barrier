@@ -1,0 +1,92 @@
+{
+  "city": "crew",
+  "network": {
+    "directed": 1225,
+    "edges": 583,
+    "including_relaxed": {
+      "max_cost_error_us": 0,
+      "pairs": 470596,
+      "reachability_errors": 0,
+      "reachable": 405675
+    },
+    "lanes": 2568,
+    "lanes_kept": 2568,
+    "max_chain": 93,
+    "nodes": 908,
+    "ordinary": {
+      "max_cost_error_us": 0,
+      "pairs": 470596,
+      "reachability_errors": 0,
+      "reachable": 400591
+    },
+    "outside": 0,
+    "ports": 686,
+    "reasons": {
+      "capacity_or_rule": 6,
+      "junction_or_end": 103,
+      "merged": 642,
+      "signal": 10,
+      "turn_or_exception": 147
+    },
+    "retained": 266,
+    "segments": 954,
+    "signals": 10,
+    "storage": 27611,
+    "turns": 7516
+  },
+  "observed": {
+    "adjacent_segment_changes": 101151,
+    "advanced_to_next_unit": 8053,
+    "at_end": 1382,
+    "boundary_flow_l1": 0,
+    "censored_after_entry": 634,
+    "changed_next_vehicles": 0,
+    "continued_existing_path": 101125,
+    "exited_observation": 700,
+    "followed_planned_next": 101038,
+    "forecast_candidates": 2692,
+    "forecast_count": 2238,
+    "forecast_mae_frames": 39.6408,
+    "forecast_p95_frames": 120.5333,
+    "hot_cell": 24601,
+    "hot_samples": 1180,
+    "hot_segment": 12300,
+    "input_crossings": 7608,
+    "interior_skips": 0,
+    "mapped": 1329021,
+    "measured_spans": 5638,
+    "observed_turns": {
+      "Default": 101026,
+      "Relaxed": 8,
+      "no_forward_entry": 11,
+      "non_adjacent": 147
+    },
+    "other_path_changes": 40,
+    "output_crossings": 7608,
+    "replaced_with_different_next": 0,
+    "span_mismatch": 0,
+    "stop_cell_l1": 0,
+    "travel_time_l1": 0,
+    "unmapped_valid_path": 0,
+    "unmatched_stops": 5783,
+    "vehicles_changing_path": 37
+  },
+  "sample": {
+    "end": 8192,
+    "generations": 2082,
+    "observations": 1342199,
+    "population_end": 5250,
+    "population_start": 5166,
+    "preexisting": 1244,
+    "samples": 1025,
+    "still_present": 1382,
+    "subsample": 0,
+    "terminal_states": {
+      "present": 1382,
+      "released": 527,
+      "untracked": 173
+    },
+    "unmatched_path_records": 13178
+  },
+  "scenario": "Clean Up Crew"
+}

@@ -1,0 +1,66 @@
+{
+  "after_quit": {
+    "Can't add component": 4,
+    "IndexOutOfRangeException": 0,
+    "InvalidOperationException": 0,
+    "NullReferenceException": 0,
+    "Path find error:": 0,
+    "Simulation error:": 18,
+    "Unknown prefab:": 0,
+    "was not found in the localization files": 0
+  },
+  "before_quit": {
+    "Can't add component": 0,
+    "IndexOutOfRangeException": 0,
+    "InvalidOperationException": 0,
+    "NullReferenceException": 0,
+    "Path find error:": 0,
+    "Simulation error:": 0,
+    "Unknown prefab:": 133,
+    "was not found in the localization files": 10
+  },
+  "binary_sha256": "85de8d64b62e5add72dcd27d91a8f10770806f18d0e444cc406f4c25895e6a17",
+  "completion": "8192 identities=3893 records=2341393",
+  "dynamic_changes": {
+    "lanes": {},
+    "nodes": {},
+    "segments": {
+      "flags": 23
+    },
+    "turns": {}
+  },
+  "files": {
+    "cars.npz": "475c5996c3900c6b3602b28c419494a700d47761b77f9fb3423818493d2a32af",
+    "census.csv": "a06165cb11dacfbb738faf01ae36a638e818b97feb14aefa3af65af43ca597ef",
+    "fleet.csv": "7006e6cbbe70f29dbd1e8fbb4f35bb64c0ef18c7a9777252a9e22d14271e2c3d",
+    "lanes.csv": "04cfe9bd64c47bc404a9b8b21395750c7dbf68ae1b6231904e4237f661ff1fda",
+    "life.csv": "72c68a2a61b078e5468633527ee75bfe90b8f7aef00d4b70147462036d4baf5b",
+    "nodes.csv": "bb8c2002eb8c14b3123e67e31da7284ff442dbc04a911cd0a1a69721c5d13a8a",
+    "segments-end.csv": "684969edf52eb8e06cf6d38f4ab4d4f4c4c4490de2b09cd2e7f67a75af805df9",
+    "segments.csv": "c28f0f750df689cfcd1727b15f7267966f0f5448ce4bd4408782ce946b4dd61a",
+    "signals.csv.gz": "4ece0208cfd4b5583e263b7150388c7cae45e28df3c6f0be0eccefab1319b69a",
+    "terminals.csv": "e5e42e43f90082b61861f36bba50b118bbc8056d35f6db5d1a09ad59a3d3a293",
+    "turns.csv": "f34ab55f8b4bdd8f0baba194f077231e2ee2ad09daa06017cac49c13544f674f",
+    "versions.csv": "a9bd48f99beb1e1efd21499cdb74e43148df14521a7c59215a882622430326ed"
+  },
+  "game": "1.21.2-f5-steam-win",
+  "scenario": "Fix the Traffic",
+  "tmpe": "11.9.4.25100",
+  "vehicles": {
+    "end": 8192,
+    "generations": 3893,
+    "observations": 2341393,
+    "population_end": 31566,
+    "population_start": 31139,
+    "preexisting": 2212,
+    "samples": 1025,
+    "still_present": 2313,
+    "subsample": 0,
+    "terminal_states": {
+      "present": 2313,
+      "released": 1365,
+      "untracked": 215
+    },
+    "unmatched_path_records": 18752
+  }
+}
