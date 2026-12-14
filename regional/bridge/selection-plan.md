@@ -1,0 +1,10 @@
+# Can an installation check save a second camera?
+
+A supplementary offline replay, proposed after inspecting the first bridge results and before scoring any images on the sixth city. This is separate from both earlier study plans. It does not change the mod. The bridge sites were chosen for known failures. The new city can have too little traffic to judge.
+
+## Fixed comparison
+
+* Use all six paired sites. Each site has 512 image times. In the first 256 exposures use **only the original high view**. Use the existing [one-line warning](../vision/line_watch.py) with 12 responses on one line within 1,024 ticks and none intervening on the other. Retain a warning once raised. It proposes a lower, re-aimed placement for the second half. Otherwise stay high. If either line has no responses and there is no warning, report insufficient information and stay high. Both lines responding proves neither accuracy nor safety.
+* Freeze the proposed placement before evaluating the second half. Never use low images to make that decision. No score, pose label or reference event enters the choice. A second virtual camera exists to measure the counterfactual, without combining outputs. Each placement processes only one feed at a time. Switching incurs no assumed installation time. This models a site survey and later use.
+* For **all** placements reset the tracker at image 256, the first evaluated image. Keep the engine clock, local origin, road envelope and detector settings of the fixed test. Evaluate only reference journeys that traverse both lines in the second half, on the 12 m band and in either direction, even when invisible. Apply the original one-to-one matching rule. Verify identical reference event keys, positions and times. Report correct, missed, extra, precision, recall and F1, including zero denominators. Compare staying high everywhere, going low everywhere and the proposed check. Count each reference journey once per policy.
+* State results by site and city, retain losses, and give no confidence interval for six sites. Do not use these diagnostic results to claim traffic savings, to validate public roads or to change the operational release.
