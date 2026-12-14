@@ -74,6 +74,9 @@ def fit(a):
         from enrich import training_clips
         extra=training_clips(a.extra)
     train=Archive('train',step=a.stride,extra=extra)
+    if a.joined:
+        from units import change_targets
+        unit_note=change_targets(train,a.stride)
     dev=Archive('dev',step=a.tune_stride)
     check(not set(train.sources)&set(dev.sources),'Sequence leakage')
     aug=Augment(device)
@@ -84,22 +87,36 @@ def fit(a):
     ema=copy.deepcopy(m).requires_grad_(False).eval()
     slow=vectors(ema);fast=vectors(m)
     opt=torch.optim.AdamW(m.parameters(),lr=a.lr,weight_decay=.02,fused=gpu)
-    steps=math.ceil(len(train)/a.batch)
+    train_ids=np.arange(len(train))
+    if a.screened:
+        from screen import selected
+        train_ids,proofs=selected(train,a.stride)
+    steps=math.ceil(len(train_ids)/a.batch)
     total=a.epochs*steps
     warm=min(steps*2,round(total*.12))
-    spec=dict(args=vars(a),n=len(train),n_tuning=len(dev),learning=train.sources,tuning=dev.sources,
+    spec=dict(args=vars(a),n=len(train_ids),n_archived=len(train),n_tuning=len(dev),learning=train.sources,tuning=dev.sources,
               torch=str(torch.__version__),device=torch.cuda.get_device_name() if gpu else 'CPU',
               parameters=sum(v.numel() for v in m.parameters()),
               hashes={k:digest(BASE/k) for k in ('prepare.py','learning.py','model.py','detect.py','boxes.py','train.py')})
+    if a.screened:
+        spec['proofs']=proofs
+        spec['hashes']['screen.py']=digest(BASE/'screen.py')
+    if a.initial:
+        spec['initial_digest']=digest(WORK/'models'/a.initial/'best.pt')
+    if a.joined:
+        spec['units']=unit_note
+        spec['hashes']['units.py']=digest(BASE/'units.py')
+    if a.extra:
+        spec['hashes']['enrich.py']=digest(BASE/'enrich.py')
     to_json(folder/'setup.json',spec)
-    print('Fit',len(train),'tune',len(dev),'steps',total,'weights',spec['parameters'],spec['device'],flush=True)
+    print('Fit',len(train_ids),'tune',len(dev),'steps',total,'weights',spec['parameters'],spec['device'],flush=True)
     best=-1;choice=0
     history=[]
     for epoch in range(a.epochs):
         begin=time.monotonic()
-        order=rng.permutation(len(train))
+        order=rng.permutation(train_ids)
         sums=[]
-        for bi,at in enumerate(range(0,len(train),a.batch)):
+        for bi,at in enumerate(range(0,len(train_ids),a.batch)):
             step=epoch*steps+bi
             factor=(.08+.92*(step+1)/warm) if step<warm else (
                 .06+.94*.5*(1+math.cos(math.pi*(step-warm)/max(1,total-warm-1))))
@@ -147,6 +164,8 @@ if __name__=='__main__':
     p.add_argument('--lr',type=float,default=.0025)
     p.add_argument('--stride',type=int,default=1)
     p.add_argument('--tune-stride',type=int,default=8)
+    p.add_argument('--screened',action='store_true',help='Drop training frames around unconfirmed bodies')
+    p.add_argument('--joined',action='store_true',help='Use visible pixels of each articulated vehicle as one training target')
     p.add_argument('--initial')
     p.add_argument('--extra',nargs='+')
     fit(p.parse_args())
