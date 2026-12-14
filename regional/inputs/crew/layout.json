@@ -1,0 +1,72 @@
+{
+  "ambient": 2031,
+  "background_cells": 1143,
+  "eligible_segments": 21,
+  "files": {
+    "cells.csv": "ac33de5caaa5ea8a26a758867807311ff2c4934258b1ef0ff6fb7997cc706400",
+    "movements.csv": "00a1712e9fd96855085905e38915fd5fae7e46c40965e0eb3efc12a9b02aaed8",
+    "routes.csv": "edf76635eca2853fa9741f7992cca7ad352b7631eef0876afb277c1b3ad34c4c",
+    "sites.csv": "8b4e286a43a42745d9c0713ba19a0ea0882aa006f450dadad9acea01d425baad"
+  },
+  "join": 3,
+  "junction": 17300,
+  "length": 365.91,
+  "map_sha256": "71933fa1b517aec2e50021c891241869e2c20af1028d2784dd8978fcbd583416",
+  "omitted": 51,
+  "options": 628,
+  "order": [
+    5,
+    8,
+    0,
+    1,
+    2,
+    6,
+    3,
+    4,
+    7
+  ],
+  "path": [
+    15618,
+    26238,
+    28454,
+    53957,
+    2656,
+    18502
+  ],
+  "physical_segments": [
+    7809,
+    13119,
+    14227,
+    26978,
+    1328,
+    9251
+  ],
+  "receiving": [
+    53957,
+    2656,
+    18502
+  ],
+  "reverse": [
+    18503,
+    2657,
+    53956,
+    28455,
+    26239,
+    15619
+  ],
+  "short_join": [
+    15618,
+    26238,
+    28454
+  ],
+  "side": 24601,
+  "signals": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+  ],
+  "sources": "Topology, turn permissions and geometry only"
+}

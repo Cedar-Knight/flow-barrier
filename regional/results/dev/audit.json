@@ -1,0 +1,14 @@
+[
+  {
+    "aborted": 315,
+    "cases": 40,
+    "cases_sha": "2cf90607e8f1915effca304dedcd57d1bb54a4d5473590e4582198a9ff6adad2",
+    "gates": "a0cac4399749fe12e9e90b9d90e19f48952671a663ca9bd7373b87416ca3e3e3",
+    "map": "fix",
+    "replayed": 57760,
+    "results": "db5454c307949f801104e1064fdaf65d6bab344094765f0c84cdad62541ff094",
+    "runs": 880,
+    "switched": 3200,
+    "trips": 4156944
+  }
+]

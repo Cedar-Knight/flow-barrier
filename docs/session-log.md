@@ -228,3 +228,11 @@ Source publication for `20261102-github-sync` verified on 2026-11-02: https://gi
 - What I can now do　可按城市、路段、方向核回路段及信号位置，区分数据重建、预测和真实干预。AI 交付，未检验个人独立掌握程度。
 - Still dependent on AI　图构建、采样、检测和评估由 AI 实施。经脚本修正无效路径输出后重采，另有音频异常会话单列。接受的五次在关闭前没有仿真异常，关闭标记后共 83 条 TM:PE 异常。路径更替只有 6 次观察到新下一段，无法推断全城封路绕行结果。
 - Next task　4.2 用 Fix the Traffic 的开发场景测试分区控制。另四城仅供迁移评估。先验证有限非视觉输入和独立清空联锁。
+
+## 2026-12-14｜4.2 非视觉协同与冻结验收
+
+- Changed　用固定路段的匿名断面信息驱动两区压力规则，另设独立清空联锁。新增入口时延、端点守恒、汇入分流、占用校正和关键断面选址的实测比较。完成 40 组开发场景、22 个方案和沿用的 SUMO 路口。固定[输入及算法](../regional/control/frozen.json)，SHA-256 为 c235e9353c26a5d3a4d7a4c268e7cad1701c828063f532d099f89f9b6fd7fadc。新地图尚未执行干预。
+- Evidence　[观测估计](../regional/results/sensing/native.csv)、[选址消融](../regional/results/sensing/placements.csv)、[开发场景](../regional/results/dev/overview.csv)、[微观复核](../regional/results/dev/sumo-summary.csv)。开发城两处观测节时 8.05%，随机 1.45%，定时 10.63%。重算 4,156,944 次行程结果、3,200 次开通、57,760 次匿名观测决策。SUMO 71,484 趟、88 次开通、2,496 次决策重放。脚本拒绝改动明细、漏车、越权观测、带车移动或缺复核等异常。控制 DLL 外部只调用基础数值、数学、数组与参数检查。独立新目录重做 10 份最终文件哈希相同。
+- What I can now do　可区分观测重建、密度估计和干预结果。无图像基线保留。AI 交付，未考核个人实现能力。
+- Still dependent on AI　旧版将高占用误判为无放行；[出口低速先导对照](../regional/results/pilots/before-crawl-veto.csv)有受限出口误借道。改为追踪放行周期、低速与停车两类信号。修正两秒车头时距下服务折减的计数口径，补反向 J、上游和下游出口对照，使用修正后的开发数据。反向及支路代价并未消失，路网回放是仿真，未控制开放原城。
+- Next task　在独立游戏场景实现两端轮式蛇骨分节移栏，用原移栏车做机构对照。此后执行 4 城留出和 1 个开发城新种子，非视觉验收后方可进入图像实验。

@@ -38,3 +38,32 @@ python -B regional/graph/atlas.py
 * `maps/<city>` holds the directed edges, ordered lane map, boundary ports, transitions, observed flows, elapsed times, path changes and vehicle fates. Both strict and relaxed routing are checked. A chain ID denotes its first directed cell. A cell ID is twice the original segment ID plus one for travel opposite its stored orientation.
 * For a fresh local run with the same installation, close the game first and use PowerShell 7.4 or later with Steam running. `regional/probe/Invoke-Probe.ps1 -City 'Fix the Traffic' -Run myNewSession` builds and temporarily loads the observer. Other installation paths can be supplied with `-Game` and `-Workshop`. Session names must be new. `graph/pack.py` accepts a completed session folder and a separate empty destination path that does not yet exist. A new run will not reproduce individual drivers exactly.
 * No game assemblies, game meshes, player saves or Steam workshop packages are included. The [original 1.0 demo](../demo/README.md) remains a separate baseline.
+
+## Finite observations and two regions
+
+[Experiment design](design.md) · [frozen source hashes and seeds](control/frozen.json) · [local policy](control/Policy.cs) · [sensor results](results/sensing/native.csv) · [placement](results/sensing/placements.csv) · [development table](results/dev/overview.csv) · [SUMO check](results/dev/sumo-summary.csv)
+
+**Observed vehicle counts.** The sensor emulator converts adjacent, mapped path readings into anonymous entry and exit counts over 128 game frames. A downstream reading never enters an inlet-only estimator. The first 4,096 frames establish activity and train the moving-speed estimate. The second half is scored. Topology selects junctions and the straightest ordinary continuation. The sample includes sections with at least three early arrivals. Sections can overlap. Unseen entries, releases, changes of path and missed crossings remain in the residuals. A 5% artificial inbound miss test uses identical drop masks. Inlet-only timing is a prediction. The downstream sensor actually observes exits.
+
+* Across 1,026 junction sections, inlet-only stock MAE was 8.25 vehicles. Accounting for side flows and correcting stock with boundary occupancy reduced it to 1.96. Simply integrating the two ends gave 11.20. Initial stock and side movements matter.
+* Across 170 unbranched chains, the two-end occupancy correction still missed by 11.02 vehicles on average. Longer chains need interior observations.
+* For 46 active chains of ten or more cells across four maps, hold both ends and choose extra cells to minimize storage-weighted squared distance to a site. With 443 of 2,305 positions, stock MAE was 20.86 vehicles versus 24.16 for the same number chosen randomly over 12 seeds. Ferry Empire had no eligible long chain. This separate test integrates interpolated density. It does not establish a camera coverage or time-saving target.
+
+**Development runs.** The [paired records](results/dev/paired.csv) contain ten synthetic demand and incident designs × four seeds on Fix the Traffic. With two ranked sites, pooled time including admission fell 8.05% versus fixed allocation. The equal-budget random result was 1.45%. A schedule with the planned direction known saved 10.63%. The opposite P95 grew over 10% in 3 of 40 ranked-site cases and 9 of 40 scheduled cases. The three-site variant saved 8.56%. These cases guided development. Both the two-site choice and the optional third site are evaluated again on fresh seeds.
+
+**Reproduction.** Build with Windows .NET Framework 4 and PowerShell. NumPy is only required by the main Python interpreter. The SUMO interpreter needs libsumo, eclipse-sumo, traci and sumolib 1.29.0, with netconvert on PATH. Both launchers run the very same policy assembly. Use a new output path. The full evidence also includes the trip files and raw controller messages for independent replay.
+
+```powershell
+$env:Path=(Resolve-Path '.venv-tidal-check/Scripts').Path+';'+$env:Path
+$sumoPython='.venv-tidal-check/Scripts/python.exe'
+$numpyPython="$env:USERPROFILE/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe"
+& ./regional/control/Build.ps1
+& $numpyPython -B regional/control/native.py --output build/regional/stock-check
+& $numpyPython -B regional/control/placement.py --output build/regional/stock-check
+& $numpyPython -B regional/control/bench.py build/regional/new-dev --sumo-python $sumoPython
+$env:TIDAL_DEV_RESULT='build/regional/new-dev/replay'
+$env:TIDAL_DEV_DEMAND='build/regional/new-dev/cases'
+& $numpyPython -B regional/control/test_control.py
+```
+
+Add `--holdout` and a fresh directory to run transfer cases. Add `--audit-only` with an existing run directory to verify trip records and replay its messages. The verifier recomputes individual and aggregate times, request inventories, gate timing and restoration. The SUMO check also compares arrivals with TripInfo. The controller assembly uses only math, primitive values and arrays. It has no file or simulator interface.
