@@ -31,6 +31,45 @@ async function test(){
         ok(Math.abs(entry.gain-method.gain)<1e-7&&$('sensitivity').rows[i].cells[4].textContent===ratio(1-entry.active/examine.fixed),'fixed control arithmetic')
       }
     }
+    let ticks=0,actions=0
+    if(raw.subset){
+      const q=raw.subset
+      ticks=q.clock.length;actions=q.changes
+      ok(ticks===q.trials&&q.clock.every(x=>x[6].length===16),'subset count')
+      ok(q.independent_checks===15*ticks,'isolated inputs')
+      const cells=[...document.querySelectorAll('#siteMap button')]
+      ok(cells.length===25&&q.rigs.length===16&&q.locations.length===5,'site selection')
+      const evaluated=new Set()
+      for(let i=0;i<=25;i++){
+        const a=i===25?15:q.rigs.findIndex(z=>z.sites.length===(Math.floor(i/5)===(i%5)?1:2)&&
+          z.sites.includes(q.locations[i%5])&&z.sites.includes(q.locations[Math.floor(i/5)]))
+        evaluated.add(a)
+        const button=i===25?$('allSites'):cells[i];button.click()
+        const words=$('response').textContent
+        ok(button.getAttribute('aria-pressed')==='true'&&words&&!words.includes('undefined')&&$('design').textContent,'active design')
+        let changes=0,venn=0,offers=0,hit=0,agree=0,valid=0
+        for(const [b,p,t,w,ref,mask,orders] of q.clock){
+          const actual=trials.find(k=>k.profile===p&&b===k.block&&k.method==='array')
+          const poll=actual.ballots[t/128]
+          ok(poll[0]===t&&poll[1]===w&&poll[2]==='sensor'&&poll[5]===orders[15],'array provenance')
+          changes+=Number(ref!==w);offers+=Number(orders[a]!==w)
+          hit+=Number(ref!==w&&ref===orders[a]);agree+=Number(ref===orders[a])
+          venn+=Number(ref!==w||orders[a]!==w);valid+=(mask>>a)&1
+        }
+        const s=q.rigs[a].score
+        ok(s.usable===valid&&changes===s.changes&&offers===s.requests&&s.matched===hit&&s.agreed===agree,'subset arithmetic')
+        ok($('opportunity').options.length===venn,'event projection')
+        if(offers+changes)ok($('actionScore').textContent.includes((2*hit/(offers+changes)).toFixed(2)),'subset F1')
+        for(const v of Array.from($('opportunity').options)){
+          $('opportunity').value=v.value;$('opportunity').onchange()
+          const [b,p,t]=q.clock[Number(v.value)]
+          $('inspectVote').onclick()
+          ok(run.method==='array'&&run.profile===p&&run.block===b&&seek===t,'wrong exposure jump')
+        }
+      }
+      ok(evaluated.size===16,'missing rig')
+      cells[12].click()
+    }
     let count=0,segments=0,vehicle=0,requests=0,steps=0,sites=0
     const refs=new Set()
     for(const r of trials){
@@ -100,7 +139,7 @@ async function test(){
       }
       count++;requests+=a.n
     }
-    return {count,segments,vehicle,steps,sites,trips:requests*2,schedules:refs.size}
+    return {count,segments,vehicle,steps,sites,ticks,actions,trips:requests*2,schedules:refs.size}
   })
   for(const [k,v] of Object.entries({steps:status.steps,count:status.rounds,segments:status.swaps,trips:status.trips,schedules:status.schedules}))assert.equal(result[k],v)
   if(live){assert.equal(result.count,75);assert.equal(result.schedules,15);assert.equal(result.trips,27400)}
@@ -130,6 +169,17 @@ async function test(){
       const c=$(name);return c.width>160&&c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v)
     })),'empty graph')
     if([390,844,1420].includes(width))await p.screenshot({path:path.join(work,'comparison-'+width+'.png'),fullPage:true})
+  }
+  if(await p.evaluate(()=>!!raw.subset)){
+    await p.locator('#subset summary').click()
+    await p.locator('#siteMap button').nth(14).click()
+    for(const width of [320,350,390,620,880,881,1020,1420]){
+      await p.setViewportSize({width,height:970})
+      assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&$('subset').open&&
+        [...document.querySelectorAll('#siteMap button')].every(b=>b.scrollWidth<=b.clientWidth&&b.getBoundingClientRect().right<=innerWidth)),'subset overflow '+width)
+      if([390,881,1420].includes(width))await p.locator('#subset').screenshot({path:path.join(work,'sites-'+width+'.png')})
+    }
+    await p.locator('#subset summary').click()
   }
   if(await p.evaluate(()=>!!raw.sensitivity)){
     await p.locator('#baseline summary').click()

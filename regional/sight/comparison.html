@@ -100,6 +100,24 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 .sensitivity td:first-child:before{display:none}.sensitivity td:first-child{font-weight:650}
 }
 @media(max-width:550px){.sensitivity tbody{grid-template-columns:minmax(0,1fr)}}
+.subLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;margin:17px 0 8px}
+#siteMap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:5px;margin-top:8px;text-align:center;font-variant-numeric:tabular-nums}
+#siteMap span{font-size:13px;color:var(--grey)}
+#siteMap button{border-color:transparent;font-size:14px;padding:10px 0;min-width:0;color:#124454;background:var(--heat);border-radius:4px}
+#siteMap button.solo{border:1px dashed #448080;font-weight:650}
+#siteMap button:hover,#siteMap button:focus-visible{border:1px solid #135f98;text-decoration:underline}
+#siteMap button[aria-pressed=true],#allSites[aria-pressed=true]{background:#0b4151;color:white;border-style:solid}
+#siteMap span.active{font-weight:650;color:#006456}
+.siteCard{border-left:1px solid var(--rule);padding-left:24px;min-width:0}
+.siteCard h3{font-size:17px;margin:0}.siteCard strong{font-size:16px;color:var(--green)}
+#matchCounts,.siteHistory{margin-top:14px;font-size:14px}
+.siteHistory{border-top:1px solid var(--rule);padding-top:12px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#opportunity{font-size:14px;max-width:100%;min-width:0}
+#response{flex-basis:100%;font-size:14px;color:var(--grey);line-height:1.75}
+#inspectVote{color:var(--green)}
+@media(max-width:880px){.subLayout{grid-template-columns:minmax(0,1fr);gap:5px}.siteCard{padding:16px 0 2px;border:0;border-top:1px solid var(--rule)}}
+@media(max-width:520px){#siteMap{gap:3px}#siteMap button,#siteMap span{font-size:12px}#opportunity{width:100%}#siteMap button{padding:9px 0}.siteCard h3{font-size:15px}}
+@media(max-width:350px){#siteMap button,#siteMap span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -157,6 +175,28 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 <div class="row spread"><h2>早晚高峰合计</h2><span class="totalToggle">点方案名查看对应记录 · 均衡车流独立保留</span></div>
 <div class="overflow"><table id="compare"><thead><tr><th>方案</th><th>每条路趟数</th><th>全程节时</th><th>95% 重抽区间</th><th>反向 P95 最大增幅</th><th>更快趟数</th><th>换向</th><th>借道通行</th></tr></thead><tbody id="methods"></tbody></table></div>
 <p class="sub" id="retention"></p>
+<details class="baseline" id="subset" hidden>
+<summary>同一批车，保留哪些镜位能做出相同判断？</summary>
+<p class="sub" id="regionInfo"></p>
+<div class="subLayout">
+<div>
+<div class="row spread"><b>选择已有镜位和新增镜位</b><button id="allSites">五镜头</button></div>
+<div id="siteMap" role="group" aria-label="按行选择现有镜位，按列选择第二个镜位，对角线表示只用一处"></div>
+<p class="sub">沿试验道从西到东排列，单位为米。每行是已有的镜位，每列是拟增加的镜位。对角线只保留一处。分数越高，调节建议与参照越接近。</p>
+</div>
+<div class="siteCard">
+<div class="row spread"><h3 id="design"></h3><strong id="actionScore"></strong></div>
+<div id="matchCounts"></div>
+<p class="sub" id="effect"></p>
+<div class="siteHistory"><label for="opportunity">涉及借道或归还的时刻</label>
+<select id="opportunity"></select>
+<div id="response"></div>
+<button id="inspectVote">查看同一时刻的五镜头记录 ↑</button></div>
+</div>
+</div>
+<p class="sub" id="picked"></p>
+<p class="sub">这是补充分析。所有镜位使用五镜头录制时的交通、采样间隔和车道状态。单镜头依据本地压力，双镜头还要检查所选区间的接收端。发出建议的时刻和目标车道数均相同才算命中，提早和迟报均计入差异。动作 F1 等于命中数的两倍除以双方建议次数之和。此处不推算未实际运行的节时率。</p>
+</details>
 <details class="baseline" id="baseline" hidden>
 <summary>统一固定道路的参照后，差多少？</summary>
 <p class="sub" id="noise"></p>
@@ -434,6 +474,80 @@ for(const target of ['queue','deltas'])$(target).onkeydown=e=>{
  e.preventDefault();const m=(e.key==='ArrowRight'?1:-1)*(e.shiftKey?32:1);
  if(target==='queue')show(seek+m);else choose(selected+m);
 };
+function subsets(){
+ const q=raw.subset;
+ if(!q)return;
+ $('subset').hidden=false;
+ const rigs=q.rigs,all=rigs.length-1,sites=q.locations,stage=$('siteMap'),cells=[],top=[],side=[];
+ const label=pos=>pos>0?'+'+pos:pos<0?'−'+Math.abs(pos):'中央';
+ const score=s=>s.f1===null?'—':s.f1.toFixed(2);
+ const details=(value,width)=>value===width?'保持 '+laneText(width):(value===2?'归还至 ':'借道至 ')+laneText(value);
+ write('regionInfo','从同一份五镜头记录中只保留所选输入，比较 '+q.trials+' 次开放时段的判断。参照来自游戏在同一采样时刻的五处测量，提出了 '+q.offers+' 次借道、'+q.releases+' 次归还。下面的格子显示动作 F1，观测无效时，按控制规则保持原车道。');
+ const stamps=q.clock,view=$('opportunity');
+ let selected=-1,index=-1;
+ function inspect(){
+   if(!view.options.length){write('response','没有调节建议。');$('inspectVote').disabled=true;return}
+   $('inspectVote').disabled=false;
+   index=Number(view.value);
+   const [b,p,t,width,ref,mask,targets]=stamps[index];
+   const order=targets[selected];
+   write('response','当前 '+laneText(width)+'　参照建议'+details(ref,width)+'。所选方案'+details(order,width)+(((mask>>selected)&1)?'。':'（观测不足）。')+'五镜头实录'+details(targets[all],width)+'。')
+ }
+ view.onchange=inspect;
+ $('inspectVote').onclick=()=>{
+   const [b,p,t]=stamps[index];
+   navigate('array',p,b);show(t);
+   document.querySelector('.votes').scrollIntoView({block:'center'});
+ };
+ function chooseSites(id,x,y){
+   selected=id;
+   const g=rigs[id],s=g.score;
+   for(const v of cells)v.b.setAttribute('aria-pressed',String(v.x===x&&v.y===y));
+   for(let i=0;i<5;i++){side[i].classList.toggle('active',x===sites[i]);top[i].classList.toggle('active',y===sites[i])}
+   $('allSites').setAttribute('aria-pressed',String(id===all));
+   write('design',id===all?'五处协同':x===y?'单镜头 · '+shift(x):shift(x)+' 加 '+shift(y));
+   write('actionScore','动作 F1   '+score(s));
+   write('matchCounts','命中 '+s.matched+' / '+s.changes+'　漏掉 '+s.missed+'　多报 '+s.extra+'　计入保持后，一致 '+s.agreed+' / '+s.trials);
+   let tip;
+   if(id===all)tip='这是对五镜头实录的复算。全部试验时刻均使用原先已收到的信息。';
+   else if(x===y)tip='这一处命中了 '+s.starts+' 次借道、'+s.returns+' 次归还。选择同一行的另一格，检查增加一处后的变化。';
+   else{
+     const r=g.compared.find(c=>rigs[c.first].sites[0]===x);
+     tip='与只用'+shift(x)+'相比，新命中 '+r.won+' 次，原先命中但现在漏掉 '+r.lost+' 次。减少多报 '+r.avoided+' 次，新增多报 '+r.added+' 次。';
+   }
+   write('effect',tip);
+   view.replaceChildren();let lead=-1;
+   stamps.forEach(([b,p,t,w,ref,mask,orders],i)=>{
+     const order=orders[id];
+     if(w===order&&w===ref)return;
+     const tag=order===ref?'一致':w===order?'漏掉':w===ref?'多报':'反向';
+     if(order!==ref&&lead<0)lead=i;
+     view.add(new Option('第 '+b+' 组 · '+periods[p]+' · '+t+' 帧 · '+tag,i))
+   });
+   if(lead>=0)view.value=String(lead);
+   inspect();
+ }
+ element(stage,'span','已有 ↓');
+ for(const x of sites)top.push(element(stage,'span',label(x)));
+ for(const x of sites){
+   side.push(element(stage,'span',label(x)));
+   for(const y of sites){
+     const z=rigs.find(r=>r.sites.length===(x===y?1:2)&&r.sites.includes(x)&&r.sites.includes(y));
+     const val=score(z.score),b=element(stage,'button',val,x===y?'solo':'');
+     b.setAttribute('aria-label',(x===y?'只用'+shift(x):shift(x)+'增加'+shift(y))+'，动作 F1 '+val);
+     b.style.setProperty('--heat','rgba(0,141,111,'+(0.04+Math.max(0,(z.score.f1||0)-.35)*.45)+')');
+     b.onclick=()=>chooseSites(z.index,x,y);
+     cells.push({x,y,b});
+   }
+ }
+ $('allSites').onclick=()=>chooseSites(all);
+ chooseSites(q.centre,0,0);
+ if(q.selected.length){
+   const picked=q.selected.map(f=>f.count+' 处为 '+score(f.score)).join('，');
+   write('picked','每次留出整组车流，用其余组挑选镜位，再只看留出组的动作 F1。合并各次结果，'+picked+'。只有 '+q.seeds+' 组需求，无法确定其他道路的最佳位置。')
+ }
+}
+
 function sensitivity(){
  const test=raw.sensitivity;
  if(!test)return;
@@ -453,7 +567,7 @@ function sensitivity(){
  }
 }
 function boot(){
- sensitivity();
+ sensitivity();subsets();
  $('sample').classList.toggle('partial',!valid);
  if(!valid)document.querySelector('.links').style.display='none';
  write('sample',(valid?'':'预览 · ')+raw.rounds+' 轮 · '+fmt(raw.trips)+' 趟 · '+raw.swaps+' 次换向');

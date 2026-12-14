@@ -2,6 +2,9 @@
 from __future__ import annotations
 from collections import Counter
 import argparse
+import csv
+import io
+from subsets import NAMES,summary as study_subsets
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -38,10 +41,17 @@ def build(sessions=None):
         official=read(HEAD/'results.json')
     else:official=None
     count=len({r['block'] for r in trials})
-    fixed=None
+    fixed=None;subset=None
     if len(trials)==15*count and {r['block'] for r in trials}==set(range(1,count+1)):
         fixed=check_fixed(count)
-        if not sessions:ensure(fixed==read(HEAD/'fixed_check.json'),'fixed control check')
+        subset,encoded=study_subsets(count)
+        if not sessions:
+            ensure(fixed==read(HEAD/'fixed_check.json'),'fixed control check')
+            ensure(subset==read(HEAD/'subsets.json') and encoded==(HEAD/'subset-ticks.csv').read_bytes(),'subset integrity')
+        subset['clock']=[[int(r['block']),r['profile'],int(r['tick']),int(r['width']),int(r['reference']),
+                       int(r['usable_mask']),[int(r['target_'+key]) for key in NAMES]]
+                       for r in csv.DictReader(io.StringIO(encoded.decode('ascii')))]
+        ensure(len(subset['clock'])==subset['trials'],'clock index')
     review=dashboard(trials,official)
     seen=set()
     for trial in trials:
@@ -50,7 +60,7 @@ def build(sessions=None):
         ensure(key not in seen,'duplicate trial');seen.add(key)
     if not sessions:
         ensure(seen=={(m,i,p) for m in METHODS for i in range(1,6) for p in PROFILES},'missing trial')
-    return dict(sensitivity=fixed,steps=votes['steps'],complete=not sessions,rounds=len(trials),matrix=fingerprint(PLAN),
+    return dict(subset=subset,sensitivity=fixed,steps=votes['steps'],complete=not sessions,rounds=len(trials),matrix=fingerprint(PLAN),
                 results=fingerprint(HEAD/'results.json') if official else None,
                 schedules=len({r['tape'] for r in trials}),overview=review,pairs=trials,
                 trips=sum(r['directions'][0]['n']*2 for r in trials),

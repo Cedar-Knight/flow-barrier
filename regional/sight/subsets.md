@@ -1,0 +1,13 @@
+# Which observation changed the call?
+
+This is an exploratory, same-traffic replay. It was designed during the registered runs, after seeing early results, in response to the goal of making each camera count. Keep the original trial and both its primary measures unchanged.
+
+## What remains fixed
+
+* Use only the fifteen five-camera recordings from the main test. Hold vehicle movements, camera shutter times, processor contention, recorded lane width and transfer state fixed. Compare the five positions at −36, −18, 0, +18 and +36 m. These are the midpoints of the counting lines.
+* Rebuild each site's smoothed pressure and vote from its own delivered packet and actuator state. Apply the existing one-site rule to all five singletons. Apply the existing two-site rule to all ten pairs, with the receiving site at the downstream end of the **pair**. An interior site does not prove that the whole road has space. Keep all five as a reference check against actual commands. No tracking identities or vehicle positions enter these calculations.
+* Score only open decision ticks from 128 through 5,248. Leave movement in the replay so local filters evolve. Keep the controller's hold on missing or invalid data. Exclude mandatory restoration. Use the five-site engine reconstruction at the delivered exposure times as a separate reference. This is a conditional reference with the same sampling gaps. It is different from the full counter road in the paired trial.
+* A change is an extra lane or a return. It matches only at the same decision tick and with the same target split. Earlier or later suggestions count as mismatches. A wrong side is both an extra and a miss. Report correct decisions including holds, changes matched, extra changes, missed changes, and action F1 (twice the number of matching changes divided by proposed plus reference changes). Show lost and recovered change matches when a second camera is added.
+* Report all locations. Estimate the cost of picking a site after seeing test results by also leaving one whole request seed out. Select by pooled action F1 on the other seeds, breaking ties by fewer decision errors, wider pair span, smaller distance of the midpoint to the centre, then west first. Test on the left-out seed only. Pool the five test folds. The small sample, post hoc choice and one straight geometry limit this comparison. No winner is installed.
+
+This replay measures the information and voting effect of suppressing inputs on one recorded traffic history. It cannot tell us the speed of a dedicated one-camera stream, when a live lane would have opened under an alternative decision history, or the travel times that would have followed.
