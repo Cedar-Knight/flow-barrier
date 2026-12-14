@@ -42,6 +42,8 @@ python -BS regional/sight/road.py
 python -BS regional/sight/mast.py
 python -BS regional/sight/replay_check.py
 python -BS regional/sight/rate_check.py
+python -BS regional/sight/stock_trial.py
+python -BS regional/sight/stock_check.py
 python -BS regional/sight/acceptance.py
 python -BS regional/sight/dev/reel.py
 python -BS regional/vision/crosscheck.py
@@ -59,7 +61,7 @@ The release installer, media and numerical evidence are separate. To reconstruct
 * The [primary result](evidence/results.json), [rounds](evidence/pairs.csv), [transfers](evidence/switches.csv) and [estimates](evidence/estimates.csv) come from [analyze.py](analyze.py). [replicate.py](replicate.py) independently computes the travel outcomes. [paired.py](paired.py) checks the integral of the waiting line and reconciles each trip. For an individual round look under `build/regional/sight/field*/run-*/`. A matching request ID on both roads identifies one paired comparison, with two separately driven vehicles.
 * [ballots.py](ballots.py) reconstructs each local recommendation and command from the packet actually delivered and the current state of the road. The counter branch has a separate trajectory reconstruction. [road.py](road.py) checks the actual movement of the cars on the tidal arm and the articulated divider. [mast.py](mast.py) reconciles mount position with the actuator. The viewer can interpolate positions between game updates or hold the last recorded position.
 * [shutter.py](shutter.py) scores measurements against native positions at the delivered exposure times. [replay_check.py](replay_check.py) verifies the first seed's optical replay records. The full re-inference in [Proof.py](dev/Proof.py) needs the local raw images. The archive contains the detector outputs, reference events, validation digests and the original weights of our selected model. No game binary or player save is included.
-* The [shared fixed-time sensitivity](fixed_check.py), [site subset test](subsets.md), [frame budget](sampling.md) and [mount follow-up](../bridge/protocol.md) are supplemental. Keeping the observed traffic and suppressing a sensor can test information loss. Only an actual run with that control policy can measure its travel time.
+* The [shared fixed-time sensitivity](fixed_check.py), [site subset test](subsets.md), [frame budget](sampling.md), [vehicle conservation](stock_plan.md) and [mount follow-up](../bridge/protocol.md) are supplemental. Keeping the observed traffic and suppressing a sensor can test information loss. Only an actual run with that control policy can measure its travel time.
 * The movie captures, game control exercises, missing-image and missing-clearance tests, software timings and retail launches have separate records. They cannot increase the sample size of the paired study. [acceptance.py](acceptance.py) checks their provenance and reconciles every displayed count with its trip ledger. The short edit is checked against source frame intervals in [reel.py](dev/reel.py).
 
 ## New measurements

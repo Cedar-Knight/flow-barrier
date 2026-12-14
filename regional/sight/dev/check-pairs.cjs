@@ -184,10 +184,38 @@ async function test(){
       count++;requests+=a.n
     }
     ok(paths===raw.road.cars&&rawTicks===raw.road.poses&&knots===raw.road.states&&scans===raw.road.scans&&stepCount===raw.road.steps,'native trace totals')
-    return {count,segments,vehicle,steps,sites,ticks,actions,paths,rawTicks,knots,scans,stepCount,trips:requests*2,schedules:refs.size}
+    let stockPolls=0,stockSamples=0
+    if(raw.stock){
+      for(const key of ['array','ends']){
+        const choice=raw.stock.rigs[key],records=trials.filter(t=>t.method===key)
+        const accum={}
+        let observed=0,neg=0
+        for(const r of records){
+          ok(r.census.length===2&&r.census.every(c=>c.length===41),'stock length')
+          for(let j=0;j<41;j++){
+            const t=128*(j+1)
+            stockPolls++
+            ok((r.census[0][j]?.at??null)===(r.census[1][j]?.at??null),'stock synchronisation')
+            for(const axis of r.census){
+              const z=axis[j]
+              if(!z)continue
+              ok(t-28<=z.at&&z.at<=t&&z.entered-z.left===z.truth&&z.incoming-z.outgoing===z.signed,'inventories')
+              if(z.signed<0)neg++
+              for(const field in choice.all.methods)accum[field]=(accum[field]||0)+Math.abs(z[field]-z.truth)
+              observed++
+            }
+          }
+        }
+        stockSamples+=observed
+        ok(observed===choice.all.samples&&neg===(choice.all.negative||0),'inventory totals')
+        for(const [field,total] of Object.entries(accum))ok(Math.abs(total/observed-choice.all.methods[field].mae)<1.e-9,'inventory MAE')
+      }
+      ok(stockPolls===raw.stock.polls&&stockSamples===raw.stock.valid,'stock ledger')
+    }
+    return {stockPolls,stockSamples,count,segments,vehicle,steps,sites,ticks,actions,paths,rawTicks,knots,scans,stepCount,trips:requests*2,schedules:refs.size}
   })
   for(const [k,v] of Object.entries({steps:status.steps,count:status.rounds,segments:status.swaps,trips:status.trips,schedules:status.schedules}))assert.equal(result[k],v)
-  if(live){assert.equal(result.count,75);assert.equal(result.schedules,15);assert.equal(result.trips,27400)}
+  if(live){assert.equal(result.count,75);assert.equal(result.schedules,15);assert.equal(result.trips,27400);assert.equal(result.stockPolls,1230)}
   await p.locator('#method').selectOption('centre')
   await p.locator('#profiles button').first().click()
   await p.locator('#block').selectOption('1')
@@ -244,6 +272,59 @@ async function test(){
   await p.evaluate(()=>{navigate('centre','Evening',1);show(run.moves[0][5]+50)})
   await p.locator('.corridor').screenshot({path:path.join(work,'evening-road.png')})
   await p.evaluate(()=>navigate('centre','Morning',1))
+  if(await p.evaluate(()=>!!raw.stock)){
+    assert.equal(await p.evaluate(()=>raw.stock.evidence),status.stock)
+    await p.locator('#inventory summary').click()
+    await p.locator('#openPair').click()
+    assert.equal(await p.evaluate(()=>method),'ends')
+    assert.equal(await p.locator('#stockRule option').count(),4)
+    await p.locator('#stockRule').selectOption('correct_ends')
+    await p.locator('#openArray').click()
+    assert.equal(await p.locator('#stockRule option').count(),9)
+    await p.locator('#stockWay').selectOption('1')
+    await p.locator('#stockRule').selectOption('correct_five')
+    await p.locator('#stockGraph').click()
+    const sample=await p.evaluate(()=>stockIndex)
+    await p.locator('#stockGraph').press('ArrowRight')
+    assert.equal(await p.evaluate(()=>stockIndex),sample+1)
+    await p.locator('#stockPrev').click()
+    assert.equal(await p.evaluate(()=>stockIndex),sample)
+    const valid=await p.evaluate(()=>{
+      let inspected=0,negative=0,absent=0
+      for(const r of trials.filter(q=>!!q.census)){
+        navigate(r.method,r.profile,r.block)
+        const nums=r.census[1]
+        for(const index of [nums.findIndex(z=>z),nums.findIndex(z=>z&&z.signed<0),nums.findIndex(z=>!z)]){
+          if(index<0)continue
+          show(128*(index+1))
+          const z=nums[index]
+          if(!z){
+            if(!$('stockBreakdown').hidden||$('stockDelta').textContent)throw Error('invalid stock render')
+            absent++
+          }else{
+            if($('stockBreakdown').hidden||$('stockFacts').rows.length!==3||Number($('stockFacts').rows[2].cells[2].textContent)!==z.signed)
+              throw Error('stock display receipt')
+            if(z.signed<0){negative++;if(!$('stockExplain').textContent.includes('负数'))throw Error('missing drift warning')}
+            inspected++
+          }
+        }
+      }
+      navigate('array','Morning',1)
+      $('stockWay').value=0;$('stockRule').value='inlet'
+      show(3072);stockDraw(true)
+      return {inspected,negative,absent}
+    })
+    assert(valid.inspected>0)
+    result.stockDisplay=valid
+    for(const width of [320,350,390,620,880,920,921,1020,1420]){
+      await p.setViewportSize({width,height:920})
+      assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&$('inventory').open&&
+           $('stockGraph').width>=200&&$('stockGraph').getBoundingClientRect().right<=innerWidth&&
+           $('stockBreakdown').getBoundingClientRect().right<=innerWidth),'stock layout '+width)
+      if([390,921,1420].includes(width))await p.locator('#inventory').screenshot({path:path.join(work,'stock-'+width+'.png')})
+    }
+    await p.locator('#inventory summary').click()
+  }
   if(await p.evaluate(()=>!!raw.subset)){
     await p.locator('#subset summary').click()
     await p.locator('#siteMap button').nth(14).click()
@@ -276,6 +357,15 @@ async function test(){
   assert.equal(await p.locator('#opposite').textContent(),'—')
   await p.locator('#methods button').last().click()
   assert.equal(await p.evaluate(()=>method),await p.evaluate(()=>methods.at(-1).id))
+  if(await p.evaluate(()=>!!raw.stock)){
+    await p.goto(pathToFileURL(file).href+'#inventory')
+    await p.waitForFunction(()=>method==='array'&&block===1&&profile==='Morning'&&seek===3072&&$('inventory').open)
+    await p.goto(pathToFileURL(file).href+'#subset')
+    await p.waitForFunction(()=>$('subset').open)
+    await p.goto(pathToFileURL(file).href+'#baseline')
+    await p.waitForFunction(()=>$('baseline').open)
+    result.direct=3
+  }
   if(live)for(const ref of await p.locator('a').evaluateAll(el=>el.map(x=>x.getAttribute('href'))))assert(fs.existsSync(path.resolve(path.dirname(file),ref)),ref)
   assert.deepEqual(errors,[])
   const checked={...result,browser:b.version(),widths:9,offline:true,errors,page:status.page}

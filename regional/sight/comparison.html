@@ -136,6 +136,26 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 #pauseStreet{background:#09695e;color:white;border-color:#09695e}
 @media(max-width:840px){.corridor{padding:13px 14px}.street-controls{gap:5px}.roadStats{gap:6px 12px}}
 @media(max-width:540px){.corridor{padding:12px}.street-controls{gap:5px}.street-controls button{padding:5px 7px}.roadStats,.railReadout{font-size:12px;gap:4px 10px}#street{height:142px}#streetTime{margin:0}#sensorType{display:none}.street-controls label{margin:0;font-size:12px}}
+.stockLayout{margin:20px 0 10px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(288px,1fr);gap:26px}
+.stockVisual,.stockRead{min-width:0}.stockRead{border-left:1px solid var(--rule);padding-left:24px}
+#inventory h3{font-size:16px;margin:0}
+#inventory select{max-width:100%;font-size:14px}
+#stockPick{padding:15px 16px;background:#f4f7f9}
+#stockGraph{width:100%;height:255px;display:block;cursor:crosshair;margin:5px 0}
+.stockKey{font-size:13px}.stockKey span{display:flex;align-items:center;gap:5px}
+.stockKey span:before{content:'';display:inline-block;width:15px;border-top:2px solid #204da9}
+.stockKey span:nth-child(2):before{border-top:2px dashed #b05521}
+.stockKey span:nth-child(3):before{border-color:#008578}
+#stockBreakdown{margin:8px 0;font-variant-numeric:tabular-nums;font-size:14px;width:100%;border-collapse:collapse}
+#stockBreakdown td,#stockBreakdown th{text-align:right;padding:6px;border-bottom:1px solid var(--rule)}
+#stockBreakdown :first-child{text-align:left}
+#stockDelta{color:#00746b;font-weight:600}
+.stockStats{background:#eef5f6;padding:12px 20px;gap:20px;display:grid;grid-template-columns:repeat(3,1fr);margin:15px 0 8px;font-size:13px;color:#35505e}
+.stockStats b{display:block;color:#153546;font-size:18px;font-variant-numeric:tabular-nums}
+#stockAt,#stockTrial{font-size:13px;color:#38576b}
+#inventory [hidden]{display:none}
+@media(max-width:920px){.stockLayout{grid-template-columns:minmax(0,1fr);gap:15px}.stockRead{border-left:none;border-top:1px solid var(--rule);padding:13px 0 0}}
+@media(max-width:630px){.stockStats{grid-template-columns:1fr;gap:6px;padding:10px 12px}.stockStats div{display:flex;justify-content:space-between;align-items:center;gap:6px}.stockStats b{font-size:16px}.stockStats span{text-align:right}#stockAt{order:-1;flex-basis:100%}#stockGraph{height:218px}#inventory .row{gap:8px}}
 </style>
 </head>
 <body>
@@ -205,6 +225,37 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 <div class="row spread"><h2>早晚高峰合计</h2><span class="totalToggle">点方案名查看对应记录 · 均衡车流独立保留</span></div>
 <div class="overflow"><table id="compare"><thead><tr><th>方案</th><th>每条路趟数</th><th>全程节时</th><th>95% 重抽区间</th><th>反向 P95 最大增幅</th><th>更快趟数</th><th>换向</th><th>借道通行</th></tr></thead><tbody id="methods"></tbody></table></div>
 <p class="sub" id="retention"></p>
+<details class="baseline" id="inventory" hidden>
+<summary>只看入口或两端，能估准区间里有几辆车吗？</summary>
+<p class="sub">每个方向取 72 米。区间起初为空，中间没有出入口，因此实际存量等于累计进入减累计离开。镜头可能漏计，差值会随时间漂移。下方用同一组车核对多种估法，点击图表可联动本轮回放。</p>
+<div class="row spread">
+<div class="row"><button id="openPair">切到双镜头</button><button id="openArray">切到五镜头</button><span id="stockTrial"></span></div>
+<div class="row">
+<label for="stockWay">方向</label><select id="stockWay"><option value="0">进城 →</option><option value="1">← 出城</option></select>
+<label for="stockRule">估法</label><select id="stockRule"></select>
+</div>
+</div>
+<p id="stockPick" class="sub">请选择双镜头或五镜头，保持上方的需求组和高峰类型。单颗中央相机没有同时观测完整的入口和出口。</p>
+<div id="stockView" hidden>
+<div class="stockLayout">
+<div class="stockVisual">
+<div class="row spread"><h3>区间内的车辆数</h3><div class="row stockKey"><span>实际</span><span>相机计数差</span><span>所选估法</span></div></div>
+<canvas id="stockGraph" tabindex="0" aria-label="按当前方向比较区间内实际车辆数、相机累计差值和选中估法，单击或用左右键定位"></canvas>
+<div class="row spread"><button id="stockPrev">上一时刻</button><span id="stockAt"></span><button id="stockNext">下一时刻</button></div>
+</div>
+<div class="stockRead">
+<h3 id="stockHead"></h3>
+<table id="stockBreakdown" aria-label="区间车辆核对"><thead><tr><th>计量</th><th>实际</th><th>相机</th></tr></thead><tbody id="stockFacts"></tbody></table>
+<div id="stockDelta"></div>
+<p id="stockExplain" class="sub"></p>
+<button id="atStreet">查看道路与护栏 ↑</button>
+</div>
+</div>
+<div class="stockStats"><div><b id="stockError"></b><span>所选估法 · 平均绝对误差</span></div><div><b id="stockDif"></b><span>未校正计数差 · 平均绝对误差</span></div><div><b id="stockLost"></b><span>计数差为负的方向样本</span></div></div>
+<p class="sub" id="stockScope"></p>
+<p class="sub">入口预测取最近 90 帧的单向进入数，假设通过 72 米需 90 帧。反方向的入口在另一端。局部密度按 26 米观测带等比例估算。每次校正让更新后的存量向局部估计靠近 13%。视野重叠的计数不直接相加。图中折线只连接连续样本。所有估计只用于复核，不能代替独立清空检查。</p>
+</div>
+</details>
 <details class="baseline" id="subset" hidden>
 <summary>同一批车，保留哪些镜位能做出相同判断？</summary>
 <p class="sub" id="regionInfo"></p>
@@ -324,7 +375,7 @@ function navigate(m,p,b){
  write('why','每趟平均，等待准入'+trend(wait)+'，获准至生成'+trend(lag)+'，入路行驶'+trend(travel)+'。');
  const first=a.peak?a.first_peak:3072;
  const request=a.events.findIndex(e=>e[0]>=first);
- configureStreet();choose(request>=0?request:0);show(first);
+ stockConfigure();configureStreet();choose(request>=0?request:0);show(first);
 }
 function counts(arm,t){
  let requested=0,waiting=0,spawning=0,active=0,arrived=0;
@@ -411,7 +462,7 @@ function show(t,auto=false){
  const tbody=$('counts');tbody.replaceChildren();
  ['收到请求','等待准入','等车辆生成','正在行驶','已到终点'].forEach((label,i)=>row(tbody,[label,data[0][i],data[1][i]]));
  for(const btn of $('moments').children)if(btn.dataset.t)btn.setAttribute('aria-pressed',String(Number(btn.dataset.t)===seek));
- drawMain();renderStreet(seek);
+ drawMain();renderStreet(seek);stockDraw();
 }
 function choose(i){
  const [left,right]=run.directions;
@@ -748,6 +799,96 @@ function subsets(){
  }
 }
 
+const stockChoices={inlet:'入口预测',balance:'计数差取非负',ends:'两端密度',correct_ends:'两端校正',centre:'中央密度',three:'三处密度',correct_three:'三处校正',five:'五处密度',correct_five:'五处校正'};
+let stockIndex=-2;
+function stockConfigure(){
+ if(!raw.stock)return;
+ const rig=run.census&&raw.stock.rigs[method];
+ $('stockView').hidden=!rig;$('stockPick').hidden=!!rig;
+ for(const [name,key] of [['openPair','ends'],['openArray','array']]){
+  $(name).setAttribute('aria-pressed',String(method===key));
+ }
+ write('stockTrial','第 '+block+' 组 · '+periods[profile]+(rig?' · '+names[method]:''));
+ $('stockWay').disabled=$('stockRule').disabled=!rig;
+ stockIndex=-2;
+ const was=$('stockRule').value||'inlet';
+ $('stockRule').replaceChildren();
+ if(!rig)return;
+ for(const [k,label] of Object.entries(stockChoices)){
+  if(rig.all.methods[k])$('stockRule').add(new Option(label,k))
+ }
+ if(rig.all.methods[was])$('stockRule').value=was;
+ const obs=rig.all,done=obs.samples/2;
+ const all=done+(rig.availability.none||0);
+ write('stockScope','误差按'+names[method]+'的全部 '+(all/41)+' 轮合并。共 '+all+' 次检查，'+done+' 次有共同拍摄时刻，含 '+(rig.availability.partial||0)+' 次覆盖不足。对 '+fmt(obs.samples)+' 个方向样本分别评分。');
+}
+function stockDraw(force=false){
+ if(!raw.stock||!run?.census||!$('inventory').open)return;
+ const direction=Number($('stockWay').value),arr=run.census[direction],rule=$('stockRule').value;
+ const index=Math.min(40,Math.floor(seek/128)-1);
+ if(index===stockIndex&&!force)return;
+ stockIndex=index;
+ const sample=arr[index],ok=arr.filter(Boolean),rig=raw.stock.rigs[method],score=rig.all;
+ write('stockError',score.methods[rule].mae.toFixed(3)+' 辆');
+ write('stockDif',score.methods.signed.mae.toFixed(3)+' 辆');
+ write('stockLost',(score.negative||0)+' / '+fmt(score.samples));
+ $('stockPrev').disabled=index<1;$('stockNext').disabled=index>=40;
+ write('stockAt',index<0?'尚未进行第一次检查':'第 '+(index+1)+' / 41 次 · 模拟帧 '+128*(index+1));
+ const box=$('stockFacts');box.replaceChildren();
+ if(sample){
+  write('stockHead',(direction===0?'进城':'出城')+' · 拍摄时刻 '+sample.at.toFixed(1));
+  row(box,['累计进入',sample.entered,sample.incoming]);
+  row(box,['累计离开',sample.left,sample.outgoing]);
+  row(box,['计数差',sample.truth,sample.signed]);
+  const diff=sample[rule]-sample.truth;
+  write('stockDelta',stockChoices[rule]+' '+sample[rule].toFixed(2)+' 辆，'+(Math.abs(diff)<.005?'与实际一致':(diff>0?'高估 ':'低估 ')+Math.abs(diff).toFixed(2)+' 辆'));
+  const detail=sample.signed<0?'相机累计离开数大于进入数。负数表明观测有误，不能据此认定车辆已清空。':'实际值由同一曝光时刻的游戏位置独立复核。';
+  write('stockExplain',(sample.q==='partial'?'本次观测不完整。':'')+detail);
+ }else{
+  write('stockHead','本次没有估计');write('stockDelta','');
+  write('stockExplain',index<0?'第一条记录从第 128 帧开始。':'没有收到同一时刻且足够新的各站观测，留空处理。')
+ }
+ $('stockBreakdown').hidden=!sample;
+ const [ctx,w,h]=surface('stockGraph');
+ if(w<10)return;
+ const x=i=>34+(w-47)*i/40,lo=Math.min(0,...ok.map(z=>z.signed)),hi=Math.max(1,...ok.map(z=>Math.max(z.truth,z.signed,z[rule])));
+ const step=Math.max(1,Math.ceil((hi-lo)/5)),min=Math.floor(lo/step)*step,max=Math.ceil(hi/step)*step;
+ const y=v=>h-28-(v-min)*(h-46)/(max-min);
+ for(let v=min;v<=max;v+=step){
+  segment(ctx,29,y(v),w-9,y(v),v===0?'#92a8b1':'#deeaec');
+  tag(ctx,22,y(v)+4,String(v),'right')
+ }
+ for(const j of (w>470?[0,8,16,24,32,40]:[0,10,20,30,40])){
+  tag(ctx,x(j),h-7,String(128*(j+1)),j===40?'right':j===0?'left':'center')
+ }
+ if(index>=0)segment(ctx,x(index),10,x(index),h-25,'#536a73',1.2);
+ for(const [key,color,style] of [['signed','#b05521',[4,4]],['truth','#204da9',[]],[rule,'#008578',[]]]){
+  ctx.setLineDash(style);
+  for(const [j,v] of arr.entries())if(v){
+   if(j>0&&arr[j-1])segment(ctx,x(j-1),y(arr[j-1][key]),x(j),y(v[key]),color,key==='truth'?2.4:1.7);
+   ctx.beginPath();ctx.arc(x(j),y(v[key]),j===index?4:1.55,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()
+  }
+  ctx.setLineDash([])
+ }
+}
+function inventory(){
+ if(!raw.stock)return;
+ $('inventory').hidden=false;
+ $('inventory').ontoggle=()=>stockDraw(true);
+ for(const name of ['stockWay','stockRule'])$(name).onchange=()=>stockDraw(true);
+ $('openPair').onclick=()=>navigate('ends',profile,block);
+ $('openArray').onclick=()=>navigate('array',profile,block);
+ const point=j=>show(128*(Math.max(0,Math.min(40,j))+1));
+ $('stockPrev').onclick=()=>point(stockIndex-1);
+ $('stockNext').onclick=()=>point(stockIndex+1);
+ $('stockGraph').onclick=e=>point(Math.round((e.offsetX-34)*40/Math.max(1,e.currentTarget.clientWidth-47)));
+ $('stockGraph').onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();point(stockIndex+(e.key==='ArrowRight'?1:-1))
+ };
+ $('atStreet').onclick=()=>$('street').scrollIntoView({block:'center'});
+}
+
 function sensitivity(){
  const test=raw.sensitivity;
  if(!test)return;
@@ -767,7 +908,7 @@ function sensitivity(){
  }
 }
 function boot(){
- sensitivity();subsets();
+ sensitivity();subsets();inventory();
  $('sample').classList.toggle('partial',!valid);
  if(!valid)document.querySelector('.links').style.display='none';
  write('sample',(valid?'':'预览 · ')+raw.rounds+' 轮 · '+fmt(raw.trips)+' 趟 · '+raw.swaps+' 次换向');
@@ -792,7 +933,18 @@ function boot(){
   const el=element($('bars-key'),'span','');element(el,'i','').style.background=shade[i];el.append(document.createTextNode(text))
  }
  navigate(method,profile,block);
- window.addEventListener('resize',()=>{drawMain();drawTrips();renderStreet(seek)});
+ function openMark(){
+  const key=location.hash.slice(1);
+  if(key==='inventory'&&raw.stock){
+   navigate('array','Morning',1);$('inventory').open=true;show(3072);stockDraw(true)
+  }else if(key==='subset'&&raw.subset)$('subset').open=true;
+  else if(key==='baseline'&&raw.sensitivity)$('baseline').open=true;
+  else return;
+  requestAnimationFrame(()=>$(key).scrollIntoView({block:'start'}))
+ }
+ openMark();
+ window.addEventListener('hashchange',openMark);
+ window.addEventListener('resize',()=>{drawMain();drawTrips();renderStreet(seek);stockDraw(true)});
 }
 boot();
 </script>
