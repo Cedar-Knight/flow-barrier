@@ -2,6 +2,8 @@
 
 [中文启动说明](使用说明.md) · [Trial records](evidence/rounds.csv) · [Mechanism and policy comparison](evidence/factorial.csv) · [How the controller was selected](../design.md)
 
+**Current non-visual release** · [2.1.1](cadence/README.md) updates speed measurement and requires a fresh vote after a transfer. The project launcher uses this verified build. The [new report](../../output/pdf/Tidal-Regional-Results.pdf) and [repeat records](cadence/evidence/repeat/rounds.csv) include its results. This page describes the original 2.0 trial, retained with its own film and [report](../../output/pdf/Tidal-Regional-2.0.pdf).
+
 ## What the game does
 
 Start [启动分节护栏.cmd](../../启动分节护栏.cmd) in the project or extracted package. Windows, a Steam session, Cities: Skylines 1 and Mass Transit are required. The launcher starts a fresh, disposable Fix the Traffic scenario. It refuses to replace an open city. The optional in-game settings entry works only on the main menu. No game assemblies or vehicle meshes ship in the package. This local install uses a separate folder, marker, assembly and launch token from [TidalShow 1.0](../../demo/README.md).

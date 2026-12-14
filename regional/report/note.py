@@ -21,6 +21,7 @@ SPAN = R-L
 MAPS = REGIONAL/'maps'
 OBS = REGIONAL/'results/sensing'
 SHOW = REGIONAL/'show/evidence'
+CLOCK = REGIONAL/'show/cadence/evidence/repeat'
 TEST = REGIONAL/'results/test'
 PDF = ROOT/'output/pdf/Tidal-Regional-Results.pdf'
 SOURCES['Pressure'] = 'https://arxiv.org/abs/1309.6484'
@@ -110,11 +111,11 @@ def game_images(page,source,x,y,w,h,cx=.5,cy=.47,zoom=1):
 
 
 def trip_path(row):
-    return SHOW/row['session']/f"run-{int(row['round']):02d}-{row['profile']}"
+    return CLOCK/row['session']/f"run-{int(row['round']):02d}-{row['profile']}"
 
 
 def fact_data():
-    return [r for r in rows(SHOW/'rounds.csv') if r['role']=='factorial']
+    return [r for r in rows(CLOCK/'rounds.csv') if r['role']=='factorial']
 
 
 def pair_cases():
@@ -157,11 +158,11 @@ def queue_plot(p,r,top):
 
 
 def game_page(pdf,num):
-    p=Sheet(pdf,num,'Cities: Skylines    /    Paired road trial','A shorter wait at the entrance')
+    p=Sheet(pdf,num,'Cities: Skylines    /    Version 2.1.1 repeat','A shorter wait at the entrance')
     am,pm,flat=pair_cases()
     p.paragraph(124,'One reversible lane cut request-to-finish time on a short, isolated test road. The game ran the same vehicle requests on two roads at once. One kept two lanes in each direction.',lines=2)
     game_images(p,SHOW/'wheel.png',L,161,SPAN,131,.5,.474,1.10)
-    p.text(L,308,'In-game recording   /   The end drive moves while the borrowed lane is closed.',9.35,'Med',SUB)
+    p.text(L,308,'Version 2.0 recording    /    The end drive moves while the lane is closed. Tables use 2.1.1.',9.35,'Med',SUB)
     p.title(340,'Two local counting stations and one articulated barrier')
     data=[]
     for r,d in zip((am,pm,flat),('AM peak','PM peak','Balanced')):
@@ -173,18 +174,18 @@ def game_page(pdf,num):
     p.title(515,'How many vehicles were waiting to enter?')
     p.text(R,515,'AM peak',10,'Med',TEAL,'right')
     queue_plot(p,am,530)
-    field=one(rows(SHOW/'factorial.csv'),device='Spine',control='Pair')
+    field=one(rows(CLOCK/'factorial.csv'),device='Spine',control='Pair')
     p.paragraph(702,f"Across both peaks, entry delay fell by {-float(field['entry_delta']):.1f} frames per trip. Travel after entry changed by {float(field['road_delta']):+.1f} frames. Synthetic requests and controlled admissions make these results specific to this test road.",size=11,lines=3)
-    p.bottom('regional/show/evidence/rounds.csv  +  factorial.csv     /     Tidal-Regional.mp4')
+    p.bottom('regional/show/cadence/evidence/repeat/rounds.csv  +  factorial.csv     /     v2.1.1')
 
 
 def mechanism_page(pdf,num):
     p=Sheet(pdf,num,'Game trial    /    Mechanism and control','When can the lane reopen?')
     am,pm,flat=pair_cases()
-    control=rows(SHOW/'factorial.csv')
+    control=rows(CLOCK/'factorial.csv')
     one_gate=rows(trip_path(am)/'changes.csv')[0]
     close,empty,flip,opened=[int(one_gate[k]) for k in ('closed','empty','inverted','opened')]
-    p.paragraph(124,'Two stations report flow, speed and occupancy every 128 frames. Both must agree before lending a lane. A separate check uses vehicle positions and outstanding admissions to confirm clearance.',lines=3)
+    p.paragraph(124,'Two stations must agree to lend a lane. They report every 128 frames. Speed now uses a full 16-frame position update. The old one-frame estimate often read zero. Vehicle and reservation checks establish clearance separately.',lines=3)
     p.title(179,'First AM transfer')
     p.text(R,179,'Game frames from closure to opening',9.6,'Med',SUB,'right')
     x=lambda f:L+(SPAN)*(f-close)/(opened-close)
@@ -206,10 +207,10 @@ def mechanism_page(pdf,num):
                      decimal(r['gain_pct'],2)+'%',f"{-float(r['reverse_pct']):+.2f}%"])
     p.grid(496,['Control','Barrier','Move','Closed','Saved','Opp. saved'],[116,94,65,74,78,SPAN-427],
            data,rh=23,hi=(4,),shade=0,sz=10.7)
-    p.paragraph(637,'Each row pools two peaks against their own fixed roads. Savings cover all trips and the opposite direction separately. Motion and mean closure use game frames. We set the motion durations. Entry control can also see requests still waiting off the road.',size=10.7,leading=15,lines=4)
+    p.paragraph(637,'Each row covers both peaks. Entry control sees waiting requests. Local control with the articulated barrier saved 29.72% in 2.0 and 27.21% in 2.1. A separate 2.1 run switched twice more on an old vote. Version 2.1.1 requires a fresh vote after reopening. Game timings can also vary.',size=10.7,leading=15,lines=4)
     lost=one(rows(SHOW/'rounds.csv'),role='outage')
-    p.paragraph(706,f"A test removed {lost['missing_scans']} clearance readings. The actuator waited and required two fresh empty samples before moving. All four balanced trials kept the centre line in place.",size=10.7,leading=15,lines=3)
-    p.bottom('regional/show/evidence     /     changes.csv, interlock.csv, motion.csv and trips.csv')
+    p.paragraph(706,f"The original 2.0 test removed {lost['missing_scans']} clearance readings. Motion waited for two fresh empty samples. The same mechanism is pictured above. In the 2.1.1 repeat, all four balanced trials kept the divider in place.",size=10.7,leading=15,lines=3)
+    p.bottom('regional/show/cadence/evidence/comparison.json  +  show/evidence (outage)')
 
 def observations(pdf,num):
     p=Sheet(pdf,num,'Read-only game data    /    Five scenarios','How much can two counts tell us?')
@@ -366,7 +367,7 @@ def compose(pages, target=PDF):
     pdf=canvas.Canvas(str(target),pagesize=A4,pageCompression=1,invariant=1)
     pdf.study_pages=len(pages)
     pdf.stamp=datetime.now(timezone(timedelta(hours=8))).strftime('%d %b %Y').upper()
-    pdf.setTitle('Tidal 2 | Reversible lanes with limited observations')
+    pdf.setTitle('Tidal 2.1.1 | Reversible lanes with limited observations')
     pdf.setSubject('Native simulator, matched demand and out-of-map validation')
     pdf.setAuthor('Tidal')
     for number,fn in enumerate(pages,1):

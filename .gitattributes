@@ -48,3 +48,6 @@
 /regional/sight/evidence/**/*.csv text eol=lf
 /regional/sight/evidence/**/*.onnx binary
 /regional/vision/evidence/**/*.onnx binary
+
+/output/Tidal-Camera-Lab.html text eol=lf
+/output/pdf/Tidal-Regional-2.0.pdf binary
