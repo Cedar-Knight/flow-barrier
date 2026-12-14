@@ -15,7 +15,7 @@ from replicate import HERE,DATA,ensure,read,rows,ints,fingerprint
 from replay_check import CONFIRMED,groups,inspect_wire,stamped
 
 OUT=HERE/'field_rate'
-MODES=('all','even','odd','quiet')
+MODES=('all','even','odd','quiet','idle')
 SUMMARY=OUT/'outcome.json'
 
 
@@ -62,7 +62,7 @@ def verify_feed(row,cap,truth,events,moments):
     ensure(n==cap['frames']==len(moments) and m==len(sent) and sent==sorted(set(sent)) and
            min(sent)>=0 and max(sent)<n and r==len(truth) and p==len(events),'sample membership')
     mode=row['mode']
-    if mode=='quiet':
+    if mode in ('quiet','idle'):
         keep=set(sent)
         for j in range(n):
             if j not in keep:
@@ -107,11 +107,24 @@ def review_polls(polls,stamps,table,boundary,observed):
     return result
 
 
+def optics_check(plan):
+    root=HERE.parent/'vision'
+    lock=root/'locked.json'
+    ensure(fingerprint(lock)==plan['camera_lock'],'different detector lock')
+    reference=read(lock)
+    ensure(reference['choice']==plan['model']=='units02','selected detector')
+    for name in ('tracking.py','worker.py','frames.py','optics.py','detect.py'):
+        ensure(fingerprint(root/name)==reference['source'][name],'optical source '+name)
+
+
 def verify():
     plan=read(HERE/'matrix.json')
-    feeds=rows(OUT/'feeds.csv')
-    events=rows(OUT/'events.csv')
-    polls=rows(OUT/'polls.csv')
+    optics_check(plan)
+    def read_all(file):
+        return rows(OUT/file)+rows(OUT/('idle-'+file))
+    feeds=read_all('feeds.csv')
+    events=read_all('events.csv')
+    polls=read_all('polls.csv')
     def sequence(row):
         return row['session'],int(row['round']),row['mode']
     def idx(row):
@@ -121,7 +134,7 @@ def verify():
     def record(h):
         inputs[h.relative_to(HERE.parents[1]).as_posix()]=fingerprint(h)
     for path in (Path(__file__),HERE/'sampling.py',HERE/'matrix.json',HERE/'ballots.py',
-                 HERE/'replay_check.py',OUT/'feeds.csv',OUT/'events.csv',OUT/'polls.csv'):record(path)
+                 HERE/'replay_check.py',HERE.parent/'vision/locked.json',*sorted(OUT.glob('*.csv'))):record(path)
     for name in CONFIRMED:
         job=next(j for j in plan['jobs'] if j['name']==name)
         base=DATA/name

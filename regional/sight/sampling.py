@@ -19,6 +19,7 @@ HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parent/'vision')]
 from ballots import SITES, Rule, decide, FIELDS, END
 from replicate import DATA, read, fingerprint, ensure, rows, ints
+from rate_check import optics_check
 from replay_check import CONFIRMED, groups, inspect_wire, stamped
 import numpy as np
 from scipy.optimize import linear_sum_assignment
@@ -27,7 +28,7 @@ from optics import Camera
 from worker import Station, TRIAL_LIMIT
 from tracking import Monitor, Settings
 
-MODES=['all','even','odd','quiet']
+MODES=['all','even','odd','quiet','idle']
 DEST=HERE/'field_rate'
 PACK=struct.Struct('<17f')
 
@@ -38,22 +39,27 @@ class Measure(Monitor):
         super().__init__(settings)
         self.events=[]
         self.silent=0
+        self.free=0
+        self.candidates=[]
 
     def points(self,packet,dets):
         data=super().points(packet,dets)
         self.silent=self.silent+1 if len(data[0])==0 else 0
+        self.candidates.append(len(data[0]))
         return data
 
     def sample(self,packet,dets):
         obs=super().sample(packet,dets)
         self.events.extend(obs.pairs)
+        self.free=self.free+1 if not self.local else 0
         return obs
 
     def skip(self,mode,i,t,previous_skipped):
         if mode=='all':return False
         if mode in ('even','odd'):return i%2!=int(mode=='odd')
-        ensure(mode=='quiet','schedule')
-        return (not previous_skipped and self.silent>=2 and not self.local and
+        ensure(mode in ('quiet','idle'),'schedule')
+        asleep=self.silent if mode=='quiet' else self.free
+        return (not previous_skipped and asleep>=2 and not self.local and
                 self.last is not None and t-self.last.time<=8.)
 
 
@@ -89,6 +95,7 @@ def measure(view,mode,settings):
         pkt=replace(tick,frame=len(times))
         values=PACK.pack(*station.read(pkt,boxes,True))
         times.append(pkt.time);packets.append(PACK.unpack(values)+(0.,));sent.append(i)
+    if mode=='quiet':ensure(min(observer.candidates)>0,'inspect reason for quiet scheduling')
     return times,packets,sent,observer.events
 
 
@@ -200,24 +207,24 @@ def main():
     args=parser.parse_args()
     ensure(not (args.write and args.all_frames_only),'full audit before publication')
     plan=read(HERE/'matrix.json')
-    for leaf,expected in plan['code'].items():
-        if leaf.startswith('regional/vision/'):
-            ensure(fingerprint(HERE.parents[1]/leaf)==expected,'different optical code')
+    optics_check(plan)
     tables={'feeds':[],'events':[],'polls':[]}
     for name in CONFIRMED:make(name,plan,tables,args.all_frames_only)
     if args.all_frames_only:return
     heads={'feeds':'site eligible retained reference predicted matched indices',
            'events':'site event sign stop x linked',
            'polls':'t width busy include usable split reason physical live w e m1 m2 m3'}
-    ensure(len(tables['feeds'])==27*4 and len(tables['polls'])==12*42*4,'incomplete frame experiment')
+    ensure(len(tables['feeds'])==27*len(MODES) and len(tables['polls'])==12*42*len(MODES),'incomplete frame experiment')
     if args.write:DEST.mkdir(parents=True,exist_ok=True)
     for name,items in tables.items():
-        dest=DEST/(name+'.csv')
-        b=document(items,'session round method profile mode '+heads[name])
-        if args.write and not dest.exists():
-            with dest.open('xb') as f:f.write(b)
-        ensure(dest.read_bytes()==b,'sample table mismatch '+name)
-    print('Verified all exposures, alternate phases and quiet scheduling.')
+        for prefix in ('','idle-'):
+            dest=DEST/(prefix+name+'.csv')
+            part=[item for item in items if (item[4]=='idle')==bool(prefix)]
+            b=document(part,'session round method profile mode '+heads[name])
+            if args.write and not dest.exists():
+                with dest.open('xb') as f:f.write(b)
+            ensure(dest.read_bytes()==b,'sample table mismatch '+dest.name)
+    print('Verified all exposures, alternate phases and both adaptive schedules.')
 
 
 if __name__=='__main__':main()
