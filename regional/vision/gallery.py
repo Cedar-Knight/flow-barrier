@@ -150,6 +150,9 @@ def attach_polls(data):
     folder=HERE.parent/'sight/shadow'
     proof=read(folder/'check.json')
     check(proof['files']['polls.csv']==digest(folder/'polls.csv'),'decision replay changed')
+    improved=read(folder/'alternatives.json')
+    check(improved['files']['alternatives.csv']==digest(folder/'alternatives.csv'),'motion test changed')
+    other={(r['clip'],int(r['t'])):r for r in rows(folder/'alternatives.csv') if not r['clip'].startswith('garden')}
     scenes={s['key']:s for s in data}
     stats=dict.fromkeys(('quiet','extra','missed','correct','wrong'),0)
     for s in data:s['votes']=[]
@@ -162,10 +165,16 @@ def attach_polls(data):
         kind=(('quiet' if a==2 else 'extra') if b==2 else
               ('missed' if a==2 else 'correct' if a==b else 'wrong'))
         stats[kind]+=1
-        s['votes'].append([f,t,a,b,kind,r])
+        alt=other.pop((row['clip'],t))
+        check((int(alt['frame']),int(alt['base']),int(alt['ref']))==(f,a,b),'different polls')
+        stock=[float(alt[v+'_'+d]) for v in ('base','slow','ref') for d in ('f','b')]
+        s['votes'].append([f,t,a,b,kind,r,int(alt['slow']),stock])
+    check(not other and improved['prior_test']['changes']==sum(
+        v[2]!=v[6] for s in data for v in s['votes']),'motion changes')
+    stats['post']=improved['prior_test']
     check(all(s['votes'] and s['votes'][-1][1]+128>s['ticks'][-1][0] for s in data),'poll coverage')
-    check(all(proof['all']['actual'][k]==n for k,n in stats.items()) and
-          sum(stats.values())==proof['all']['polls'],'replay totals')
+    check(all(proof['all']['actual'][k]==n for k,n in stats.items() if k!='post') and
+          sum(n for k,n in stats.items() if k!='post')==proof['all']['polls'],'replay totals')
     return stats
 
 

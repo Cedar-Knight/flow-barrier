@@ -78,7 +78,7 @@ async function start(){
   await p.locator('#play').click()
   await p.locator('#trial summary').click()
   await synced(8*896+427)
-  const sets={wrong:3,missed:36,extra:5,correct:33,quiet:314,all:391}
+  const sets={wrong:3,missed:36,extra:5,correct:33,quiet:314,changed:10,all:391}
   for(const [key,len] of Object.entries(sets)){
     if(key!=='wrong')await p.locator('#sample').selectOption(key)
     const data=await p.evaluate(()=>menu.map(item=>item.pos))
@@ -93,8 +93,10 @@ async function start(){
   }
   await p.goto(pathToFileURL(file).href+'#dam04-2432')
   await synced(8*896+427)
-  assert.equal(await p.locator('#vImage').textContent(),'图像组　迎面多一条')
-  assert.equal(await p.locator('#vRef').textContent(),'参考组　远离多一条')
+  assert.equal(await p.locator('#vImage').textContent(),'迎面多一条')
+  assert.equal(await p.locator('#vRef').textContent(),'远离多一条')
+  assert.equal(await p.locator('#vAlt').textContent(),'远离多一条')
+  assert.deepEqual(await p.locator('#slots tbody td').allTextContents(),['1.00','3.50','迎面多一条','4.00','0.50','远离多一条','4.00','0.50','远离多一条'])
   await p.locator('#step').click();await synced(8*896+428)
   assert(await p.locator('#align').isVisible())
   await p.locator('#align').click();await synced(8*896+427)

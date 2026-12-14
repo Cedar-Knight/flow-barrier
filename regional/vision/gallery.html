@@ -57,6 +57,11 @@ footer a{white-space:nowrap}footer .row{flex-wrap:wrap}
 #trial button{padding:5px 10px;font-size:13px}
 #voteNav{background:#10252e;padding:12px 14px;border-radius:8px;margin-top:10px;line-height:1.55}
 #voteNav b{font-weight:600}
+#slots{border-collapse:collapse;width:100%;max-width:630px;font-size:13px;margin-top:10px;text-align:right}
+#slots th,#slots td{font-weight:400;width:23%;padding:4px 0;border-top:1px solid var(--rule)}
+#slots th:first-child{text-align:left}
+#slots th:last-child,#slots td:last-child{width:31%}
+@media(max-width:420px){#slots{font-size:12px}}
 #voteNav span{white-space:normal}
 #checks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 @media(max-width:1020px){body{font-size:14px}.legend{gap:9px;font-size:13px}h1 small{display:none}.metrics b{font-size:16px}main{grid-template-columns:minmax(0,1fr) 285px;gap:17px}.strip{gap:6px}.strip button,.strip select{padding:5px}.strip #play{min-width:64px}.filters button{padding:4px 6px}#mount{font-size:13px}}
@@ -91,8 +96,13 @@ footer a{white-space:nowrap}footer .row{flex-wrap:wrap}
 <details id="trial"><summary>如果由这个镜头建议换向<span id="voteSummary"></span></summary>
 <div class="row"><select id="sample" aria-label="筛选建议类型"></select><select id="whichVote" aria-label="选择镜位与投票时刻"></select>
 <button id="priorVote" aria-label="上一次建议">←</button><button id="nextVote" aria-label="下一次建议">→</button></div>
-<div id="voteNav"><b id="vLabel"></b><span id="vPlace"></span> <button id="align" hidden>回到该帧</button><div class="row"><span class="green" id="vImage"></span><span class="blue" id="vRef"></span><span class="yellow" id="vWarn"></span></div></div>
-<p class="note">选择一次投票，定位到当时可用的最后一张图。按原时钟每 128 帧判断一次，不计传输延迟。前后都有来车时，规则还会参考低速和区间占用。连续投票可能来自同一波车流。</p>
+<div id="voteNav"><b id="vLabel"></b><span id="vPlace"></span> <button id="align" hidden>回到该帧</button><table id="slots"><thead><tr><th>区间均值</th><th>远离</th><th>迎面</th><th>建议</th></tr></thead><tbody>
+<tr class="green"><th scope="row">图像</th><td id="baseF"></td><td id="baseB"></td><td id="vImage"></td></tr>
+<tr class="yellow"><th scope="row">补测</th><td id="slowF"></td><td id="slowB"></td><td id="vAlt"></td></tr>
+<tr class="blue"><th scope="row">参考</th><td id="refF"></td><td id="refB"></td><td id="vRef"></td></tr>
+</tbody></table><p class="note" id="trialResult"></p><span class="yellow" id="vWarn"></span></div>
+<p class="note">选择投票可定位到最后一张可用图像。表中为 14–40 米范围内的时间平均车数，含停车。每 128 帧判断一次，不计传输延迟。规则还使用过线、低速和之前几次观测。</p>
+<p class="note">补测在看到误判后设计，车速很低时沿用本地轨迹移动至少 5 米时确定的方向。正式版未采用。连续投票可能来自同一波车流。</p>
 <p class="note">固定假设双向各两车道。参考组把同一范围内被遮挡的车也计入同一规则，仅作离线对照。未改变城市道路，未验证这里能否安全借道。</p></details>
 </section>
 <aside>
@@ -237,14 +247,15 @@ document.addEventListener('keydown',e=>{
 });
 const choice={1:'迎面多一条',2:'维持 2+2',3:'远离多一条'};
 const outcomes={wrong:'方向相反',missed:'漏提',extra:'多提',correct:'方向相同',quiet:'双方均维持'};
-const polls=scenes.flatMap(s=>s.votes.map(([f,t,a,b,kind,alert])=>({s,f,t,a,b,kind,alert,pos:s.start+f})));
+const polls=scenes.flatMap(s=>s.votes.map(([f,t,a,b,kind,alert,alt,stock])=>({s,f,t,a,b,kind,alert,alt,stock,pos:s.start+f})));
 const tally=pack.shadow;
 text('voteSummary','同向 '+tally.correct+' / '+(tally.correct+tally.missed+tally.wrong)+'　选反 '+tally.wrong);
 for(const [k,label] of Object.entries(outcomes))$('sample').add(new Option(label+' · '+tally[k],k));
+$('sample').add(new Option('补测改变 · '+tally.post.changes,'changed'));
 $('sample').add(new Option('所有投票 · '+polls.length,'all'));
 let menu=[];
 function selectGroup(k){
- $('sample').value=k;menu=polls.filter(r=>k==='all'||k===r.kind);
+ $('sample').value=k;menu=polls.filter(r=>k==='all'||k===r.kind||(k==='changed'&&r.alt!==r.a));
  $('whichVote').replaceChildren(...menu.map((r,i)=>new Option(r.s.key.toUpperCase()+' · t '+r.t,i)));
 }
 function showVote(i){
@@ -252,7 +263,10 @@ function showVote(i){
  $('whichVote').value=i;
  $('priorVote').disabled=i===0;$('nextVote').disabled=i===menu.length-1;
  text('vLabel',outcomes[r.kind]);text('vPlace','　'+r.s.key.toUpperCase()+' · #'+r.f+' · '+(i+1)+' / '+menu.length);
- text('vImage','图像组　'+choice[r.a]);text('vRef','参考组　'+choice[r.b]);text('vWarn',r.alert?'单线异常已提示':'');
+ for(const [index,key] of ['baseF','baseB','slowF','slowB','refF','refB'].entries())text(key,r.stock[index].toFixed(2));
+ text('vImage',choice[r.a]);text('vRef',choice[r.b]);text('vAlt',choice[r.alt]);
+ text('trialResult',(r.a===r.alt?'此处建议不变。':r.alt===r.b?'此处补测与参考相符。':'此处补测偏离参考。')+'全片改动 '+tally.post.changes+' 次，修正 '+tally.post.new_matches+' 次，新增偏差 '+tally.post.lost_matches+' 次。');
+ text('vWarn',r.alert?'单线异常已提示':'');
  $('vLabel').className=['quiet','correct'].includes(r.kind)?'green':'yellow';
 }
 function visitVote(i){

@@ -1,0 +1,483 @@
+{
+  "blind": {
+    "base": {
+      "active": 20,
+      "agree": 54,
+      "correct": 0,
+      "extra": 0,
+      "missed": 20,
+      "quiet": 54,
+      "stock_mae": 0.9409716842897438,
+      "wrong": 0
+    },
+    "changes": 0,
+    "lost_matches": 0,
+    "new_matches": 0,
+    "polls": 74,
+    "slow": {
+      "active": 20,
+      "agree": 54,
+      "correct": 0,
+      "extra": 0,
+      "missed": 20,
+      "quiet": 54,
+      "stock_mae": 0.9414919216840251,
+      "wrong": 0
+    }
+  },
+  "clips": {
+    "crew01": {
+      "base": {
+        "active": 0,
+        "agree": 41,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 41,
+        "stock_mae": 0.016556881595312094,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 41,
+      "slow": {
+        "active": 0,
+        "agree": 41,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 41,
+        "stock_mae": 0.016556881595312094,
+        "wrong": 0
+      }
+    },
+    "crew02": {
+      "base": {
+        "active": 0,
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "stock_mae": 0.005531660141423344,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 40,
+      "slow": {
+        "active": 0,
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "stock_mae": 0.005531660141423344,
+        "wrong": 0
+      }
+    },
+    "crew03": {
+      "base": {
+        "active": 0,
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "stock_mae": 0.03545757350511849,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 40,
+      "slow": {
+        "active": 0,
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "stock_mae": 0.02292042034678161,
+        "wrong": 0
+      }
+    },
+    "crew04": {
+      "base": {
+        "active": 0,
+        "agree": 37,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 37,
+        "stock_mae": 0.01747034941031047,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 37,
+      "slow": {
+        "active": 0,
+        "agree": 37,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 37,
+        "stock_mae": 0.01747034941031047,
+        "wrong": 0
+      }
+    },
+    "crew05": {
+      "base": {
+        "active": 0,
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "stock_mae": 0.020084726624190807,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 40,
+      "slow": {
+        "active": 0,
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "stock_mae": 0.020084726624190807,
+        "wrong": 0
+      }
+    },
+    "dam01": {
+      "base": {
+        "active": 16,
+        "agree": 35,
+        "correct": 14,
+        "extra": 3,
+        "missed": 2,
+        "quiet": 21,
+        "stock_mae": 0.8008688828907907,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 40,
+      "slow": {
+        "active": 16,
+        "agree": 35,
+        "correct": 14,
+        "extra": 3,
+        "missed": 2,
+        "quiet": 21,
+        "stock_mae": 0.8038448355160653,
+        "wrong": 0
+      }
+    },
+    "dam02": {
+      "base": {
+        "active": 15,
+        "agree": 28,
+        "correct": 5,
+        "extra": 2,
+        "missed": 10,
+        "quiet": 23,
+        "stock_mae": 0.6244440236594528,
+        "wrong": 0
+      },
+      "changes": 2,
+      "lost_matches": 0,
+      "new_matches": 2,
+      "polls": 40,
+      "slow": {
+        "active": 15,
+        "agree": 30,
+        "correct": 7,
+        "extra": 2,
+        "missed": 8,
+        "quiet": 23,
+        "stock_mae": 0.4498089529108256,
+        "wrong": 0
+      }
+    },
+    "dam03": {
+      "base": {
+        "active": 16,
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 16,
+        "quiet": 21,
+        "stock_mae": 1.523815236633291,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 37,
+      "slow": {
+        "active": 16,
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 16,
+        "quiet": 21,
+        "stock_mae": 1.523815236633291,
+        "wrong": 0
+      }
+    },
+    "dam04": {
+      "base": {
+        "active": 21,
+        "agree": 32,
+        "correct": 14,
+        "extra": 0,
+        "missed": 4,
+        "quiet": 18,
+        "stock_mae": 0.6368743445103368,
+        "wrong": 3
+      },
+      "changes": 8,
+      "lost_matches": 1,
+      "new_matches": 7,
+      "polls": 39,
+      "slow": {
+        "active": 21,
+        "agree": 38,
+        "correct": 21,
+        "extra": 1,
+        "missed": 0,
+        "quiet": 17,
+        "stock_mae": 0.15044793765991926,
+        "wrong": 0
+      }
+    },
+    "dam05": {
+      "base": {
+        "active": 4,
+        "agree": 33,
+        "correct": 0,
+        "extra": 0,
+        "missed": 4,
+        "quiet": 33,
+        "stock_mae": 0.3581281319461964,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 37,
+      "slow": {
+        "active": 4,
+        "agree": 33,
+        "correct": 0,
+        "extra": 0,
+        "missed": 4,
+        "quiet": 33,
+        "stock_mae": 0.3591686067347591,
+        "wrong": 0
+      }
+    },
+    "garden01": {
+      "base": {
+        "active": 2,
+        "agree": 35,
+        "correct": 1,
+        "extra": 0,
+        "missed": 1,
+        "quiet": 34,
+        "stock_mae": 0.09188614273443818,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 36,
+      "slow": {
+        "active": 2,
+        "agree": 35,
+        "correct": 1,
+        "extra": 0,
+        "missed": 1,
+        "quiet": 34,
+        "stock_mae": 0.09188614273443818,
+        "wrong": 0
+      }
+    },
+    "garden02": {
+      "base": {
+        "active": 0,
+        "agree": 33,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 33,
+        "stock_mae": 0.05892080751558145,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 33,
+      "slow": {
+        "active": 0,
+        "agree": 33,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 33,
+        "stock_mae": 0.06010386409858862,
+        "wrong": 0
+      }
+    },
+    "garden03": {
+      "base": {
+        "active": 1,
+        "agree": 36,
+        "correct": 1,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 35,
+        "stock_mae": 0.06957414518627855,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 36,
+      "slow": {
+        "active": 1,
+        "agree": 36,
+        "correct": 1,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 35,
+        "stock_mae": 0.0695741427027517,
+        "wrong": 0
+      }
+    },
+    "garden04": {
+      "base": {
+        "active": 0,
+        "agree": 36,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 36,
+        "stock_mae": 0.03479447486137764,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 36,
+      "slow": {
+        "active": 0,
+        "agree": 36,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 36,
+        "stock_mae": 0.03479447486137764,
+        "wrong": 0
+      }
+    },
+    "garden05": {
+      "base": {
+        "active": 0,
+        "agree": 35,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 35,
+        "stock_mae": 0.09392465736184802,
+        "wrong": 0
+      },
+      "changes": 0,
+      "lost_matches": 0,
+      "new_matches": 0,
+      "polls": 35,
+      "slow": {
+        "active": 0,
+        "agree": 35,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 35,
+        "stock_mae": 0.08019360218729292,
+        "wrong": 0
+      }
+    }
+  },
+  "compiled_evaluations": 1701,
+  "development": {
+    "base": {
+      "active": 3,
+      "agree": 175,
+      "correct": 2,
+      "extra": 0,
+      "missed": 1,
+      "quiet": 173,
+      "stock_mae": 0.06986886997633106,
+      "wrong": 0
+    },
+    "changes": 0,
+    "lost_matches": 0,
+    "new_matches": 0,
+    "polls": 176,
+    "slow": {
+      "active": 3,
+      "agree": 175,
+      "correct": 2,
+      "extra": 0,
+      "missed": 1,
+      "quiet": 173,
+      "stock_mae": 0.06736008501452902,
+      "wrong": 0
+    }
+  },
+  "edited_observations": 753,
+  "files": {
+    "alternatives.csv": "2e3090c23bd42205a86a16cfe51dae1555a1e850b7341e0207ebd90eb8adfe4f",
+    "camera.csv": "696edc1f56a572103501d3964f5d12ec118be2ffd21deeed1cd7800ac938c3f9",
+    "direction.py": "5ad03f1d18247a4d8b0f80617934610fe8d24b84b6f559c070959dca0c7b2a2c",
+    "direction_check.py": "a010114247d7f8d5c341e86b4a1522e16e1ab37d2c4e92b3a3c2c9c5e8f4875f",
+    "motion.csv": "f95c989f80f78805f303a1ec869a253f2709a5e9d3472f1e7709dabc8161b0c0",
+    "polls.csv": "8843c1f5c997b5603a606b22bc566804752e23d1749f110b9b8cf3d2c70f1d7e",
+    "shadow_check.py": "4de8519a6dd2ddbb68b39e7a7ea5f7902bd57522025b5cdf07851c4e793000a3"
+  },
+  "prior_test": {
+    "base": {
+      "active": 72,
+      "agree": 347,
+      "correct": 33,
+      "extra": 5,
+      "missed": 36,
+      "quiet": 314,
+      "stock_mae": 0.3970606491554284,
+      "wrong": 3
+    },
+    "changes": 10,
+    "lost_matches": 1,
+    "new_matches": 9,
+    "polls": 391,
+    "slow": {
+      "active": 72,
+      "agree": 355,
+      "correct": 42,
+      "extra": 6,
+      "missed": 30,
+      "quiet": 313,
+      "stock_mae": 0.3297972651368682,
+      "wrong": 0
+    }
+  }
+}

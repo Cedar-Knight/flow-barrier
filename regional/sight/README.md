@@ -43,6 +43,7 @@ python -BS regional/sight/mast.py
 python -BS regional/sight/replay_check.py
 python -BS regional/sight/rate_check.py
 python -BS regional/sight/shadow_check.py
+python -BS regional/sight/direction_check.py
 python -BS regional/sight/stock_trial.py
 python -BS regional/sight/stock_check.py
 python -BS regional/sight/acceptance.py
@@ -58,6 +59,7 @@ The release installer, media and numerical evidence are separate. To reconstruct
 ```powershell
 & 'D:\Tidal\engine\python.exe' -I -B regional/sight/sampling.py
 & 'D:\Tidal\engine\python.exe' -I -B regional/sight/shadow_camera.py
+& 'D:\Tidal\engine\python.exe' -I -B regional/sight/direction.py
 ```
 
 * On a development checkout with `Trace.exe` built, `python -BS regional/sight/shadow_check.py --compiled` also compares all 782 evaluations to the C# policy. The numerical archive contains no game executables.

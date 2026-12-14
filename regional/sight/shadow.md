@@ -23,3 +23,17 @@ All three opposite votes occurred on DAM04 at ticks [2,432](../../output/Tidal-C
 Test a small change for stationary tracks. Keep a direction after moving at least 5 m (half the gate distance) along the road with a speed above 0.14 m per tick, the tracker's existing directional threshold. Replace the direction **only for slow observations** with that last supported direction. Expire direction with the local track. Use the original fallback until motion is established. Keep detections, matching, line crossings, vote code, timing and all other observations fixed.
 
 Check the five development clips separately from the ten prior test clips. Compare absolute directional stock error per poll and direction, correct and wrong requests, misses, extras and all altered votes. Include both blind views and report regressions. Use the existing game rule as the reference on both sets. This is exploratory and cannot validate a new deployment on the same cities. Keep the installed detector, control rule and all official scores unchanged.
+
+## Motion memory results
+
+The [paired check](direction_check.py) re-evaluated 13,440 exposures on 15 clips. It required exact reconstruction of the original 8,960 test packets, unchanged crossings on every exposure, unchanged total occupancy and 1,701 compiled C# outputs matching the separate implementation. No game position or reference direction enters [the experimental tracker](direction.py). It altered 753 individual track observations. The same vehicle can contribute many observations.
+
+| Clips | Polls | Stock MAE before → after | Right direction | Missed | Opposite | Extra |
+|---|---:|---:|---:|---:|---:|---:|
+| Five development views | 176 | 0.0699 → 0.0674 | 2 → 2 | 1 → 1 | 0 → 0 | 0 → 0 |
+| Ten previous test views | 391 | 0.3971 → 0.3298 | 33 → 42 | 36 → 30 | 3 → 0 | 5 → 6 |
+| Two blind views within the ten | 74 | 0.9410 → 0.9415 | 0 → 0 | 20 → 20 | 0 → 0 | 0 → 0 |
+
+Stock MAE uses the mean count in the 14–40 m band per direction, weighted by time over each lookback. Of [ten changed votes](shadow/alternatives.csv), nine came into agreement and one moved away. Two gains were in DAM02. The rest and the [new false call](../../output/Tidal-Camera-Lab.html#dam04-2944) were in DAM04. The vote remembers previous observations, so a change can persist after the current counts agree. Directional error rose in DAM01, DAM05 and GARDEN02. The two blind views still missed all 20 requests. The [full table](shadow/alternatives.json) includes all sites.
+
+A long stop on a track first observed while already stationary remains ambiguous. This test reuses the scenes that motivated the change. It provides no independent generalization estimate, no travel-time evidence and no basis for relaxing the clearance interlock.
