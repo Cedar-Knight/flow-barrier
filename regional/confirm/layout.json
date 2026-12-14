@@ -1,0 +1,111 @@
+{
+  "artifact": {
+    "capture.ps1": "43cdf4ea7aabd2831a4839a5e849fc2bb967669fe204f8e93614a0dd39db3490",
+    "game/Host.cs": "281576317bc10707af83f07d0ed36d3d9db2ebd9b75e91b863356f1adac70975",
+    "game/Paired.cs": "3fe7ebd251419e9a4987df34f4b07cdc6eafbe1d65efe31adce0d8e7505158db",
+    "game/Station.cs": "4d4bfe5bd69284b3d68969ce654d15a096e0d55bf5b9ef0a0b3f321724a14a5d"
+  },
+  "batch": [
+    "Tornado Country",
+    "new1High,2280,512,4,186.4659,460.7039,-502.6754,0.0,0.014592,-0.999894,9,24,45,0,0,12,0,0",
+    "new1Low,2280,512,4,186.4659,460.7039,-502.6754,0.0,0.014592,-0.999894,5.5,16.608542,45,0,0,12,0,0",
+    "new2Low,19279,512,4,-197.5341,451.4902,-492.6812,0.999813,0.019352,2e-06,5.5,16.608542,45,0,0,1,0.5,0.08",
+    "new2High,19279,512,4,-197.5341,451.4902,-492.6812,0.999813,0.019352,2e-06,9,24,45,0,0,1,0.5,0.08",
+    "new3High,8974,512,4,-53.5341,452.8773,-572.6812,0.999202,0.039932,-1e-06,9,24,45,0,0,14,0.8,0.1",
+    "new3Low,8974,512,4,-53.5341,452.8773,-572.6812,0.999202,0.039932,-1e-06,5.5,16.608542,45,0,0,14,0.8,0.1"
+  ],
+  "city": "Tornado Country",
+  "device": "cpu",
+  "images": 3072,
+  "pairs": [
+    {
+      "fog": 0,
+      "height": 9,
+      "high": "new1High",
+      "hour": 12,
+      "id": "new1",
+      "low": "new1Low",
+      "lower": 5.5,
+      "pitch": 24,
+      "rain": 0,
+      "segment": 2280,
+      "tilt": 16.608542
+    },
+    {
+      "fog": 0.08,
+      "height": 9,
+      "high": "new2High",
+      "hour": 1,
+      "id": "new2",
+      "low": "new2Low",
+      "lower": 5.5,
+      "pitch": 24,
+      "rain": 0.5,
+      "segment": 19279,
+      "tilt": 16.608542
+    },
+    {
+      "fog": 0.1,
+      "height": 9,
+      "high": "new3High",
+      "hour": 14,
+      "id": "new3",
+      "low": "new3Low",
+      "lower": 5.5,
+      "pitch": 24,
+      "rain": 0.8,
+      "segment": 8974,
+      "tilt": 16.608542
+    }
+  ],
+  "positions": "d571ef1933acfbd19a703fccb9df8ad634027a7800e52af7f79677ab3a385239",
+  "protocol": {
+    "../bridge/assess.py": "866e2416dfd2e9c4f6f37f476d2203d3653a23b6bbe5d221a7ff6bb8e909c180",
+    "../bridge/experiment.py": "97224bee4d53b0d0d64e0bca7aa3290093f517098b7d91f6a93bd0a191a7acc2",
+    "../bridge/observe.py": "645a164c886d87d935de008bb06ec9bfaa79d0de894aa526e966922024ea8c5b",
+    "../bridge/recheck.py": "130eb85d2ac9a5618da095ceab409db30c5fa19e962ef7ef521bae8832b6c02d",
+    "../graph/records.py": "4acca6e77a1e5126f9fcfa5a26b224ba50336626fd8ac5aad275888c6be1fac2",
+    "../probe/Export.cs": "0fab9e26619ccb966f391205ee358db0b96683d73e3610711880013a98672b95",
+    "../probe/Host.cs": "a3bf6d2824b08090980776c9149710323a92524c49242b523ce6bf7b571234f8",
+    "../probe/Invoke-Probe.ps1": "030130b1162517d3c5c2b4006f9b6302340c56422bcd07d68bd218a48365fc47",
+    "../probe/Network.cs": "91bf9a7e26389135f785d05a3f13d64c65314d5a15d8da959f10b999eade1ad5",
+    "../sight/ballots.py": "6120f64605a38ded941a248edc76baccb1c69336f4f11ac6aa7d67729a5023a2",
+    "../sight/direction.py": "5ad03f1d18247a4d8b0f80617934610fe8d24b84b6f559c070959dca0c7b2a2c",
+    "../sight/direction_check.py": "a010114247d7f8d5c341e86b4a1522e16e1ab37d2c4e92b3a3c2c9c5e8f4875f",
+    "../sight/matrix.json": "9efbf4fae384df9e86945f2cbbfb4c047d8620d616a2e8b8411484fb97e50219",
+    "../sight/shadow_camera.py": "e24b4f11d4edbde4635c37a26ac656ccf1afcf9ca219d222e61ce3fe6ccec3f5",
+    "../sight/shadow_check.py": "4de8519a6dd2ddbb68b39e7a7ea5f7902bd57522025b5cdf07851c4e793000a3",
+    "../vision/labels.py": "2bb085d2bed8b26dbe1fae55dc92885788c3255413e8bcc0146e53f5d869c636",
+    "../vision/locked.json": "0f81c2e43fb99ea2237281c70023d7b5c0d0fe82905907fc9f6aad036386cdc3",
+    "Observe.ps1": "807617700da56a2dd3fe638dd36ec28968e38cb358b152401bbce6ef9da40675",
+    "capture.py": "36e9c0ed3ac62bea1d2a0782975431fe5f105edec256c830a2c7238a6e4b6c61",
+    "judge.py": "08de261ff7c7f6a26c551c764ad9efce5be6e0fa9d9f94e5d742170ca3442b5b",
+    "optical.py": "6c6f0a9ff87fbca9945c9a7531992e796a4fb840ea441f95e4cbaf9589fd35fd",
+    "protocol.md": "2ecd7c88847cfe7ed06a2d73f473151d03251e3a32ad1640d5294600f4baee9c",
+    "test_trial.py": "2eeb558a3936f32aafdab8acc38281ac24e91379a753b8a4d64d6458fbd4869c",
+    "trial.py": "8b49c4e3c247eb6affe59fd4546b7f77f09be98bb517addc030c84ec0763b017"
+  },
+  "settings": {
+    "begin": 14.0,
+    "end": 40.0,
+    "far": 30.0,
+    "high": 0.55,
+    "low": 0.13,
+    "max_gap": 16.0,
+    "near": 20.0,
+    "outer": 12.0,
+    "slow": 0.1,
+    "stale": false
+  },
+  "survey": {
+    "cars.bin": "4e5f51ce23f8b653372f38488e7e4b94ce369868ca52d3ca9367d8d17aa09f1e",
+    "lanes.csv": "6d9e192fd5daacd6a598ad4bfa27f8f9d04702a08a5d16926e23692fc438827c",
+    "nodes.csv": "5cd2b774788ed7f55bd6852fa4187aa1150e1401985196203403bf95095ceb15",
+    "segments.csv": "48a6070c32ebb1bb314035eb03260f13e4bdb850cbfab04b2dd032173cbe7351",
+    "survey.log": "d0d1f43513ebd0e533c656534c601a9aac53dca76c947823f91daeb09347bca4",
+    "survey.txt": "347215d26460618c5bd62f939902bb568c5e8904798369b85526e72266827b5f",
+    "versions.csv": "3aa4a9e72c1db59fb84c90c8fec5d6f701acc69718bfd8986a39562692c2491e"
+  },
+  "threads": 4,
+  "weights": "d2c77d5c9f94f17c1654d15c1180113cf723f6d5402a0600f1b140d6511001aa"
+}
