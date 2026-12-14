@@ -37,6 +37,14 @@ async function start(){
     const expected=await p.evaluate(()=>scene.stats.true+scene.stats.false)
     assert.equal(await p.locator('#events button').count(),expected)
     events+=expected
+    const guard=await p.evaluate(()=>scene.guard)
+    assert.equal(await p.locator('#warning').isVisible(),[7,9].includes(i))
+    if(guard.first!==null){
+      assert.equal(guard.far,0)
+      await p.locator('#warning').click()
+      await synced(home+guard.first)
+    }
+    assert(await p.evaluate(()=>scene.events.every(a=>a.length===9&&Number.isFinite(a[7])&&Math.abs(a[8]-scene.gates[a[2]===1?1:0])<.02)))
     for(const j of [1,2,3,4,5,0]){
       await p.locator('#filters button').nth(j).click()
       const matches=p.locator('#events button')
@@ -51,7 +59,7 @@ async function start(){
     await p.locator('#position').evaluate(el=>{el.value=442;el.dispatchEvent(new Event('input'))})
     await synced(home+442)
     await p.locator('#truth').check()
-    if([0,4,6,8].includes(i))await p.screenshot({path:path.join(work,'view-'+i+'.png'),fullPage:true})
+    if([0,4,6,7,8,9].includes(i))await p.screenshot({path:path.join(work,'view-'+i+'.png'),fullPage:true})
     await p.locator('#clean').click()
     const nonempty=()=>p.evaluate(()=>c.getImageData(0,0,1280,720).data.some(k=>k!==0))
     assert(!await nonempty())
@@ -74,6 +82,8 @@ async function start(){
     if(w===390)await p.screenshot({path:path.join(work,'mobile.png'),fullPage:true})
     if(w===836)await p.screenshot({path:path.join(work,'mid.png'),fullPage:true})
   }
+  await p.goto(pathToFileURL(file).href+'#dam03')
+  await synced(7*896+await p.evaluate(()=>scenes[7].guard.first))
   assert.deepEqual(errors,[])
   const result={frames:total,clips:n,events,decodedSeeks:count,filters:[...seen].sort(),widths:8,
             offline:true,errors,browser:browser.version()}

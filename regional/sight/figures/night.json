@@ -1,0 +1,50 @@
+[
+  {
+    "clock": 2587.87466,
+    "frame": 448,
+    "gates": [
+      191.87304552620915,
+      129.9884710044806
+    ],
+    "key": "crew03",
+    "original": "90db04da8a6ebf42e4453a765d2a5ea2fd7ed14384babff25f619a1fe0b8cbe4",
+    "sha": "5c9895696f0afb2195c107c1156148c5a5441a05dd2cbfa0af4f3f89518fd22e",
+    "still": "night-crew03.png"
+  },
+  {
+    "clock": 2629.878801,
+    "frame": 448,
+    "gates": [
+      174.142498504377,
+      116.598925307356
+    ],
+    "key": "crew05",
+    "original": "0cab08e6ebb3245996d6b6d73039f3bd2f7442fc3f0f6e2741ed97d70cdc322c",
+    "sha": "f8a09b48e7cd41c7ecd8a96cd6b75abd560f32ecd7fbb56a646d6cd7c2deca19",
+    "still": "night-crew05.png"
+  },
+  {
+    "clock": 2420.562818,
+    "frame": 448,
+    "gates": [
+      191.87304552620915,
+      129.9884710044806
+    ],
+    "key": "dam03",
+    "original": "71074e15ace455221a25e73ecff498b530c8960eb5959f399aaddb1cd9f20915",
+    "sha": "27781b3fad403593568d3aa20d2e3cfb95c9517cb15eaba2f3e10d4b5d9b4b01",
+    "still": "night-dam03.png"
+  },
+  {
+    "clock": 2451.064823,
+    "frame": 448,
+    "gates": [
+      174.142498504377,
+      116.598925307356
+    ],
+    "key": "dam05",
+    "original": "519436bb7d84e562aa6f4be3b185c8ba3c2f1a91a6618c7a89386a88036c7043",
+    "sha": "4fb3afa420aeb9c6de9e030e388361b8e8f7f69d44c8d93ff12955a09d35c34e",
+    "still": "night-dam05.png"
+  }
+]

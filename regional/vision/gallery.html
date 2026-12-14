@@ -44,6 +44,11 @@ tr,td{padding:0}
 .note{font-size:13px;color:var(--grey);margin-top:9px}
 footer{border-top:1px solid var(--rule);padding:17px 0 24px;margin-top:18px;gap:30px;align-items:flex-start}
 footer a{white-space:nowrap}
+.scope{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);gap:10px;flex-wrap:wrap;padding:11px 0;color:var(--grey);font-size:13px}
+.scope b{font-weight:600;color:#e1ecee}
+.scope button{padding:3px 8px;font-size:13px;color:var(--gold);border-color:#ac8546}
+.scope button[hidden]{display:none}
+#checks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 @media(max-width:1020px){body{font-size:14px}.legend{gap:9px;font-size:13px}h1 small{display:none}.metrics b{font-size:16px}main{grid-template-columns:minmax(0,1fr) 285px;gap:17px}.strip{gap:6px}.strip button,.strip select{padding:5px}.strip #play{min-width:64px}.filters button{padding:4px 6px}#mount{font-size:13px}}
 @media(max-width:835px){main{display:block}.stats{margin:0}.metrics{margin-bottom:12px}#events{height:256px}footer{flex-direction:column;gap:10px}aside{border-top:1px solid var(--rule);padding-top:9px}.note{font-size:13px}.metrics{gap:3px;grid-template-columns:repeat(5,1fr)}}
 @media(max-width:580px){header{flex-wrap:wrap;gap:12px;margin-bottom:12px;padding:12px 0}h1 small{display:inline;font-size:12px;margin-left:10px}nav{width:100%}nav select{flex:1;min-width:100px}.strip{flex-wrap:wrap;justify-content:space-between}.strip input{flex:0 0 98%;order:-1;margin:3px 1% 6px}.legend{gap:9px;justify-content:space-between}.legend label{font-size:13px}.metrics b{font-size:14px}.metrics small{font-size:11px}#clean{margin-left:0}#missing{inset:3%;font-size:13px}.event{font-size:13px}footer{font-size:12px}h1{font-size:19px}}
@@ -72,6 +77,7 @@ footer a{white-space:nowrap}
 <div><small>雨 / 雾</small><b id="wet"></b></div>
 <div><small>模型 / 参考框</small><b id="boxes"></b></div>
 </div>
+<div class="scope"><div id="checks"><b>全段单线触发</b><span id="pulses"></span><span id="obstruction"></span></div><button id="warning" hidden></button></div>
 </section>
 <aside>
 <div class="row between"><h2 id="city"></h2><b class="green" id="id"></b></div>
@@ -81,7 +87,7 @@ footer a{white-space:nowrap}
 <div><small>漏计</small><b id="misses" class="yellow"></b></div><div><small>误计</small><b id="extras" class="blue"></b></div>
 </div>
 <div class="row between" style="margin:12px 0 2px"><b>双线事件</b><span id="f1"></span></div>
-<p class="note">点击事件跳到通过第二条线的采样帧。误计定位到模型报告帧。方向相对相机。</p>
+<p class="note">方向相对相机。点击事件看第二线过线位置。圆环按路面投影，误计跳到模型报告帧。</p>
 <div class="filters" id="filters"></div>
 <div id="events" aria-label="本段全部过车事件"></div>
 <p id="count" class="note"></p>
@@ -89,6 +95,7 @@ footer a{white-space:nowrap}
 <footer>
 <div><p>两座城市只用于图像留出测试。记录全部镜位，保留遮挡、雨雾、夜景及计数错误。彩色画面由游戏渲染，播放按每秒 24 张排序。计量采用各自的原始时钟。</p>
 <p>模型框为置信度至少 0.30 的检测，参考框由可见轮廓自动生成。图像框按 IoU ≥ 0.50 匹配。过车使用跨帧跟踪，高低阈值为 0.55 和 0.13。缺框不等于漏计。</p>
+<p>单线触发可来自不完整的行程。事后自检在 1,024 帧内连续 12 次只触发一条线时提示复核。远线遮挡率用游戏分层图估算，仅供诊断。</p>
 <p>窗口误差按完整的 256 帧分方向计算。面板与参考框仅供离线核验，城市原有车流未做换向。左右键逐帧，按空格播放。</p></div>
 <div class="row"><a href="Tidal-Vision.html">观看换向</a><a href="pdf/Tidal-Vision-Results.pdf">英文报告</a></div>
 </footer>
@@ -132,7 +139,14 @@ function set(i){
  $('left').disabled=!i;$('right').disabled=i===scenes.length-1;$('view').value=i;
  text('city',scene.name);text('id',scene.key.toUpperCase());
  text('mount','安装高度 '+scene.height+' m，俯角 '+scene.pitch+'°。沿中心视线近端约 '+scene.near+' m 的路面在画外。');
- const q=scene.stats;
+ const q=scene.stats, g=scene.guard;
+ text('pulses','20 m 线 '+g.near+' 次　30 m 线 '+g.far+' 次');
+ text('obstruction','远线场景遮挡约 '+pct(g.lost));
+ $('warning').hidden=g.first===null;
+ if(g.first!==null){
+  text('warning','⚠ '+(g.review==='far'?'远':'近')+'线无响应 · 跳到首次提示 #'+g.first);
+  $('warning').onclick=()=>{mark(false);$('lines').checked=true;go(scene.start+g.first)};
+ }
  text('actual',q.true);text('hits',q.matched);text('misses',q.missed);text('extras',q.false);text('f1','F1 '+(q.f1===null?'—':q.f1.toFixed(3)));
  $('position').max=scene.n-1;list();
 }
@@ -153,7 +167,15 @@ function overlay(){
  }
  if($('pred').checked)for(const b of det)if(!unmatched||b[5]<0)draw(b,green,false);
  if($('truth').checked)for(const [i,b] of ref.entries())if(!unmatched||!found.has(i))draw(b,yellow,true);
- c.setLineDash([])
+ c.setLineDash([]);
+ if($('lines').checked)for(const e of scene.events){
+  if(e[0]!==local)continue;
+  const x=e[7],y=e[8],color=e[1]==='hit'?green:e[1]==='miss'?yellow:blue;
+  c.beginPath();c.arc(x,y,7.4,0,Math.PI*2);
+  c.strokeStyle='#051820';c.lineWidth=4;c.stroke();
+  c.strokeStyle=color;c.lineWidth=2.1;c.stroke();
+  c.beginPath();c.arc(x,y,2,0,Math.PI*2);c.fillStyle=color;c.fill();
+ }
 }
 function paint(n){
  current=Math.min(pack.n-1,Math.max(0,n));
@@ -194,5 +216,13 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Space')play();else if(e.key==='ArrowLeft')go(current-1);else if(e.key==='ArrowRight')go(current+1);else return;
  e.preventDefault()
 });
-paint(0);if('requestVideoFrameCallback' in v)v.requestVideoFrameCallback(next);else v.ontimeupdate=sync;
+function jump(){
+ const i=scenes.findIndex(s=>s.key===location.hash.slice(1).toLowerCase());
+ if(i<0)return;
+ const s=scenes[i];filter=0;
+ go(s.start+(s.guard.first??0));
+}
+window.addEventListener('hashchange',jump);
+paint(0);if(v.readyState>=1)jump();else v.addEventListener('loadedmetadata',jump,{once:true});
+if('requestVideoFrameCallback' in v)v.requestVideoFrameCallback(next);else v.ontimeupdate=sync;
 </script></body></html>

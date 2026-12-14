@@ -76,6 +76,8 @@ def encode(exe):
 
 
 def events(k,times,gt,est):
+    # Add the projected second-line point only as an offline viewer overlay.
+    # The stored event stops are in the road plane, not the roof of the car.
     items=[]
     def loc(time):
         return min(len(times)-1,bisect_left(times,float(time)))
@@ -90,7 +92,7 @@ def events(k,times,gt,est):
     return sorted(items)
 
 
-def clip(x,k,gt,est,brief,cache):
+def clip(x,k,gt,est,brief,cache,watch,loss):
     origin=WORK/'corpus/score'/k
     feed=Feed(WORK/'corpus/camera'/k)
     points=[v.time for v in feed.ticks]
@@ -118,7 +120,17 @@ def clip(x,k,gt,est,brief,cache):
                 raw[i].append([*coords,round(float(box[4])*100),int(j)])
                 nhit+=int(j>=0)
     crosses=events(k,points,gt,est)
+    for rec in crosses:
+        i,_,sign,lateral=rec[:4]
+        cam=feed.ticks[i].camera
+        u,v=cam.project([[lateral,0,30 if sign==1 else 20]])[0,:2]
+        rec.extend([round(u,2),round(v,2)])
     metrics=brief['summary'];images=brief['detection']
+    check(watch['predictions']==cache[k]['output'] and int(watch['pairs'])==metrics['predicted']
+          and loss['events']==metrics['true'],'sightline evidence')
+    first=points.index(float(watch['first_12'])) if watch['first_12'] else None
+    guard=dict(near=int(watch['near']),far=int(watch['far']),first=first,review=watch['review'],
+               lost=round(loss['far']['scene_loss'],5),hidden=loss['far']['zero_pixels'])
     check((sum(map(len,truth)),sum(map(len,raw)),nhit)==(images['ground'],images['predicted'],images['tp']),
           'visible box threshold mismatch')
     check([sum(r[1]==p for r in crosses) for p in ('hit','miss','false')]==
@@ -129,7 +141,7 @@ def clip(x,k,gt,est,brief,cache):
     cam=feed.ticks[0].camera
     gates=cam.project([[0,0,20],[0,0,30]])[:,1].tolist()
     check(0<gates[1]<gates[0]<360,'gates outside frame')
-    return dict(key=k,name=DAYS[plan()[k]['city']],start=x['first'],n=x['frames'],ticks=ticks,events=crosses,
+    return dict(key=k,guard=guard,name=DAYS[plan()[k]['city']],start=x['first'],n=x['frames'],ticks=ticks,events=crosses,
                 gates=[round(u,2) for u in gates],height=cam.height,pitch=cam.pitch,near=round(cam.near(),2),
                 model=raw,reference=truth,stats={k:metrics[k] for k in ('true','matched','false','missed','f1','volume_wape')})
 
@@ -146,9 +158,11 @@ def page():
     cache={r['key']:r for r in read(predictions)['captures']}
     gt=list(rows(root/'reference.csv'));est=list(rows(root/'estimates.csv'))
     data=[]
+    alerts={r['clip']:r for r in rows(HERE/'evidence/watch-city.csv')}
+    support=read(HERE/'evidence/line_visibility.json')['key']
     for x in media['clips']:
         k=x['key']
-        data.append(clip(x,k,gt,est,scored['sequences'][k],cache))
+        data.append(clip(x,k,gt,est,scored['sequences'][k],cache,alerts[k],support[k]))
     export=dict(fps=FPS,n=media['frames'],scenes=data)
     template=(HERE/'gallery.html').read_text(encoding='utf8')
     check(template.count('__JOURNAL__')==1,'viewer template changed')

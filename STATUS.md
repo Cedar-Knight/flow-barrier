@@ -18,10 +18,12 @@
 - **已执行的非视觉计划**　[跨城市潮汐车道系统](docs/Tidal-plan.md)。先只读提取并验证简化路网，再推进有限局部观测、分区协同、自主移栏与跨城随机事件对照。只用游戏状态，暂不加入视觉感知。1.0 保留作基线。
 - **4.1 已验证**　[交互路网](output/Tidal-Atlas.html)覆盖 5 座城市。6,124 个有向路段归约为 3,371 条边，逐一核对 12,472 条车道。实测连续行程重建误差为零，前期均值预测的平均绝对误差为 39.6–97.3 帧。[核验表和范围](regional/README.md)记录缺测和退出错误。4.2 仅用有限断面供控制，独立评估与固定车道对照。
 - **4.2 已验证**　[开发组对照](regional/results/dev/overview.csv)同一批 40 组请求，两处断面节时 8.05%，随机两处 1.45%，已知方向定时 10.63%。反向 P95 增逾 10% 的案例分别为 3、0、9 组。复用 [SUMO](regional/results/dev/sumo-summary.csv)做独立检查。记录[哈希与留出种子](regional/control/frozen.json)。4.3 沿用同一个决策源文件。
-- **4.3 机构与控制已验证**　[启动分节护栏](启动分节护栏.cmd) · [用法](regional/show/使用说明.md) · [比较设计和数据](regional/show/README.md)。游戏内 12 轮对应 4,384 趟、16 次换向。两处断面与轮式分节护栏合用时，早、晚峰分别节时 29.18%、30.25%，两次排队峰值均从 30 降至 15。均衡车流没有换向。模拟速度不代表真实机构性能。已验证清空信号缺失时保持静止。[双峰回放](output/Tidal-Regional.html)、[实录](output/Tidal-Regional.mp4)、[英文报告](output/pdf/Tidal-Regional-Results.pdf)和[游戏包](output/Tidal-Regional.zip)已复核。安装包实机晚峰 31.29%，与正式矩阵分列。
+- **4.3 原版 2.0 机构与控制已验证**　[启动分节护栏](启动分节护栏.cmd) · [用法](regional/show/使用说明.md) · [比较设计和数据](regional/show/README.md)。游戏内 12 轮对应 4,384 趟、16 次换向。两处断面与轮式分节护栏合用时，早、晚峰分别节时 29.18%、30.25%，两次排队峰值均从 30 降至 15。均衡车流没有换向。模拟速度不代表真实机构性能。已验证清空信号缺失时保持静止。[双峰回放](output/Tidal-Regional.html)、[实录](output/Tidal-Regional.mp4)、[原英文报告](output/pdf/Tidal-Regional-2.0.pdf)和[原游戏包](output/Tidal-Regional.zip)已复核。安装包实机晚峰 31.29%，与正式矩阵分列。
+- **4.3 非视觉修订版 2.1.1**　[当前游戏包](output/Tidal-Regional-2.1.1.zip) · [英文简报](output/pdf/Tidal-Regional-Results.pdf) · [故障和回归](regional/show/cadence/README.md)。按 16 帧位置刷新周期测速，复开后须新投票。12 轮、4,384 趟、16 次换向。双断面与分节护栏早晚峰合计节时 29.83%，平均峰值排队 29.5→15。反向平均多耗时 0.77%。独立安装测试早峰节时 27.39%。1.0 未覆盖。
 - **4.4 跨城已验证**　[冻结方案](regional/control/frozen.json)下五城各 120 组，22 种策略，另跑 SUMO 336 次。开发城另报。[四座留出城](regional/results/test/overview.csv)每个方案 1,265,635 趟，合并节时为定时 18.26%、两处拓扑选址 12.85%、随机两处 4.47%。反向 P95 增逾 10% 的场景为 249、201、87 组。拓扑两处有 32/480 组总耗时变差。扣除接入排队后仍有收益。简化模型含实际路网、路径片段和合成需求，未在开放存档借道。
 - **反向保护追加实验**　[五座已用城市及新种子](regional/protection/README.md)，双断面超限数从 210 降至 61 组，节时从 11.28% 降至 6.34%。更早否决降至 16 组，节时 3.23%。独立提供原始结果，未修改游戏发布版。
-- **4.5 进行中**　[镜位与评测方案](regional/vision/protocol.md)和[冻结镜位表](regional/vision/plans/manifest.json)。批量渲染、分层遮挡核验、有限传感协议和双线计数测试通过。用户新授权已生效，4.1–4.4 通过后进入中央有限摄像头阶段。隔离评估真值和视觉输入。截止北京时间 2026-12-15 07:00，保留非视觉基线。
+- **4.5a–b 图像留出测试已验证**　[相机回放](output/Tidal-Camera-Lab.html) · [逐段数据](regional/vision/evidence/performance.csv) · [自动标注和模型](regional/vision/README.md)。5 座游戏城市 40 段共 32,064 帧。2 座训练城筛出 16,800 帧训练，1 座选型城，2 座图像留出城。留出 596 次过线，选定模型匹配 337 次、误计 22 次、漏计 259 次，F1 为 0.706。两段桥下远检测线完全漏计，另建[独立诊断](regional/vision/sightlines.md)。保留全部失败记录。
+- **4.5c 实机对照进行中**　[镜位与评测方案](regional/vision/protocol.md)和[冻结镜位表](regional/vision/plans/manifest.json)。批量渲染、分层遮挡核验、有限传感协议和双线计数测试通过。用户新授权已生效，4.1–4.4 通过后进入中央有限摄像头阶段。隔离评估真值和视觉输入。截止北京时间 2026-12-15 07:00，保留非视觉基线。
 - **工作区**　任务开始时 Git 已报告 `SAM Projcet 1.pdf` 缺失。未恢复或改动该文件，[历史审查](docs/source-review.md)与页面证据仍在。
 
 ## Source publication — 2026-11-02

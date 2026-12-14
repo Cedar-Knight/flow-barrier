@@ -72,6 +72,36 @@ def optical(ff,session='eye03'):
          gates=gates.tolist(),boxes=boxes,clock=float(packets[i]['t']))
 
 
+def confirm(ff,still,source,frame):
+    """Check every channel against the original bottom-up render target."""
+    data=subprocess.check_output([str(ff),'-v','error','-threads','1','-i',str(TARGET/still),
+                 '-vf','vflip','-threads','1','-pix_fmt','rgb24','-f','rawvideo','pipe:1'])
+    with source.open('rb') as f:
+        f.seek(frame*BYTES)
+        if len(data)!=BYTES or data!=f.read(BYTES):raise ValueError('pixel ordering '+str(frame))
+    return sha256(data).hexdigest()
+
+
+def night(ff):
+    # All night sites, same sample ordinal. No score-dependent frame search.
+    selected=[r for r in table(REG/'vision/evidence/clips.csv') if r['split']=='test' and int(r['night'])]
+    out=[]
+    for row in selected:
+        key=row['sequence']
+        p=V/'corpus/camera'/key
+        feed=list(table(p/'mount.csv'))
+        if len(feed)!=int(row['night']):raise ValueError('partial night')
+        i=len(feed)//2
+        name='night-'+key
+        digest=image(ff,['-f','rawvideo','-video_size','640x360','-pixel_format','rgb24','-skip_initial_bytes',
+                    str(i*BYTES),'-i',str(p/'rgb.raw'),'-vf','vflip'],name)
+        proof=confirm(ff,name+'.png',p/'rgb.raw',i)
+        gates=Camera.at(feed[i]).project([[0,0,20],[0,0,30]])[:,1]
+        out.append(dict(still=name+'.png',sha=digest,frame=i,key=key,original=proof,
+                        gates=gates.tolist(),clock=float(feed[i]['time'])))
+    return out
+
+
 def city(ff,args):
     refs=list(table(V/'evaluation/units02-holdout/reference.csv'))
     # First unobstructed hit and first occluded miss in different cities.
@@ -84,6 +114,7 @@ def city(ff,args):
         i=bisect_left(times,float(r['stop']))
         digest=image(ff,['-f','rawvideo','-video_size','640x360','-pixel_format','rgb24','-skip_initial_bytes',
                     str(i*BYTES),'-i',str(p/'rgb.raw'),'-vf','vflip'],desc)
+        confirm(ff,desc+'.png',p/'rgb.raw',i)
         c=Camera.at(feed[i])
         gates=c.project([[0,0,20],[0,0,30]])[:,1]
         anchor=c.project([[float(r['x']),0,30 if r['sign']=='1' else 20]])[0,:2]
@@ -95,10 +126,18 @@ def city(ff,args):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--ffmpeg',required=True,type=Path)
-    p.add_argument('--city',action='store_true')
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument('--city',action='store_true')
+    mode.add_argument('--night',action='store_true')
     args=p.parse_args()
     TARGET.mkdir(parents=True,exist_ok=True)
-    tag='city' if args.city else 'road'
-    result=city(args.ffmpeg,args) if args.city else [optical(args.ffmpeg)]
-    (TARGET/(tag+'.json')).write_text(json.dumps(result,indent=2,sort_keys=True)+'\n',encoding='ascii',newline='\n')
+    if args.night:tag,result='night',night(args.ffmpeg)
+    elif args.city:tag,result='city',city(args.ffmpeg,args)
+    else:tag,result='road',[optical(args.ffmpeg)]
+    dest=TARGET/(tag+'.json')
+    data=(json.dumps(result,indent=2,sort_keys=True)+'\n').encode('ascii')
+    if dest.is_file():
+        if dest.read_bytes()!=data:raise ValueError('existing image record changed')
+    else:
+        with dest.open('xb') as f:f.write(data)
     for r in result:print(r['still'],r['frame'],r['clock'],r['sha'])

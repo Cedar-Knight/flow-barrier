@@ -19,6 +19,24 @@ The estimator reads only the colour feed and its clock and mount geometry. The g
 
 The camera configuration was frozen in [locked.json](locked.json) at commit `030f1ad` before the final city images were recorded. The primary optical result uses the same 12 m lateral extent for every candidate. The surveyed road test restricts estimated traffic to the outer surveyed lane centre plus 1.25 m. The reference event list stays identical. A stale calibration holds the camera offset at the old position. Only the preregistered variants can be scored as final cases. Further analysis, including grouped demand episodes in [onsets.py](onsets.py), is descriptive.
 
+## Results on the two image holdouts
+
+[Ten full sequences](../../output/Tidal-Camera-Lab.html) contain 8,960 exposures and 596 directional passages. The primary test covers the same 12 m on either side of the centreline for every model. One event must cross both gates and agree in direction. A unique match requires the second crossing within 12 simulation frames and 2.25 m laterally. All crossings remain in the denominator, including hidden vehicles.
+
+| CPU detector | Matches | Extra | Missed | F1 | Count WAPE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| YOLOX-Nano | 196 | 28 | 400 | 0.478 | 67.3% |
+| First training run | 273 | 19 | 323 | 0.615 | 53.2% |
+| Selected model | 337 | 22 | 259 | 0.706 | 43.7% |
+
+Count WAPE divides absolute errors over 386 complete direction windows by their 581 true passages. F1 uses all 596 passages, including partial final windows. Matched speeds had 4.93% WAPE. The selected model improved event recall at the cost of some wrong commands. It agreed on 143 of 193 advisory windows and 47 of 86 non-neutral windows, with three wrong-way indications and 11 unnecessary interventions suggested. The first trained model had slightly better all-window agreement (76.2%) and just one wrong-way indication. No city vehicle was redirected.
+
+Surveyed lane bounds reduced unnecessary suggestions to five and improved agreement to 151 of 193. The CPU and NPU delivered 337 matches with 20 extras each in that setting. Freezing the old mount position cost 29 matches on the primary view. Aggregate volume error stayed the same under that stale calibration. Volume alone cannot check alignment.
+
+[Episode review](evidence/onsets.json) found a matching demand indication within 25 of 41 runs of consecutive same-direction reference votes, including 23 with no extra window of delay. Of the 29 episodes away from both sequence boundaries, 18 were detected. This measures demand agreement, without identifying accidents or signal faults. [Per-clip, site and device results](evidence/performance.csv) include the zero-count clips. [Line-of-sight checks](sightlines.md) explain why a silent gate requires review.
+
+The [capture audit](evidence/corpus.json) covers 32,064 frames and 248,030 accepted boxes in 40 clips, of which 16,800 **frames** were used for the final fit. The largest projection difference was 0.0262 pixels. The render-without-vehicles control changed 94.8% of sampled mask pixels on the held-out cities. Scenery and lighting can also affect this diagnostic. The 12 capture logs contain older resource and translation warnings. Simulation and road-path errors before shutdown were zero. Traffic Manager thread messages during shutdown are counted separately.
+
 ## Recheck the released measurements
 
 From the project root or the extracted numerical evidence, run `python -BS regional/vision/crosscheck.py`. This reconstructs passage matches, velocity error, directional count error and agreement from rows using the Python standard library. [The full review](review.py) also checks prediction caches, time causality, reference windows, engine and model versions. It needs the original local data. The optical worker shipped with the game is independent of the training environment.

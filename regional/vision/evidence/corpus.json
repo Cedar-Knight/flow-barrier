@@ -1,0 +1,639 @@
+{
+  "diagnostics": {
+    "dev-garden021": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 2,
+          "tmpe_thread": 2,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 134
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 19,
+          "tmpe_thread": 19,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "garden01",
+        "garden02",
+        "garden03"
+      ],
+      "sha": "f28e693f2b5fe47bbda312a781cf00ac92fcc75d56757ae2ad19515858d7e72f"
+    },
+    "dev-garden024": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 2,
+          "tmpe_thread": 2,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 134
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 17,
+          "tmpe_thread": 17,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "garden04",
+        "garden05"
+      ],
+      "sha": "ff6c9f888979cd1fbd0461a61eef7e782c678caf1899e36322de67f8957d2b05"
+    },
+    "extra-cargo01": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 3,
+          "tmpe_thread": 3,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 133
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 17,
+          "tmpe_thread": 17,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "cargo01",
+        "cargo02",
+        "cargo03",
+        "cargo04"
+      ],
+      "sha": "04738accf10860a77c6d6716eaed8520e47504db017f168f5f1c24a1347642fd"
+    },
+    "extra-haul01": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 2,
+          "tmpe_thread": 2,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 129
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 17,
+          "tmpe_thread": 17,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "haul01",
+        "haul02",
+        "haul03",
+        "haul04"
+      ],
+      "sha": "a18bc706624bd02602ad7af37d5a406b9ab6263eef54ba8d5e1a35789c9acffa"
+    },
+    "test-crew021": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 4,
+          "tmpe_thread": 4,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 134
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 17,
+          "tmpe_thread": 17,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "crew01",
+        "crew02",
+        "crew03"
+      ],
+      "sha": "97f09dcb3b25106f8bda5203026e8dae76f9074c21970a50d870e3cc55ca21b4"
+    },
+    "test-crew024": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 5,
+          "tmpe_thread": 5,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 134
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 17,
+          "tmpe_thread": 17,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "crew04",
+        "crew05"
+      ],
+      "sha": "e3f3f0970d67ef8e3da89f3fbdf88a7a582df2bd93c8f0df16aee0a012c3f89f"
+    },
+    "test-dam021": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 3,
+          "tmpe_thread": 3,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 119
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 17,
+          "tmpe_thread": 17,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "dam01",
+        "dam02",
+        "dam03"
+      ],
+      "sha": "55c1fb47340e926cf573fb487df224fd429fe479c68b03224b7e2a2730ad3ee8"
+    },
+    "test-dam024": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 3,
+          "tmpe_thread": 3,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 119
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 17,
+          "tmpe_thread": 17,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "dam04",
+        "dam05"
+      ],
+      "sha": "8bb85d90b1410e170e7448232d739358cfec6d99b4357f436ff9981f8afa7463"
+    },
+    "train-ferry021": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 3,
+          "tmpe_thread": 3,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 129
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 17,
+          "tmpe_thread": 17,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "ferry01",
+        "ferry02",
+        "ferry03",
+        "ferry04"
+      ],
+      "sha": "4f4ffc6e4baec908a12fb79c4fc020d357dee339dd3c57a53a400df22c17b606"
+    },
+    "train-ferry025": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 3,
+          "tmpe_thread": 3,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 129
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 17,
+          "tmpe_thread": 17,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "ferry05",
+        "ferry06",
+        "ferry07",
+        "ferry08"
+      ],
+      "sha": "ed86a7db8758be4750b35710bf9b572690dbed1c78abc0e889bf5dd4d01fc851"
+    },
+    "train-fix01": {
+      "interrupted": true,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 133
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "fix01",
+        "fix02",
+        "fix03",
+        "fix04",
+        "fix05",
+        "fix06"
+      ],
+      "sha": "1c25c750f92b3b232d085795795c8408e8d40dfb5758633724fa365f03cfdb60"
+    },
+    "train-fix027": {
+      "interrupted": false,
+      "issues": {
+        "after_quit_request": {
+          "audio_null": 0,
+          "component": 4,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 7,
+          "tmpe_thread": 7,
+          "unknown_prefabs": 0
+        },
+        "before_shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 10,
+          "road_path_errors": 0,
+          "simulation_errors": 0,
+          "tmpe_thread": 0,
+          "unknown_prefabs": 133
+        },
+        "shutdown": {
+          "audio_null": 0,
+          "component": 0,
+          "exceptions": 0,
+          "localization": 0,
+          "road_path_errors": 0,
+          "simulation_errors": 16,
+          "tmpe_thread": 16,
+          "unknown_prefabs": 0
+        }
+      },
+      "sealed": [
+        "fix07",
+        "fix08",
+        "fix09"
+      ],
+      "sha": "d9df26782f705026de3bdc3f430b9169d3d7ff8f88abb5f3f4218c368d2779cc"
+    }
+  },
+  "files": {
+    "clips.csv": "4d498e677845c8c4916fd58c0bbf238b2db2a9e11036e7f9e03d656bc7c504d4",
+    "performance.csv": "9eca19a14ab30f7f7118c499a1f32f1ad4f01e2f206ce1e749fdb2cd960c5cb5",
+    "range.csv": "1eb1f723fcf6ec2202b2b401378368dc9b049c95196e6a94358379e5f5d4b5ee"
+  },
+  "fit": {
+    "changed_counts": 0,
+    "checksum": "d2c77d5c9f94f17c1654d15c1180113cf723f6d5402a0600f1b140d6511001aa",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "epochs": 26,
+    "export_frames": 60,
+    "fit_seconds": 1355.655449400001,
+    "largest_error": 2.193450927734375e-05,
+    "lock": "0f81c2e43fb99ea2237281c70023d7b5c0d0fe82905907fc9f6aad036386cdc3",
+    "model": "units02",
+    "omitted": 1824,
+    "parameters": 725435,
+    "peak_mib": 794,
+    "selected_epoch": 10,
+    "train": 16800,
+    "validation_frames": 560
+  },
+  "source": "ba79d530f136b90a61cb093f1e40d84c5cbea58c28c01aebe0b396216fc3f53b",
+  "splits": {
+    "dev": {
+      "cities": [
+        "garden"
+      ],
+      "clips": 5,
+      "control_area": 1100731,
+      "control_bodies": 447,
+      "control_changed": 0.9362296510228203,
+      "control_no_change": 1,
+      "cut": 948,
+      "frames": 4480,
+      "hidden": 12339,
+      "label_candidates": 87130,
+      "mask_pixels": 2474744,
+      "moved": 1,
+      "night": 1792,
+      "occluded": 2131,
+      "peak_fog": 0.1,
+      "peak_rain": 0.8,
+      "pixel_support": 0.9323057253598757,
+      "proof_frames": 190,
+      "reprojection_px": 0.0042082,
+      "shifted_area": 2083624,
+      "shifted_changed": 0.12881738739811022,
+      "train_used": 0,
+      "visible_boxes": 37818
+    },
+    "test": {
+      "cities": [
+        "crew",
+        "dam"
+      ],
+      "clips": 10,
+      "control_area": 2126181,
+      "control_bodies": 917,
+      "control_changed": 0.9420881853426402,
+      "control_no_change": 1,
+      "cut": 5423,
+      "frames": 8960,
+      "hidden": 34307,
+      "label_candidates": 162935,
+      "mask_pixels": 5913127,
+      "moved": 2,
+      "night": 3584,
+      "occluded": 6205,
+      "peak_fog": 0.1,
+      "peak_rain": 0.8,
+      "pixel_support": 0.9481966140757674,
+      "proof_frames": 380,
+      "reprojection_px": 0.0261943,
+      "shifted_area": 3493211,
+      "shifted_changed": 0.15103067063512626,
+      "train_used": 0,
+      "visible_boxes": 58605
+    },
+    "train": {
+      "cities": [
+        "ferry",
+        "fix"
+      ],
+      "clips": 25,
+      "control_area": 4861308,
+      "control_bodies": 2260,
+      "control_changed": 0.9506134974373153,
+      "control_no_change": 6,
+      "cut": 10381,
+      "frames": 18624,
+      "hidden": 20711,
+      "label_candidates": 297387,
+      "mask_pixels": 11936299,
+      "moved": 8,
+      "night": 6144,
+      "occluded": 3634,
+      "peak_fog": 0.15,
+      "peak_rain": 0.8,
+      "pixel_support": 0.946529740918856,
+      "proof_frames": 790,
+      "reprojection_px": 0.0155774,
+      "shifted_area": 8636627,
+      "shifted_changed": 0.1270721775989631,
+      "train_used": 16800,
+      "visible_boxes": 151607
+    }
+  },
+  "total": {
+    "cities": [
+      "crew",
+      "dam",
+      "ferry",
+      "fix",
+      "garden"
+    ],
+    "clips": 40,
+    "control_area": 8088220,
+    "control_bodies": 3624,
+    "control_changed": 0.9464149095845563,
+    "control_no_change": 8,
+    "cut": 16752,
+    "frames": 32064,
+    "hidden": 67357,
+    "label_candidates": 547452,
+    "mask_pixels": 20324170,
+    "moved": 11,
+    "night": 11520,
+    "occluded": 11970,
+    "peak_fog": 0.15,
+    "peak_rain": 0.8,
+    "pixel_support": 0.945282734793106,
+    "proof_frames": 1360,
+    "reprojection_px": 0.0261943,
+    "shifted_area": 14213462,
+    "shifted_changed": 0.13321624246084451,
+    "train_used": 16800,
+    "visible_boxes": 248030
+  }
+}
