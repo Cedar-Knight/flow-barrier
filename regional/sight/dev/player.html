@@ -86,7 +86,7 @@ tr+tr{border-top:1px solid var(--hair)}
 th{font-weight:500;color:var(--muted);font-size:13px}
 td:first-child,th:first-child{text-align:left;padding-left:0}
 footer{border-top:1px solid var(--hair);padding:18px 0 25px;align-items:flex-start;font-size:13px;color:var(--muted);justify-content:space-between}
-a{white-space:nowrap;text-underline-offset:3px;color:var(--teal)}
+a{white-space:nowrap;text-underline-offset:3px;color:var(--teal)}footer .row{flex-wrap:wrap;gap:14px}
 kbd{border:1px solid #c2d2cf;border-radius:4px;padding:.1em .45em;background:white}
 @media(min-width:1650px){aside section{padding:21px 0}.muted,.key button{font-size:15px}}
 @media(max-width:1100px){aside section{padding:10px 0}.key button{font-size:13px}.controls{gap:1px}.sensor{font-size:12px}.detail{grid-template-columns:1fr}.detail p{max-width:750px}}
@@ -146,7 +146,7 @@ kbd{border:1px solid #c2d2cf;border-radius:4px;padding:.1em .45em;background:whi
 <div class="tablewrap"><table aria-label="本轮每车次平均时间，单位为模拟帧"><thead><tr><th>模拟帧 / 趟</th><th>入口等待</th><th>在途</th><th>合计</th><th>最大排队</th></tr></thead><tbody id="table"></tbody></table></div>
 </section>
 </main>
-<footer><p>这是《城市：天际线》中的专用试验路。车流由程序生成，沿用游戏车辆与寻路。<br>相机依据过线顺序统计车流。决策每 128 个模拟帧读取一次，可能与当前画面不同。<br><span class="shortcut"><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 逐帧　点击曲线定位</span></p><div class="row"><a href="Tidal-Vision.mp4">原始录像</a> · <a href="pdf/Tidal-Vision-Results.pdf">英文报告</a></div></footer>
+<footer><p>这是《城市：天际线》中的专用试验路。车流由程序生成，沿用游戏车辆和驾驶行为。入口和指定路径由模组安排。<br>相机依据过线顺序统计车流。决策每 128 个模拟帧读取一次，可能与当前画面不同。<br><span class="shortcut"><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 逐帧　点击曲线定位</span></p><div class="row"><a href="Tidal-Vision.mp4">原始录像</a><a href="Tidal-Comparison.html">逐轮数据</a><a href="Tidal-Camera-Lab.html">相机回放</a><a href="pdf/Tidal-Vision-Results.pdf">英文报告</a></div></footer>
 <script id="record" type="application/json">__RECORD__</script>
 <script>
 'use strict';

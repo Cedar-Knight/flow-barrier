@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; object-src 'none'">
+<title>Tidal Sight · 逐轮交通对照</title>
+<style>
+:root{font:15px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;color:#112d3c;background:#f4f7f7;--grey:#506873;--rule:#d7e1e3;--blue:#3765ab;--green:#00685b;--sea:#007464;--coral:#ab411c;--mint:#e6f5f0}
+*{box-sizing:border-box}body,p,h1,h2,h3{margin:0}body{min-height:100vh}
+.top{background:#0b2432;color:#fff}
+.wrap{width:min(94%,1350px);margin:auto}
+.row,.head,.chooser,.links,.legend,.switch,.inline,.brand,.totals,.bars{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head,.spread,.chooser,.totals,.bars{justify-content:space-between}.head{padding:16px 0}.brand{font-weight:650;font-size:21px;letter-spacing:-.3px}.brand i{font-size:24px;color:#6ff8d8;font-style:normal}.brand small{font-size:13px;color:#c0d8de;letter-spacing:0;font-weight:500}.links{gap:18px}.links a{font-size:14px;color:#e1f4fa;text-decoration:none;border-bottom:1px solid #4f7985}.links a:hover{color:#6ff8d8;border-bottom-color:#6ff8d8}
+main{padding-top:23px}button,select,input{font:inherit;font-variant-numeric:tabular-nums;cursor:pointer;color:inherit}
+button,select{background:#fff;border:1px solid #b4c7ca;border-radius:6px;padding:6px 11px;line-height:1.45}button:hover,select:hover{border-color:var(--green);background:#f0fbf8}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #e68122;outline-offset:3px}
+button[aria-pressed=true],button.strong{background:var(--green);color:#fff;border-color:var(--green)}
+button:disabled{opacity:.46;cursor:default}
+h1{font-weight:640;font-size:26px;letter-spacing:-.7px}h2{font-size:19px;font-weight:640}h3{font-size:16px}.sub,.foot,small,.key{color:var(--grey);font-size:13px}
+.heading{margin-bottom:18px}.heading .sub{font-size:14px;margin-top:4px}
+#sample{font:13px/1.5 Consolas,monospace;background:#e7edef;color:#49616b;padding:4px 10px;border-radius:4px}
+#sample.partial{background:#ffeed6;color:#813600}
+.stage{background:white;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:17px}
+.chooser{background:#edf3f4;padding:12px 19px;border-bottom:1px solid var(--rule)}
+.switch{gap:0;padding:3px;border-radius:7px;border:1px solid #bdced0;background:white}.switch button{border:0;border-radius:4px;padding:5px 14px}
+.inline{gap:9px}.inline .key{font-weight:600}
+.totals{display:grid;grid-template-columns:1.18fr 1.16fr .9fr 1.1fr;padding:15px 1px 14px;gap:0}
+.totals>div{padding:0 20px;border-left:1px solid var(--rule)}
+.totals>div:first-child{border-left:none}.totals b{font-size:26px;line-height:1.4;letter-spacing:-.5px;font-weight:600}
+.totals small{display:block}.f{color:var(--blue)}.t{color:var(--sea)}.cost{color:var(--coral)}
+.graphs{display:grid;grid-template-columns:2fr minmax(300px,1fr);border-top:1px solid var(--rule)}.chart,.detail{padding:15px 20px}.detail{border-left:1px solid var(--rule)}
+.legend{gap:16px;font-size:13px}.legend span:before{display:inline-block;content:"";width:19px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+canvas{display:block;width:100%;outline:none}.chart canvas{height:240px;touch-action:pan-y;cursor:crosshair;margin-top:7px}
+.bars{border-top:1px solid var(--rule);padding-top:11px}.bars button{font-size:14px}.bars input{flex:1;min-width:120px;accent-color:var(--green)}
+#time{font:14px Consolas,monospace;min-width:86px;text-align:right}
+#moments{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:11px 0 4px}#moments button{padding:4px 10px;font-size:13px}#bars-key{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:7px}
+#bars-key span,#bars-key b{font-weight:500;color:var(--grey);font-size:12px}
+#bars-key i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px;vertical-align:-1px}
+#state{font-size:16px;color:var(--green);font-weight:650;padding:3px 8px;border-radius:4px;background:var(--mint)}#state.wait{background:#fff0d5;color:#784301}
+table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th{font-size:13px;font-weight:500;color:var(--grey)}th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}tr:last-child td{border-bottom:none}.detail table td{font-size:15px;font-weight:600}.detail table td:first-child{font-size:13px;color:var(--grey);font-weight:450}.detail table td:nth-child(2){color:var(--blue)}.detail table td:nth-child(3){color:var(--sea)}
+.detail table{margin:12px 0 6px}.detail .sub{line-height:1.8}
+#location{margin-top:8px;color:var(--grey);font-size:13px}
+.trips{background:#fbfdfd;border-top:1px solid var(--rule);display:grid;grid-template-columns:2fr minmax(300px,1fr)}.trips canvas{height:155px;cursor:pointer;touch-action:pan-y}.trips .detail{padding-top:16px}
+#trip{margin:8px 0 9px}.chip{display:inline-block;font-size:14px;color:var(--grey);margin:0 6px;font-weight:400}#vehicle{width:98px}
+#link{font-size:13px;padding:5px 9px}.wrapup{padding:17px 20px}.totalToggle{font-size:13px;color:var(--grey)}.overflow{overflow-x:auto;margin:12px 0}#compare{min-width:765px}#compare button{border:1px solid transparent;background:none;text-align:left;color:var(--green);padding:5px 9px;font-weight:600;font-size:14px}#compare button:hover{border-color:#a3c5be}#compare tr.highlight{background:var(--mint)}
+.foot{padding:0 2px 23px;line-height:1.9;overflow-wrap:anywhere}.foot code{font-family:Consolas,monospace}.foot details{margin-top:12px}.foot summary{cursor:pointer;color:var(--green);font-weight:550}
+@media(max-width:1050px){.totals>div{padding:0 14px}.totals b{font-size:22px}.totals small{font-size:12px}.chooser{gap:10px;padding:11px 13px}.inline{gap:6px}.switch button{padding:5px 10px}.chart,.detail{padding:14px}}
+@media(max-width:840px){.graphs,.trips{display:block}.detail{border-top:1px solid var(--rule);border-left:0}.detail table{margin:4px 0}.detail table td,.detail table th{padding-top:6px;padding-bottom:6px}.chart canvas{height:218px}.wrap{width:96%}.chooser{justify-content:flex-start;gap:9px}.chooser .key{display:none}.totals{grid-template-columns:1fr 1fr;row-gap:13px}.totals>div:nth-child(3){border:0}h1{font-size:23px}.brand small{display:none}.chooser .switch{order:3}}
+@media(max-width:540px){body{font-size:14px}.wrap{width:94%}.heading{margin-bottom:12px}.heading .sub{font-size:13px}.head{padding:12px 0;gap:8px}.links{gap:12px}.links a{font-size:12px}main{padding-top:16px}.brand{font-size:18px;gap:6px}.brand i{font-size:20px}.chooser{gap:9px}.inline{flex:auto}.inline select{min-width:0;flex:1;padding:6px 5px}.switch{width:100%}.switch button{flex:1;font-size:13px;padding:5px 2px}.totals>div{padding:0 10px}.totals b{font-size:20px}.totals small{font-size:12px}.bars input{order:-1;flex:1 0 100%;margin:0 0 3px}.bars button{padding:5px 9px}.chart,.detail,.wrapup{padding:12px}.chart canvas{height:198px}.trips canvas{height:140px}.detail{padding-top:10px}h2{font-size:17px}.legend{gap:10px}.legend,.foot,.sub{font-size:12px}.row{gap:8px}.key{font-size:12px}#compare{font-size:13px}.wrapup{padding-right:9px}.detail table td{font-size:14px}}
+@media(max-width:830px){
+#compare{min-width:0;display:block}#compare thead{display:none}#compare tbody{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#compare tr{display:block;padding:6px 12px;border:1px solid var(--rule);border-radius:7px}#compare td{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0;white-space:normal}#compare button{padding-left:0}#compare td:before{content:attr(data-label);color:var(--grey);font-size:12px;text-align:left}#compare td:first-child:before{display:none}
+}
+@media(max-width:640px){#compare tbody{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.votes{border-top:1px solid var(--rule);padding:14px 20px 16px;background:#fff}
+#decision{font-size:14px;line-height:1.6;margin:7px 0 10px}
+#iteration{font:13px Consolas,monospace;color:var(--grey);min-width:61px;text-align:center}
+.navigate-vote{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.navigate-vote button{padding:4px 10px;font-size:13px}
+.navigate-vote button:disabled{opacity:.45;cursor:default}
+#voting th,#voting td{padding:7px 5px;font-size:13px}
+#voting th:first-child,#voting td:first-child{text-align:left;padding-left:0}
+#voting td:last-child{background:#f1f7f5;border-radius:5px;font-weight:600;text-align:center}
+#voting th:last-child{text-align:center}
+#voting .weak td{color:#6f7780}
+#voting .weak td:last-child{background:#f4f5f5;color:#695b46}
+#voting .supports td:last-child{color:var(--green);background:#daf2e7}
+#voting .receiver td:first-child{color:var(--green);font-weight:600}
+.votes details{font-size:12.8px;color:var(--grey);margin-top:11px}
+.votes summary{cursor:pointer;width:fit-content;color:var(--green);font-weight:550}
+.votes p{line-height:1.7;max-width:910px}
+@media(max-width:860px){
+ .votes{padding:12px 14px}
+ #voting thead{display:none}
+ #voting tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #voting tr{display:block;min-width:0;background:#f7f9fa;border-radius:6px;padding:6px 10px}
+ #voting td,#voting td:first-child,#voting td:last-child{display:flex;justify-content:space-between;white-space:normal;gap:10px;line-height:1.4;padding:5px 1px}
+ #voting td:nth-last-child(2){border:none}
+ #voting td:last-child{padding:6px}
+ #voting td:before{content:attr(data-key);text-align:left;font-size:12px;color:#56707d;font-weight:400}
+ #voting td:first-child{font-weight:650}
+ #voting tr:only-child{grid-column:1 / -1}
+}
+@media(max-width:535px){
+ #voting tbody{grid-template-columns:minmax(0,1fr)}.votes{padding:12px}
+ .navigate-vote{width:100%}.navigate-vote button{font-size:12px;padding:4px 7px}
+ #iteration{min-width:46px}#decision{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap head"><div class="brand"><i>⇄</i>Tidal Sight<small>配对试验记录</small></div>
+<div class="links"><a href="Tidal-Vision.html">换向实录</a><a href="Tidal-Camera-Lab.html">相机回放</a><a href="pdf/Tidal-Vision-Results.pdf">英文报告</a></div></div></div>
+<main class="wrap">
+<div class="row spread heading"><div><h1>借出一条车道，排队少了多少？</h1><p class="sub">每轮都向两条试验路同时发送相同的出行请求。选择车流和镜位，逐帧核对入口等待与通行结果。</p></div><div id="sample"></div></div>
+<div class="stage">
+<div class="chooser">
+<label class="inline"><span class="key">观测方案</span><select id="method" aria-label="观测方案"></select></label>
+<div class="switch" id="profiles" aria-label="选择车流"></div>
+<label class="inline"><span class="key">需求种子</span><select id="block" aria-label="需求种子"></select></label>
+</div>
+<div class="totals">
+<div><small>全程节时 · 当前轮次</small><b id="gain"></b><small id="means"></small></div>
+<div><small>入口排队峰值</small><b id="peak"></b><small>固定车道 → 潮汐车道</small></div>
+<div><small>新方向通行</small><b id="uses"></b><small id="moves"></small></div>
+<div><small>反向 P95 耗时变化</small><b id="opposite"></b><small id="donor"></small></div>
+</div>
+<div class="graphs">
+<div class="chart">
+<div class="row spread"><h2>等待准入的请求数</h2><div class="legend"><span class="f">固定 2+2</span><span class="t">潮汐</span></div></div>
+<canvas id="queue" tabindex="0" aria-label="两条路的逐帧入口排队，单击或用左右键定位"></canvas>
+<div class="bars"><button class="strong" id="play">▶ 播放</button><input type="range" min="0" value="0" step="1" id="scrub" aria-label="选择模拟帧"><span id="time"></span></div>
+<div id="moments"></div>
+<div id="bars-key"></div>
+</div>
+<div class="detail">
+<div class="row spread"><h3>此刻潮汐道</h3><span id="state"></span></div><div id="location"></div>
+<table aria-label="此刻两条路"><thead><tr><th>模拟帧 <span id="at"></span></th><th>固定</th><th>潮汐</th></tr></thead><tbody id="counts"></tbody></table>
+<p class="sub" id="why"></p>
+</div></div>
+<section class="votes" aria-label="局部观测与协同决策">
+<div class="row spread"><h2>为什么借道？</h2>
+<div class="navigate-vote"><button id="prevVote" aria-label="上一次决策">上一次</button><span id="iteration"></span><button id="nextVote" aria-label="下一次决策">下一次</button><button id="grant">看借道指令</button></div></div>
+<div id="decision"></div>
+<table id="voting" aria-label="最近一次决策收到的观测"><thead><tr><th>位置</th><th>观测帧</th><th>过线 · 进 / 出</th><th>压力 · 进 / 出</th><th>余量 · 进 / 出</th><th>时效</th><th>本站意见</th></tr></thead><tbody id="voters"></tbody></table>
+<details><summary>怎么看这些数值？</summary>
+<p>表中显示所选时刻最近一次决策，间隔 128 帧。每处独立估计，不共享车辆身份。过线是各自窗口的完整通过次数，不能把各站数字相加当作总车数。压力综合完整及单线通过、在区车辆和低速占比。余量是局部估算，时效取决于覆盖时长和图像到达时差。两项百分比都不是识别准确率。</p>
+<p>借道需要连续两次支持。单镜头只看本地压力，没有远端余量确认。两端协同需两处一致，五处协同需至少四处支持且无反对。多点方案还要求接收端估计余量至少 20%。所有方案均另查实际占用和已分配路径，清空两次才移动。下表和上方排队图只供事后核对，控制器看不到等待准入的请求。</p>
+</details></section>
+<div class="trips">
+<div class="chart">
+<div class="row spread"><h2>每趟节省的帧数</h2><span class="sub">按请求时间排序 · 点选任意一趟</span></div>
+<canvas id="deltas" tabindex="0" aria-label="逐车节时，向上更快，向下更慢，左右键查看上一趟或下一趟"></canvas>
+<div class="row spread"><span id="dist" class="sub"></span><span class="sub">全程含入口等待</span></div>
+</div>
+<div class="detail">
+<div class="row spread"><select id="vehicle" aria-label="选择请求编号"></select><span id="side"></span><button id="link">看请求时刻</button></div>
+<table id="trip" aria-label="逐车耗时分解"></table><p id="change" class="sub"></p>
+</div>
+</div>
+</div>
+<div class="stage wrapup">
+<div class="row spread"><h2>早晚高峰合计</h2><span class="totalToggle">点方案名查看对应记录 · 均衡车流独立保留</span></div>
+<div class="overflow"><table id="compare"><thead><tr><th>方案</th><th>每条路趟数</th><th>全程节时</th><th>95% 重抽区间</th><th>反向 P95 最大增幅</th><th>更快趟数</th><th>换向</th><th>借道通行</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="sub" id="retention"></p>
+</div>
+<div class="foot"><p>这里重放的是游戏记录。车道状态和排队数按原始事件恢复，播放速度仅供浏览。试验道使用受控的合成需求，结论仅适用于这些场景。</p>
+<p>入口等待从请求到游戏车辆生成，包括获准后等待生成的时间。反向 P95 按每个峰段反向的 45 趟计算，取从小到大第 43 趟。区间按五个需求种子整组联合重抽，共 3,125 组，仅反映这批种子的差异。</p>
+<details><summary>核验本轮数据</summary><p id="source"></p><p id="hash"></p><p>解压证据包后在根目录运行 <code>python -BS regional/sight/replicate.py</code> 和 <code>python -BS regional/sight/paired.py</code>。前者复算车辆方向、开闭状态和主要结果，后者另核对排队时间积分和决策回放。运行 <code>python -BS regional/sight/ballots.py</code> 可基于观测记录重新计算本站压力、同意票与每次开闭指令。</p></details>
+</div>
+</main>
+<script id="dataset" type="application/json">__TIDAL_MEASUREMENTS__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),write=(id,a)=>$(id).textContent=String(a);
+const raw=JSON.parse($('dataset').textContent),trials=raw.pairs,methods=raw.overview;
+const names={centre:'单镜头 · 中央',ends:'双镜头 · 两端',array:'五镜头 · 协同',loops:'五处计数 · 无图像',random:'单镜头 · 抽签'};
+const periods={Morning:'早高峰',Evening:'晚高峰',Balanced:'均衡车流'};
+const valid=raw.complete,ratio=(q,n=2)=>((q<0?'−':'')+Math.abs(q*100).toFixed(n)+'%'),signed=(q,n=2)=>(q>0?'+':'')+ratio(q,n);
+const shift=(n)=>n===0?'中央':(n>0?'+':'')+n+' m';
+const fmt=n=>n.toLocaleString('zh-CN'),gain=(f,t,unit='')=>'<span class="f">'+f+'</span> → <span class="t">'+t+'</span>'+unit;
+const palette=['#3765ab','#007464'],shade=['#fbe6c4','#f6d1bc','#e1e7f3','#d6eee7'];
+let method=methods[0].id,profile='Morning',block=trials[0].block,run,seek=0,selected=0,draws,lines,delta,anim=0;
+let startTime=0,startTick=0;
+function setTone(id,v,txt){
+ const a=$(id);a.className=v>0?'t':v<0?'cost':'';a.textContent=txt;
+}
+function element(parent,name,txt,cls=''){
+ const item=document.createElement(name);item.textContent=txt;item.className=cls;parent.appendChild(item);return item
+}
+function cell(parent,txt,cls=''){return element(parent,'td',txt,cls)}
+function row(parent,items){const tr=element(parent,'tr','');for(const e of items)cell(tr,e);return tr}
+function navigate(m,p,b){
+ stop();method=m;profile=p;block=Number(b);
+ const available=trials.filter(r=>r.method===m&&r.profile===p).sort((a,b)=>a.block-b.block);
+ run=available.find(q=>q.block===block)||available[0];block=run.block;
+ $('method').value=method;
+ for(const x of $('profiles').children)x.setAttribute('aria-pressed',String(x.dataset.key===p));
+ $('block').replaceChildren();
+ for(const x of available)$('block').add(new Option('第 '+x.block+' 组 · '+x.seed,x.block));
+ $('block').value=String(block);
+ for(const tr of $('methods').children)tr.classList.toggle('highlight',tr.dataset.key===method);
+ const [a,t]=run.directions;
+ setTone('gain',run.gain,ratio(run.gain));
+ write('means',(a.frames/a.n).toFixed(1)+' → '+(t.frames/t.n).toFixed(1)+' 帧 / 趟');
+ $('peak').innerHTML=gain(a.peak,t.peak);
+ write('uses',run.uses+' 趟');
+ write('moves',run.moves.length+' 次换向 · 每条路 '+a.n+' 趟');
+ if(run.opposite_p95===null){
+    write('donor','均衡时不设主方向');setTone('opposite',0,'—');
+ }else{
+    setTone('opposite',1-run.opposite_p95,signed(run.opposite_p95-1));
+    write('donor',(p==='Morning'?'出城':'进城')+' · '+(run.opposite_p95>1.1?'超过 10%':'相对同轮固定路'));
+ }
+ const where=run.slot===null?(method==='ends'?'−36 m 和 +36 m':'−36、−18、0、+18、+36 m'):shift(18*(run.slot-2));
+ write('location',run.sensors+' 处观测 · 检测区中点 '+where);
+ write('source','原始记录　build/regional/sight/'+run.session+'/run-'+String(run.index).padStart(2,'0')+'-'+run.profile+'/');
+ write('hash','请求与车型 SHA-256　'+run.tape);
+ $('scrub').max=run.end;
+ $('grant').disabled=!run.moves.length;
+ write('grant',run.moves.length?'看借道指令':'本轮没有借道');
+ lines=run.directions.map(arm=>{
+  const q=new Int32Array(run.end+1),events=[];
+  for(const [a,b] of arm.events){q[a]++;q[b]--}
+  let prev=0;
+  for(let t=0;t<=run.end;t++){
+   q[t]+=prev;
+   if(q[t]!==prev){events.push([t,prev],[t,q[t]]);prev=q[t]}
+  }
+  return {events:[[0,0],...events,[run.end,0]],q}
+ });
+ draws=[];
+ for(const [idx,move] of run.moves.entries()){
+   const [old,next,c,d,e,f]=move;
+   draws.push([c,d,0],[d,e,1],[e,f,2]);
+   if(next!==2)draws.push([f,run.moves[idx+1]?.[2]??run.end,3]);
+ }
+ $('moments').replaceChildren();
+ function button(t,txt){const e=element($('moments'),'button',txt);e.dataset.t=t;e.onclick=()=>show(t)}
+ button(0,'起点');
+ for(const [old,next,c,d,e,f] of run.moves){
+   const name=next===2?'归还':'借道';
+   button(c,name+'封口');button(d,next===2?'回移':'移栏');button(f,next===2?'恢复 2+2':'开放 '+next+'+'+(4-next))
+ }
+ button(a.peak?a.first_peak:3072,a.peak?'固定路最长队列':'高峰结束');
+ if(!run.moves.length)element($('moments'),'span','本轮全程保持 2+2','sub');
+ delta=a.events.map((e,i)=>e[3]-t.events[i][3]);
+ $('vehicle').replaceChildren();
+ for(let i=0;i<a.n;i++)$('vehicle').add(new Option('ID '+i,i));
+ $('dist').innerHTML='<b class="t">'+run.faster+' 趟更快</b>　'+run.same+' 趟相同　<b class="cost">'+run.slower+' 趟更慢</b>';
+ const wait=(a.queue_time-t.queue_time)/a.n,travel=(a.travel-t.travel)/a.n,lag=(a.spawn-t.spawn)/a.n;
+ const trend=x=>Math.abs(x)<.005?'不变':(x>0?'少 ':'多 ')+Math.abs(x).toFixed(2)+' 帧';
+ write('why','每趟平均，等待准入'+trend(wait)+'，获准至生成'+trend(lag)+'，入路行驶'+trend(travel)+'。');
+ const first=a.peak?a.first_peak:3072;
+ const request=a.events.findIndex(e=>e[0]>=first);
+ choose(request>=0?request:0);show(first);
+}
+function counts(arm,t){
+ let requested=0,waiting=0,spawning=0,active=0,arrived=0;
+ for(const [a,b,c,d] of arm.events){
+   if(t<a)continue;
+   requested++;if(t<b)waiting++;else if(t<c)spawning++;else if(t<d)active++;else arrived++;
+ }
+ return [requested,waiting,spawning,active,arrived];
+}
+function phase(t){
+ let split=2;
+ for(const [old,next,c,d,e,f] of run.moves){
+   if(t<c)break;
+   if(t<d)return '封口清空';
+   if(t<e)return next===2?'护栏回移':'护栏横移';
+   if(t<f)return '反向后复核';
+   split=next;
+ }
+ return split+'+'+(4-split)+' 通行';
+}
+let lastPoll=null;
+const rejected={missing:'无数据',ahead:'时间超前',old:'已过期',unavailable:'画面中断',short:'覆盖不足',gap:'间隔过长',repeat:'重复观测'};
+const judge={
+ moving:'继续已批准的动作，完成复核前不再接受新指令。',
+ coverage:'有效观测不足，保持当前分配。',
+ end:'本轮需求结束，按规定恢复或保持 2+2。',
+ return:'达到归还条件，停止放入新车，待清空后还原。',
+ keep:'归还条件尚未达到，继续借道。',
+ space:'接收端未确认有效余量，不借道。',
+ conflict:'不同位置意见冲突，不借道。',
+ pending:'部分站点观察到偏流，连续支持或时效尚未满足要求。',
+ balance:'没有足够强的方向差，维持 2+2。'
+};
+const laneText=width=>width+'+'+(4-width);
+function explain(t){
+ const index=Math.min(Math.floor(t/128),run.ballots.length-1);
+ const poll=run.ballots[index];if(poll===lastPoll)return;lastPoll=poll;
+ const [frame,width,source,usable,wanted,order,why,stations]=poll;
+ write('iteration','帧 '+frame);
+ $('prevVote').disabled=index===0;
+ $('nextVote').disabled=index===run.ballots.length-1;
+ const granted=['local','joint'].includes(why);
+ const dest=order===3?'进城':'出城';
+ const agreed=stations.filter(z=>z[1]==='fresh'&&z[3]===order-2&&Math.abs(z[4])>=2&&z[9]>=.5).length;
+ let text=frame?judge[why]:'起点，尚未收齐首个观测窗口。';
+ if(granted)text=dest+'压力较高，'+(why==='local'?'本站连续两次支持。单镜头没有远端观测。':agreed+' 处连续支持，接收端余量达标。')+'开始封口，清空和复核后才开放 '+laneText(order)+'。';
+ const label=frame===0?'起步':source==='hold'?'动作中':laneText(width)+' → '+laneText(order);
+ const box=$('decision');box.replaceChildren();
+ element(box,'strong',label,granted?'t':'');
+ element(box,'span','　'+text);
+ const voter=$('voters');voter.replaceChildren();
+ const header=[...$('voting').tHead.rows[0].cells].map(c=>c.textContent);
+ for(const z of stations){
+  const [x,flag,at,sign,level,f,b,rin,rout,quality,inbound,outbound]=z;
+  const ok=flag==='fresh',receiver=why==='joint'&&x===(order===3?36:-36);
+  const times=Math.abs(level);
+  let voice=!ok?rejected[flag]:source==='end'?'结束':source==='hold'?'暂停投票':
+   width===2?(sign===0?'保持':(sign>0?'进城':'出城')+' × '+times):
+   (sign===0?'归还 × '+times:'继续');
+  const notes=x===0?'中央':(x<0?'西 ':'东 ')+Math.abs(x)+' m';
+  const tr=row(voter,[notes+(receiver?' · 接收端':''),at===null?'—':at.toFixed(1),ok?inbound+' / '+outbound:'—',
+   ok?f.toFixed(2)+' / '+b.toFixed(2):'—',ok?ratio(rin,0)+' / '+ratio(rout,0):'—',ok?ratio(quality,0):'—',voice]);
+  tr.classList.toggle('weak',!ok);
+  tr.classList.toggle('supports',ok&&times>=2&&quality>=.5&&source==='sensor');
+  tr.classList.toggle('receiver',receiver);
+  tr.dataset.station=x;
+  for(const cell of tr.cells)cell.dataset.key=header[cell.cellIndex]
+ }
+}
+$('prevVote').onclick=()=>show(Math.max(0,Math.floor(seek/128)-1)*128);
+$('nextVote').onclick=()=>show((Math.floor(seek/128)+1)*128);
+$('grant').onclick=()=>{if(run.moves.length)show(run.moves[0][2])};
+
+function show(t,auto=false){
+ if(!auto)stop();
+ seek=Math.max(0,Math.min(run.end,Math.round(t)));
+ $('scrub').value=seek;
+ write('time',seek+' / '+run.end);
+ write('at',seek);
+ explain(seek);
+ const current=phase(seek);write('state',current);
+ $('state').classList.toggle('wait',!current.includes('通行'));
+ const data=run.directions.map(arm=>counts(arm,seek));
+ const tbody=$('counts');tbody.replaceChildren();
+ ['收到请求','等待准入','等车辆生成','正在行驶','已到终点'].forEach((label,i)=>row(tbody,[label,data[0][i],data[1][i]]));
+ for(const btn of $('moments').children)if(btn.dataset.t)btn.setAttribute('aria-pressed',String(Number(btn.dataset.t)===seek));
+ drawMain();
+}
+function choose(i){
+ const [left,right]=run.directions;
+ selected=Math.min(left.n-1,Math.max(0,i));
+ $('vehicle').value=String(selected);
+ const v=[left.events[selected],right.events[selected]];
+ write('side',v[0][4]===0?'进城':'出城');
+ const grid=$('trip');grid.replaceChildren();
+ const top=element(grid,'thead',''),titles=element(top,'tr','');
+ for(const s of ['本趟 · 帧','固定','潮汐'])element(titles,'th',s);
+ const body=element(grid,'tbody','');
+ for(const [label,a,b] of [['全程',0,3],['入口等待',0,2],['入路后',2,3]])row(body,[label,...v.map(z=>z[b]-z[a])]);
+ const change=delta[selected];
+ write('change','请求于第 '+v[0][0]+' 帧　'+(change===0?'两条路耗时相同':'潮汐路'+(change>0?'快 ':'慢 ')+Math.abs(change)+' 帧'));
+ drawTrips();
+}
+function surface(id){
+ const canvas=$(id),w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(3,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+ }
+ const ctx=canvas.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+ ctx.font='12px "Segoe UI","Microsoft YaHei",sans-serif';ctx.lineCap='round';ctx.lineJoin='round';
+ return [ctx,w,h];
+}
+function segment(c,x,y,u,v,color,width=1){
+ c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()
+}
+function tag(c,x,y,text,anchor='left',color='#526b77'){
+ c.fillStyle=color;c.textAlign=anchor;c.fillText(text,x,y);
+}
+function drawMain(){
+ const [c,w,h]=surface('queue'),q=Math.max(5,Math.ceil(Math.max(...run.directions.map(r=>r.peak))/5)*5);
+ const x=t=>30+(w-46)*t/run.end,y=n=>h-26-(h-51)*n/q;
+ for(const [a,b,k] of draws){
+   c.fillStyle=shade[k];c.fillRect(x(a),23,x(b)-x(a),y(0)-23);
+ }
+ const step=q>20?10:5;
+ for(let i=0;i<=q;i+=step){segment(c,x(0),y(i),x(run.end),y(i),'#d3e0e3');tag(c,22,y(i)+4,i,'right')}
+ for(let i=0;i<=run.end;i+=(w<440?1600:1024)){
+   tag(c,x(i),h-6,i,'center');
+ }
+ if(w>450)tag(c,w-8,h-6,'帧','right');
+ for(const [i,{events}] of lines.entries()){
+   c.strokeStyle=palette[i];c.lineWidth=1.65;c.setLineDash(i?[]:[4,1]);
+   c.beginPath();for(const [t,n] of events)c.lineTo(x(t),y(n));c.stroke();c.setLineDash([])
+ }
+ segment(c,x(seek),20,x(seek),y(0),'#203642',1.4);
+ tag(c,Math.min(w-24,Math.max(35,x(seek))),13,seek,'center','#112d3c');
+ for(const [i,v] of lines.entries()){
+   c.beginPath();c.fillStyle=palette[i];c.arc(x(seek),y(v.q[seek]),4.8-i*1.8,0,Math.PI*2);c.fill()
+ }
+}
+function drawTrips(){
+ const [c,w,h]=surface('deltas');
+ const low=Math.min(-10,...delta),high=Math.max(10,...delta);
+ const x=i=>44+(w-56)*(i+.5)/delta.length,y=n=>h-16-(h-32)*(n-low)/(high-low);
+ const color=v=>v>0?'#007262':v<0?'#b44b23':'#758992';
+ for(const n of [low,0,high]){
+  segment(c,x(-.5),y(n),x(delta.length-.5),y(n),n===0?'#6c828b':'#d8e2e6');
+  if(n!==0||Math.min(y(0)-y(high),y(low)-y(0))>=14)tag(c,36,y(n)+4,n>0?'+'+n:n,'right');
+ }
+ for(let i=0;i<delta.length;i++){
+   const v=delta[i];
+   segment(c,x(i),y(0),x(i),y(v),color(v),Math.max(1,.56*(w-56)/delta.length))
+ }
+ segment(c,x(selected),9,x(selected),h-9,'#142d3c',1.5);
+ c.beginPath();c.fillStyle='#142d3c';c.arc(x(selected),y(delta[selected]),4.5,0,Math.PI*2);c.fill();
+}
+function stop(){if(anim)cancelAnimationFrame(anim);anim=0;write('play','▶ 播放')}
+function advance(now){
+ const t=startTick+(now-startTime)*.30;
+ show(t,true);
+ if(t>=run.end)stop();else anim=requestAnimationFrame(advance)
+}
+$('play').onclick=()=>{
+ if(anim){stop();return}
+ if(seek===run.end)show(0);
+ startTime=performance.now();startTick=seek;write('play','Ⅱ 暂停');anim=requestAnimationFrame(advance);
+};
+$('scrub').oninput=()=>show(Number($('scrub').value));
+$('queue').onclick=e=>show((e.offsetX-30)/($('queue').clientWidth-46)*run.end);
+$('deltas').onclick=e=>choose(Math.floor((e.offsetX-44)/($('deltas').clientWidth-56)*delta.length));
+$('link').onclick=()=>show(run.directions[0].events[selected][0]);
+$('vehicle').onchange=()=>choose(Number($('vehicle').value));
+$('block').onchange=()=>navigate(method,profile,$('block').value);
+$('method').onchange=()=>navigate($('method').value,profile,block);
+for(const target of ['queue','deltas'])$(target).onkeydown=e=>{
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ e.preventDefault();const m=(e.key==='ArrowRight'?1:-1)*(e.shiftKey?32:1);
+ if(target==='queue')show(seek+m);else choose(selected+m);
+};
+function boot(){
+ $('sample').classList.toggle('partial',!valid);
+ if(!valid)document.querySelector('.links').style.display='none';
+ write('sample',(valid?'':'预览 · ')+raw.rounds+' 轮 · '+fmt(raw.trips)+' 趟 · '+raw.swaps+' 次换向');
+ for(const entry of methods){
+  $('method').add(new Option(names[entry.id],entry.id));
+  const tr=element($('methods'),'tr','');tr.dataset.key=entry.id;
+  const btn=element(cell(tr,''),'button',names[entry.id]);
+  btn.onclick=()=>{navigate(entry.id,profile,block);$('method').scrollIntoView({block:'center'})};
+  cell(tr,fmt(entry.n));cell(tr,ratio(entry.gain),entry.gain>=0?'t':'cost');
+  cell(tr,entry.band?entry.band.map(z=>ratio(z,1)).join(' – '):'—');
+  cell(tr,signed(entry.worst),entry.worst>.1?'cost':'');cell(tr,fmt(entry.faster));cell(tr,entry.swaps);cell(tr,entry.uses);
+ }
+ const titles=[...$('compare').tHead.rows[0].cells].map(c=>c.textContent);
+ for(const tr of $('methods').rows)for(const td of tr.cells)td.dataset.label=titles[td.cellIndex];
+ const ref=methods.find(m=>m.id==='centre')?.retention;
+ write('retention',valid&&ref!=null?'中央一处相机取得了五处完整计数方案节时收益的 '+ratio(ref,1)+'。所有方案各自对照同轮固定道路。抽签组五个种子各用一个镜位，覆盖全部五处。':'预览阶段只列出已核验的轮次。');
+ for(const [p,title] of Object.entries(periods)){
+  const btn=element($('profiles'),'button',title);btn.dataset.key=p;
+  btn.onclick=()=>navigate(method,p,block)
+ }
+ for(const [i,text] of ['封口清空','移动护栏','复核方向','借道通行'].entries()){
+  const el=element($('bars-key'),'span','');element(el,'i','').style.background=shade[i];el.append(document.createTextNode(text))
+ }
+ navigate(method,profile,block);
+ window.addEventListener('resize',()=>{drawMain();drawTrips()});
+}
+boot();
+</script>
+</body>
+</html>

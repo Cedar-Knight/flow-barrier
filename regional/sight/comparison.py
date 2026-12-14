@@ -1,0 +1,74 @@
+"""Build the offline paired-trial viewer from independently verified event times."""
+from __future__ import annotations
+from collections import Counter
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+from ballots import verify_runs
+from paired import pack,PLAN,HERE,ROOT,HEAD,DATA,METHODS,PROFILES,read,ensure,fingerprint,summary,close
+
+OUT=ROOT/'output/Tidal-Comparison.html'
+TMP=DATA/'comparison'
+
+
+def dashboard(pairs,results):
+    table=[]
+    for method in METHODS:
+        p=[r for r in pairs if r['method']==method and r['profile']!='Balanced']
+        if not p:continue
+        n=summary(p)
+        opp=[v['opposite_p95'] for v in p]
+        ref=results['methods']['Peaks']['methods'][method] if results else {}
+        if ref:
+            close(ref['saving'],n['saved'],'official result')
+            close(ref['opposite_p95_max'],max(opp),'tail delay')
+        table.append(dict(id=method,n=n['n'],gain=n['saved'],swaps=n['swaps'],uses=n['uses'],faster=n['faster'],
+                         wait=n['queue_time_saved'],worst=max(opp)-1,band=ref.get('band'),retention=ref.get('retention')))
+    return table
+
+
+def build(sessions=None):
+    trials,audit=pack(sessions)
+    timelines,votes=verify_runs(sessions)
+    if not sessions:
+        ensure(read(HEAD/'ballots.json')==votes,'command reconstruction differs')
+        ensure(read(HEAD/'accounting.json')==audit,'accounting differs')
+        official=read(HEAD/'results.json')
+    else:official=None
+    review=dashboard(trials,official)
+    seen=set()
+    for trial in trials:
+        key=tuple(trial[k] for k in ('method','block','profile'))
+        trial['ballots']=timelines[trial['session'],trial['index'],trial['method']]
+        ensure(key not in seen,'duplicate trial');seen.add(key)
+    if not sessions:
+        ensure(seen=={(m,i,p) for m in METHODS for i in range(1,6) for p in PROFILES},'missing trial')
+    return dict(steps=votes['steps'],complete=not sessions,rounds=len(trials),matrix=fingerprint(PLAN),
+                results=fingerprint(HEAD/'results.json') if official else None,
+                schedules=len({r['tape'] for r in trials}),overview=review,pairs=trials,
+                trips=sum(r['directions'][0]['n']*2 for r in trials),
+                swaps=sum(len(r['moves']) for r in trials))
+
+
+def publish(sessions=None):
+    data=build(sessions)
+    html=(HERE/'comparison.html').read_text(encoding='utf8')
+    ensure(html.count('__TIDAL_MEASUREMENTS__')==1,'template marker')
+    stream=json.dumps(data,separators=(',',':'),sort_keys=True,allow_nan=False,ensure_ascii=True).replace('<',r'\u003c')
+    payload=html.replace('__TIDAL_MEASUREMENTS__',stream).encode('utf8')
+    TMP.mkdir(exist_ok=True,parents=True)
+    path=TMP/'preview.html' if sessions else OUT
+    path.write_bytes(payload)
+    report={k:data[k] for k in ('complete','steps','matrix','results','rounds','trips','swaps','schedules')}
+    report.update(page=fingerprint(path),measurements=sha256(stream.encode('ascii')).hexdigest(),
+                  code=fingerprint(Path(__file__)),template=fingerprint(HERE/'comparison.html'))
+    file=TMP/('preview.json' if sessions else 'page.json')
+    file.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n',encoding='utf8',newline='\n')
+    print(path,report['trips'],'completed,',len(payload),'bytes',report['page'])
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--session',nargs='+',help='Preview in the build folder only')
+    publish(p.parse_args().session)

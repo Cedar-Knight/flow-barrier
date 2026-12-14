@@ -1,0 +1,146 @@
+// Validate the numerical replay across every published session in offline Edge.
+const { chromium }=require('playwright')
+const assert=require('node:assert/strict'),crypto=require('node:crypto')
+const {pathToFileURL}=require('node:url')
+const path=require('node:path'),fs=require('node:fs')
+const root=path.resolve(__dirname,'../../..')
+const work=path.join(root,'build/regional/sight/comparison')
+const live=!process.argv.includes('--preview')
+const file=live?path.join(root,'output/Tidal-Comparison.html'):path.join(work,'preview.html')
+const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')
+async function test(){
+ const b=await chromium.launch({channel:'msedge',headless:true})
+ try{
+  const status=JSON.parse(fs.readFileSync(path.join(work,live?'page.json':'preview.json'),'utf8'))
+  assert.equal(status.complete,live)
+  assert.equal(hash(file),status.page)
+  const p=await b.newPage({viewport:{width:1420,height:900},offline:true})
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('request',r=>{if(!r.url().startsWith('file:'))errors.push(r.url())})
+  await p.goto(pathToFileURL(file).href)
+  assert.deepEqual(errors,[])
+  const result=await p.evaluate(()=>{
+    const ok=(q,msg)=>{if(!q)throw Error(msg)}
+    const perArm=arm=>arm.events.reduce((sum,e)=>sum+e[3]-e[0],0)
+    let count=0,segments=0,vehicle=0,requests=0,steps=0,sites=0
+    const refs=new Set()
+    for(const r of trials){
+      navigate(r.method,r.profile,r.block)
+      ok(run===r,'wrong trial')
+      refs.add(r.tape)
+      const a=r.directions[0],b=r.directions[1]
+      ok($('vehicle').options.length===a.n&&a.n===b.n,'request count')
+      ok($('gain').textContent===ratio(1-perArm(b)/perArm(a)),'time saving')
+      for(const [j,q] of lines.entries()){
+        ok(Math.max(...q.q)===r.directions[j].peak,'queue peak')
+        ok(q.q.reduce((s,x)=>s+x,0)===r.directions[j].queue_time,'queue integral')
+      }
+      for(const t of [0,128,511,3072,5376,r.end]){
+        show(t)
+        const vals=[...$('counts').rows].map(x=>[...x.cells].slice(1).map(c=>Number(c.textContent)))
+        ok(vals[1].every((n,j)=>n===lines[j].q[t]),'queue counter')
+        ok(vals[0].every((n,j)=>n===vals.slice(1).reduce((a,r)=>a+r[j],0)),'stock')
+        if(t===r.end)ok(vals[4].every(n=>n===a.n),'incomplete')
+      }
+      for(const [i,z] of r.ballots.entries()){
+        const [tick,lanes,reason,ready,request,order,why,polls]=z
+        explain(tick)
+        ok(i*128===tick&&$('iteration').textContent==='帧 '+tick,'decision clock')
+        ok($('voters').children.length===run.sensors&&polls.length===run.sensors,'station count')
+        ok(!$('decision').innerText.includes('undefined')&&!$('voting').innerText.includes('NaN'),'label')
+        if(why==='joint'){
+          ok(polls.length>=2&&$('voters').querySelectorAll('.receiver').length===1,'receiving end')
+          ok($('voters').querySelectorAll('.supports').length>=(polls.length===5?4:2),'support')
+        }else ok(!$('voters').querySelector('.receiver'),'receiving label on local site')
+        for(const [k,rec] of polls.entries()){
+           const cells=$('voters').rows[k].cells
+           ok(cells.length===7&&Number(cells[0].parentNode.dataset.station)===rec[0],'column order')
+           if(rec[1]==='fresh')ok(cells[2].textContent===rec[10]+' / '+rec[11]&&cells[3].textContent===rec[5].toFixed(2)+' / '+rec[6].toFixed(2),'aggregate')
+           else ok(cells[2].textContent==='—','stale')
+           sites++
+        }
+        steps++
+      }
+      show(0)
+      $('nextVote').click()
+      ok(seek===128,'step iteration')
+      $('prevVote').click()
+      ok(!seek&&$('prevVote').disabled,'back')
+      if(r.moves.length){$('grant').click();ok(seek===r.moves[0][2],'first loan')}
+      else ok($('grant').disabled,'unexpected loan')
+      let split=2
+      for(const move of r.moves){
+        const [old,next,c,d,e,f]=move
+        ok(old===split&&e-d===416&&f-e===128,'timing')
+        ok(phase(c-1).startsWith(old+'+')&&phase(c)==='封口清空','closing')
+        ok(phase(d).includes('移')&&phase(e)==='反向后复核'&&phase(f).startsWith(next+'+'),'moving')
+        split=next;segments++
+      }
+      ok(split===2,'final split')
+      for(const id of [0,a.n-1,Math.floor(a.n/2)]){
+        choose(id);$('link').click()
+        ok(selected===id&&seek===a.events[id][0],'vehicle clock')
+        const cells=$('trip').rows[1].cells
+        ok(Number(cells[1].textContent)-Number(cells[2].textContent)===delta[id],'delta')
+        vehicle++
+      }
+      if(r.opposite_p95!==null){
+        const k=r.profile==='Morning'?1:0
+        const q=e=>e.events.filter(x=>x[4]===k).map(x=>x[3]-x[0]).sort((v,w)=>v-w)[42]
+        ok(q(b)/q(a)===r.opposite_p95,'tail P95')
+      }
+      count++;requests+=a.n
+    }
+    return {count,segments,vehicle,steps,sites,trips:requests*2,schedules:refs.size}
+  })
+  for(const [k,v] of Object.entries({steps:status.steps,count:status.rounds,segments:status.swaps,trips:status.trips,schedules:status.schedules}))assert.equal(result[k],v)
+  if(live){assert.equal(result.count,75);assert.equal(result.schedules,15);assert.equal(result.trips,27400)}
+  await p.locator('#method').selectOption('centre')
+  await p.locator('#profiles button').first().click()
+  await p.locator('#block').selectOption('1')
+  const frame=async()=>await p.evaluate(()=>seek)
+  const t=await frame()
+  await p.locator('#queue').focus()
+  await p.keyboard.press('ArrowRight')
+  assert.equal(await frame(),t+1)
+  await p.locator('#play').click()
+  await p.waitForFunction(t=>seek>=t+8,t)
+  await p.locator('#play').click()
+  assert.equal(await p.evaluate(()=>anim),0)
+  await p.locator('#vehicle').selectOption('98')
+  await p.locator('#moments button').nth(2).click()
+  assert.equal(await p.locator('#state').textContent(),'护栏横移')
+  await p.locator('#moments button').nth(3).click()
+  await p.locator('#moments button').last().click()
+  await p.evaluate(()=>window.scrollTo(0,0))
+  for(const width of [320,390,534,768,844,1000,1210,1420,1600]){
+    await p.setViewportSize({width,height:900})
+    await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+    assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),'overflow '+width)
+    assert(await p.evaluate(()=>['queue','deltas'].every(name=>{
+      const c=$(name);return c.width>160&&c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v)
+    })),'empty graph')
+    if([390,844,1420].includes(width))await p.screenshot({path:path.join(work,'comparison-'+width+'.png'),fullPage:true})
+  }
+  if(await p.locator('#method option[value="array"]').count()){
+    await p.locator('#method').selectOption('array')
+    await p.locator('#grant').click()
+    for(const width of [320,390,540,840,861,900,1420]){
+      await p.setViewportSize({width,height:950})
+      assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&$('voting').getBoundingClientRect().right<=innerWidth),'vote overflow '+width)
+      if([390,861,1420].includes(width))await p.locator('.votes').screenshot({path:path.join(work,'ballot-'+width+'.png')})
+    }
+  }
+  await p.locator('#profiles button').last().click()
+  assert.equal(await p.locator('#opposite').textContent(),'—')
+  await p.locator('#methods button').last().click()
+  assert.equal(await p.evaluate(()=>method),await p.evaluate(()=>methods.at(-1).id))
+  if(live)for(const ref of await p.locator('a').evaluateAll(el=>el.map(x=>x.getAttribute('href'))))assert(fs.existsSync(path.resolve(path.dirname(file),ref)),ref)
+  assert.deepEqual(errors,[])
+  const checked={...result,browser:b.version(),widths:9,offline:true,errors,page:status.page}
+  fs.writeFileSync(path.join(work,(live?'checked':'checked-preview')+'.json'),JSON.stringify(checked,null,2)+'\n')
+  console.log(checked)
+ }finally{await b.close()}
+}
+test().catch(e=>{console.error(e);process.exitCode=1})
