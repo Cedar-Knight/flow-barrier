@@ -1,0 +1,3 @@
+policy,profile,trips,total_frames,entry_frames,road_frames,peak_waiting,in_trips,in_frames,out_trips,out_frames,swaps,borrowed,gap_checks,min_gap,last_frame
+fixed,Balanced,148,45979,1291,44688,0,74,22932,74,23047,0,0,27626,17.5000,5678
+tidal,Balanced,148,45227,1211,44016,0,74,22703,74,22524,0,0,26861,17.5000,5678

@@ -1,0 +1,13 @@
+session,role,round,profile,control,device,trips_per_arm,fixed_mean,tidal_mean,fixed_peak,tidal_peak,gain_pct,borrowed,switches
+factor21,factorial,1,Morning,Pair,Spine,200,570.655,410.445,29,15,28.074756201207386,34,2
+factor21,factorial,2,Evening,Pair,Spine,200,575.63,423.89,29,15,26.36068307767142,38,2
+factor21,factorial,3,Balanced,Pair,Spine,148,299.85135135135135,300.0,0,0,-0.049574113299377665,0,0
+factor21,factorial,4,Morning,Pair,Truck,200,553.83,430.725,29,16,22.2279399815828,34,2
+factor21,factorial,5,Evening,Pair,Truck,200,579.095,427.935,31,16,26.102798331879917,35,2
+factor21,factorial,6,Balanced,Pair,Truck,148,298.9932432432432,300.2972972972973,0,0,-0.4361483356308371,0,0
+factor21,factorial,7,Morning,Entry,Truck,200,584.405,437.92,30,18,25.065665078156417,27,2
+factor21,factorial,8,Evening,Entry,Truck,200,575.685,434.275,30,17,24.563780539704872,27,2
+factor21,factorial,9,Balanced,Entry,Truck,148,300.3716216216216,300.9527027027027,0,0,-0.19345405466202337,0,0
+factor21,factorial,10,Morning,Entry,Spine,200,588.715,423.41,30,16,28.078951614958005,29,2
+factor21,factorial,11,Evening,Entry,Spine,200,589.225,412.04,30,15,30.070855785141504,29,2
+factor21,factorial,12,Balanced,Entry,Spine,148,310.6689189189189,305.5878378378378,0,0,1.6355292633593588,0,0

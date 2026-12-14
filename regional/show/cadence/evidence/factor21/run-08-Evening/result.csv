@@ -1,0 +1,3 @@
+policy,profile,trips,total_frames,entry_frames,road_frames,peak_waiting,in_trips,in_frames,out_trips,out_frames,swaps,borrowed,gap_checks,min_gap,last_frame
+fixed,Evening,200,115137,56817,58320,30,45,13514,155,101623,0,0,44504,7.5000,5670
+tidal,Evening,200,86855,28535,58320,17,45,13622,155,73233,2,27,45171,7.5000,5670

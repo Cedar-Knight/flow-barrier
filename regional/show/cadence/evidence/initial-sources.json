@@ -1,0 +1,138 @@
+{
+  "files": {
+    "regional/control/Policy.cs": {
+      "original": "710f0d7383b3d75d0017ba7ef4b669f022ea650367dca7e1415c0286663fbb16",
+      "version21": "710f0d7383b3d75d0017ba7ef4b669f022ea650367dca7e1415c0286663fbb16"
+    },
+    "regional/show/Build.ps1": {
+      "original": "8fc8f2337283c095f6d9735880cba40a963fe6beae5d058b9810f53462d0a555",
+      "version21": "8fc8f2337283c095f6d9735880cba40a963fe6beae5d058b9810f53462d0a555"
+    },
+    "regional/show/Install.ps1": {
+      "original": "80ff3dff945d24acc0ce98dfcbad5a684f493eeca81fad33e1c35c24a5a2f20d",
+      "version21": "80ff3dff945d24acc0ce98dfcbad5a684f493eeca81fad33e1c35c24a5a2f20d"
+    },
+    "regional/show/Launch.ps1": {
+      "original": "baa7a78a14e28e3f4d0cfe182864a782fd175d87cae258c0e2ee4fe293bb8f21",
+      "version21": "baa7a78a14e28e3f4d0cfe182864a782fd175d87cae258c0e2ee4fe293bb8f21"
+    },
+    "regional/show/Uninstall.cmd": {
+      "original": "8bd066854a5faa10a2d33a7211ba86b4b1f1312a297f42330c09da516c958f67",
+      "version21": "8bd066854a5faa10a2d33a7211ba86b4b1f1312a297f42330c09da516c958f67"
+    },
+    "regional/show/dev/CheckRelease.ps1": {
+      "original": "062b262b4226f0971feb44a22f872ed9878b89deee1971fd5947e91cd4739be2",
+      "version21": "18b6ac0f884de26626965deea32b972fdceb8a31aef4212ca2fa701ee858be11"
+    },
+    "regional/show/dev/Exercise.ps1": {
+      "original": "1ce86c8597a2ba23230d424a2b14b556a6159fc44fad5f8405e57a1a4fd477f6",
+      "version21": "1ce86c8597a2ba23230d424a2b14b556a6159fc44fad5f8405e57a1a4fd477f6"
+    },
+    "regional/show/dev/MenuSmoke.cs": {
+      "original": "492ba02afcfd098decc6df89c4a8b44b4077f96acc21efca500ad222857cb5cc",
+      "version21": "492ba02afcfd098decc6df89c4a8b44b4077f96acc21efca500ad222857cb5cc"
+    },
+    "regional/show/dev/Playback.cs": {
+      "original": "9e0d4ff13154d12fc7ae686ad192bbfe5dcd8d16355e9b5514c78ae0797a9b58",
+      "version21": "9e0d4ff13154d12fc7ae686ad192bbfe5dcd8d16355e9b5514c78ae0797a9b58"
+    },
+    "regional/show/dev/ReleaseCheck.ps1": {
+      "original": "448cdfeb5d1b3974fff11835ce7d87dc78088fedc2d6d2c6d94263e24c4d6dd3",
+      "version21": "448cdfeb5d1b3974fff11835ce7d87dc78088fedc2d6d2c6d94263e24c4d6dd3"
+    },
+    "regional/show/dev/Stamp.ps1": {
+      "original": "584706d1036eefc2b95999238a7f22fca4ae6cbaca544678bc5b4967450587c8",
+      "version21": "584706d1036eefc2b95999238a7f22fca4ae6cbaca544678bc5b4967450587c8"
+    },
+    "regional/show/dev/TestInstall.ps1": {
+      "original": "d79727d25cb2b5e9630faa04acc1ffdf067065cce75d17942629d0aa83b29c7e",
+      "version21": "d79727d25cb2b5e9630faa04acc1ffdf067065cce75d17942629d0aa83b29c7e"
+    },
+    "regional/show/dev/package.py": {
+      "original": "ee74a57f85d87ccdd0c452b9be6a3de4a8d4489e475e7ef5a4ff2e2eafbe173c",
+      "version21": "ee74a57f85d87ccdd0c452b9be6a3de4a8d4489e475e7ef5a4ff2e2eafbe173c"
+    },
+    "regional/show/src/Articulation.cs": {
+      "original": "362115d7ae7c3fc402c963454f469871cee978fb380b80f0727a21f518b9c6b6",
+      "version21": "362115d7ae7c3fc402c963454f469871cee978fb380b80f0727a21f518b9c6b6"
+    },
+    "regional/show/src/Assembly.cs": {
+      "original": "fd95d6c6ec680ced52c21188ec4cce60164875b18f48f6f2e242459272335230",
+      "version21": "c9906d5cbdc837604b1f56700a77231c8a81dd37b89913d990cca81b139956ce"
+    },
+    "regional/show/src/Corridor.cs": {
+      "original": "27e302688b6254cb894b30ed382348a0fb7fc2afce28afcdd77311d5d0eaede7",
+      "version21": "27e302688b6254cb894b30ed382348a0fb7fc2afce28afcdd77311d5d0eaede7"
+    },
+    "regional/show/src/Detectors.cs": {
+      "original": "d00c4ccf97cf3675a3d689b5556ea604fba1581ac6096c759da92bdfc43266d9",
+      "version21": "e7ad5c972ee066728515daffbac81cdeb1865b90b72407b4898f982199f74152"
+    },
+    "regional/show/src/Display.cs": {
+      "original": "f07f334a8975f3910accc9eeda89071e5eacc77a4add23c3575cbdbcee2746bf",
+      "version21": "f07f334a8975f3910accc9eeda89071e5eacc77a4add23c3575cbdbcee2746bf"
+    },
+    "regional/show/src/Entry.cs": {
+      "original": "e08fdf0ab111807d1492816eea38c6ed6afc7f21913036bf4900c7151f6fbc82",
+      "version21": "e08fdf0ab111807d1492816eea38c6ed6afc7f21913036bf4900c7151f6fbc82"
+    },
+    "regional/show/src/Hinges.cs": {
+      "original": "8b7b7d7038e695a5aa1e394815ebbc4ce7623cbd431cd460e9f20497b0a2765a",
+      "version21": "8b7b7d7038e695a5aa1e394815ebbc4ce7623cbd431cd460e9f20497b0a2765a"
+    },
+    "regional/show/src/Host.cs": {
+      "original": "3d6d7566a829f72c33e520285c0c349ccc3435933c33947805a2c7274dcef1a0",
+      "version21": "3d6d7566a829f72c33e520285c0c349ccc3435933c33947805a2c7274dcef1a0"
+    },
+    "regional/show/src/HudPaint.cs": {
+      "original": "a1c990115cff6ade47933d953abd6d690212827082252fbe835c275cc347a5ba",
+      "version21": "a1c990115cff6ade47933d953abd6d690212827082252fbe835c275cc347a5ba"
+    },
+    "regional/show/src/Interface.cs": {
+      "original": "d84934ebed035c1e77c3d39acba54100bc0b7fc601bde1658c980f2d32561aed",
+      "version21": "d84934ebed035c1e77c3d39acba54100bc0b7fc601bde1658c980f2d32561aed"
+    },
+    "regional/show/src/Machine.cs": {
+      "original": "e9ecd47c0d671859b458ee402fae4e2fdc0adaf58158b7c8824129cdc9531b32",
+      "version21": "e9ecd47c0d671859b458ee402fae4e2fdc0adaf58158b7c8824129cdc9531b32"
+    },
+    "regional/show/src/MeshKit.cs": {
+      "original": "034e19ba46c8b97cc09a925924959030b8b98f74e97d77a4c64bb75bde165dcc",
+      "version21": "034e19ba46c8b97cc09a925924959030b8b98f74e97d77a4c64bb75bde165dcc"
+    },
+    "regional/show/src/Presentation.cs": {
+      "original": "891434362b98d63bb311cb83da0e92d640be2b5cfc9643d43300caaa48f290d0",
+      "version21": "891434362b98d63bb311cb83da0e92d640be2b5cfc9643d43300caaa48f290d0"
+    },
+    "regional/show/src/Results.cs": {
+      "original": "d8e6365bcb52848c656c11e34769211d7fbd2b1921b9cb6f05203491c12bfe53",
+      "version21": "d8e6365bcb52848c656c11e34769211d7fbd2b1921b9cb6f05203491c12bfe53"
+    },
+    "regional/show/src/RoadRun.cs": {
+      "original": "36c71b0457aa4f962a3902ed07c27bf3cb32d4dd81aa8b7cf30925256bddf263",
+      "version21": "d1361ca8e93c9363846465cc161bbaefd0bb5d38e15e54b5bdf58d51f3fe5532"
+    },
+    "regional/show/src/Roads.cs": {
+      "original": "720c74314a9ad5eda1c596209051f4d9bc489e152e7d0c5016b8f61b00587cba",
+      "version21": "720c74314a9ad5eda1c596209051f4d9bc489e152e7d0c5016b8f61b00587cba"
+    },
+    "regional/show/src/Stage.cs": {
+      "original": "f68efb61984e5e4b670dd82d5df4f4bf4fec83496653c04cef915f1f504589e2",
+      "version21": "f68efb61984e5e4b670dd82d5df4f4bf4fec83496653c04cef915f1f504589e2"
+    },
+    "regional/show/src/Traffic.cs": {
+      "original": "669f5e6cba1d36df83b64ea3342435babdf8b246c6338fbc38632fe235e11f65",
+      "version21": "b308345cc1077732a8b0741e74d78e5ff5972cdaf90b5c4b9fdd773dc5b9b75f"
+    },
+    "regional/show/\u4f7f\u7528\u8bf4\u660e.md": {
+      "original": "ab4a6d13e5b8db2d3de36d27c056e831db0954fa9e6fc189026dcfbdc3a21911",
+      "version21": "5029f2fa0c77cc5c3bec39083ebc384f454f41238378380e86d86c7aeede4cee"
+    },
+    "\u542f\u52a8\u5206\u8282\u62a4\u680f.cmd": {
+      "original": "04aa5d4e6a93d47942fa175009463ca4fc3b906ca9cf7225a88ff1341c661b1c",
+      "version21": "04aa5d4e6a93d47942fa175009463ca4fc3b906ca9cf7225a88ff1341c661b1c"
+    }
+  },
+  "generator": "d3cf2e43c667805e7be2c1418ae4b082c9ddeb5bb81cac5aa6877e7d9d64f7ed",
+  "scope": "2.1 non-image native reference"
+}
