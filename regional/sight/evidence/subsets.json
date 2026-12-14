@@ -1,0 +1,1315 @@
+{
+  "centre": 2,
+  "changes": 17,
+  "data": "7ccb0c7de01c89e6ba4c74dc4cec443c6e8dbf769a3bf753c5ef98f0a5849032",
+  "design": "95667e2ad59d49eb2c24b9eaf2e7b6078af4a6d01aab221a9617866645f63066",
+  "extremes": 8,
+  "independent_checks": 7590,
+  "locations": [
+    -36,
+    -18,
+    0,
+    18,
+    36
+  ],
+  "matrix": "9efbf4fae384df9e86945f2cbbfb4c047d8620d616a2e8b8411484fb97e50219",
+  "offers": 10,
+  "policy": "6120f64605a38ded941a248edc76baccb1c69336f4f11ac6aa7d67729a5023a2",
+  "reference_valid": 462,
+  "releases": 7,
+  "rigs": [
+    {
+      "index": 0,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 193,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 146,
+          "changes": 9,
+          "extra": 1,
+          "f1": 0.8235294117647058,
+          "matched": 7,
+          "missed": 2,
+          "requests": 8,
+          "returns": 2,
+          "starts": 5,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 147,
+          "changes": 8,
+          "extra": 4,
+          "f1": 0.7368421052631579,
+          "matched": 7,
+          "missed": 1,
+          "requests": 11,
+          "returns": 3,
+          "starts": 4,
+          "trials": 152,
+          "usable": 134,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 498,
+        "changes": 17,
+        "extra": 5,
+        "f1": 0.7777777777777778,
+        "matched": 14,
+        "missed": 3,
+        "requests": 19,
+        "returns": 5,
+        "starts": 9,
+        "trials": 506,
+        "usable": 462,
+        "wrong": 0
+      },
+      "sites": [
+        -36
+      ]
+    },
+    {
+      "index": 1,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 194,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 147,
+          "changes": 9,
+          "extra": 0,
+          "f1": 0.875,
+          "matched": 7,
+          "missed": 2,
+          "requests": 7,
+          "returns": 3,
+          "starts": 4,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 149,
+          "changes": 8,
+          "extra": 3,
+          "f1": 0.8421052631578947,
+          "matched": 8,
+          "missed": 0,
+          "requests": 11,
+          "returns": 3,
+          "starts": 5,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 501,
+        "changes": 17,
+        "extra": 3,
+        "f1": 0.8571428571428571,
+        "matched": 15,
+        "missed": 2,
+        "requests": 18,
+        "returns": 6,
+        "starts": 9,
+        "trials": 506,
+        "usable": 462,
+        "wrong": 0
+      },
+      "sites": [
+        -18
+      ]
+    },
+    {
+      "index": 2,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 194,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 147,
+          "changes": 9,
+          "extra": 2,
+          "f1": 0.9,
+          "matched": 9,
+          "missed": 0,
+          "requests": 11,
+          "returns": 4,
+          "starts": 5,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 149,
+          "changes": 8,
+          "extra": 2,
+          "f1": 0.8235294117647058,
+          "matched": 7,
+          "missed": 1,
+          "requests": 9,
+          "returns": 3,
+          "starts": 4,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 501,
+        "changes": 17,
+        "extra": 4,
+        "f1": 0.8648648648648649,
+        "matched": 16,
+        "missed": 1,
+        "requests": 20,
+        "returns": 7,
+        "starts": 9,
+        "trials": 506,
+        "usable": 462,
+        "wrong": 0
+      },
+      "sites": [
+        0
+      ]
+    },
+    {
+      "index": 3,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 191,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 146,
+          "changes": 9,
+          "extra": 2,
+          "f1": 0.8421052631578947,
+          "matched": 8,
+          "missed": 1,
+          "requests": 10,
+          "returns": 4,
+          "starts": 4,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 150,
+          "changes": 8,
+          "extra": 0,
+          "f1": 0.8571428571428571,
+          "matched": 6,
+          "missed": 2,
+          "requests": 6,
+          "returns": 2,
+          "starts": 4,
+          "trials": 152,
+          "usable": 132,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 501,
+        "changes": 17,
+        "extra": 2,
+        "f1": 0.8484848484848485,
+        "matched": 14,
+        "missed": 3,
+        "requests": 16,
+        "returns": 6,
+        "starts": 8,
+        "trials": 506,
+        "usable": 458,
+        "wrong": 0
+      },
+      "sites": [
+        18
+      ]
+    },
+    {
+      "index": 4,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 194,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 142,
+          "changes": 9,
+          "extra": 3,
+          "f1": 0.5882352941176471,
+          "matched": 5,
+          "missed": 4,
+          "requests": 8,
+          "returns": 2,
+          "starts": 3,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 149,
+          "changes": 8,
+          "extra": 1,
+          "f1": 0.8,
+          "matched": 6,
+          "missed": 2,
+          "requests": 7,
+          "returns": 2,
+          "starts": 4,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 496,
+        "changes": 17,
+        "extra": 4,
+        "f1": 0.6875,
+        "matched": 11,
+        "missed": 6,
+        "requests": 15,
+        "returns": 4,
+        "starts": 7,
+        "trials": 506,
+        "usable": 462,
+        "wrong": 0
+      },
+      "sites": [
+        36
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 1,
+          "avoided": 1,
+          "first": 0,
+          "lost": 1,
+          "second": 5,
+          "won": 1
+        },
+        {
+          "added": 2,
+          "avoided": 0,
+          "first": 1,
+          "lost": 1,
+          "second": 5,
+          "won": 0
+        }
+      ],
+      "index": 5,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 193,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 146,
+          "changes": 9,
+          "extra": 1,
+          "f1": 0.8235294117647058,
+          "matched": 7,
+          "missed": 2,
+          "requests": 8,
+          "returns": 3,
+          "starts": 4,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 147,
+          "changes": 8,
+          "extra": 4,
+          "f1": 0.7368421052631579,
+          "matched": 7,
+          "missed": 1,
+          "requests": 11,
+          "returns": 3,
+          "starts": 4,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 498,
+        "changes": 17,
+        "extra": 5,
+        "f1": 0.7777777777777778,
+        "matched": 14,
+        "missed": 3,
+        "requests": 19,
+        "returns": 6,
+        "starts": 8,
+        "trials": 506,
+        "usable": 461,
+        "wrong": 0
+      },
+      "sites": [
+        -36,
+        -18
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 2,
+          "avoided": 1,
+          "first": 0,
+          "lost": 1,
+          "second": 6,
+          "won": 2
+        },
+        {
+          "added": 2,
+          "avoided": 0,
+          "first": 2,
+          "lost": 1,
+          "second": 6,
+          "won": 0
+        }
+      ],
+      "index": 6,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 193,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 147,
+          "changes": 9,
+          "extra": 2,
+          "f1": 0.9,
+          "matched": 9,
+          "missed": 0,
+          "requests": 11,
+          "returns": 4,
+          "starts": 5,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 146,
+          "changes": 8,
+          "extra": 4,
+          "f1": 0.6666666666666666,
+          "matched": 6,
+          "missed": 2,
+          "requests": 10,
+          "returns": 3,
+          "starts": 3,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 498,
+        "changes": 17,
+        "extra": 6,
+        "f1": 0.7894736842105263,
+        "matched": 15,
+        "missed": 2,
+        "requests": 21,
+        "returns": 7,
+        "starts": 8,
+        "trials": 506,
+        "usable": 461,
+        "wrong": 0
+      },
+      "sites": [
+        -36,
+        0
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 2,
+          "avoided": 1,
+          "first": 0,
+          "lost": 2,
+          "second": 7,
+          "won": 2
+        },
+        {
+          "added": 4,
+          "avoided": 0,
+          "first": 3,
+          "lost": 1,
+          "second": 7,
+          "won": 1
+        }
+      ],
+      "index": 7,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 190,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 145,
+          "changes": 9,
+          "extra": 3,
+          "f1": 0.8,
+          "matched": 8,
+          "missed": 1,
+          "requests": 11,
+          "returns": 4,
+          "starts": 4,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 147,
+          "changes": 8,
+          "extra": 3,
+          "f1": 0.7058823529411765,
+          "matched": 6,
+          "missed": 2,
+          "requests": 9,
+          "returns": 3,
+          "starts": 3,
+          "trials": 152,
+          "usable": 132,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 497,
+        "changes": 17,
+        "extra": 6,
+        "f1": 0.7567567567567568,
+        "matched": 14,
+        "missed": 3,
+        "requests": 20,
+        "returns": 7,
+        "starts": 7,
+        "trials": 506,
+        "usable": 457,
+        "wrong": 0
+      },
+      "sites": [
+        -36,
+        18
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 1,
+          "avoided": 1,
+          "first": 0,
+          "lost": 3,
+          "second": 8,
+          "won": 1
+        },
+        {
+          "added": 3,
+          "avoided": 2,
+          "first": 4,
+          "lost": 1,
+          "second": 8,
+          "won": 2
+        }
+      ],
+      "index": 8,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 193,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 144,
+          "changes": 9,
+          "extra": 2,
+          "f1": 0.7058823529411765,
+          "matched": 6,
+          "missed": 3,
+          "requests": 8,
+          "returns": 3,
+          "starts": 3,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 147,
+          "changes": 8,
+          "extra": 3,
+          "f1": 0.7058823529411765,
+          "matched": 6,
+          "missed": 2,
+          "requests": 9,
+          "returns": 3,
+          "starts": 3,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 496,
+        "changes": 17,
+        "extra": 5,
+        "f1": 0.7058823529411765,
+        "matched": 12,
+        "missed": 5,
+        "requests": 17,
+        "returns": 6,
+        "starts": 6,
+        "trials": 506,
+        "usable": 461,
+        "wrong": 0
+      },
+      "sites": [
+        -36,
+        36
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 2,
+          "avoided": 0,
+          "first": 1,
+          "lost": 1,
+          "second": 9,
+          "won": 1
+        },
+        {
+          "added": 1,
+          "avoided": 0,
+          "first": 2,
+          "lost": 1,
+          "second": 9,
+          "won": 0
+        }
+      ],
+      "index": 9,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 194,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 146,
+          "changes": 9,
+          "extra": 2,
+          "f1": 0.8421052631578947,
+          "matched": 8,
+          "missed": 1,
+          "requests": 10,
+          "returns": 4,
+          "starts": 4,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 148,
+          "changes": 8,
+          "extra": 3,
+          "f1": 0.7777777777777778,
+          "matched": 7,
+          "missed": 1,
+          "requests": 10,
+          "returns": 3,
+          "starts": 4,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 499,
+        "changes": 17,
+        "extra": 5,
+        "f1": 0.8108108108108109,
+        "matched": 15,
+        "missed": 2,
+        "requests": 20,
+        "returns": 7,
+        "starts": 8,
+        "trials": 506,
+        "usable": 462,
+        "wrong": 0
+      },
+      "sites": [
+        -18,
+        0
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 2,
+          "avoided": 0,
+          "first": 1,
+          "lost": 2,
+          "second": 10,
+          "won": 1
+        },
+        {
+          "added": 3,
+          "avoided": 0,
+          "first": 3,
+          "lost": 1,
+          "second": 10,
+          "won": 1
+        }
+      ],
+      "index": 10,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 191,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 145,
+          "changes": 9,
+          "extra": 2,
+          "f1": 0.7777777777777778,
+          "matched": 7,
+          "missed": 2,
+          "requests": 9,
+          "returns": 4,
+          "starts": 3,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 148,
+          "changes": 8,
+          "extra": 3,
+          "f1": 0.7777777777777778,
+          "matched": 7,
+          "missed": 1,
+          "requests": 10,
+          "returns": 3,
+          "starts": 4,
+          "trials": 152,
+          "usable": 132,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 498,
+        "changes": 17,
+        "extra": 5,
+        "f1": 0.7777777777777778,
+        "matched": 14,
+        "missed": 3,
+        "requests": 19,
+        "returns": 7,
+        "starts": 7,
+        "trials": 506,
+        "usable": 458,
+        "wrong": 0
+      },
+      "sites": [
+        -18,
+        18
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 1,
+          "avoided": 0,
+          "first": 1,
+          "lost": 3,
+          "second": 11,
+          "won": 1
+        },
+        {
+          "added": 2,
+          "avoided": 2,
+          "first": 4,
+          "lost": 1,
+          "second": 11,
+          "won": 3
+        }
+      ],
+      "index": 11,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 194,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 145,
+          "changes": 9,
+          "extra": 1,
+          "f1": 0.75,
+          "matched": 6,
+          "missed": 3,
+          "requests": 7,
+          "returns": 4,
+          "starts": 2,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 148,
+          "changes": 8,
+          "extra": 3,
+          "f1": 0.7777777777777778,
+          "matched": 7,
+          "missed": 1,
+          "requests": 10,
+          "returns": 3,
+          "starts": 4,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 498,
+        "changes": 17,
+        "extra": 4,
+        "f1": 0.7647058823529411,
+        "matched": 13,
+        "missed": 4,
+        "requests": 17,
+        "returns": 7,
+        "starts": 6,
+        "trials": 506,
+        "usable": 462,
+        "wrong": 0
+      },
+      "sites": [
+        -18,
+        36
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 1,
+          "avoided": 0,
+          "first": 2,
+          "lost": 2,
+          "second": 12,
+          "won": 0
+        },
+        {
+          "added": 3,
+          "avoided": 0,
+          "first": 3,
+          "lost": 1,
+          "second": 12,
+          "won": 1
+        }
+      ],
+      "index": 12,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 191,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 145,
+          "changes": 9,
+          "extra": 3,
+          "f1": 0.8,
+          "matched": 8,
+          "missed": 1,
+          "requests": 11,
+          "returns": 4,
+          "starts": 4,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 148,
+          "changes": 8,
+          "extra": 2,
+          "f1": 0.75,
+          "matched": 6,
+          "missed": 2,
+          "requests": 8,
+          "returns": 3,
+          "starts": 3,
+          "trials": 152,
+          "usable": 132,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 498,
+        "changes": 17,
+        "extra": 5,
+        "f1": 0.7777777777777778,
+        "matched": 14,
+        "missed": 3,
+        "requests": 19,
+        "returns": 7,
+        "starts": 7,
+        "trials": 506,
+        "usable": 458,
+        "wrong": 0
+      },
+      "sites": [
+        0,
+        18
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 1,
+          "avoided": 0,
+          "first": 2,
+          "lost": 3,
+          "second": 13,
+          "won": 0
+        },
+        {
+          "added": 3,
+          "avoided": 2,
+          "first": 4,
+          "lost": 1,
+          "second": 13,
+          "won": 3
+        }
+      ],
+      "index": 13,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 194,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 145,
+          "changes": 9,
+          "extra": 2,
+          "f1": 0.7777777777777778,
+          "matched": 7,
+          "missed": 2,
+          "requests": 9,
+          "returns": 4,
+          "starts": 3,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 147,
+          "changes": 8,
+          "extra": 3,
+          "f1": 0.7058823529411765,
+          "matched": 6,
+          "missed": 2,
+          "requests": 9,
+          "returns": 3,
+          "starts": 3,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 497,
+        "changes": 17,
+        "extra": 5,
+        "f1": 0.7428571428571429,
+        "matched": 13,
+        "missed": 4,
+        "requests": 18,
+        "returns": 7,
+        "starts": 6,
+        "trials": 506,
+        "usable": 462,
+        "wrong": 0
+      },
+      "sites": [
+        0,
+        36
+      ]
+    },
+    {
+      "compared": [
+        {
+          "added": 1,
+          "avoided": 0,
+          "first": 3,
+          "lost": 3,
+          "second": 14,
+          "won": 0
+        },
+        {
+          "added": 1,
+          "avoided": 2,
+          "first": 4,
+          "lost": 2,
+          "second": 14,
+          "won": 2
+        }
+      ],
+      "index": 14,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 191,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 144,
+          "changes": 9,
+          "extra": 2,
+          "f1": 0.7058823529411765,
+          "matched": 6,
+          "missed": 3,
+          "requests": 8,
+          "returns": 4,
+          "starts": 2,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 148,
+          "changes": 8,
+          "extra": 1,
+          "f1": 0.7142857142857143,
+          "matched": 5,
+          "missed": 3,
+          "requests": 6,
+          "returns": 2,
+          "starts": 3,
+          "trials": 152,
+          "usable": 132,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 497,
+        "changes": 17,
+        "extra": 3,
+        "f1": 0.7096774193548387,
+        "matched": 11,
+        "missed": 6,
+        "requests": 14,
+        "returns": 6,
+        "starts": 5,
+        "trials": 506,
+        "usable": 458,
+        "wrong": 0
+      },
+      "sites": [
+        18,
+        36
+      ]
+    },
+    {
+      "index": 15,
+      "profiles": {
+        "Balanced": {
+          "agreed": 205,
+          "changes": 0,
+          "extra": 0,
+          "f1": null,
+          "matched": 0,
+          "missed": 0,
+          "requests": 0,
+          "returns": 0,
+          "starts": 0,
+          "trials": 205,
+          "usable": 194,
+          "wrong": 0
+        },
+        "Evening": {
+          "agreed": 148,
+          "changes": 9,
+          "extra": 1,
+          "f1": 0.9473684210526315,
+          "matched": 9,
+          "missed": 0,
+          "requests": 10,
+          "returns": 4,
+          "starts": 5,
+          "trials": 149,
+          "usable": 135,
+          "wrong": 0
+        },
+        "Morning": {
+          "agreed": 150,
+          "changes": 8,
+          "extra": 2,
+          "f1": 0.8888888888888888,
+          "matched": 8,
+          "missed": 0,
+          "requests": 10,
+          "returns": 3,
+          "starts": 5,
+          "trials": 152,
+          "usable": 133,
+          "wrong": 0
+        }
+      },
+      "score": {
+        "agreed": 503,
+        "changes": 17,
+        "extra": 3,
+        "f1": 0.918918918918919,
+        "matched": 17,
+        "missed": 0,
+        "requests": 20,
+        "returns": 7,
+        "starts": 10,
+        "trials": 506,
+        "usable": 462,
+        "wrong": 0
+      },
+      "sites": [
+        -36,
+        -18,
+        0,
+        18,
+        36
+      ]
+    }
+  ],
+  "seeds": 5,
+  "selected": [
+    {
+      "count": 1,
+      "score": {
+        "agreed": 497,
+        "changes": 17,
+        "extra": 5,
+        "f1": 0.7428571428571429,
+        "matched": 13,
+        "missed": 4,
+        "requests": 18,
+        "returns": 6,
+        "starts": 7,
+        "trials": 506,
+        "usable": 460,
+        "wrong": 0
+      },
+      "selected": [
+        3,
+        3,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "count": 2,
+      "score": {
+        "agreed": 495,
+        "changes": 17,
+        "extra": 5,
+        "f1": 0.6666666666666666,
+        "matched": 11,
+        "missed": 6,
+        "requests": 16,
+        "returns": 7,
+        "starts": 4,
+        "trials": 506,
+        "usable": 462,
+        "wrong": 0
+      },
+      "selected": [
+        9,
+        10,
+        6,
+        11,
+        9
+      ]
+    }
+  ],
+  "sessions": {
+    "field01dense": {
+      "shutter": "a8473daca629a3dad1c22ee631a6948f9a546010eab343ba5cb06b6ba229bd40",
+      "verified": "926b6a974d20cc4433a88c4267c0993838e3261393cbab8a0b63202059164b39"
+    },
+    "field02dense": {
+      "shutter": "534f8804509061f080ed6fee640dc45f9dcfc7a9d3bbae2de76ad7bb7d7bd7a2",
+      "verified": "46198bc3bf25f1b2872ca7713b353efb0f44654defb6ff29a88aca7505ce9305"
+    },
+    "field03dense": {
+      "shutter": "4d08d5bf670a5df32835e3643427930ceed99a2d46a919c9146c0ea0162a58f9",
+      "verified": "c663415d054780e712dc558be2e13646a5470b1b445a46b772c1349124a60613"
+    },
+    "field04dense": {
+      "shutter": "7265eaa329197576faa9b39bd7b44db7ec2142d0130397671156a24af7c089da",
+      "verified": "e616f15c65876df0b2abba7588e5849dd54f10c2a3b276c77f8989a04e004a13"
+    },
+    "field05dense": {
+      "shutter": "039a580e30486fd4f3ead1cded0dd1362e85411430ea5b724808c62d78395447",
+      "verified": "21ff3ff39c404df137bf943b9052eae2483ee696099db2034f0dfc5e8dca2fe6"
+    }
+  },
+  "source": "2553ce0495b3e78c71a1682fb9b6d5414458cbd8cf2eb0837d3dac205f4b5019",
+  "trials": 506
+}

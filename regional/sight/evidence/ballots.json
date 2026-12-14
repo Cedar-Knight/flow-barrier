@@ -1,0 +1,143 @@
+{
+  "issued": 100,
+  "matrix": "9efbf4fae384df9e86945f2cbbfb4c047d8620d616a2e8b8411484fb97e50219",
+  "methods": {
+    "array": {
+      "gains": 10,
+      "issued": 20,
+      "local_only": 0,
+      "open_signals": {
+        "balance": 286,
+        "coverage": 59,
+        "joint": 10,
+        "keep": 136,
+        "pending": 20,
+        "return": 10
+      },
+      "packet_status": {
+        "fresh": 2959,
+        "gap": 81,
+        "missing": 13,
+        "short": 247
+      },
+      "receiver_confirmed": 10,
+      "receiving_site_checked": true,
+      "room_min": 0.92356,
+      "steps": 675,
+      "usable": 593
+    },
+    "centre": {
+      "gains": 10,
+      "issued": 20,
+      "local_only": 10,
+      "open_signals": {
+        "balance": 314,
+        "coverage": 23,
+        "keep": 155,
+        "local": 10,
+        "pending": 11,
+        "return": 10
+      },
+      "packet_status": {
+        "fresh": 640,
+        "gap": 3,
+        "missing": 3,
+        "short": 14
+      },
+      "receiver_confirmed": 0,
+      "receiving_site_checked": false,
+      "room_min": null,
+      "steps": 675,
+      "usable": 640
+    },
+    "ends": {
+      "gains": 10,
+      "issued": 20,
+      "local_only": 0,
+      "open_signals": {
+        "balance": 313,
+        "coverage": 26,
+        "joint": 10,
+        "keep": 149,
+        "pending": 15,
+        "return": 10
+      },
+      "packet_status": {
+        "fresh": 1279,
+        "gap": 6,
+        "missing": 7,
+        "short": 28
+      },
+      "receiver_confirmed": 10,
+      "receiving_site_checked": true,
+      "room_min": 0.92584,
+      "steps": 675,
+      "usable": 639
+    },
+    "loops": {
+      "gains": 10,
+      "issued": 20,
+      "local_only": 0,
+      "open_signals": {
+        "balance": 316,
+        "coverage": 15,
+        "joint": 10,
+        "keep": 160,
+        "pending": 11,
+        "return": 10
+      },
+      "packet_status": {
+        "fresh": 3300
+      },
+      "receiver_confirmed": 10,
+      "receiving_site_checked": true,
+      "room_min": 0.90068,
+      "steps": 675,
+      "usable": 660
+    },
+    "random": {
+      "gains": 10,
+      "issued": 20,
+      "local_only": 10,
+      "open_signals": {
+        "balance": 298,
+        "coverage": 34,
+        "keep": 155,
+        "local": 10,
+        "pending": 12,
+        "return": 10
+      },
+      "packet_status": {
+        "fresh": 637,
+        "gap": 7,
+        "missing": 7,
+        "short": 9
+      },
+      "receiver_confirmed": 0,
+      "receiving_site_checked": false,
+      "room_min": null,
+      "steps": 675,
+      "usable": 637
+    }
+  },
+  "pairs": 75,
+  "script": "6120f64605a38ded941a248edc76baccb1c69336f4f11ac6aa7d67729a5023a2",
+  "sessions": {
+    "field01counters": "9d2da9cf9c00cd5030ee26746aabac3fa238b3985048f0c1704e51666e432ff5",
+    "field01dense": "926b6a974d20cc4433a88c4267c0993838e3261393cbab8a0b63202059164b39",
+    "field01local": "ddf3eccdcc7022c59d0f6f8a2b65a7fbc102f0ed63598380dc1481d82cef6869",
+    "field02counters": "aafea7291f4674515e230ef77107479b60b111bcb000116114701a1214ffd0b4",
+    "field02dense": "46198bc3bf25f1b2872ca7713b353efb0f44654defb6ff29a88aca7505ce9305",
+    "field02local": "6ff0dbbe5aee80e2cf5891f7ef23bf1080753cd0cc61a5105b4118a69fe5d3ac",
+    "field03counters": "7dfe36879fc7d08d4a0b1b74a784d4afa3c9667c20d7ecafd1d26706403855d4",
+    "field03dense": "c663415d054780e712dc558be2e13646a5470b1b445a46b772c1349124a60613",
+    "field03local": "9fac76104cbebd07d6fd6c35a78163d106a34fcf0d6ade6476f2faf6f72ad301",
+    "field04counters": "5f2aefba490bbc7617d42ed62dc612f0d2ada51afe9f65bd2cf1ff31878a7a66",
+    "field04dense": "e616f15c65876df0b2abba7588e5849dd54f10c2a3b276c77f8989a04e004a13",
+    "field04local": "750d56e23ab6341ba2d74fc5c9298eedcfb9dbffcd4c53766f7d97dec5aab8f1",
+    "field05counters": "53c4219d059b0a5cb811a92bf30276f440b27bf45a5dfdc75352945e82c353e1",
+    "field05dense": "21ff3ff39c404df137bf943b9052eae2483ee696099db2034f0dfc5e8dca2fe6",
+    "field05local": "394d394780f1f2074d86910adc0f38515e779712ad8e4921aadae9b5fa962c33"
+  },
+  "steps": 3375
+}

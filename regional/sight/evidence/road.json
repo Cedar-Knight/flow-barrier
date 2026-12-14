@@ -1,0 +1,615 @@
+{
+  "articulation": "362115d7ae7c3fc402c963454f469871cee978fb380b80f0727a21f518b9c6b6",
+  "plan": "9efbf4fae384df9e86945f2cbbfb4c047d8620d616a2e8b8411484fb97e50219",
+  "source": "92226a18cb3bebe641df9be1e0802d03c433404423f1b6b4a44666c3007c05ab",
+  "totals": {
+    "cars": 13700,
+    "poses": 3789360,
+    "scans": 76028,
+    "shifts": 100,
+    "states": 236835,
+    "steps": 41700
+  },
+  "trials": {
+    "field01counters/run-01-Balanced": {
+      "cars": 148,
+      "poses": 40768,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2548,
+      "steps": 0
+    },
+    "field01counters/run-02-Morning": {
+      "cars": 200,
+      "poses": 55360,
+      "scans": 1505,
+      "shifts": 2,
+      "states": 3460,
+      "steps": 834
+    },
+    "field01counters/run-03-Evening": {
+      "cars": 200,
+      "poses": 55504,
+      "scans": 1596,
+      "shifts": 2,
+      "states": 3469,
+      "steps": 834
+    },
+    "field01dense/run-01-Balanced": {
+      "cars": 148,
+      "poses": 40960,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2560,
+      "steps": 0
+    },
+    "field01dense/run-02-Morning": {
+      "cars": 200,
+      "poses": 55328,
+      "scans": 1516,
+      "shifts": 2,
+      "states": 3458,
+      "steps": 834
+    },
+    "field01dense/run-03-Evening": {
+      "cars": 200,
+      "poses": 55312,
+      "scans": 1639,
+      "shifts": 2,
+      "states": 3457,
+      "steps": 834
+    },
+    "field01dense/run-04-Evening": {
+      "cars": 200,
+      "poses": 55248,
+      "scans": 1578,
+      "shifts": 2,
+      "states": 3453,
+      "steps": 834
+    },
+    "field01dense/run-05-Morning": {
+      "cars": 200,
+      "poses": 55328,
+      "scans": 1518,
+      "shifts": 2,
+      "states": 3458,
+      "steps": 834
+    },
+    "field01dense/run-06-Balanced": {
+      "cars": 148,
+      "poses": 40896,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2556,
+      "steps": 0
+    },
+    "field01local/run-01-Morning": {
+      "cars": 200,
+      "poses": 55360,
+      "scans": 1395,
+      "shifts": 2,
+      "states": 3460,
+      "steps": 834
+    },
+    "field01local/run-02-Morning": {
+      "cars": 200,
+      "poses": 55360,
+      "scans": 1504,
+      "shifts": 2,
+      "states": 3460,
+      "steps": 834
+    },
+    "field01local/run-03-Balanced": {
+      "cars": 148,
+      "poses": 40816,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2551,
+      "steps": 0
+    },
+    "field01local/run-04-Evening": {
+      "cars": 200,
+      "poses": 55264,
+      "scans": 1575,
+      "shifts": 2,
+      "states": 3454,
+      "steps": 834
+    },
+    "field01local/run-05-Evening": {
+      "cars": 200,
+      "poses": 55152,
+      "scans": 1589,
+      "shifts": 2,
+      "states": 3447,
+      "steps": 834
+    },
+    "field01local/run-06-Balanced": {
+      "cars": 148,
+      "poses": 40832,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2552,
+      "steps": 0
+    },
+    "field02counters/run-01-Balanced": {
+      "cars": 148,
+      "poses": 40848,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2553,
+      "steps": 0
+    },
+    "field02counters/run-02-Evening": {
+      "cars": 200,
+      "poses": 55152,
+      "scans": 1574,
+      "shifts": 2,
+      "states": 3447,
+      "steps": 834
+    },
+    "field02counters/run-03-Morning": {
+      "cars": 200,
+      "poses": 55296,
+      "scans": 1392,
+      "shifts": 2,
+      "states": 3456,
+      "steps": 834
+    },
+    "field02dense/run-01-Balanced": {
+      "cars": 148,
+      "poses": 40848,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2553,
+      "steps": 0
+    },
+    "field02dense/run-02-Morning": {
+      "cars": 200,
+      "poses": 55344,
+      "scans": 1436,
+      "shifts": 2,
+      "states": 3459,
+      "steps": 834
+    },
+    "field02dense/run-03-Balanced": {
+      "cars": 148,
+      "poses": 40816,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2551,
+      "steps": 0
+    },
+    "field02dense/run-04-Morning": {
+      "cars": 200,
+      "poses": 55344,
+      "scans": 1343,
+      "shifts": 2,
+      "states": 3459,
+      "steps": 834
+    },
+    "field02dense/run-05-Evening": {
+      "cars": 200,
+      "poses": 55760,
+      "scans": 1553,
+      "shifts": 2,
+      "states": 3485,
+      "steps": 834
+    },
+    "field02dense/run-06-Evening": {
+      "cars": 200,
+      "poses": 56512,
+      "scans": 1567,
+      "shifts": 2,
+      "states": 3532,
+      "steps": 834
+    },
+    "field02local/run-01-Morning": {
+      "cars": 200,
+      "poses": 55184,
+      "scans": 1396,
+      "shifts": 2,
+      "states": 3449,
+      "steps": 834
+    },
+    "field02local/run-02-Evening": {
+      "cars": 200,
+      "poses": 55312,
+      "scans": 1583,
+      "shifts": 2,
+      "states": 3457,
+      "steps": 834
+    },
+    "field02local/run-03-Morning": {
+      "cars": 200,
+      "poses": 55376,
+      "scans": 1361,
+      "shifts": 2,
+      "states": 3461,
+      "steps": 834
+    },
+    "field02local/run-04-Evening": {
+      "cars": 200,
+      "poses": 55552,
+      "scans": 1442,
+      "shifts": 2,
+      "states": 3472,
+      "steps": 834
+    },
+    "field02local/run-05-Balanced": {
+      "cars": 148,
+      "poses": 40976,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2561,
+      "steps": 0
+    },
+    "field02local/run-06-Balanced": {
+      "cars": 148,
+      "poses": 40896,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2556,
+      "steps": 0
+    },
+    "field03counters/run-01-Balanced": {
+      "cars": 148,
+      "poses": 40896,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2556,
+      "steps": 0
+    },
+    "field03counters/run-02-Evening": {
+      "cars": 200,
+      "poses": 55264,
+      "scans": 1470,
+      "shifts": 2,
+      "states": 3454,
+      "steps": 834
+    },
+    "field03counters/run-03-Morning": {
+      "cars": 200,
+      "poses": 55296,
+      "scans": 1598,
+      "shifts": 2,
+      "states": 3456,
+      "steps": 834
+    },
+    "field03dense/run-01-Balanced": {
+      "cars": 148,
+      "poses": 40832,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2552,
+      "steps": 0
+    },
+    "field03dense/run-02-Evening": {
+      "cars": 200,
+      "poses": 55360,
+      "scans": 1644,
+      "shifts": 2,
+      "states": 3460,
+      "steps": 834
+    },
+    "field03dense/run-03-Morning": {
+      "cars": 200,
+      "poses": 55152,
+      "scans": 1583,
+      "shifts": 2,
+      "states": 3447,
+      "steps": 834
+    },
+    "field03dense/run-04-Evening": {
+      "cars": 200,
+      "poses": 55424,
+      "scans": 1470,
+      "shifts": 2,
+      "states": 3464,
+      "steps": 834
+    },
+    "field03dense/run-05-Morning": {
+      "cars": 200,
+      "poses": 55248,
+      "scans": 1573,
+      "shifts": 2,
+      "states": 3453,
+      "steps": 834
+    },
+    "field03dense/run-06-Balanced": {
+      "cars": 148,
+      "poses": 40832,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2552,
+      "steps": 0
+    },
+    "field03local/run-01-Evening": {
+      "cars": 200,
+      "poses": 55328,
+      "scans": 1491,
+      "shifts": 2,
+      "states": 3458,
+      "steps": 834
+    },
+    "field03local/run-02-Morning": {
+      "cars": 200,
+      "poses": 55264,
+      "scans": 1473,
+      "shifts": 2,
+      "states": 3454,
+      "steps": 834
+    },
+    "field03local/run-03-Balanced": {
+      "cars": 148,
+      "poses": 40848,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2553,
+      "steps": 0
+    },
+    "field03local/run-04-Morning": {
+      "cars": 200,
+      "poses": 55360,
+      "scans": 1581,
+      "shifts": 2,
+      "states": 3460,
+      "steps": 834
+    },
+    "field03local/run-05-Balanced": {
+      "cars": 148,
+      "poses": 40848,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2553,
+      "steps": 0
+    },
+    "field03local/run-06-Evening": {
+      "cars": 200,
+      "poses": 55264,
+      "scans": 1474,
+      "shifts": 2,
+      "states": 3454,
+      "steps": 834
+    },
+    "field04counters/run-01-Morning": {
+      "cars": 200,
+      "poses": 55344,
+      "scans": 1505,
+      "shifts": 2,
+      "states": 3459,
+      "steps": 834
+    },
+    "field04counters/run-02-Evening": {
+      "cars": 200,
+      "poses": 55376,
+      "scans": 1540,
+      "shifts": 2,
+      "states": 3461,
+      "steps": 834
+    },
+    "field04counters/run-03-Balanced": {
+      "cars": 148,
+      "poses": 40816,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2551,
+      "steps": 0
+    },
+    "field04dense/run-01-Balanced": {
+      "cars": 148,
+      "poses": 40816,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2551,
+      "steps": 0
+    },
+    "field04dense/run-02-Morning": {
+      "cars": 200,
+      "poses": 55296,
+      "scans": 1570,
+      "shifts": 2,
+      "states": 3456,
+      "steps": 834
+    },
+    "field04dense/run-03-Evening": {
+      "cars": 200,
+      "poses": 55408,
+      "scans": 1552,
+      "shifts": 2,
+      "states": 3463,
+      "steps": 834
+    },
+    "field04dense/run-04-Balanced": {
+      "cars": 148,
+      "poses": 41024,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2564,
+      "steps": 0
+    },
+    "field04dense/run-05-Morning": {
+      "cars": 200,
+      "poses": 55248,
+      "scans": 1517,
+      "shifts": 2,
+      "states": 3453,
+      "steps": 834
+    },
+    "field04dense/run-06-Evening": {
+      "cars": 200,
+      "poses": 55296,
+      "scans": 1532,
+      "shifts": 2,
+      "states": 3456,
+      "steps": 834
+    },
+    "field04local/run-01-Morning": {
+      "cars": 200,
+      "poses": 55424,
+      "scans": 1543,
+      "shifts": 2,
+      "states": 3464,
+      "steps": 834
+    },
+    "field04local/run-02-Balanced": {
+      "cars": 148,
+      "poses": 40896,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2556,
+      "steps": 0
+    },
+    "field04local/run-03-Evening": {
+      "cars": 200,
+      "poses": 55264,
+      "scans": 1528,
+      "shifts": 2,
+      "states": 3454,
+      "steps": 834
+    },
+    "field04local/run-04-Morning": {
+      "cars": 200,
+      "poses": 55312,
+      "scans": 1388,
+      "shifts": 2,
+      "states": 3457,
+      "steps": 834
+    },
+    "field04local/run-05-Balanced": {
+      "cars": 148,
+      "poses": 40880,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2555,
+      "steps": 0
+    },
+    "field04local/run-06-Evening": {
+      "cars": 200,
+      "poses": 55280,
+      "scans": 1597,
+      "shifts": 2,
+      "states": 3455,
+      "steps": 834
+    },
+    "field05counters/run-01-Morning": {
+      "cars": 200,
+      "poses": 55312,
+      "scans": 1620,
+      "shifts": 2,
+      "states": 3457,
+      "steps": 834
+    },
+    "field05counters/run-02-Evening": {
+      "cars": 200,
+      "poses": 55344,
+      "scans": 1533,
+      "shifts": 2,
+      "states": 3459,
+      "steps": 834
+    },
+    "field05counters/run-03-Balanced": {
+      "cars": 148,
+      "poses": 41120,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2570,
+      "steps": 0
+    },
+    "field05dense/run-01-Balanced": {
+      "cars": 148,
+      "poses": 40928,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2558,
+      "steps": 0
+    },
+    "field05dense/run-02-Morning": {
+      "cars": 200,
+      "poses": 55312,
+      "scans": 1603,
+      "shifts": 2,
+      "states": 3457,
+      "steps": 834
+    },
+    "field05dense/run-03-Morning": {
+      "cars": 200,
+      "poses": 55184,
+      "scans": 1451,
+      "shifts": 2,
+      "states": 3449,
+      "steps": 834
+    },
+    "field05dense/run-04-Evening": {
+      "cars": 200,
+      "poses": 55360,
+      "scans": 1563,
+      "shifts": 2,
+      "states": 3460,
+      "steps": 834
+    },
+    "field05dense/run-05-Evening": {
+      "cars": 200,
+      "poses": 55344,
+      "scans": 1506,
+      "shifts": 2,
+      "states": 3459,
+      "steps": 834
+    },
+    "field05dense/run-06-Balanced": {
+      "cars": 148,
+      "poses": 40880,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2555,
+      "steps": 0
+    },
+    "field05local/run-01-Morning": {
+      "cars": 200,
+      "poses": 55120,
+      "scans": 1582,
+      "shifts": 2,
+      "states": 3445,
+      "steps": 834
+    },
+    "field05local/run-02-Evening": {
+      "cars": 200,
+      "poses": 55408,
+      "scans": 1534,
+      "shifts": 2,
+      "states": 3463,
+      "steps": 834
+    },
+    "field05local/run-03-Balanced": {
+      "cars": 148,
+      "poses": 40928,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2558,
+      "steps": 0
+    },
+    "field05local/run-04-Morning": {
+      "cars": 200,
+      "poses": 55232,
+      "scans": 1463,
+      "shifts": 2,
+      "states": 3452,
+      "steps": 834
+    },
+    "field05local/run-05-Evening": {
+      "cars": 200,
+      "poses": 55424,
+      "scans": 1482,
+      "shifts": 2,
+      "states": 3464,
+      "steps": 834
+    },
+    "field05local/run-06-Balanced": {
+      "cars": 148,
+      "poses": 40864,
+      "scans": 0,
+      "shifts": 0,
+      "states": 2554,
+      "steps": 0
+    }
+  }
+}
