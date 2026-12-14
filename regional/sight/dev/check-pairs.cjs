@@ -23,6 +23,14 @@ async function test(){
   const result=await p.evaluate(()=>{
     const ok=(q,msg)=>{if(!q)throw Error(msg)}
     const perArm=arm=>arm.events.reduce((sum,e)=>sum+e[3]-e[0],0)
+    if(raw.sensitivity){
+      const examine=raw.sensitivity.peaks
+      ok($('sensitivity').rows.length===methods.length,'sensitivity table')
+      for(const [i,method] of methods.entries()){
+        const entry=examine.methods[method.id]
+        ok(Math.abs(entry.gain-method.gain)<1e-7&&$('sensitivity').rows[i].cells[4].textContent===ratio(1-entry.active/examine.fixed),'fixed control arithmetic')
+      }
+    }
     let count=0,segments=0,vehicle=0,requests=0,steps=0,sites=0
     const refs=new Set()
     for(const r of trials){
@@ -122,6 +130,14 @@ async function test(){
       const c=$(name);return c.width>160&&c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v)
     })),'empty graph')
     if([390,844,1420].includes(width))await p.screenshot({path:path.join(work,'comparison-'+width+'.png'),fullPage:true})
+  }
+  if(await p.evaluate(()=>!!raw.sensitivity)){
+    await p.locator('#baseline summary').click()
+    for(const width of [320,540,551,751,1020]){
+      await p.setViewportSize({width,height:820})
+      assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&!$('baseline').hidden&&$('baseline').open),'sensitivity layout')
+    }
+    await p.locator('#baseline summary').click()
   }
   if(await p.locator('#method option[value="array"]').count()){
     await p.locator('#method').selectOption('array')

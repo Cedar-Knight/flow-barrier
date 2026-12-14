@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from ballots import verify_runs
+from fixed_check import analyze as check_fixed
 from paired import pack,PLAN,HERE,ROOT,HEAD,DATA,METHODS,PROFILES,read,ensure,fingerprint,summary,close
 
 OUT=ROOT/'output/Tidal-Comparison.html'
@@ -36,6 +37,11 @@ def build(sessions=None):
         ensure(read(HEAD/'accounting.json')==audit,'accounting differs')
         official=read(HEAD/'results.json')
     else:official=None
+    count=len({r['block'] for r in trials})
+    fixed=None
+    if len(trials)==15*count and {r['block'] for r in trials}==set(range(1,count+1)):
+        fixed=check_fixed(count)
+        if not sessions:ensure(fixed==read(HEAD/'fixed_check.json'),'fixed control check')
     review=dashboard(trials,official)
     seen=set()
     for trial in trials:
@@ -44,7 +50,7 @@ def build(sessions=None):
         ensure(key not in seen,'duplicate trial');seen.add(key)
     if not sessions:
         ensure(seen=={(m,i,p) for m in METHODS for i in range(1,6) for p in PROFILES},'missing trial')
-    return dict(steps=votes['steps'],complete=not sessions,rounds=len(trials),matrix=fingerprint(PLAN),
+    return dict(sensitivity=fixed,steps=votes['steps'],complete=not sessions,rounds=len(trials),matrix=fingerprint(PLAN),
                 results=fingerprint(HEAD/'results.json') if official else None,
                 schedules=len({r['tape'] for r in trials}),overview=review,pairs=trials,
                 trips=sum(r['directions'][0]['n']*2 for r in trials),

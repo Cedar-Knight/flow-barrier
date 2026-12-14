@@ -87,6 +87,19 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
  .navigate-vote{width:100%}.navigate-vote button{font-size:12px;padding:4px 7px}
  #iteration{min-width:46px}#decision{font-size:13px}
 }
+.baseline{padding:12px 0 2px;border-top:1px solid var(--rule);margin-top:13px}
+.baseline summary{color:var(--green);font-size:15px;font-weight:600;cursor:pointer}
+.baseline p{margin:10px 0;line-height:1.75}
+.sensitivity tr td:nth-child(4){color:var(--green);font-weight:600}
+@media(max-width:750px){
+.sensitivity{display:block}.sensitivity thead{display:none}
+.sensitivity tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sensitivity tr{display:block;padding:6px 12px;border:1px solid var(--rule);border-radius:7px}
+.sensitivity td{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0;white-space:normal}
+.sensitivity td:before{content:attr(data-label);color:var(--grey);font-size:12px;text-align:left;font-weight:400}
+.sensitivity td:first-child:before{display:none}.sensitivity td:first-child{font-weight:650}
+}
+@media(max-width:550px){.sensitivity tbody{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -144,6 +157,13 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 <div class="row spread"><h2>早晚高峰合计</h2><span class="totalToggle">点方案名查看对应记录 · 均衡车流独立保留</span></div>
 <div class="overflow"><table id="compare"><thead><tr><th>方案</th><th>每条路趟数</th><th>全程节时</th><th>95% 重抽区间</th><th>反向 P95 最大增幅</th><th>更快趟数</th><th>换向</th><th>借道通行</th></tr></thead><tbody id="methods"></tbody></table></div>
 <p class="sub" id="retention"></p>
+<details class="baseline" id="baseline" hidden>
+<summary>统一固定道路的参照后，差多少？</summary>
+<p class="sub" id="noise"></p>
+<table class="sensitivity"><thead><tr><th>方案</th><th>固定均值</th><th>潮汐均值</th><th>同轮节时</th><th>统一参照节时</th></tr></thead><tbody id="sensitivity"></tbody></table>
+<p class="sub" id="repeat"></p>
+<p class="sub">这是事后补充分析。对每份早晚峰请求表，取五次固定道路总耗时的均值，再合并种子和方向作分母。潮汐道路耗时保持原样。固定道路和潮汐道路各有自身运行波动，统一参照只能去掉分母之间的差异。主结果仍取同轮对照。</p>
+</details>
 </div>
 <div class="foot"><p>这里重放的是游戏记录。车道状态和排队数按原始事件恢复，播放速度仅供浏览。试验道使用受控的合成需求，结论仅适用于这些场景。</p>
 <p>入口等待从请求到游戏车辆生成，包括获准后等待生成的时间。反向 P95 按每个峰段反向的 45 趟计算，取从小到大第 43 趟。区间按五个需求种子整组联合重抽，共 3,125 组，仅反映这批种子的差异。</p>
@@ -414,7 +434,26 @@ for(const target of ['queue','deltas'])$(target).onkeydown=e=>{
  e.preventDefault();const m=(e.key==='ArrowRight'?1:-1)*(e.shiftKey?32:1);
  if(target==='queue')show(seek+m);else choose(selected+m);
 };
+function sensitivity(){
+ const test=raw.sensitivity;
+ if(!test)return;
+ $('baseline').hidden=false;
+ const data=test.peaks,scale=test.fixed_variation;
+ write('noise','同一份需求由五条固定 2+2 道路各跑一次。每趟平均耗时的最大值和最小值相差 '+scale.peak_mean.toFixed(2)+' 帧（各峰段平均）。下表以每趟 '+data.fixed.toFixed(2)+' 帧为共用参照。');
+ const labels=[...document.querySelectorAll('.sensitivity th')].map(c=>c.textContent);
+ for(const key of methods){
+  const a=data.methods[key.id];
+  const tr=row($('sensitivity'),[names[key.id],a.fixed.toFixed(2),a.active.toFixed(2),ratio(a.gain),ratio(a.common_gain)]);
+  for(const td of tr.cells)td.dataset.label=labels[td.cellIndex]
+ }
+ const example=test.trials.find(t=>t.also_central&&t.profile==='Morning');
+ if(example){
+   const e=example.repeat;
+   write('repeat','第 '+example.block+' 组早高峰的抽签镜头也在中央。两次同位置运行的同轮节时率相差 '+Math.abs(e.paired_difference*100).toFixed(2)+' 个百分点。统一参照后，相差 '+Math.abs(e.common_difference*100).toFixed(2)+' 个百分点。')
+ }
+}
 function boot(){
+ sensitivity();
  $('sample').classList.toggle('partial',!valid);
  if(!valid)document.querySelector('.links').style.display='none';
  write('sample',(valid?'':'预览 · ')+raw.rounds+' 轮 · '+fmt(raw.trips)+' 趟 · '+raw.swaps+' 次换向');
