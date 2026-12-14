@@ -1,0 +1,94 @@
+{
+  "artifact": {
+    "capture.ps1": "43cdf4ea7aabd2831a4839a5e849fc2bb967669fe204f8e93614a0dd39db3490",
+    "game/Host.cs": "281576317bc10707af83f07d0ed36d3d9db2ebd9b75e91b863356f1adac70975",
+    "game/Paired.cs": "3fe7ebd251419e9a4987df34f4b07cdc6eafbe1d65efe31adce0d8e7505158db",
+    "game/Station.cs": "4d4bfe5bd69284b3d68969ce654d15a096e0d55bf5b9ef0a0b3f321724a14a5d"
+  },
+  "base": {
+    "capture.ps1": "e0a4435f6d16fc5448718e920f372321cae659adf5073eb420500a240d923275",
+    "game/Host.cs": "f992a62ba6f01c98a7130e615efc9d2091e311584d198de7184f1aee988ba249",
+    "game/Station.cs": "8ecafb6d8fbd1ebff93d89c309644e67f45b2c6f5a6fbc479675e6459e011f92",
+    "line_watch.py": "23da00bb19fa4c9d8745a8fbe8d90b5f45bec80714e772772909a71a100bd876",
+    "locked.json": "0f81c2e43fb99ea2237281c70023d7b5c0d0fe82905907fc9f6aad036386cdc3",
+    "plans/dam.txt": "d8e7921393732a26952a52c66c992a6db0c03245337edeb433640a88db062ab6"
+  },
+  "batch": [
+    "By The Dam",
+    "spanAHigh,30547,512,4,-2226.9005,312.1965,2178.8885,-0.604365,-0.005841,-0.796686,10,25,45,0,0,22,0,0",
+    "spanALow,30547,512,4,-2226.9005,312.1965,2178.8885,-0.604365,-0.005841,-0.796686,5.5,15.606009,45,0,0,22,0,0",
+    "spanBLow,12107,512,4,-2178.5505,312.5255,2242.6245,-0.60437,-0.004112,-0.796693,5.5,17.608542,45,0,0,2,0.6,0.05",
+    "spanBHigh,12107,512,4,-2178.5505,312.5255,2242.6245,-0.60437,-0.004112,-0.796693,9,25,45,0,0,2,0.6,0.05",
+    "sideHigh,30013,512,4,-2376.786,288.8911,1971.313,0.0,0.000795,-1.0,9,25,45,0,0,2,0.6,0.05",
+    "sideLow,30013,512,4,-2376.786,288.8911,1971.313,0.0,0.000795,-1.0,5.5,17.608542,45,0,0,2,0.6,0.05"
+  ],
+  "device": "cpu",
+  "images": 3072,
+  "kind": "post-test read-only paired render",
+  "pairs": [
+    {
+      "first": "spanAHigh",
+      "height": 10.0,
+      "high": "spanAHigh",
+      "hour": 22,
+      "id": "spanA",
+      "location": "dam03",
+      "low": "spanALow",
+      "lower": 5.5,
+      "pitch": 25.0,
+      "rain": 0.0,
+      "segment": 30547,
+      "tilt": 15.606009
+    },
+    {
+      "first": "spanBLow",
+      "height": 9.0,
+      "high": "spanBHigh",
+      "hour": 2,
+      "id": "spanB",
+      "location": "dam05",
+      "low": "spanBLow",
+      "lower": 5.5,
+      "pitch": 25.0,
+      "rain": 0.6,
+      "segment": 12107,
+      "tilt": 17.608542
+    },
+    {
+      "first": "sideHigh",
+      "height": 9.0,
+      "high": "sideHigh",
+      "hour": 2,
+      "id": "side",
+      "location": "dam02",
+      "low": "sideLow",
+      "lower": 5.5,
+      "pitch": 25.0,
+      "rain": 0.6,
+      "segment": 30013,
+      "tilt": 17.608542
+    }
+  ],
+  "protocol": {
+    "Paired.cs": "3fe7ebd251419e9a4987df34f4b07cdc6eafbe1d65efe31adce0d8e7505158db",
+    "assess.py": "866e2416dfd2e9c4f6f37f476d2203d3653a23b6bbe5d221a7ff6bb8e909c180",
+    "experiment.py": "97224bee4d53b0d0d64e0bca7aa3290093f517098b7d91f6a93bd0a191a7acc2",
+    "observe.py": "645a164c886d87d935de008bb06ec9bfaa79d0de894aa526e966922024ea8c5b",
+    "protocol.md": "7d9c8c07b3b01474692134652778ed8c18a49eaa5aaa0f2c1835ffa548c4198e",
+    "recheck.py": "130eb85d2ac9a5618da095ceab409db30c5fa19e962ef7ef521bae8832b6c02d"
+  },
+  "settings": {
+    "begin": 14.0,
+    "end": 40.0,
+    "far": 30.0,
+    "high": 0.55,
+    "low": 0.13,
+    "max_gap": 16.0,
+    "near": 20.0,
+    "outer": 12.0,
+    "slow": 0.1,
+    "stale": false
+  },
+  "threads": 4,
+  "weights": "d2c77d5c9f94f17c1654d15c1180113cf723f6d5402a0600f1b140d6511001aa"
+}
