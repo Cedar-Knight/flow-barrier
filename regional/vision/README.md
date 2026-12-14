@@ -1,0 +1,48 @@
+# Tidal Sight | City cameras
+
+The user proposed one camera above the moving divider. It looks along the road and observes both directions. The player can move the game view independently. The working hypothesis was that one useful site might recover most of the benefit of more sensors. That question requires [live control tests](../sight/test_plan.md). The city experiment on this page measures what the camera can see and count.
+
+## Where the measurements come from
+
+[The camera plan](plans/manifest.json) separates whole cities. Fix the Traffic and Ferry Empire supplied training images. City of Gardens supplied development images. Clean Up Crew and By The Dam were withheld from visual development. These same maps had appeared earlier in the non-image study. They are independent of detector training, not of every project decision.
+
+[Capture code](game/Station.cs) uses the local game's roads, vehicles and renderer. Each exposure has a time stamp, height, pitch, field of view and sideways offset. The camera renders a 640 × 360 colour image, a depth-tested body mask, a second traffic-only pass and isolated silhouettes. Every 24 exposures it also records the scene without the vehicle layer. The pipeline checks projected coordinates, visibility, frame order and RGB differences. A weak difference can mean low contrast, a faulty silhouette or a dark scene. It does not prove a vehicle is absent.
+
+The estimator reads only the colour feed and its clock and mount geometry. The game reference is written separately for training and evaluation. Local tracks are transient. No track identifiers pass from one camera to another or into lane control. Engine occupancy and path reservations have a separate, veto-only role during clearance. The player images in the two MP4 files are compressed previews. They are never substituted for the original pixels.
+
+## What changed during development
+
+* [The first detector](model.py) follows the centre-point idea in [Objects as Points](https://arxiv.org/abs/1904.07850). It estimates visible extents, a road contact point, heading and object role. Training includes a silhouette loss.
+* Early failures on trucks led to [eight additional training clips](freight/plan.json). [Grouping](units.py) links a trailer to its lead vehicle during training. A [pixel support check](screen.py) excluded 1,824 questionable training exposures. No development or held-out frames were removed.
+* [The tracker](tracking.py) applies the high/low confidence association idea from [ByteTrack](https://arxiv.org/abs/2110.06864) with a road-plane motion model, [linear assignment](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html) and two ordered detection lines. Low-confidence boxes can continue a track. Only a high score can start one. Two crossings establish direction. Partial crossings and stationary occupancy are measured separately.
+* The off-the-shelf comparison uses [YOLOX-Nano COCO](https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0). It has no special parked-vehicle or trailer output. It uses the same event rules and a separately selected score threshold. See [the protocol](protocol.md) for targets and limitations.
+
+The camera configuration was frozen in [locked.json](locked.json) at commit `030f1ad` before the final city images were recorded. The primary optical result uses the same 12 m lateral extent for every candidate. The surveyed road test restricts estimated traffic to the outer surveyed lane centre plus 1.25 m. The reference event list stays identical. A stale calibration holds the camera offset at the old position. Only the preregistered variants can be scored as final cases. Further analysis, including grouped demand episodes in [onsets.py](onsets.py), is descriptive.
+
+## Recheck the released measurements
+
+From the project root or the extracted numerical evidence, run `python -BS regional/vision/crosscheck.py`. This reconstructs passage matches, velocity error, directional count error and agreement from rows using the Python standard library. [The full review](review.py) also checks prediction caches, time causality, reference windows, engine and model versions. It needs the original local data. The optical worker shipped with the game is independent of the training environment.
+
+## Reproduce the pipeline in a separate workspace
+
+The original machine used Windows x64, Cities: Skylines 1 with Mass Transit, a running Steam client, PowerShell 7 and Python 3.13 for the perception tools. A new game launch produces a new capture, including different engine and render timing. Keep the archived evidence and locks intact. A new experiment needs fresh file names and its own data split. Each numbered stage below operates on the preceding stage's files.
+
+1. Use [capture.ps1](capture.ps1) with a unique `-Run` and a [plan](plans) file. [batches.ps1](batches.ps1) groups the ordinary clips into short sessions. The additional training plans are [cargo](freight/cargo.txt) and [haul](freight/haul.txt). The script only starts a dedicated session when no game is open.
+2. Use [batch_qa.py](batch_qa.py) with each run name. The script waits for complete clips and rechecks results after shutdown. Labels, time stamps and raw RGB remain in separate paths under `build/regional/vision`. Use [visibility.py](visibility.py) to run shifted-mask controls. Reacquire incomplete sequences from the same plan.
+3. In the perception environment, the selected model used the following commands after collecting the two training cities and the one development city. The project stores run-specific configuration in `models/<name>/setup.json`. Replace the example run name for another training job.
+
+```powershell
+$py = '.venv-tidal-vision/Scripts/python.exe'
+& $py -B regional/vision/prepare.py train
+& $py -B regional/vision/prepare.py dev
+& $py -B regional/vision/enrich.py pack cargo haul
+& $py -B regional/vision/screen.py --extra cargo haul
+& $py -B regional/vision/train.py units02 --epochs 26 --seed 41019 --batch 48 --width 32 --extra cargo haul --screened --joined
+& $py -B regional/vision/export_onnx.py units02
+```
+
+4. [replay.py](replay.py) reads one or more two-file sensor folders and caches predictions. [tune.py](tune.py) compares 28 settings with `--wide` on Garden. The three learned variants are the original, grouped width 32 and grouped width 16. The fourth candidate is the unmodified external baseline. Run `freeze.py` without arguments to check the recorded selection. Fit and select only before opening the test split.
+5. [score.py](score.py) accepts `test` results only for the detector, device, cache, subjects and parameters in the lock. Each row in `evaluation/<tag>/reference.csv` represents a true passage. A blank match is a miss. A blank match in `estimates.csv` is an extra prediction. The [city viewer](../../output/Tidal-Camera-Lab.html) uses those same rows and allows inspection of all ten clips, without retraining.
+6. [describe.py](describe.py) reads the sealed label checks and weather records. Its distance bands count body appearances, so a slow vehicle can contribute repeatedly. [paired_speed.py](paired_speed.py) rotates device order over the same contiguous development images. Its timing excludes game rendering and process transport. Live latency is logged separately in each run's `optical.csv`.
+
+For the shipping model and runtime licenses, see [credits](../sight/CREDITS.md). No original game, game asset library or third-party detector weight is part of the numerical evidence.
