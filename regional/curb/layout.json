@@ -1,0 +1,141 @@
+{
+  "artifact": {
+    "capture.ps1": "43cdf4ea7aabd2831a4839a5e849fc2bb967669fe204f8e93614a0dd39db3490",
+    "game/Host.cs": "281576317bc10707af83f07d0ed36d3d9db2ebd9b75e91b863356f1adac70975",
+    "game/Paired.cs": "3fe7ebd251419e9a4987df34f4b07cdc6eafbe1d65efe31adce0d8e7505158db",
+    "game/Station.cs": "4d4bfe5bd69284b3d68969ce654d15a096e0d55bf5b9ef0a0b3f321724a14a5d"
+  },
+  "bands": {
+    "confirm": {
+      "new1High": 3.0,
+      "new1Low": 3.0,
+      "new2High": 3.0,
+      "new2Low": 3.0,
+      "new3High": 3.0,
+      "new3Low": 3.0
+    },
+    "curb": {
+      "hill1High": 3.0,
+      "hill1Low": 3.0,
+      "hill2High": 3.0,
+      "hill2Low": 3.0,
+      "hill3High": 3.0,
+      "hill3Low": 3.0
+    }
+  },
+  "batch": [
+    "Alpine Villages",
+    "hill1High,20676,512,4,-573.3575,285.3172,551.8826,0.999855,-0.017053,0.0,9,24,45,0,0,12,0,0",
+    "hill1Low,20676,512,4,-573.3575,285.3172,551.8826,0.999855,-0.017053,0.0,5.5,16.608542,45,0,0,12,0,0",
+    "hill2Low,11692,512,4,-643.3634,283.5313,551.8826,0.999675,0.025502,0.0,5.5,16.608542,45,0,0,1,0.5,0.08",
+    "hill2High,11692,512,4,-643.3634,283.5313,551.8826,0.999675,0.025502,0.0,9,24,45,0,0,1,0.5,0.08",
+    "hill3High,23344,512,4,731.67035,227.9731,244.11995,0.623329,-0.040721,0.780899,9,24,45,0,0,14,0.8,0.1",
+    "hill3Low,23344,512,4,731.67035,227.9731,244.11995,0.623329,-0.040721,0.780899,5.5,16.608542,45,0,0,14,0.8,0.1"
+  ],
+  "city": "Alpine Villages",
+  "code": {
+    "../confirm/census.py": "395180501631490cf27c09fc2a92e99a94e844f30fd9df0060d01774eba7d89c",
+    "../confirm/trial.py": "8b49c4e3c247eb6affe59fd4546b7f77f09be98bb517addc030c84ec0763b017",
+    "../vision/tracking.py": "f542eb69b052444a6f6b5b6da9936b6dfc921575f91966d920ce31b503fc5b05",
+    "../vision/worker.py": "eefa2292bd9feb0031a51912a8a499684b68d272c338409b7f770091b4513d34",
+    "Observe.ps1": "0b5c567e115853db2958cde60a311ff4a7834ca9a8c1c28ab49034fadf65d69b",
+    "collect.py": "4af90a9ab72622d1c708c715913eca7ceb49f317472ab0ffaa6fae83e05f6e7d",
+    "evaluate.py": "9ae1cebf37cf515cb39f1be5d3e2a31ccb48a8372f7d316533380a4084342b61",
+    "pixel.py": "31338938a2d46b0a632dfe4768a7a6f490de84aa22d560d8a86390dc173e6d51",
+    "plan_road.py": "4d163ae7dc96be152205abea63cc11f77f372fa1b10df70a0f4672b4ca68c366",
+    "protocol.md": "9ac77abb3010bc6540fdb418bd6010eeadd163b9b88aafe6de05bac74ff057b7"
+  },
+  "device": "cpu",
+  "images": 3072,
+  "pairs": [
+    {
+      "fog": 0,
+      "height": 9,
+      "high": "hill1High",
+      "hour": 12,
+      "id": "hill1",
+      "low": "hill1Low",
+      "lower": 5.5,
+      "pitch": 24,
+      "rain": 0,
+      "segment": 20676,
+      "tilt": 16.608542
+    },
+    {
+      "fog": 0.08,
+      "height": 9,
+      "high": "hill2High",
+      "hour": 1,
+      "id": "hill2",
+      "low": "hill2Low",
+      "lower": 5.5,
+      "pitch": 24,
+      "rain": 0.5,
+      "segment": 11692,
+      "tilt": 16.608542
+    },
+    {
+      "fog": 0.1,
+      "height": 9,
+      "high": "hill3High",
+      "hour": 14,
+      "id": "hill3",
+      "low": "hill3Low",
+      "lower": 5.5,
+      "pitch": 24,
+      "rain": 0.8,
+      "segment": 23344,
+      "tilt": 16.608542
+    }
+  ],
+  "positions": "7bb26ced2fc225705c3107937f83625065b9dafe34deb5b6e5043f7118832334",
+  "protocol": {
+    "../bridge/assess.py": "866e2416dfd2e9c4f6f37f476d2203d3653a23b6bbe5d221a7ff6bb8e909c180",
+    "../bridge/experiment.py": "97224bee4d53b0d0d64e0bca7aa3290093f517098b7d91f6a93bd0a191a7acc2",
+    "../bridge/observe.py": "645a164c886d87d935de008bb06ec9bfaa79d0de894aa526e966922024ea8c5b",
+    "../bridge/recheck.py": "130eb85d2ac9a5618da095ceab409db30c5fa19e962ef7ef521bae8832b6c02d",
+    "../graph/records.py": "4acca6e77a1e5126f9fcfa5a26b224ba50336626fd8ac5aad275888c6be1fac2",
+    "../probe/Export.cs": "0fab9e26619ccb966f391205ee358db0b96683d73e3610711880013a98672b95",
+    "../probe/Host.cs": "a3bf6d2824b08090980776c9149710323a92524c49242b523ce6bf7b571234f8",
+    "../probe/Invoke-Probe.ps1": "030130b1162517d3c5c2b4006f9b6302340c56422bcd07d68bd218a48365fc47",
+    "../probe/Network.cs": "91bf9a7e26389135f785d05a3f13d64c65314d5a15d8da959f10b999eade1ad5",
+    "../sight/ballots.py": "6120f64605a38ded941a248edc76baccb1c69336f4f11ac6aa7d67729a5023a2",
+    "../sight/direction.py": "5ad03f1d18247a4d8b0f80617934610fe8d24b84b6f559c070959dca0c7b2a2c",
+    "../sight/direction_check.py": "a010114247d7f8d5c341e86b4a1522e16e1ab37d2c4e92b3a3c2c9c5e8f4875f",
+    "../sight/matrix.json": "9efbf4fae384df9e86945f2cbbfb4c047d8620d616a2e8b8411484fb97e50219",
+    "../sight/shadow_camera.py": "e24b4f11d4edbde4635c37a26ac656ccf1afcf9ca219d222e61ce3fe6ccec3f5",
+    "../sight/shadow_check.py": "4de8519a6dd2ddbb68b39e7a7ea5f7902bd57522025b5cdf07851c4e793000a3",
+    "../vision/labels.py": "2bb085d2bed8b26dbe1fae55dc92885788c3255413e8bcc0146e53f5d869c636",
+    "../vision/locked.json": "0f81c2e43fb99ea2237281c70023d7b5c0d0fe82905907fc9f6aad036386cdc3",
+    "Observe.ps1": "807617700da56a2dd3fe638dd36ec28968e38cb358b152401bbce6ef9da40675",
+    "capture.py": "36e9c0ed3ac62bea1d2a0782975431fe5f105edec256c830a2c7238a6e4b6c61",
+    "judge.py": "08de261ff7c7f6a26c551c764ad9efce5be6e0fa9d9f94e5d742170ca3442b5b",
+    "optical.py": "6c6f0a9ff87fbca9945c9a7531992e796a4fb840ea441f95e4cbaf9589fd35fd",
+    "protocol.md": "2ecd7c88847cfe7ed06a2d73f473151d03251e3a32ad1640d5294600f4baee9c",
+    "test_trial.py": "2eeb558a3936f32aafdab8acc38281ac24e91379a753b8a4d64d6458fbd4869c",
+    "trial.py": "8b49c4e3c247eb6affe59fd4546b7f77f09be98bb517addc030c84ec0763b017"
+  },
+  "settings": {
+    "begin": 14.0,
+    "end": 40.0,
+    "far": 30.0,
+    "high": 0.55,
+    "low": 0.13,
+    "max_gap": 16.0,
+    "near": 20.0,
+    "outer": 12.0,
+    "slow": 0.1,
+    "stale": false
+  },
+  "survey": {
+    "cars.bin": "ec3d3a5b8757bc58d8db83cc43fdf94c457ec2ae06afbd222432a5f9ad1cadae",
+    "lanes.csv": "1b55e0948c1216f29017e4f3cc9494d11a98f656f1eb54ab1ffacd0262fa6ddb",
+    "nodes.csv": "6f41aea6f13e861821dde62b4f40884f44476f96e6d132576079ec513a616fd8",
+    "segments.csv": "ba11a52d17f435e85c7f5f6fe786a4481e2ddc5652c501f41a577e3655c1b1de",
+    "survey.log": "c1f69904817685aa3b28e1614dbfd6c8cee34be33967ddc600a3223b90bed82f",
+    "survey.txt": "69a6867d4e671131301658fa336330602926a4ea91dde678b4c6499e1d85c943",
+    "versions.csv": "eddb2e66247fe9a3dc536355badc8afb543a3f0b00bf80deb60dc4b0c813e1b7"
+  },
+  "threads": 4,
+  "weights": "d2c77d5c9f94f17c1654d15c1180113cf723f6d5402a0600f1b140d6511001aa"
+}
