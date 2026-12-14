@@ -53,3 +53,6 @@
 /output/pdf/Tidal-Regional-2.0.pdf binary
 
 /output/Tidal-Comparison.html text eol=lf
+
+/output/Tidal-Mounts.html text eol=lf
+/output/pdf/Tidal-Camera-Check.pdf binary

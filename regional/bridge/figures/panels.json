@@ -1,0 +1,66 @@
+[
+  {
+    "clock": 1815.663317,
+    "frame": 256,
+    "gates": [
+      191.87304552620915,
+      129.9884710044806
+    ],
+    "height": 10.0,
+    "key": "spanAHigh",
+    "location": "spanA",
+    "original": "cbf678a1dcfe1d0d3c386e8bbf0b5a644671ddbf7da86661d738754593c9d478",
+    "pitch": 25.0,
+    "sha": "db5a3d0c39cc17c398728f6e5b0a5893f7495d53ac110784e678e4f67596eced",
+    "source": "10d2cb39c43c29302978e8e7da094d413a4310bc0e1d2a962128c46f98341fa0",
+    "still": "paired-spanAHigh.png"
+  },
+  {
+    "clock": 1815.663317,
+    "frame": 256,
+    "gates": [
+      178.2573910190619,
+      140.32091241680897
+    ],
+    "height": 5.5,
+    "key": "spanALow",
+    "location": "spanA",
+    "original": "b3e0f3ff3603d90f847f2592e0481452c4ef2295aa66f363d9ffb7c0f5b26ce8",
+    "pitch": 15.60601,
+    "sha": "2dbaa39eb2a31ff92a214da4aebf9f75b28c5e0624ec25a73d4ab558c981dbf2",
+    "source": "7d8907426ffbd68bc20735daa275367c3d5116dd25fa1b589bfd52a4c59abb67",
+    "still": "paired-spanALow.png"
+  },
+  {
+    "clock": 1866.319297,
+    "frame": 256,
+    "gates": [
+      174.142498504377,
+      116.598925307356
+    ],
+    "height": 9.0,
+    "key": "spanBHigh",
+    "location": "spanB",
+    "original": "c9e498ad65b6417f1ed38749c132082318ac7c0d5cf91d0f5fade6174bd5b6a6",
+    "pitch": 25.0,
+    "sha": "461c406301cca197398fe29929514d6d73c185fa26902e5cc09d1b0ab4751148",
+    "source": "1843c9a8265479a48af1d560d44dcb347bfe7d1f308c07363c3ae5856d212470",
+    "still": "paired-spanBHigh.png"
+  },
+  {
+    "clock": 1866.319297,
+    "frame": 256,
+    "gates": [
+      163.06068861554283,
+      124.95083422424182
+    ],
+    "height": 5.5,
+    "key": "spanBLow",
+    "location": "spanB",
+    "original": "88a6a207fa8841ca6ccd58c9883b5ccbe01db94a96e6fb20760a9065865dbd0c",
+    "pitch": 17.60854,
+    "sha": "14233c50d98d9193cf94d85e8c83974f8a2b888d669a17074cbf39b799c89f24",
+    "source": "db7349533f2fb9ab674ca2aecef5304e3b596c8cfff5332ca6175f70277845ab",
+    "still": "paired-spanBLow.png"
+  }
+]

@@ -137,6 +137,34 @@ def page(video,work,corpus,cases,sync):
         parts.append(dict(id=p['id'],location=p['location'].upper(),start=r['fromFrame'],times=timeline,events=matrix,
                  eyes=eyes))
     export=dict(fps=FPS,total=record['frames'],hash=record['movie'],sync=sync,parts=parts)
+    if not sync:
+        testing=OUT/'siting'
+        replay=read(testing/'check.json')
+        ensure(replay['protocol']==digest(HERE/'selection-plan.md'),'installation plan')
+        confirmed=replay['bridge']
+        raw=testing/'bridge-choices.json'
+        ensure(confirmed['sources'][raw.name]==digest(raw),'changed sightline evidence')
+        checks=read(raw)
+        for part in parts:
+            choice=confirmed['sites'][part['id']]
+            recorded=checks[part['eyes'][0]['clip']]
+            ensure(recorded['rule']==choice['choice'],'different choice')
+            trace=recorded['trace']
+            ensure([r[1] for r in trace]==part['times'][:256],'different monitoring window')
+            hits=[[i,int((s==1)!=entry)] for i,_,seq in trace for s,entry in seq]
+            flag=choice['choice']['first']
+            index=None if flag is None else part['times'].index(flag)
+            ensure(index is None or 0<=index<256,'late choice')
+            part['install']=dict(**choice,frame=index,hits=hits)
+        export.update(survey=confirmed['totals'],additional=replay['confirm']['totals'])
+        export['curb']=[]
+        for area in ('confirm','curb'):
+            proof=read(VISION.parent/'curb/evidence'/(area+'-stills.json'))
+            album=WORK.parent/'curb/gallery'/(area+'.json')
+            ensure(digest(album)==proof['hash'] and proof['area']==area,'width gallery')
+            extra=read(album)
+            ensure(extra['summary']==read(VISION.parent/'curb/evidence'/(area+'.json'))['summary'],'new poll results')
+            export['curb'].append(extra)
     html=(HERE/'viewer.html').read_text(encoding='utf8')
     ensure(html.count('__PAIRS__')==1,'template marker')
     payload=json.dumps(export,separators=(',',':'),ensure_ascii=True,allow_nan=False).replace('<',r'\u003c')

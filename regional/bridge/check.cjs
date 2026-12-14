@@ -53,6 +53,19 @@ async function check(){
       await p.locator('#seek').evaluate((a,f)=>{a.value=f;a.dispatchEvent(new Event('input'))},i)
       await verify(segment.t+i)
     }
+    if(!sync){
+      const station=await p.evaluate(()=>{
+        const a=scene.install,c=a.choice
+        if($('siting').hidden||$('pulses').querySelectorAll('b').length!==c.near+c.far||
+           $('pulses').querySelectorAll('i').length!==(a.frame===null?0:2)||
+           $('sitRows').querySelector('.winner td').textContent!==(c.placement==='low'?'低位':'原位'))throw Error('site check')
+        if(!($('screenAll').textContent.includes(source.survey.screen.matched+' 次')&&
+             $('screenNew').textContent.includes(source.additional.high.true+' 次')))throw Error('new map check')
+        return a.frame??255
+      })
+      await p.locator('#look').click();await verify(segment.t+station)
+      await p.locator('#testHalf').click();await verify(segment.t+256)
+    }
     if(segment.c){
       await p.locator('#pick').selectOption('0')
       const first=await p.evaluate(()=>scene.start+scene.events[0][0])
@@ -88,12 +101,60 @@ async function check(){
     jump(t,scene0.events[n]?n:undefined);return t
   })
   await verify(present)
+  await p.evaluate(()=>scrollTo(0,0))
+  if(!sync){
+    await p.locator('#curbLink').click()
+    const audit=await p.evaluate(async()=>{
+      let images=0,diffs=0,both=0
+      function activate(id,q){
+        const node=$(id);node.value=String(q);node.dispatchEvent(new Event('change'))
+      }
+      for(const [town,c] of source.curb.entries()){
+        activate('curbTown',town)
+        if(c.groups.length!==6)throw Error('street count')
+        for(const [g,t] of c.groups.entries()){
+          activate('curbSite',Math.floor(g/2));activate('curbHeight',g%2)
+          if(!$('disagree').disabled){
+            $('disagree').click()
+            const r=t.frames[+$('pollPosition').value]
+            if(r.measure[0][0]===r.measure[1][0])throw Error('difference locator')
+          }
+          for(const [j,f] of t.frames.entries()){
+            const k=$('pollPosition');k.value=String(j);k.dispatchEvent(new Event('input'))
+            const photo=$('curbImg');await photo.decode()
+            if(photo.naturalWidth!==640||photo.naturalHeight!==360||photo.src!=='data:image/jpeg;base64,'+f.image||
+              !$('curbStamp').textContent.includes('图像帧 '+f.id+' ·')||!$('curbClock').textContent.endsWith('模拟帧 '+f.t)||
+              $('newBand').getAttribute('points')!==t.road.map(v=>v.join(',')).join(' '))throw Error('image clock')
+            const rows=[...$('curbData').rows]
+            if(rows.length!==3||rows.some((r,k)=>r.cells[1].textContent!==f.measure[k][1].toFixed(2)||r.cells[2].textContent!==f.measure[k][2].toFixed(2)))throw Error('width accounting')
+            if(f.measure[0][0]!==f.measure[1][0])diffs++
+            if(f.measure[2][0]!==2)both++
+            images++
+          }
+        }
+      }
+      activate('curbTown',0);activate('curbSite',1);activate('curbHeight',0)
+      return {images,diffs,activeViews:both}
+    })
+    result.curb=audit
+    assert(audit.images>=132)
+    const before=Number(await p.locator('#pollPosition').inputValue())
+    await p.locator('#nextPoll').click();assert.equal(Number(await p.locator('#pollPosition').inputValue()),before+1)
+    await p.locator('#oldPoll').click();assert.equal(Number(await p.locator('#pollPosition').inputValue()),before)
+    await p.locator('#linesOn').click();assert(!await p.locator('#bounds').isVisible())
+    await p.locator('#linesOn').click();assert(await p.locator('#bounds').isVisible())
+    await p.evaluate(()=>scrollTo(0,0))
+  }
   const sizes=[320,390,540,695,696,810,842,1090,1420,1600]
   for(const w of sizes){
     await p.setViewportSize({width:w,height:925})
     await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
     assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&plates.every(a=>a.lens.clientWidth>250)
       &&$('timeline').width>235),'width '+w)
+    if(!sync&&[390,1420].includes(w)){
+      await p.locator('#curb').screenshot({path:path.join(stage,'width-'+w+'.png')})
+      await p.evaluate(()=>scrollTo(0,0))
+    }
     if([390,696,1420].includes(w))await p.screenshot({path:path.join(stage,'mounts-'+w+'.png'),fullPage:true})
   }
   if(!sync){

@@ -25,6 +25,8 @@ async function check(){
       const s=scenes[side],r=s.series[now-s.fromFrame]
       return r.slice(2,6).every((v,j)=>v===+document.getElementById(['fWait','tWait','fPass','tPass'][j]).textContent)
            && +document.getElementById('seek').value===now
+           && ([3,7].every(k=>now<s.chapters[k]||now>=s.chapters[k+1])
+               ||document.getElementById('phase').textContent.endsWith(' '+Math.trunc(r[6]/100)+'%'))
            && (r.length>7?(r[11]===+document.getElementById('f').textContent&&r[12]===+document.getElementById('b').textContent):
                document.getElementById('f').textContent==='—')
     })

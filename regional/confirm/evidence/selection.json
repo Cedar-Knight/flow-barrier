@@ -1,0 +1,79 @@
+{
+  "lifecycle": {
+    "end": 4096,
+    "generations": 854,
+    "observations": 370029,
+    "population_end": 1773,
+    "population_start": 1775,
+    "preexisting": 741,
+    "samples": 513,
+    "still_present": 716,
+    "subsample": 0,
+    "terminal_states": {
+      "present": 716,
+      "released": 102,
+      "untracked": 36
+    },
+    "unmatched_path_records": 2441
+  },
+  "log": {
+    "after_quit_request": {
+      "audio_null": 0,
+      "component": 0,
+      "exceptions": 0,
+      "localization": 0,
+      "road_path_errors": 0,
+      "simulation_errors": 16,
+      "tmpe_thread": 16,
+      "unknown_prefabs": 0
+    },
+    "before_shutdown": {
+      "audio_null": 0,
+      "component": 0,
+      "exceptions": 0,
+      "localization": 10,
+      "road_path_errors": 0,
+      "simulation_errors": 0,
+      "tmpe_thread": 0,
+      "unknown_prefabs": 118
+    },
+    "shutdown": {
+      "audio_null": 0,
+      "component": 0,
+      "exceptions": 0,
+      "localization": 0,
+      "road_path_errors": 0,
+      "simulation_errors": 0,
+      "tmpe_thread": 0,
+      "unknown_prefabs": 0
+    }
+  },
+  "log_sha256": "4b6a2aac349feb2e3d868edd7d7951f2af78f707fa73247fc7a9596dc91387f7",
+  "survey": {
+    "candidates": 48,
+    "extra": {
+      "census.csv": "ee9b8994aee606c4579fc1963e7f0e460e27d00e929f99bdbeeb2e3586f0d078",
+      "lanes-end.csv": "6d9e192fd5daacd6a598ad4bfa27f8f9d04702a08a5d16926e23692fc438827c",
+      "life.csv": "edd61149465bfae3f1ec5bc70836da486517c2941fca30174808f939d7b692a5",
+      "nodes-end.csv": "5cd2b774788ed7f55bd6852fa4187aa1150e1401985196203403bf95095ceb15",
+      "segments-end.csv": "48a6070c32ebb1bb314035eb03260f13e4bdb850cbfab04b2dd032173cbe7351",
+      "terminals.csv": "78aa23107343c15048723ecdb08ca4bfafcf2dba5006968bd3671a841112053b",
+      "turns-end.csv": "494face9138fb42d9f4a5914156c03d0e37a476008eabcca1f484a86952b667b",
+      "turns.csv": "494face9138fb42d9f4a5914156c03d0e37a476008eabcca1f484a86952b667b"
+    },
+    "mobile_readings": 370029,
+    "network": {
+      "lanes": 2336,
+      "nodes": 800,
+      "segments": 815,
+      "turns": 6788
+    },
+    "observed_generations": 854,
+    "samples": 513,
+    "top": [
+      2280,
+      19279,
+      8974
+    ]
+  }
+}

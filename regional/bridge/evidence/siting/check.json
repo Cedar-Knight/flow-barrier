@@ -1,0 +1,247 @@
+{
+  "bridge": {
+    "sites": {
+      "side": {
+        "choice": {
+          "far": 11,
+          "first": null,
+          "insufficient": false,
+          "near": 14,
+          "placement": "high"
+        },
+        "high": {
+          "extra": 3,
+          "f1": 0.8372093023255814,
+          "matched": 18,
+          "missed": 4,
+          "precision": 0.8571428571428571,
+          "recall": 0.8181818181818182,
+          "true": 22
+        },
+        "low": {
+          "extra": 2,
+          "f1": 0.7368421052631579,
+          "matched": 14,
+          "missed": 8,
+          "precision": 0.875,
+          "recall": 0.6363636363636364,
+          "true": 22
+        },
+        "segment": 30013
+      },
+      "spanA": {
+        "choice": {
+          "far": 0,
+          "first": 825.951678,
+          "insufficient": false,
+          "near": 12,
+          "placement": "low"
+        },
+        "high": {
+          "extra": 0,
+          "f1": 0.0,
+          "matched": 0,
+          "missed": 45,
+          "precision": null,
+          "recall": 0.0,
+          "true": 45
+        },
+        "low": {
+          "extra": 0,
+          "f1": 0.6956521739130435,
+          "matched": 24,
+          "missed": 21,
+          "precision": 1.0,
+          "recall": 0.5333333333333333,
+          "true": 45
+        },
+        "segment": 30547
+      },
+      "spanB": {
+        "choice": {
+          "far": 0,
+          "first": 527.090791,
+          "insufficient": false,
+          "near": 33,
+          "placement": "low"
+        },
+        "high": {
+          "extra": 0,
+          "f1": 0.0,
+          "matched": 0,
+          "missed": 31,
+          "precision": null,
+          "recall": 0.0,
+          "true": 31
+        },
+        "low": {
+          "extra": 2,
+          "f1": 0.8214285714285714,
+          "matched": 23,
+          "missed": 8,
+          "precision": 0.92,
+          "recall": 0.7419354838709677,
+          "true": 31
+        },
+        "segment": 12107
+      }
+    },
+    "sources": {
+      "bridge-choices.json": "869e9d4ecbc0f9b6d24e18f7388990d1f6a911d69a44df9945292bc88e6338aa",
+      "bridge-readings.json": "51196ecfc49f3988fbb785d9c328ea70ab85032cac4e8ab50fc1e222a87f47b7",
+      "events.csv": "52425e09339f1c7b38b279b0ca79a763e13cdfb7ab33855e7d3a229fa163fcee"
+    },
+    "totals": {
+      "high": {
+        "extra": 3,
+        "f1": 0.3025210084033613,
+        "matched": 18,
+        "missed": 80,
+        "precision": 0.8571428571428571,
+        "recall": 0.1836734693877551,
+        "true": 98
+      },
+      "low": {
+        "extra": 4,
+        "f1": 0.7484662576687117,
+        "matched": 61,
+        "missed": 37,
+        "precision": 0.9384615384615385,
+        "recall": 0.6224489795918368,
+        "true": 98
+      },
+      "screen": {
+        "extra": 5,
+        "f1": 0.7738095238095238,
+        "matched": 65,
+        "missed": 33,
+        "precision": 0.9285714285714286,
+        "recall": 0.6632653061224489,
+        "true": 98
+      }
+    }
+  },
+  "confirm": {
+    "sites": {
+      "new1": {
+        "choice": {
+          "far": 1,
+          "first": null,
+          "insufficient": false,
+          "near": 2,
+          "placement": "high"
+        },
+        "high": {
+          "extra": 0,
+          "f1": 1.0,
+          "matched": 2,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true": 2
+        },
+        "low": {
+          "extra": 0,
+          "f1": 1.0,
+          "matched": 2,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true": 2
+        },
+        "segment": 2280
+      },
+      "new2": {
+        "choice": {
+          "far": 0,
+          "first": null,
+          "insufficient": true,
+          "near": 0,
+          "placement": "high"
+        },
+        "high": {
+          "extra": 1,
+          "f1": 0.8,
+          "matched": 2,
+          "missed": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "true": 2
+        },
+        "low": {
+          "extra": 0,
+          "f1": 1.0,
+          "matched": 2,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true": 2
+        },
+        "segment": 19279
+      },
+      "new3": {
+        "choice": {
+          "far": 1,
+          "first": null,
+          "insufficient": false,
+          "near": 1,
+          "placement": "high"
+        },
+        "high": {
+          "extra": 0,
+          "f1": 1.0,
+          "matched": 2,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true": 2
+        },
+        "low": {
+          "extra": 0,
+          "f1": 1.0,
+          "matched": 2,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true": 2
+        },
+        "segment": 8974
+      }
+    },
+    "sources": {
+      "confirm-choices.json": "e4ae6b30d005c6008716259b05c93f4ca7f87dc45dcd3a9e6ce0bfff6a5f5b7f",
+      "confirm-readings.json": "36c57ba99f3d40c80954f7c5248b27e5d55463f5199ae3f2babb7b7ad878563e",
+      "events.csv": "a9dc21c90dffec38d83979c0afd2f765516030c79ce2d7701aaec1db4c6a9a62"
+    },
+    "totals": {
+      "high": {
+        "extra": 1,
+        "f1": 0.9230769230769231,
+        "matched": 6,
+        "missed": 0,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "true": 6
+      },
+      "low": {
+        "extra": 0,
+        "f1": 1.0,
+        "matched": 6,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true": 6
+      },
+      "screen": {
+        "extra": 1,
+        "f1": 0.9230769230769231,
+        "matched": 6,
+        "missed": 0,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "true": 6
+      }
+    }
+  },
+  "protocol": "d88f16706f1085f821601b16064cab0f26811044c584f4a5831c46652ffb8d68"
+}

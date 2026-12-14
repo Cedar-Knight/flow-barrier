@@ -74,6 +74,22 @@ if($all -notmatch 'RGB worker ready' -or $all -notmatch 'Optical worker device (
    $all -match 'Optics fault|ERROR |TEST TIMEOUT' -or ($Cpu -and $all -notmatch 'Optical worker device cpu')){throw 'Read the worker log.'}
 & (Join-Path $here '.venv-tidal-vision\Scripts\python.exe') -B (Join-Path $PSScriptRoot '..\verify.py') $folder --save (Join-Path $folder 'verified.json')
 if($LASTEXITCODE){throw 'Release travel or input check failed'}
+$deviceMatch=[regex]::Matches($all,'Optical worker device (cpu|npu)')
+if(!$deviceMatch.Count -or @($deviceMatch|ForEach-Object {$_.Groups[1].Value}|Sort-Object -Unique).Count -ne 1){throw 'Ambiguous worker device'}
+$saveHasher=[Security.Cryptography.SHA256]::Create()
+try{$metadata=[BitConverter]::ToString($saveHasher.ComputeHash([Text.Encoding]::UTF8.GetBytes(($after -join '|')))).Replace('-','')}
+finally{$saveHasher.Dispose()}
+$proof=[ordered]@{
+    scene=$Scene;requested=$target;device=$deviceMatch[0].Groups[1].Value
+    project=[bool]$Project;verified_files=$true
+    TidalSight=(Get-FileHash -LiteralPath $bin).Hash
+    TidalShow=$oldHash;TidalBarrier=$barrierHash
+    save_files=$after.Count;save_metadata=$metadata
+    session=(Get-FileHash -LiteralPath $session).Hash
+    assessment=(Get-FileHash -LiteralPath (Join-Path $folder 'verified.json')).Hash
+    options=(Get-FileHash -LiteralPath (Join-Path $folder 'profile.json')).Hash
+}
+$proof|ConvertTo-Json | Set-Content -LiteralPath (Join-Path $folder 'retail.json') -Encoding ascii
 Write-Output "Preserved TidalBarrier $barrierHash"
 Write-Output "Completed release. $($after.Count) local save metadata entries unchanged. TidalShow $oldHash"
 Write-Output $folder

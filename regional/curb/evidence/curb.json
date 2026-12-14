@@ -1,0 +1,300 @@
+{
+  "audit": "9b52acabf562a55eea5ceaffef9907f5f24778dda8cfb97dedb9c77647dbc71c",
+  "camera": "21ff3a4ce0ec5ece77966424ab683f2d3f1b3c06e56a4fdb2dd94e931c547456",
+  "compiled": 366,
+  "images": 3072,
+  "layout": "2036a3a573b9c09bf76cfed0ba42fd8bd41a1ecf2de0671b86af8548856a7b82",
+  "name": "hill01",
+  "overlap": 0,
+  "polls": "d689830d17514078e394466976003eddbd6ac317cf459228375abd4466f6f779",
+  "sites": {
+    "hill1High": {
+      "active": 0,
+      "base": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 0.0,
+        "pairs_mae": 0.0,
+        "quiet": 21,
+        "stock_absolute": 0.21402405947446823,
+        "stock_mae": 0.005095810939868291,
+        "wrong": 0
+      },
+      "gap": 5.2925279999999475,
+      "night": 0,
+      "parking_frames": 512,
+      "parking_samples": 512,
+      "polls": 21,
+      "rain": [
+        0.0,
+        0.0
+      ],
+      "road": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 0.0,
+        "pairs_mae": 0.0,
+        "quiet": 21,
+        "stock_absolute": 0.21402405947446823,
+        "stock_mae": 0.005095810939868291,
+        "wrong": 0
+      },
+      "segment": 20676,
+      "usable": 21
+    },
+    "hill1Low": {
+      "active": 0,
+      "base": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 1.0,
+        "pairs_mae": 0.023809523809523808,
+        "quiet": 21,
+        "stock_absolute": 0.1685277856886387,
+        "stock_mae": 0.0040125663259199685,
+        "wrong": 0
+      },
+      "gap": 5.2925279999999475,
+      "night": 0,
+      "parking_frames": 512,
+      "parking_samples": 512,
+      "polls": 21,
+      "rain": [
+        0.0,
+        0.0
+      ],
+      "road": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 1.0,
+        "pairs_mae": 0.023809523809523808,
+        "quiet": 21,
+        "stock_absolute": 0.12083777785301208,
+        "stock_mae": 0.0028770899488812403,
+        "wrong": 0
+      },
+      "segment": 20676,
+      "usable": 21
+    },
+    "hill2High": {
+      "active": 0,
+      "base": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 2.0,
+        "pairs_mae": 0.047619047619047616,
+        "quiet": 21,
+        "stock_absolute": 1.9920969009399414,
+        "stock_mae": 0.04743087859380813,
+        "wrong": 0
+      },
+      "gap": 5.384552999999869,
+      "night": 512,
+      "parking_frames": 0,
+      "parking_samples": 0,
+      "polls": 21,
+      "rain": [
+        0.5,
+        0.5
+      ],
+      "road": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 2.0,
+        "pairs_mae": 0.047619047619047616,
+        "quiet": 21,
+        "stock_absolute": 1.5605988390743732,
+        "stock_mae": 0.037157115216056504,
+        "wrong": 0
+      },
+      "segment": 11692,
+      "usable": 21
+    },
+    "hill2Low": {
+      "active": 0,
+      "base": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 5.0,
+        "pairs_mae": 0.11904761904761904,
+        "quiet": 21,
+        "stock_absolute": 2.2453172840178013,
+        "stock_mae": 0.053459935333757175,
+        "wrong": 0
+      },
+      "gap": 5.384552999999869,
+      "night": 512,
+      "parking_frames": 0,
+      "parking_samples": 0,
+      "polls": 21,
+      "rain": [
+        0.5,
+        0.5
+      ],
+      "road": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 5.0,
+        "pairs_mae": 0.11904761904761904,
+        "quiet": 21,
+        "stock_absolute": 1.4578007757663727,
+        "stock_mae": 0.03470954228015173,
+        "wrong": 0
+      },
+      "segment": 11692,
+      "usable": 21
+    },
+    "hill3High": {
+      "active": 0,
+      "base": {
+        "agree": 19,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 0.0,
+        "pairs_mae": 0.0,
+        "quiet": 19,
+        "stock_absolute": 4.762425309047103,
+        "stock_mae": 0.12532698181702903,
+        "wrong": 0
+      },
+      "gap": 4.672443999999928,
+      "night": 0,
+      "parking_frames": 0,
+      "parking_samples": 0,
+      "polls": 19,
+      "rain": [
+        0.8,
+        0.8
+      ],
+      "road": {
+        "agree": 19,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 0.0,
+        "pairs_mae": 0.0,
+        "quiet": 19,
+        "stock_absolute": 0.024436116218566895,
+        "stock_mae": 0.0006430556899622866,
+        "wrong": 0
+      },
+      "segment": 23344,
+      "usable": 19
+    },
+    "hill3Low": {
+      "active": 0,
+      "base": {
+        "agree": 19,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 0.0,
+        "pairs_mae": 0.0,
+        "quiet": 19,
+        "stock_absolute": 0.38517002761363983,
+        "stock_mae": 0.01013605335825368,
+        "wrong": 0
+      },
+      "gap": 4.672443999999928,
+      "night": 0,
+      "parking_frames": 0,
+      "parking_samples": 0,
+      "polls": 19,
+      "rain": [
+        0.8,
+        0.8
+      ],
+      "road": {
+        "agree": 19,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 0.0,
+        "pairs_mae": 0.0,
+        "quiet": 19,
+        "stock_absolute": 0.38517002761363983,
+        "stock_mae": 0.01013605335825368,
+        "wrong": 0
+      },
+      "segment": 23344,
+      "usable": 19
+    }
+  },
+  "summary": {
+    "high": {
+      "active": 0,
+      "base": {
+        "agree": 61,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 2.0,
+        "pairs_mae": 0.01639344262295082,
+        "quiet": 61,
+        "stock_absolute": 6.968546269461513,
+        "stock_mae": 0.057119231716897645,
+        "wrong": 0
+      },
+      "polls": 61,
+      "road": {
+        "agree": 61,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 2.0,
+        "pairs_mae": 0.01639344262295082,
+        "quiet": 61,
+        "stock_absolute": 1.7990590147674084,
+        "stock_mae": 0.014746385366945971,
+        "wrong": 0
+      },
+      "usable": 61
+    },
+    "low": {
+      "active": 0,
+      "base": {
+        "agree": 61,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 6.0,
+        "pairs_mae": 0.04918032786885246,
+        "quiet": 61,
+        "stock_absolute": 2.79901509732008,
+        "stock_mae": 0.022942746699344915,
+        "wrong": 0
+      },
+      "polls": 61,
+      "road": {
+        "agree": 61,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "pairs_absolute": 6.0,
+        "pairs_mae": 0.04918032786885246,
+        "quiet": 61,
+        "stock_absolute": 1.9638085812330246,
+        "stock_mae": 0.01609679164945102,
+        "wrong": 0
+      },
+      "usable": 61
+    }
+  }
+}

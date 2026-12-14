@@ -1,0 +1,531 @@
+{
+  "folders": [
+    {
+      "checks": "adfac60df238c2f98c9bd0534bf0830cb9fa43df791eba14c0e2b5db3bc24d46",
+      "interleaved": "e61825eb497edc9b9a62e8a7c748479b1b996ace4c15ccf41cadf52a88a08924",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 25366528,
+          "disk_before": 353894400,
+          "sha256": "9395619e66cd2d3eba393d3587302a59bc3902701221f4d606b27c92dfff7994",
+          "source": "bridge/captures/looking01/spanAHigh/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 38150144,
+          "disk_before": 353894400,
+          "sha256": "e87b02cae319ab5d687a68d1ac6788385b3bcf060dae5e6a0d7e13884a6f905d",
+          "source": "bridge/captures/looking01/spanAHigh/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 11235328,
+          "disk_before": 353894400,
+          "sha256": "72d3a17a237b4747ba97510c2d3efb7cbd7e0838b0b3bce37ac83bad73bce9b7",
+          "source": "bridge/captures/looking01/spanAHigh/atlas.raw"
+        }
+      ],
+      "rgb": "10d2cb39c43c29302978e8e7da094d413a4310bc0e1d2a962128c46f98341fa0",
+      "summary": "3213ee7c65abefda48b62ca61c77c7dcd598965607fcc320e6c13376ddf2aad3"
+    },
+    {
+      "checks": "f6daa10b5a99860a06415839a4e9edda8b8a5313aa4b1a4492f285e732caa16b",
+      "interleaved": "eb2b436c007cd8c31013c8586fd728fde7102ca0b1e02e6d21924b8bb7cf7b03",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 33386496,
+          "disk_before": 353894400,
+          "sha256": "3e9ed8c40393111826b71236d2131f9ac7f386642f0df4556fb538e878285c09",
+          "source": "bridge/captures/looking01/spanALow/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 33579008,
+          "disk_before": 353894400,
+          "sha256": "ec8e2b689fd308dc5c87992e12e4868c6bc7a4cdfba50822177fc705c53407ff",
+          "source": "bridge/captures/looking01/spanALow/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 11325440,
+          "disk_before": 353894400,
+          "sha256": "e823b89140743b88d16aef27f246e4eae3db87d83bc091d12809f85ab1e39e0b",
+          "source": "bridge/captures/looking01/spanALow/atlas.raw"
+        }
+      ],
+      "rgb": "7d8907426ffbd68bc20735daa275367c3d5116dd25fa1b589bfd52a4c59abb67",
+      "summary": "64eba9182e68fbfcc9a960c8b4aba4a78ded6722575542b3bef60b74e8412fd2"
+    },
+    {
+      "checks": "701bf52e119bf138e5658cdea4e38e68caa276bd2fb7261673fe28b43d46b617",
+      "interleaved": "ccc4d2664af60762e61d19dfce28ff35d089eb738f5787c7925a05162ff0e937",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 22523904,
+          "disk_before": 353894400,
+          "sha256": "af76b8db58a6603045d02acc612d21c7e987a6bf07d1afc69f1977d465a00c53",
+          "source": "bridge/captures/looking01/spanBLow/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 22638592,
+          "disk_before": 353894400,
+          "sha256": "a699cdfaa2d60fb438639a3c99431081c6096a3f1ab32eb31799f5223816583b",
+          "source": "bridge/captures/looking01/spanBLow/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 8462336,
+          "disk_before": 353894400,
+          "sha256": "458cce2a7d61d3aab36a421df539d0e5d65b7ffdd582c7295537ac56ab749724",
+          "source": "bridge/captures/looking01/spanBLow/atlas.raw"
+        }
+      ],
+      "rgb": "db7349533f2fb9ab674ca2aecef5304e3b596c8cfff5332ca6175f70277845ab",
+      "summary": "7772cd8cdb2d008e5bd3d379eb57c7268efca1c93a75fb0c29652a38d11f8aa0"
+    },
+    {
+      "checks": "8126ed85e5af60bf941f7174352f41f4815195bacb85043713bc4e67daef5887",
+      "interleaved": "04357e3b6645805498e5ec81c3abc2857df667d356cc4ca20d2ea730ad41ccbd",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 16453632,
+          "disk_before": 353894400,
+          "sha256": "8af798228d72a67de0669001798b4c5e3beb75ccb6b9794ad76b928284e084c0",
+          "source": "bridge/captures/looking01/spanBHigh/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 26136576,
+          "disk_before": 353894400,
+          "sha256": "7d84e794904a4b4d019204243fcde3045e2d5bfae5b1243b8e00898b89fc8ba2",
+          "source": "bridge/captures/looking01/spanBHigh/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 8318976,
+          "disk_before": 353894400,
+          "sha256": "9a73b96eddd607dce5a0528e4471843cccc28fb4ecfe0a20229cae9c448fc779",
+          "source": "bridge/captures/looking01/spanBHigh/atlas.raw"
+        }
+      ],
+      "rgb": "1843c9a8265479a48af1d560d44dcb347bfe7d1f308c07363c3ae5856d212470",
+      "summary": "8fefcc401a3b61f1b9796e2afd14bfc502e484a60fb8a464bc44dab172fe191b"
+    },
+    {
+      "checks": "b171d5f43cd781ba5e30fbbd98da049ae3721f3e4bb309c7147268931976b763",
+      "interleaved": "c45bbf2389ade607001b6f203caa48c105ca01a2de37bb73c256fcb02933fc07",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 42405888,
+          "disk_before": 353894400,
+          "sha256": "2039857b6b4364121dbac51c682e26934d21a398a0253fa9b2f32d03bf5b54de",
+          "source": "bridge/captures/looking01/sideHigh/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 42336256,
+          "disk_before": 353894400,
+          "sha256": "5d332b2f8e7e228a0c188fdbd48ced5fbad384e01241cd649d19efe1092fd5a3",
+          "source": "bridge/captures/looking01/sideHigh/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 16695296,
+          "disk_before": 353894400,
+          "sha256": "b7db5b2fd970c29e18b4e6905c8440cad262e200c7abaaf29cef3e6e229682d8",
+          "source": "bridge/captures/looking01/sideHigh/atlas.raw"
+        }
+      ],
+      "rgb": "c3b682e375c465a27294591275e6990d339bbba30c6f7c6f35f92003ee2bf7d3",
+      "summary": "cc9fe89daeb4a275f70f0c12c072ce0e576f3c4c924aa3190271705db294a67a"
+    },
+    {
+      "checks": "30192a8344d8fed40c866786b1405f4a5277bd3eb0afea6bf6be6cd8dfe73867",
+      "interleaved": "690ed9c8afa366f10d15e6c2aae753b92ccf339e242cec1842e3062ed0abe852",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 37052416,
+          "disk_before": 353894400,
+          "sha256": "9d2f34a6b1efd3d9de6e6a15fe58b1b5412a57649383731797567433c4b699c1",
+          "source": "bridge/captures/looking01/sideLow/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 37011456,
+          "disk_before": 353894400,
+          "sha256": "63a35d5d2ad63840765fa9e09256df69226898a6887e48bc3302f60ef30e1c3b",
+          "source": "bridge/captures/looking01/sideLow/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 15581184,
+          "disk_before": 353894400,
+          "sha256": "63e75dd15b85eda56368da9e51736f8dd92add7db71cedf1b6042cf2a151d361",
+          "source": "bridge/captures/looking01/sideLow/atlas.raw"
+        }
+      ],
+      "rgb": "1ca29f2461f72b25a20d9f5757577ed76f26883694c6e3223df89da89a4481ad",
+      "summary": "3e04a145c31fe6fd82ab23bc1bfba78efe0ec7f1235b89b8a35eea2205c2e05e"
+    },
+    {
+      "checks": "18825e05c6fd015879d9af877891c9636745f679cd98afd941f934bec78327ff",
+      "interleaved": "e447a421dd936298269b6b0ec4fab0835767bcb4c6dfac92e652d56544351e1d",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 12439552,
+          "disk_before": 353894400,
+          "sha256": "510f6660e351cba140b665eeb91902735bafdcc4682a07608fb68a0c1ef999a5",
+          "source": "confirm/captures/sunny01/new1High/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 12804096,
+          "disk_before": 353894400,
+          "sha256": "95f3314837cb96c5d5c25856b8dfcd65fa8f7d5c84d019a3469a908c749669d6",
+          "source": "confirm/captures/sunny01/new1High/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 6303744,
+          "disk_before": 353894400,
+          "sha256": "5d06b9ff51c7cfcc4715ce80461a177844a34ed4198823bb9393f2e3ba7d54fe",
+          "source": "confirm/captures/sunny01/new1High/atlas.raw"
+        }
+      ],
+      "rgb": "970a8cdc7b35abe0d891b6262abd983a8e8aebe3426bb447d93499c9d4a44899",
+      "summary": "618dbca42bbafad3d535914cbb0465c58bbeb7932337ceccab17b10870b23f04"
+    },
+    {
+      "checks": "01463a8f8da15172e1d71ac443689c19857be6d01f97708fd22b5f15e1cee064",
+      "interleaved": "3207f4c1db6d9379a16e645e7de30d70dbef43893eee9bc84c6aa4298c696144",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 11067392,
+          "disk_before": 353894400,
+          "sha256": "d60e4909ac2550654e1d04af454128a8235aee704225b8d3656b053001ca8c6f",
+          "source": "confirm/captures/sunny01/new1Low/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 11862016,
+          "disk_before": 353894400,
+          "sha256": "7fd494e735fb6471303434b663c647d5bb4b40fb56cb007d6c04faf69956e96c",
+          "source": "confirm/captures/sunny01/new1Low/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 6492160,
+          "disk_before": 353894400,
+          "sha256": "4e8ab69d67be1c1126595ef50019938cad8a84b4cc0fac84c7f6c5214aefdde9",
+          "source": "confirm/captures/sunny01/new1Low/atlas.raw"
+        }
+      ],
+      "rgb": "5a2c01ac86f77794a87fafc1620092429a296d2c7a4a526781aa25c67225835b",
+      "summary": "6c948d3f7d844647afa68d357b4481cf80d70ae057d4cc14f7140823e0f40069"
+    },
+    {
+      "checks": "e8bd8abbb1bf4cdb9f37afe5d11ad06790df743e1ffb4452418bf12fcac63d15",
+      "interleaved": "9e7b7e165cd61ffc0350e0e446d00758171c03e491c15e162ec84eac1312ea7a",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 36216832,
+          "disk_before": 353894400,
+          "sha256": "78fc1cce930b71387f488f5372dd99225de2d66e56e32af99ba4a3f3fc80bc88",
+          "source": "confirm/captures/sunny01/new2Low/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 36274176,
+          "disk_before": 353894400,
+          "sha256": "ea0095437d0aa6914cca8790f40db24feda4f7e9c0cabf10e227436c4206d5d3",
+          "source": "confirm/captures/sunny01/new2Low/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 11567104,
+          "disk_before": 353894400,
+          "sha256": "e9f0d7de8a5d59d3683ca2c86be6862cf03bcf133f828038fef3ba31acdfed94",
+          "source": "confirm/captures/sunny01/new2Low/atlas.raw"
+        }
+      ],
+      "rgb": "731597f4e60827afaf50fe0830557074e03cbcc65e226c05be6e0c434f5db01b",
+      "summary": "84322042bdb287d2ea083f16e62a4c48bc8aa902a4d5a4e618d25f76bde13d09"
+    },
+    {
+      "checks": "ab205288ffe3037bf1669b581581ad7212965ebf91109493486c3cbc818f47c8",
+      "interleaved": "d9cbe0dceafad69bd2b78eb7aa5b72e36fb15207c5fa628bb8184a9875bcfe7a",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 38948864,
+          "disk_before": 353894400,
+          "sha256": "9b4f7a6fc4f280d5036bb7d4af3628c2c141beac2b8653cdbe43edd9279ef75f",
+          "source": "confirm/captures/sunny01/new2High/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 39657472,
+          "disk_before": 353894400,
+          "sha256": "45d6f215bd6a9287f7d0475a73a90b33e9785d2ef45e5fbfb9aa343230e56678",
+          "source": "confirm/captures/sunny01/new2High/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 11526144,
+          "disk_before": 353894400,
+          "sha256": "442088b350e028def58bc92d7b0f8d3072d2d10a3fbc9ca461db89ae8d1efcd7",
+          "source": "confirm/captures/sunny01/new2High/atlas.raw"
+        }
+      ],
+      "rgb": "48f222f86e724e403ec380cf9649d07fccf3d1507e6e2a74b8f59dd1a160e665",
+      "summary": "76f965332a2698660f49b0b283db98f8f5ff25bb93295d27f9126a39f5cf0185"
+    },
+    {
+      "checks": "83fef6df81a96d4d6ed85cac0601b27059f9f9ed089e6b7d6f0a1dda6c3cb348",
+      "interleaved": "8de10b6ce9f984f7fdf5b30eb9bd00e2afae27315993bae0871defccf24cb76b",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 22028288,
+          "disk_before": 353894400,
+          "sha256": "508bbe14b4df913b618f71cebbad1e1824a7ba009debd8a7f3deb23643c48e8a",
+          "source": "confirm/captures/sunny01/new3High/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 23134208,
+          "disk_before": 353894400,
+          "sha256": "2afdc9785ae5de8aae890a29908af219402ff28b7b33c59a54e9f2420e0fd847",
+          "source": "confirm/captures/sunny01/new3High/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 9875456,
+          "disk_before": 353894400,
+          "sha256": "7dfcd916a546e9bb8d4f7662c258956a4a20ea5cde70f0a3102835b672c276e4",
+          "source": "confirm/captures/sunny01/new3High/atlas.raw"
+        }
+      ],
+      "rgb": "e59df0dbff2cd9468a5defcc7275ea8ae9a6307d1688311d57ec60c306a0bede",
+      "summary": "8abafa57edaec6c3b1ea6d87e05a530a4bab074791ad886d955cfdf225631722"
+    },
+    {
+      "checks": "2be35e8037c37c437553788c92bd73650d106830e932ff368d47e5607c71dfec",
+      "interleaved": "b78b63010f787cbcbc56009ce664989d2c43b7b66514d2ddce9365543f1be012",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 19054592,
+          "disk_before": 353894400,
+          "sha256": "953d1b8834a7a8cec0c81e99328172ec5dc4829bffae94ccdcb21dac4c9114f2",
+          "source": "confirm/captures/sunny01/new3Low/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 19386368,
+          "disk_before": 353894400,
+          "sha256": "cbe3163dbaa6ca23fa5881cce6bab2953262b9438bdcf80d8ab2c9a717dc3fe0",
+          "source": "confirm/captures/sunny01/new3Low/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 9875456,
+          "disk_before": 353894400,
+          "sha256": "8f94a84e34bb3511cadd7a47383c5d59afae39146fb7390ed5e29522517f72f6",
+          "source": "confirm/captures/sunny01/new3Low/atlas.raw"
+        }
+      ],
+      "rgb": "868b241299467b955a067bea45c0147e8845ec2f5f60633bbd48131f40c7665a",
+      "summary": "02f1cd29ef5754748e4ba5cf49cb4e71d35e0b7ffebe601d6c63cea2d4a30da1"
+    },
+    {
+      "checks": "e2a861813480b2584e1a9fb5e9503b229d094cb7ee70299fb7d0c82743d2a251",
+      "interleaved": "5f6e6a68fbe019ab5e4029282180fa2a1e5c83a5ad64cb2fcf0b3b5ba92a1e60",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 23433216,
+          "disk_before": 353894400,
+          "sha256": "28c26b2f938df730b183b028174409bd11b5423b7110d91478a4d147ef02d9a9",
+          "source": "curb/captures/hill01/hill1High/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 24666112,
+          "disk_before": 353894400,
+          "sha256": "fa71ce474f5bb105f9c1e9f162e9cbc8ee88460de3e6ee02d95df322cbdc3e95",
+          "source": "curb/captures/hill01/hill1High/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 6422528,
+          "disk_before": 353894400,
+          "sha256": "988223933788287b6e69088f3e0691ba8aa87f010196734299c70c969971fe61",
+          "source": "curb/captures/hill01/hill1High/atlas.raw"
+        }
+      ],
+      "rgb": "a1b4363d4917bb2ae10d11327816764a28897d4b8562b24470136f1f51037368",
+      "summary": "77430ad20dfda30cf40f5f51ab7e90d31a7fbf8959368a6e0d48ae21f679a098"
+    },
+    {
+      "checks": "d7deef2a0910828ddfa6882b5b19101029a31f6ecd7549f14be712c2576d9934",
+      "interleaved": "545c0399fa835e89803b1c5856a92ca9102a48d22318f9c46068937557a001fe",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 23183360,
+          "disk_before": 353894400,
+          "sha256": "2a4f0f5a1ad34e67514a8b642369c2c1fbff8f17c438438fdf3ec200021ea297",
+          "source": "curb/captures/hill01/hill1Low/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 24588288,
+          "disk_before": 353894400,
+          "sha256": "260f9c379839a8535d7f45fa6856b8f98dc087ce3c8c2cc9577bcd3b8b32246f",
+          "source": "curb/captures/hill01/hill1Low/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 6471680,
+          "disk_before": 353894400,
+          "sha256": "8bd5d49a5350e7da6f71e936f1b766b308a2219e2730da6dea42ea38b53749a4",
+          "source": "curb/captures/hill01/hill1Low/atlas.raw"
+        }
+      ],
+      "rgb": "82639f4adf099d5212a2f65d6a93ea3a1573eaa86f3cd6fa8489043621b5079c",
+      "summary": "25fe18cda882a3018f127fd1cb7f5330eefea808f7cbb4c6950c00732627cedd"
+    },
+    {
+      "checks": "85d3e404ce929cf3e7f0b9ec214ef169d31fd86f449b7b88798a0564841c4bd7",
+      "interleaved": "ea05382ca4cbab9f82e203370533cdbc06693c04180c2ee5f75fa4f1dd699e57",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 11194368,
+          "disk_before": 353894400,
+          "sha256": "5116ff1f1296f7a2c89e69cfdab152f9096624123e983ffda0378c372b000ec5",
+          "source": "curb/captures/hill01/hill2Low/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 11407360,
+          "disk_before": 353894400,
+          "sha256": "6e4bdb0d3b75cf4be51d064b53d35ca873c746692dbf7f39c7555b52405cb8d1",
+          "source": "curb/captures/hill01/hill2Low/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 6418432,
+          "disk_before": 353894400,
+          "sha256": "031c35264618b97e4350f802d8edb6a6269456f4dbb9c22721c0c7c95d960460",
+          "source": "curb/captures/hill01/hill2Low/atlas.raw"
+        }
+      ],
+      "rgb": "ed99155c06fc05e7bb8cd44f32a338344e135ccfdec211e431984618ffb49eff",
+      "summary": "fb29f4b27490986c663e80e7ecb3aea95d54336223c867ec11a9869f98b39ccb"
+    },
+    {
+      "checks": "8ade239e9be03662e8e8477a2836cedaa7c0aadf0dfb016fad30871c8a1a6e8f",
+      "interleaved": "6e063efee751aa0a8e7c1ca10371e435b8537fd213aa17063707322ab931a013",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 9920512,
+          "disk_before": 353894400,
+          "sha256": "f8014adf8d4ca871419aefb8be58718ef74c28053f82b2827e1d28c23bf7d9bf",
+          "source": "curb/captures/hill01/hill2High/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 10297344,
+          "disk_before": 353894400,
+          "sha256": "0d28268b26aaae501d6dd4ca6bc31d37d7c701ff69ed96a245ad479b8d7ba8bb",
+          "source": "curb/captures/hill01/hill2High/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 6275072,
+          "disk_before": 353894400,
+          "sha256": "7e84ff4ac30938207b2e9a0962977aeabe64776e69fad896db54782723426d54",
+          "source": "curb/captures/hill01/hill2High/atlas.raw"
+        }
+      ],
+      "rgb": "ec06010c0595692136fa0f91a2b3125a8b42799dd89106256210026d0bf8a0e5",
+      "summary": "618c842c35feae11c18dd66827bd9f6633164ab35ecdd34d97e63d19ef4b03ab"
+    },
+    {
+      "checks": "4e0a38abe146851b9c4a6ce3a015d166244bfc87b0ad5df232c6b16affe34d13",
+      "interleaved": "2c006af1c6e1494da35dc97d0d3156a2552d00b4ba996a2f66b49465947b1a40",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 2191360,
+          "disk_before": 353894400,
+          "sha256": "a30cc8ca736221affd334c6a9551d1ba81155cc06da14d1beb635f44ca5b1c9e",
+          "source": "curb/captures/hill01/hill3High/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 2191360,
+          "disk_before": 353894400,
+          "sha256": "aded6179b95ef25f27b4d7d97982cd2dcdc166806317cde1b16fb354c3975cb4",
+          "source": "curb/captures/hill01/hill3High/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 905216,
+          "disk_before": 353894400,
+          "sha256": "87279395505274a8f9404574d43232e821586a239af8f0983a66c78c40e8d58d",
+          "source": "curb/captures/hill01/hill3High/atlas.raw"
+        }
+      ],
+      "rgb": "c26b5c762d54d42d69ce7ca30316349b045bedbb3c868fde5a1fb29423385977",
+      "summary": "9db7cd078640b7d243265ad0a1ea9705bacb229574a2686528d4b315a8c1e62f"
+    },
+    {
+      "checks": "54847b03bfcaf958fd8616d251b014315273a343a5c9addc0284d58f7958d0fc",
+      "interleaved": "6ecb6a12ba0930eb103dd100b2537b35c010d1bbc4af244dc332239816368392",
+      "layers": [
+        {
+          "bytes": 353894400,
+          "disk_after": 2265088,
+          "disk_before": 353894400,
+          "sha256": "4c673f75f93144bab429f63a91e96d6bb89f6455c35a66f77c7de67f2f4c2152",
+          "source": "curb/captures/hill01/hill3Low/id.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 2265088,
+          "disk_before": 353894400,
+          "sha256": "c6b546a07d7fe9e531c9320e1b291f2f4e7498fbcb8ce83ed5ba9b42ec72dc7d",
+          "source": "curb/captures/hill01/hill3Low/over.raw"
+        },
+        {
+          "bytes": 353894400,
+          "disk_after": 921600,
+          "disk_before": 353894400,
+          "sha256": "d2f8295c9b312500c143738fc95327332d58baf44cc09b463caf2a521da3da72",
+          "source": "curb/captures/hill01/hill3Low/atlas.raw"
+        }
+      ],
+      "rgb": "26f4e91e89f0ec1968846589bb833bba01dcd4f621f6b8a37b1ada532a47bf17",
+      "summary": "a7a785f8de7a15b55a498b54b407af05ec4819f93c53beedb81d449827f6f0e7"
+    }
+  ],
+  "totals": {
+    "bytes": 19110297600,
+    "disk_after": 962191360,
+    "disk_before": 19110297600
+  }
+}

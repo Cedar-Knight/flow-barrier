@@ -1,0 +1,544 @@
+{
+  "compiled_votes": 396,
+  "files": {
+    "build/regional/bridge/looking01/corpus/digests.csv": "8d2a4e79d86e8230922ca4c25e2e174a37eb0ae6a1c633805a97bf7191fac5e7",
+    "build/regional/confirm/sunny01/corpus/audit/sunny01.json": "b3a75615dad1052b3acc659bac3aed9958f0359b948c46af862ada34c4848f59",
+    "build/regional/confirm/sunny01/corpus/digests.csv": "5a2ad33f183299389cf0000ce95c0f04c4c5ca2d4bb0fc87517bfa5499dcf396",
+    "build/regional/confirm/sunny01/packet.csv": "4fa2b815cdfedababb625d5ff82cc6792a67e49faaf083092888946979bab468",
+    "build/regional/confirm/sunny01/predictions/run.json": "d7697af272143af5db94b34d2b78754ead326d6b6974a175b29c707ccd50003a",
+    "build/regional/confirm/sunny01/tables/events.csv": "a9dc21c90dffec38d83979c0afd2f765516030c79ce2d7701aaec1db4c6a9a62",
+    "build/regional/confirm/sunny01/tables/predictions.csv": "23e43d967ed91e2e962a21bb8c0bc5b93e525e7df6dc2b8f1d2830da51e28a39",
+    "build/regional/confirm/sunny01/tables/windows.csv": "3a91020554ab8da8ee20d90678a4276d64929dc0385c1636939c0c1d2dd01754",
+    "regional/confirm/layout.json": "f2a3d41d075962697123f790d261de20130577721aba6e2fc9a12247dbc5bae5"
+  },
+  "images": 3072,
+  "name": "sunny01",
+  "paired": {
+    "both_missed": 1,
+    "lost": 0,
+    "net": 0,
+    "recovered": 0,
+    "retained": 8
+  },
+  "polls": "b6693d04f9e455a152bbb686acf874d349a054e6de9484752028e88f66c3771b",
+  "pooled": {
+    "high": {
+      "decisions": {
+        "base": {
+          "active": 0,
+          "agree": 30,
+          "correct": 0,
+          "extra": 36,
+          "missed": 0,
+          "quiet": 30,
+          "stock_mae": 0.6858110657300461,
+          "wrong": 0
+        },
+        "changes": 4,
+        "lost_matches": 0,
+        "new_matches": 4,
+        "polls": 66,
+        "slow": {
+          "active": 0,
+          "agree": 34,
+          "correct": 0,
+          "extra": 32,
+          "missed": 0,
+          "quiet": 34,
+          "stock_mae": 0.6844032910567793,
+          "wrong": 0
+        }
+      },
+      "metrics": {
+        "absolute": 2,
+        "agreed": 12,
+        "decisions": 32,
+        "extra": 1,
+        "f1": 0.8888888888888888,
+        "far_loss": 0.04129079875348532,
+        "matched": 8,
+        "missed": 1,
+        "no_far_pixels": 0,
+        "precision": 0.8888888888888888,
+        "predicted": 9,
+        "recall": 0.8888888888888888,
+        "spurious": 20,
+        "true": 9,
+        "wape": 0.25,
+        "window_estimate": 8,
+        "window_truth": 8,
+        "windows": 64,
+        "wrong": 0
+      },
+      "usable": 66
+    },
+    "low": {
+      "decisions": {
+        "base": {
+          "active": 0,
+          "agree": 50,
+          "correct": 0,
+          "extra": 16,
+          "missed": 0,
+          "quiet": 50,
+          "stock_mae": 0.6558182861966392,
+          "wrong": 0
+        },
+        "changes": 2,
+        "lost_matches": 0,
+        "new_matches": 2,
+        "polls": 66,
+        "slow": {
+          "active": 0,
+          "agree": 52,
+          "correct": 0,
+          "extra": 14,
+          "missed": 0,
+          "quiet": 52,
+          "stock_mae": 0.6558182867328551,
+          "wrong": 0
+        }
+      },
+      "metrics": {
+        "absolute": 1,
+        "agreed": 14,
+        "decisions": 32,
+        "extra": 0,
+        "f1": 0.9411764705882353,
+        "far_loss": 0.057219837428075626,
+        "matched": 8,
+        "missed": 1,
+        "no_far_pixels": 0,
+        "precision": 1.0,
+        "predicted": 8,
+        "recall": 0.8888888888888888,
+        "spurious": 18,
+        "true": 9,
+        "wape": 0.125,
+        "window_estimate": 7,
+        "window_truth": 8,
+        "windows": 64,
+        "wrong": 0
+      },
+      "usable": 66
+    }
+  },
+  "prior_bridge": 0,
+  "prior_images": 0,
+  "sites": {
+    "new1": {
+      "high": {
+        "clip": "new1High",
+        "decisions": {
+          "base": {
+            "active": 0,
+            "agree": 23,
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "quiet": 23,
+            "stock_mae": 0.00231726726760035,
+            "wrong": 0
+          },
+          "changes": 0,
+          "lost_matches": 0,
+          "new_matches": 0,
+          "polls": 23,
+          "slow": {
+            "active": 0,
+            "agree": 23,
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "quiet": 23,
+            "stock_mae": 0.00231726726760035,
+            "wrong": 0
+          }
+        },
+        "meta": {
+          "frames": 512,
+          "height": 9.0,
+          "last": 2948.322123,
+          "median_gap": 5.555069000000003,
+          "night": 0,
+          "pitch": 24.0,
+          "rain": [
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "absolute": 0,
+          "agreed": 11,
+          "decisions": 11,
+          "extra": 0,
+          "f1": 1.0,
+          "far_loss": 0.049072817729534146,
+          "matched": 3,
+          "missed": 0,
+          "no_far_pixels": 0,
+          "precision": 1.0,
+          "predicted": 3,
+          "recall": 1.0,
+          "spurious": 0,
+          "true": 3,
+          "wape": 0.0,
+          "window_estimate": 3,
+          "window_truth": 3,
+          "windows": 22,
+          "wrong": 0
+        },
+        "observations_changed": 0,
+        "usable": 23
+      },
+      "low": {
+        "clip": "new1Low",
+        "decisions": {
+          "base": {
+            "active": 0,
+            "agree": 23,
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "quiet": 23,
+            "stock_mae": 0.005877528663562692,
+            "wrong": 0
+          },
+          "changes": 0,
+          "lost_matches": 0,
+          "new_matches": 0,
+          "polls": 23,
+          "slow": {
+            "active": 0,
+            "agree": 23,
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "quiet": 23,
+            "stock_mae": 0.005877528663562692,
+            "wrong": 0
+          }
+        },
+        "meta": {
+          "frames": 512,
+          "height": 5.5,
+          "last": 2948.322123,
+          "median_gap": 5.555069000000003,
+          "night": 0,
+          "pitch": 16.60854,
+          "rain": [
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "absolute": 0,
+          "agreed": 10,
+          "decisions": 11,
+          "extra": 0,
+          "f1": 1.0,
+          "far_loss": 0.06744127304874968,
+          "matched": 3,
+          "missed": 0,
+          "no_far_pixels": 0,
+          "precision": 1.0,
+          "predicted": 3,
+          "recall": 1.0,
+          "spurious": 1,
+          "true": 3,
+          "wape": 0.0,
+          "window_estimate": 3,
+          "window_truth": 3,
+          "windows": 22,
+          "wrong": 0
+        },
+        "observations_changed": 0,
+        "usable": 23
+      },
+      "pairs": {
+        "both_missed": 0,
+        "lost": 0,
+        "net": 0,
+        "recovered": 0,
+        "retained": 3
+      },
+      "segment": 2280
+    },
+    "new2": {
+      "high": {
+        "clip": "new2High",
+        "decisions": {
+          "base": {
+            "active": 0,
+            "agree": 6,
+            "correct": 0,
+            "extra": 16,
+            "missed": 0,
+            "quiet": 6,
+            "stock_mae": 0.9701907380738042,
+            "wrong": 0
+          },
+          "changes": 0,
+          "lost_matches": 0,
+          "new_matches": 0,
+          "polls": 22,
+          "slow": {
+            "active": 0,
+            "agree": 6,
+            "correct": 0,
+            "extra": 16,
+            "missed": 0,
+            "quiet": 6,
+            "stock_mae": 0.9701907357031648,
+            "wrong": 0
+          }
+        },
+        "meta": {
+          "frames": 512,
+          "height": 9.0,
+          "last": 2877.938365,
+          "median_gap": 5.509674999999788,
+          "night": 512,
+          "pitch": 24.0,
+          "rain": [
+            0.5,
+            0.5
+          ]
+        },
+        "metrics": {
+          "absolute": 1,
+          "agreed": 1,
+          "decisions": 11,
+          "extra": 1,
+          "f1": 0.8,
+          "far_loss": 0.0003120773951940081,
+          "matched": 2,
+          "missed": 0,
+          "no_far_pixels": 0,
+          "precision": 0.6666666666666666,
+          "predicted": 3,
+          "recall": 1.0,
+          "spurious": 10,
+          "true": 2,
+          "wape": 0.5,
+          "window_estimate": 3,
+          "window_truth": 2,
+          "windows": 22,
+          "wrong": 0
+        },
+        "observations_changed": 87,
+        "usable": 22
+      },
+      "low": {
+        "clip": "new2Low",
+        "decisions": {
+          "base": {
+            "active": 0,
+            "agree": 18,
+            "correct": 0,
+            "extra": 4,
+            "missed": 0,
+            "quiet": 18,
+            "stock_mae": 0.7281171436506239,
+            "wrong": 0
+          },
+          "changes": 0,
+          "lost_matches": 0,
+          "new_matches": 0,
+          "polls": 22,
+          "slow": {
+            "active": 0,
+            "agree": 18,
+            "correct": 0,
+            "extra": 4,
+            "missed": 0,
+            "quiet": 18,
+            "stock_mae": 0.7281171442432837,
+            "wrong": 0
+          }
+        },
+        "meta": {
+          "frames": 512,
+          "height": 5.5,
+          "last": 2877.938365,
+          "median_gap": 5.509674999999788,
+          "night": 512,
+          "pitch": 16.60854,
+          "rain": [
+            0.5,
+            0.5
+          ]
+        },
+        "metrics": {
+          "absolute": 0,
+          "agreed": 3,
+          "decisions": 11,
+          "extra": 0,
+          "f1": 1.0,
+          "far_loss": 0.0019433013260173753,
+          "matched": 2,
+          "missed": 0,
+          "no_far_pixels": 0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "spurious": 8,
+          "true": 2,
+          "wape": 0.0,
+          "window_estimate": 2,
+          "window_truth": 2,
+          "windows": 22,
+          "wrong": 0
+        },
+        "observations_changed": 15,
+        "usable": 22
+      },
+      "pairs": {
+        "both_missed": 0,
+        "lost": 0,
+        "net": 0,
+        "recovered": 0,
+        "retained": 2
+      },
+      "segment": 19279
+    },
+    "new3": {
+      "high": {
+        "clip": "new3High",
+        "decisions": {
+          "base": {
+            "active": 0,
+            "agree": 1,
+            "correct": 0,
+            "extra": 20,
+            "missed": 0,
+            "quiet": 1,
+            "stock_mae": 1.1364779501621212,
+            "wrong": 0
+          },
+          "changes": 4,
+          "lost_matches": 0,
+          "new_matches": 4,
+          "polls": 21,
+          "slow": {
+            "active": 0,
+            "agree": 5,
+            "correct": 0,
+            "extra": 16,
+            "missed": 0,
+            "quiet": 5,
+            "stock_mae": 1.132053517958238,
+            "wrong": 0
+          }
+        },
+        "meta": {
+          "frames": 512,
+          "height": 9.0,
+          "last": 2781.14809,
+          "median_gap": 5.448806999999988,
+          "night": 0,
+          "pitch": 24.0,
+          "rain": [
+            0.8,
+            0.8
+          ]
+        },
+        "metrics": {
+          "absolute": 1,
+          "agreed": 0,
+          "decisions": 10,
+          "extra": 0,
+          "f1": 0.8571428571428571,
+          "far_loss": 0.07601661354196851,
+          "matched": 3,
+          "missed": 1,
+          "no_far_pixels": 0,
+          "precision": 1.0,
+          "predicted": 3,
+          "recall": 0.75,
+          "spurious": 10,
+          "true": 4,
+          "wape": 0.3333333333333333,
+          "window_estimate": 2,
+          "window_truth": 3,
+          "windows": 20,
+          "wrong": 0
+        },
+        "observations_changed": 139,
+        "usable": 21
+      },
+      "low": {
+        "clip": "new3Low",
+        "decisions": {
+          "base": {
+            "active": 0,
+            "agree": 9,
+            "correct": 0,
+            "extra": 12,
+            "missed": 0,
+            "quiet": 9,
+            "stock_mae": 1.2919165033048816,
+            "wrong": 0
+          },
+          "changes": 2,
+          "lost_matches": 0,
+          "new_matches": 2,
+          "polls": 21,
+          "slow": {
+            "active": 0,
+            "agree": 11,
+            "correct": 0,
+            "extra": 10,
+            "missed": 0,
+            "quiet": 11,
+            "stock_mae": 1.2919165043692504,
+            "wrong": 0
+          }
+        },
+        "meta": {
+          "frames": 512,
+          "height": 5.5,
+          "last": 2781.14809,
+          "median_gap": 5.448806999999988,
+          "night": 0,
+          "pitch": 16.60854,
+          "rain": [
+            0.8,
+            0.8
+          ]
+        },
+        "metrics": {
+          "absolute": 1,
+          "agreed": 1,
+          "decisions": 10,
+          "extra": 0,
+          "f1": 0.8571428571428571,
+          "far_loss": 0.10542922424110543,
+          "matched": 3,
+          "missed": 1,
+          "no_far_pixels": 0,
+          "precision": 1.0,
+          "predicted": 3,
+          "recall": 0.75,
+          "spurious": 9,
+          "true": 4,
+          "wape": 0.3333333333333333,
+          "window_estimate": 2,
+          "window_truth": 3,
+          "windows": 20,
+          "wrong": 0
+        },
+        "observations_changed": 25,
+        "usable": 21
+      },
+      "pairs": {
+        "both_missed": 1,
+        "lost": 0,
+        "net": 0,
+        "recovered": 0,
+        "retained": 3
+      },
+      "segment": 8974
+    }
+  }
+}

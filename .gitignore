@@ -20,5 +20,8 @@ dist/
 /output/Tidal-Vision*.zip
 /output/Tidal-Vision*.mp4
 /output/Tidal-Camera-Lab.mp4
+/output/Tidal-Highlights.mp4
+/output/Tidal-Mounts.mp4
+/output/Tidal-Watch.zip
 
 !/regional/show/evidence/**/session.log

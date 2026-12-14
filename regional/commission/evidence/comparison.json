@@ -1,0 +1,1690 @@
+{
+  "evaluations": 808,
+  "files": {
+    "commission/assess.py": "976e2a0727f691dc2c71efe5d42b0e0d06836549fa8570d9beb397abfda7cfe0",
+    "commission/evidence/feed.csv": "6ce9bc114f127cd3bcb064a37caaf5e242be1a095a9977b7cbee147219b9b20f",
+    "commission/evidence/placement.json": "1184cb621331557d953ce40211d700ba82924386fb93e1cd8fae9125de4031e4",
+    "commission/observe.py": "72f95c0b32706004f4145943fd247d24c18cac7811d9738c7e80e5ac5c976f30",
+    "commission/plan.md": "744d399cc568ad2e571e389182b41f6dcb1d0e6cf08726c815a81215810d2751",
+    "sight/direction.py": "5ad03f1d18247a4d8b0f80617934610fe8d24b84b6f559c070959dca0c7b2a2c",
+    "sight/matrix.json": "9efbf4fae384df9e86945f2cbbfb4c047d8620d616a2e8b8411484fb97e50219",
+    "sight/shadow_check.py": "4de8519a6dd2ddbb68b39e7a7ea5f7902bd57522025b5cdf07851c4e793000a3",
+    "sight/src/OpticalPolicy.cs": "60e8eb6806e523e2502e18a9222c83f931111282c910c661d91a31c3f0278c80"
+  },
+  "ledger": "f75e6619819a657d4590957bcb212e9ffce3ccf9e67c1cfe6dc4b89fde5dc7ee",
+  "results": {
+    "Alpine": {
+      "high": {
+        "mapped": {
+          "active": 0,
+          "agree": 29,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.005014917923635322,
+          "missed": 0,
+          "polls": 29,
+          "quiet": 29,
+          "usable": 29,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 29,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0814519399467952,
+          "missed": 0,
+          "polls": 29,
+          "quiet": 29,
+          "usable": 29,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 29,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0814519399467952,
+          "missed": 0,
+          "polls": 29,
+          "quiet": 29,
+          "usable": 29,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 0,
+          "agree": 29,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.008272738916526452,
+          "missed": 0,
+          "polls": 29,
+          "quiet": 29,
+          "usable": 29,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 29,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.008540605273145926,
+          "missed": 0,
+          "polls": 29,
+          "quiet": 29,
+          "usable": 29,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 29,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.008540605273145926,
+          "missed": 0,
+          "polls": 29,
+          "quiet": 29,
+          "usable": 29,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 0,
+          "agree": 29,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.005014917923635322,
+          "missed": 0,
+          "polls": 29,
+          "quiet": 29,
+          "usable": 29,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 29,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0814519399467952,
+          "missed": 0,
+          "polls": 29,
+          "quiet": 29,
+          "usable": 29,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 29,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0814519399467952,
+          "missed": 0,
+          "polls": 29,
+          "quiet": 29,
+          "usable": 29,
+          "wrong": 0
+        }
+      }
+    },
+    "Tornado": {
+      "high": {
+        "mapped": {
+          "active": 0,
+          "agree": 32,
+          "correct": 0,
+          "extra": 0,
+          "gained": 13,
+          "lost": 0,
+          "mae": 0.004258927656337619,
+          "missed": 0,
+          "polls": 32,
+          "quiet": 32,
+          "usable": 32,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 20,
+          "correct": 0,
+          "extra": 12,
+          "gained": 1,
+          "lost": 0,
+          "mae": 0.5759641758631915,
+          "missed": 0,
+          "polls": 32,
+          "quiet": 20,
+          "usable": 32,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 19,
+          "correct": 0,
+          "extra": 13,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.5759641760960221,
+          "missed": 0,
+          "polls": 32,
+          "quiet": 19,
+          "usable": 32,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 0,
+          "agree": 32,
+          "correct": 0,
+          "extra": 0,
+          "gained": 13,
+          "lost": 0,
+          "mae": 0.0023619201965630054,
+          "missed": 0,
+          "polls": 32,
+          "quiet": 32,
+          "usable": 32,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 28,
+          "correct": 0,
+          "extra": 4,
+          "gained": 9,
+          "lost": 0,
+          "mae": 0.609927116020117,
+          "missed": 0,
+          "polls": 32,
+          "quiet": 28,
+          "usable": 32,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 28,
+          "correct": 0,
+          "extra": 4,
+          "gained": 9,
+          "lost": 0,
+          "mae": 0.609927116020117,
+          "missed": 0,
+          "polls": 32,
+          "quiet": 28,
+          "usable": 32,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 0,
+          "agree": 32,
+          "correct": 0,
+          "extra": 0,
+          "gained": 13,
+          "lost": 0,
+          "mae": 0.004258927656337619,
+          "missed": 0,
+          "polls": 32,
+          "quiet": 32,
+          "usable": 32,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 20,
+          "correct": 0,
+          "extra": 12,
+          "gained": 1,
+          "lost": 0,
+          "mae": 0.5759641758631915,
+          "missed": 0,
+          "polls": 32,
+          "quiet": 20,
+          "usable": 32,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 19,
+          "correct": 0,
+          "extra": 13,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.5759641760960221,
+          "missed": 0,
+          "polls": 32,
+          "quiet": 19,
+          "usable": 32,
+          "wrong": 0
+        }
+      }
+    },
+    "bridges": {
+      "high": {
+        "mapped": {
+          "active": 5,
+          "agree": 20,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.9033594266325236,
+          "missed": 5,
+          "polls": 25,
+          "quiet": 20,
+          "usable": 25,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 5,
+          "agree": 20,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.9033594266325236,
+          "missed": 5,
+          "polls": 25,
+          "quiet": 20,
+          "usable": 25,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 5,
+          "agree": 20,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.9033594266325236,
+          "missed": 5,
+          "polls": 25,
+          "quiet": 20,
+          "usable": 25,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 5,
+          "agree": 19,
+          "correct": 0,
+          "extra": 1,
+          "gained": 0,
+          "lost": 1,
+          "mae": 0.6660545253753662,
+          "missed": 5,
+          "polls": 25,
+          "quiet": 19,
+          "usable": 25,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 5,
+          "agree": 20,
+          "correct": 1,
+          "extra": 1,
+          "gained": 1,
+          "lost": 1,
+          "mae": 0.6653940069675446,
+          "missed": 4,
+          "polls": 25,
+          "quiet": 19,
+          "usable": 25,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 5,
+          "agree": 20,
+          "correct": 1,
+          "extra": 1,
+          "gained": 1,
+          "lost": 1,
+          "mae": 0.6653940069675446,
+          "missed": 4,
+          "polls": 25,
+          "quiet": 19,
+          "usable": 25,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 5,
+          "agree": 19,
+          "correct": 0,
+          "extra": 1,
+          "gained": 0,
+          "lost": 1,
+          "mae": 0.6660545253753662,
+          "missed": 5,
+          "polls": 25,
+          "quiet": 19,
+          "usable": 25,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 5,
+          "agree": 20,
+          "correct": 1,
+          "extra": 1,
+          "gained": 1,
+          "lost": 1,
+          "mae": 0.6653940069675446,
+          "missed": 4,
+          "polls": 25,
+          "quiet": 19,
+          "usable": 25,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 5,
+          "agree": 20,
+          "correct": 1,
+          "extra": 1,
+          "gained": 1,
+          "lost": 1,
+          "mae": 0.6653940069675446,
+          "missed": 4,
+          "polls": 25,
+          "quiet": 19,
+          "usable": 25,
+          "wrong": 0
+        }
+      }
+    },
+    "hill1": {
+      "high": {
+        "mapped": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.002268044836819172,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.002268044836819172,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.002268044836819172,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.002268044836819172,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.002268044836819172,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.002268044836819172,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        }
+      }
+    },
+    "hill2": {
+      "high": {
+        "mapped": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.01227521714172326,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.01227521714172326,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.01227521714172326,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.02399094285792671,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.024767755292123182,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.024767755292123182,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.01227521714172326,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.01227521714172326,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.01227521714172326,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        }
+      }
+    },
+    "hill3": {
+      "high": {
+        "mapped": {
+          "active": 0,
+          "agree": 9,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 9,
+          "quiet": 9,
+          "usable": 9,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 9,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.24629707096351516,
+          "missed": 0,
+          "polls": 9,
+          "quiet": 9,
+          "usable": 9,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 9,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.24629707096351516,
+          "missed": 0,
+          "polls": 9,
+          "quiet": 9,
+          "usable": 9,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 0,
+          "agree": 9,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 9,
+          "quiet": 9,
+          "usable": 9,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 9,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 9,
+          "quiet": 9,
+          "usable": 9,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 9,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 9,
+          "quiet": 9,
+          "usable": 9,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 0,
+          "agree": 9,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 9,
+          "quiet": 9,
+          "usable": 9,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 9,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.24629707096351516,
+          "missed": 0,
+          "polls": 9,
+          "quiet": 9,
+          "usable": 9,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 9,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.24629707096351516,
+          "missed": 0,
+          "polls": 9,
+          "quiet": 9,
+          "usable": 9,
+          "wrong": 0
+        }
+      }
+    },
+    "new1": {
+      "high": {
+        "mapped": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.005242101170799949,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.005242101170799949,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.005242101170799949,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        }
+      }
+    },
+    "new2": {
+      "high": {
+        "mapped": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 4,
+          "lost": 0,
+          "mae": 0.010465690358118578,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 8,
+          "correct": 0,
+          "extra": 3,
+          "gained": 1,
+          "lost": 0,
+          "mae": 0.7685462161898613,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 8,
+          "usable": 11,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 7,
+          "correct": 0,
+          "extra": 4,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.7685462168671868,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 7,
+          "usable": 11,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 4,
+          "lost": 0,
+          "mae": 0.0016289394010197032,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 4,
+          "lost": 0,
+          "mae": 0.5479905124415051,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 4,
+          "lost": 0,
+          "mae": 0.5479905124415051,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 0,
+          "agree": 11,
+          "correct": 0,
+          "extra": 0,
+          "gained": 4,
+          "lost": 0,
+          "mae": 0.010465690358118578,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 11,
+          "usable": 11,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 8,
+          "correct": 0,
+          "extra": 3,
+          "gained": 1,
+          "lost": 0,
+          "mae": 0.7685462161898613,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 8,
+          "usable": 11,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 7,
+          "correct": 0,
+          "extra": 4,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.7685462168671868,
+          "missed": 0,
+          "polls": 11,
+          "quiet": 7,
+          "usable": 11,
+          "wrong": 0
+        }
+      }
+    },
+    "new3": {
+      "high": {
+        "mapped": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 9,
+          "lost": 0,
+          "mae": 0.002116309106349945,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 1,
+          "correct": 0,
+          "extra": 9,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.9976845249533653,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 1,
+          "usable": 10,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 1,
+          "correct": 0,
+          "extra": 9,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.9976845249533653,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 1,
+          "usable": 10,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 9,
+          "lost": 0,
+          "mae": 0.0,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 6,
+          "correct": 0,
+          "extra": 4,
+          "gained": 5,
+          "lost": 0,
+          "mae": 1.3432108962908387,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 6,
+          "usable": 10,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 6,
+          "correct": 0,
+          "extra": 4,
+          "gained": 5,
+          "lost": 0,
+          "mae": 1.3432108962908387,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 6,
+          "usable": 10,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 0,
+          "agree": 10,
+          "correct": 0,
+          "extra": 0,
+          "gained": 9,
+          "lost": 0,
+          "mae": 0.002116309106349945,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 10,
+          "usable": 10,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 1,
+          "correct": 0,
+          "extra": 9,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.9976845249533653,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 1,
+          "usable": 10,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 1,
+          "correct": 0,
+          "extra": 9,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.9976845249533653,
+          "missed": 0,
+          "polls": 10,
+          "quiet": 1,
+          "usable": 10,
+          "wrong": 0
+        }
+      }
+    },
+    "side": {
+      "high": {
+        "mapped": {
+          "active": 6,
+          "agree": 11,
+          "correct": 4,
+          "extra": 2,
+          "gained": 0,
+          "lost": 4,
+          "mae": 0.6941567584872246,
+          "missed": 2,
+          "polls": 15,
+          "quiet": 7,
+          "usable": 15,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 6,
+          "agree": 11,
+          "correct": 4,
+          "extra": 2,
+          "gained": 0,
+          "lost": 4,
+          "mae": 0.6937820995847385,
+          "missed": 2,
+          "polls": 15,
+          "quiet": 7,
+          "usable": 15,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 6,
+          "agree": 15,
+          "correct": 6,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.45924055924018226,
+          "missed": 0,
+          "polls": 15,
+          "quiet": 9,
+          "usable": 15,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 6,
+          "agree": 10,
+          "correct": 1,
+          "extra": 0,
+          "gained": 0,
+          "lost": 5,
+          "mae": 0.9105133165915807,
+          "missed": 5,
+          "polls": 15,
+          "quiet": 9,
+          "usable": 15,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 6,
+          "agree": 10,
+          "correct": 1,
+          "extra": 0,
+          "gained": 0,
+          "lost": 5,
+          "mae": 0.9105133165915807,
+          "missed": 5,
+          "polls": 15,
+          "quiet": 9,
+          "usable": 15,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 6,
+          "agree": 10,
+          "correct": 1,
+          "extra": 0,
+          "gained": 0,
+          "lost": 5,
+          "mae": 0.9105133165915807,
+          "missed": 5,
+          "polls": 15,
+          "quiet": 9,
+          "usable": 15,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 6,
+          "agree": 11,
+          "correct": 4,
+          "extra": 2,
+          "gained": 0,
+          "lost": 4,
+          "mae": 0.6941567584872246,
+          "missed": 2,
+          "polls": 15,
+          "quiet": 7,
+          "usable": 15,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 6,
+          "agree": 11,
+          "correct": 4,
+          "extra": 2,
+          "gained": 0,
+          "lost": 4,
+          "mae": 0.6937820995847385,
+          "missed": 2,
+          "polls": 15,
+          "quiet": 7,
+          "usable": 15,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 6,
+          "agree": 15,
+          "correct": 6,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.45924055924018226,
+          "missed": 0,
+          "polls": 15,
+          "quiet": 9,
+          "usable": 15,
+          "wrong": 0
+        }
+      }
+    },
+    "spanA": {
+      "high": {
+        "mapped": {
+          "active": 5,
+          "agree": 7,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 1.615720270977666,
+          "missed": 5,
+          "polls": 12,
+          "quiet": 7,
+          "usable": 12,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 5,
+          "agree": 7,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 1.615720270977666,
+          "missed": 5,
+          "polls": 12,
+          "quiet": 7,
+          "usable": 12,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 5,
+          "agree": 7,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 1.615720270977666,
+          "missed": 5,
+          "polls": 12,
+          "quiet": 7,
+          "usable": 12,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 5,
+          "agree": 6,
+          "correct": 0,
+          "extra": 1,
+          "gained": 0,
+          "lost": 1,
+          "mae": 1.2944629962245624,
+          "missed": 5,
+          "polls": 12,
+          "quiet": 6,
+          "usable": 12,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 5,
+          "agree": 7,
+          "correct": 1,
+          "extra": 1,
+          "gained": 1,
+          "lost": 1,
+          "mae": 1.287355549633503,
+          "missed": 4,
+          "polls": 12,
+          "quiet": 6,
+          "usable": 12,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 5,
+          "agree": 7,
+          "correct": 1,
+          "extra": 1,
+          "gained": 1,
+          "lost": 1,
+          "mae": 1.287355549633503,
+          "missed": 4,
+          "polls": 12,
+          "quiet": 6,
+          "usable": 12,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 5,
+          "agree": 6,
+          "correct": 0,
+          "extra": 1,
+          "gained": 0,
+          "lost": 1,
+          "mae": 1.2944629962245624,
+          "missed": 5,
+          "polls": 12,
+          "quiet": 6,
+          "usable": 12,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 5,
+          "agree": 7,
+          "correct": 1,
+          "extra": 1,
+          "gained": 1,
+          "lost": 1,
+          "mae": 1.287355549633503,
+          "missed": 4,
+          "polls": 12,
+          "quiet": 6,
+          "usable": 12,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 5,
+          "agree": 7,
+          "correct": 1,
+          "extra": 1,
+          "gained": 1,
+          "lost": 1,
+          "mae": 1.287355549633503,
+          "missed": 4,
+          "polls": 12,
+          "quiet": 6,
+          "usable": 12,
+          "wrong": 0
+        }
+      }
+    },
+    "spanB": {
+      "high": {
+        "mapped": {
+          "active": 0,
+          "agree": 13,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.2457955703139305,
+          "missed": 0,
+          "polls": 13,
+          "quiet": 13,
+          "usable": 13,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 13,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.2457955703139305,
+          "missed": 0,
+          "polls": 13,
+          "quiet": 13,
+          "usable": 13,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 13,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.2457955703139305,
+          "missed": 0,
+          "polls": 13,
+          "quiet": 13,
+          "usable": 13,
+          "wrong": 0
+        }
+      },
+      "low": {
+        "mapped": {
+          "active": 0,
+          "agree": 13,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.08598516766841595,
+          "missed": 0,
+          "polls": 13,
+          "quiet": 13,
+          "usable": 13,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 13,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.09127565989127526,
+          "missed": 0,
+          "polls": 13,
+          "quiet": 13,
+          "usable": 13,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 13,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.09127565989127526,
+          "missed": 0,
+          "polls": 13,
+          "quiet": 13,
+          "usable": 13,
+          "wrong": 0
+        }
+      },
+      "selected": {
+        "mapped": {
+          "active": 0,
+          "agree": 13,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.08598516766841595,
+          "missed": 0,
+          "polls": 13,
+          "quiet": 13,
+          "usable": 13,
+          "wrong": 0
+        },
+        "memory": {
+          "active": 0,
+          "agree": 13,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.09127565989127526,
+          "missed": 0,
+          "polls": 13,
+          "quiet": 13,
+          "usable": 13,
+          "wrong": 0
+        },
+        "orig": {
+          "active": 0,
+          "agree": 13,
+          "correct": 0,
+          "extra": 0,
+          "gained": 0,
+          "lost": 0,
+          "mae": 0.09127565989127526,
+          "missed": 0,
+          "polls": 13,
+          "quiet": 13,
+          "usable": 13,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "selection": {
+    "hill1": {
+      "far": 4,
+      "first": null,
+      "insufficient": false,
+      "near": 5,
+      "placement": "high"
+    },
+    "hill2": {
+      "far": 2,
+      "first": null,
+      "insufficient": false,
+      "near": 4,
+      "placement": "high"
+    },
+    "hill3": {
+      "far": 4,
+      "first": null,
+      "insufficient": false,
+      "near": 4,
+      "placement": "high"
+    },
+    "new1": {
+      "far": 1,
+      "first": null,
+      "insufficient": false,
+      "near": 2,
+      "placement": "high"
+    },
+    "new2": {
+      "far": 0,
+      "first": null,
+      "insufficient": true,
+      "near": 0,
+      "placement": "high"
+    },
+    "new3": {
+      "far": 1,
+      "first": null,
+      "insufficient": false,
+      "near": 1,
+      "placement": "high"
+    },
+    "side": {
+      "far": 11,
+      "first": null,
+      "insufficient": false,
+      "near": 14,
+      "placement": "high"
+    },
+    "spanA": {
+      "far": 0,
+      "first": 825.951678,
+      "insufficient": false,
+      "near": 12,
+      "placement": "low"
+    },
+    "spanB": {
+      "far": 0,
+      "first": 527.090791,
+      "insufficient": false,
+      "near": 33,
+      "placement": "low"
+    }
+  }
+}

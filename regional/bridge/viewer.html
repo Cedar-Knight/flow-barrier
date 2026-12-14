@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
 <title>Tidal Sight · 同一批车，两个安装高度</title>
 <style>
 :root{color-scheme:dark;--fg:#f2f5f6;--grey:#b6cbd5;--dim:#92aebc;--rule:#2b4554;--sea:#61efc9;--rust:#ffbc86;--ground:#0c1922;--card:#142731;--gold:#ffd380;font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
@@ -42,6 +42,28 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
 td,th{padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}th{font-weight:500;color:var(--grey);font-size:13px}tr:last-child td{border-bottom:0}td:first-child,th:first-child{text-align:left;padding-left:0}
 td:last-child,th:last-child{padding-right:0}#pick{max-width:100%}#jump{font-size:14px}#detail{font-size:15px}
 #sync{padding:10px 0;text-align:center;color:var(--gold);font-weight:700}
+#curb{border-top:1px solid var(--rule);padding-top:18px;line-height:1.65;font-size:14px}
+#curb p{margin-top:8px}#curb .analysis{padding-top:12px;border-top:0;align-items:start}
+#curb .row{gap:7px;flex-wrap:wrap}#curb .summary{padding-top:0}
+#curbView{position:relative;aspect-ratio:16/9}#curbImg,#bounds{width:100%;height:100%;position:absolute;inset:0}
+#bounds polygon{stroke-width:2.2;fill:none;filter:drop-shadow(0 1px 1px #001)}
+#oldBand{stroke:#ffd881;stroke-dasharray:6 4}#newBand{stroke:#61efc9}
+#curbLink{font-size:13px;padding:3px 8px}
+#curbData tr.mismatch td:last-child{color:var(--rust);font-weight:bold}
+#curbNav{display:flex;margin:13px 0;gap:8px}
+#pollPosition{flex:1 1 75px;min-width:64px}
+#curb button,#curb select{font-size:13px;padding:4px 8px}
+@media(max-width:540px){#curb .clusters,#curbNav{gap:6px}#curb button,#curb select{font-size:12px;padding:4px 5px}#curb .summary{padding-top:10px}}
+#siting{border-top:1px solid var(--rule);padding-top:15px;font-size:14px;line-height:1.7}
+#siting .analysis{margin-top:9px;border-top:0;padding-top:0}
+#siting button{font-size:13px;min-height:30px;padding:4px 9px}
+#siting p{padding-top:6px}#siting .winner td{color:var(--sea);font-weight:600}
+#siting .row{gap:6px;flex-wrap:wrap}
+#pulses{margin:8px 4px 1px 0}.single{display:grid;grid-template-columns:44px 1fr;align-items:center;color:var(--grey);font-size:12px;min-height:27px}
+.ruler{position:relative;background:#1c3240;height:14px}
+.ruler b,.ruler i{position:absolute;width:2px;height:14px;background:#83baea}
+.single:first-child b{background:var(--sea)}
+.ruler i{height:24px;top:-5px;background:var(--rust);width:2px}
 #notes{border-top:1px solid var(--rule);padding-top:14px;color:var(--grey);font-size:14px;line-height:1.85}
 #notes summary{color:var(--sea);cursor:pointer;display:list-item;width:fit-content}
 #notes p{padding-top:6px;max-width:1060px}
@@ -51,7 +73,7 @@ footer{padding:14px 0 23px}code{font-size:12px;word-break:break-all}
 @media(max-width:695px){body{width:94%;font-size:14px}.views{grid-template-columns:1fr}.facts{padding:7px 10px}.row,nav,.legend{gap:8px}#outcome{font-size:13px}#detail{font-size:14px}header{padding:10px 0;min-height:44px}nav{font-size:12px;gap:10px}section{margin:12px 0}#notes,footer,.legend{font-size:12px}#where{justify-content:space-between;width:100%}#where button{flex:1;padding:5px 4px;font-size:13px}#counter{font-size:12px;min-width:97px}.tools,.tools button,.tools select{font-size:13px}.tools{gap:6px}.clusters{gap:6px}.inspect{padding-right:0}table{font-size:13px}th{font-size:12px}#jump{font-size:13px}}
 </style></head>
 <body>
-<header><h1><span>⇄</span>Tidal Sight<small>镜位复测 · By The Dam</small></h1><nav><a id="original" href="Tidal-Camera-Lab.html">原留出测试</a><a href="Tidal-Comparison.html">逐车核验</a><a href="Tidal-Vision.html">换向实录</a></nav></header>
+<header><h1><span>⇄</span>Tidal Sight<small>镜位复测 · By The Dam</small></h1><nav><button id="curbLink" hidden>路边停车</button><a id="original" href="Tidal-Camera-Lab.html">原留出测试</a><a href="Tidal-Comparison.html">逐车核验</a><a href="Tidal-Vision.html">换向实录</a></nav></header>
 <div id="sync" hidden>开发录像 · 同画面对齐自检</div>
 <main>
 <section><div class="row"><h2 id="title">同一批车，两个安装高度</h2><div class="clusters" id="where" aria-label="选择道路"></div></div>
@@ -77,8 +99,40 @@ footer{padding:14px 0 23px}code{font-size:12px;word-break:break-all}
 <p class="sub">F1 综合查准率和召回率。远线遮挡按 30 米线附近被场景挡住的车头像素估算。未匹配到实际过线的额外计数单列。</p>
 </div>
 </section>
+<section id="siting" hidden>
+<div class="row"><h2>先看原机位，能判断何时要调低吗？</h2><span class="tag" id="suggest"></span></div>
+<div class="analysis">
+<div class="inspect"><div class="row"><strong>前 256 帧 · 只用原镜头</strong><button id="look">定位触发帧</button></div>
+<p id="signals"></p><div class="pulse" id="pulses" role="img" aria-label="原机位两条检测线的响应时间"></div>
+<p class="sub">同一条线在 1,024 个模拟帧内连续响应 12 次，另一条始终无响应，建议检查视线并下调机位。单线响应可能重复，也可能漏掉车辆。</p></div>
+<div class="summary"><div class="row"><strong>后 256 帧 · 重新跟踪</strong><button id="testHalf">定位复测起点</button></div>
+<table><thead><tr><th>机位</th><th>匹配</th><th>漏计</th><th>误计</th><th>F1</th></tr></thead><tbody id="sitRows"></tbody></table>
+<p class="sub">只统计后半段完整过双线的车辆。颜色标出前半段选定的机位。两路独立推理，没有融合两个镜头的观测。</p>
+</div></div>
+<p id="screenAll"></p>
+<p class="sub" id="screenNew"></p>
+</section>
+<section id="curb" hidden>
+<div class="row"><h2>路边停着的车，算进了排队吗？</h2>
+<div class="clusters"><select id="curbTown" aria-label="选择额外测试城市"><option value="0">Tornado Country</option><option value="1">Alpine Villages</option></select>
+<select id="curbSite" aria-label="选择观测路段"><option value="0">路段 1</option><option value="1">路段 2</option><option value="2">路段 3</option></select>
+<select id="curbHeight" aria-label="选择安装高度"><option value="0">9 m</option><option value="1">5.5 m</option></select></div></div>
+<p class="sub">原版用四车道试验路的固定范围。这里每条路只有两条行车道。换用静态车道宽度，观察同一帧会不会给出不同建议。</p>
+<div class="analysis">
+<article class="shot"><div id="curbView"><img id="curbImg" alt="本次投票前最后一帧游戏相机画面"><svg id="bounds" viewBox="0 0 640 360" aria-label="行车道和原观测范围"><polygon id="oldBand"/><polygon id="newBand"/></svg></div>
+<div class="row"><div class="legend"><span style="color:#ffd881">原范围 ±8.75 m</span><span style="color:#61efc9" id="roadWidth"></span></div><button id="linesOn">原画</button></div></article>
+<div class="summary">
+<div class="row"><strong id="curbClock"></strong><span class="tag" id="curbType"></span></div>
+<p class="sub" id="curbStamp"></p>
+<table><thead><tr><th>方法</th><th>远离</th><th>迎面</th><th>过双线</th><th>建议</th></tr></thead><tbody id="curbData"></tbody></table>
+<div class="clusters" id="curbNav"><button id="oldPoll">上一次</button><input type="range" id="pollPosition" min="0" value="0" aria-label="查看检测时刻"><button id="nextPoll">下一次</button><button id="disagree">找差异</button></div>
+<p id="curbSummary"></p>
+<p class="sub">远离和迎面两列是最近 128 个模拟帧内的方向平均车数，包含低速和停止的车辆。过双线是双向合计。参考数据只参与离线校验。图中轮廓按路面平面投影。</p>
+</div></div>
+<p class="sub">这是同一批图像上的离线复测。把这条路假设为 2+2，只检查是否建议借道。没有在两车道街道上执行换向。相邻时刻可能反复报告同一问题。</p>
+</section>
 <details id="notes"><summary>看实验方法和限制</summary>
-<p>前一次试验的两处桥下镜位漏了 201 次通行。这次重新载入同一座城市，两幅画面同时采样，分别送给同一个冻结模型。镜位对比需要两个渲染目标，每套算法运行时只用其中一个。摄像头仍在中央隔离带，水平位置和 20 米、30 米检测线保持不变。降低高度的同时调整俯角，让 25 米处的投影高度不变。</p>
+<p>前一次试验的两处桥下镜位漏了 201 次通行。这次重新载入同一座城市，两幅画面共用渲染帧、参考时钟与车姿。天气参数按绘制顺序读取，可能有微小差别。两路图像分别送给同一个冻结模型。镜位对比需要两个渲染目标，每套算法运行时只用其中一个。摄像头仍在中央隔离带，水平位置和 20 米、30 米检测线保持不变。降低高度的同时调整俯角，让 25 米处的投影高度不变。</p>
 <p>每次真值过线必须依次跨过两条线，估计与真值方向相同，第二次过线时间相差不超过 12 个模拟帧，横向误差不超过 2.25 米。一对一匹配后，给两种安装方式使用同一份车辆分母。通过时间轴查阅的是新录像，已知地点的复测不改变原留出分数，也不测量借道收益。</p>
 <p>回放按每秒 15 对图像展示。图像来自游戏独立相机。每个样本的物理时间间隔可能不同。实际推理使用未经视频压缩的 RGB。色框与数字供复核，参考车辆信息不送进检测器。</p></details>
 </main>
@@ -103,6 +157,32 @@ const plates=[0,1].map(n=>{
  lens.onclick=()=>toggle();const facts=el(box,'div','','facts');
  return {box,title,check,lens,facts}
 });
+function advise(){
+ const a=scene.install;
+ if(!a)return;
+ $('siting').hidden=false;
+ const q=a.choice,low=q.placement==='low',marked=a.frame,tot=source.survey,other=source.additional;
+ write('suggest',q.insufficient?'观测不足，暂留原位':low?'建议下调复测':'未触发，保留原位');
+ $('suggest').className='tag'+(low?' loss':' pass');
+ write('signals','20 米线响应 '+q.near+' 次，30 米线响应 '+q.far+' 次。'+(marked===null?'没有达到提醒条件。':'第 '+marked+' 帧首次提醒。'));
+ write('look',marked===null?'定位观测末帧':'定位触发帧');
+ $('look').onclick=()=>jump(scene.start+(marked??255));
+ $('testHalf').onclick=()=>jump(scene.start+256);
+ const axis=$('pulses');axis.replaceChildren();
+ for(let k=0;k<2;k++){
+   const track=el(axis,'div','','single');el(track,'span',k?'30 m':'20 m');
+   const scale=el(track,'div','','ruler');
+   for(const [i,j] of a.hits)if(j===k)el(scale,'b').style.left=(100*i/255)+'%';
+   if(marked!==null)el(scale,'i').style.left=(100*marked/255)+'%';
+ }
+ const tab=$('sitRows');tab.replaceChildren();
+ for(const [key,name] of [['high','原位'],['low','低位']]){
+   const r=a[key],tr=el(tab,'tr');if(q.placement===key)tr.className='winner';
+   for(const s of [name,r.matched+' / '+r.true,r.missed,r.extra,r.f1===null?'—':r.f1.toFixed(3)])el(tr,'td',s)
+ }
+ write('screenAll','本城三处共 '+tot.high.true+' 次。全部保持原位匹配 '+tot.high.matched+' 次，全部调低匹配 '+tot.low.matched+' 次，按提醒选择匹配 '+tot.screen.matched+' 次，另有 '+tot.screen.extra+' 次误计。');
+ write('screenNew','两处桥下是已知问题地点。新地图 Tornado Country 的三个点在后半段共 '+other.high.true+' 次，按提醒选择匹配 '+other.screen.matched+' 次。样本少，这项诊断只用于选址复核。');
+}
 function classify(group){return labels.map((_,i)=>group.filter(x=>ncase(x)===i).length)}
 function chart(){
  const c=$('timeline'),w=c.clientWidth,h=c.clientHeight,p=window.devicePixelRatio||1;
@@ -170,6 +250,7 @@ function populate(k){
  }
  const length=scene.times.length;$('seek').max=length-1;
  for(const [i,e] of [...$('where').children].entries())e.setAttribute('aria-pressed',String(k===i));
+ advise();
  const cc=classify(scene.events);
  const note=source.sync?'同片源验证，不比较表现。':scene.location+' 原位置重新采集，车流与原片不同。';
  write('outcome',note+' '+scene.events.length+' 次通行中，降低后多匹配 '+cc[1]+' 次，同时漏掉高位能匹配的 '+cc[2]+' 次。');
@@ -255,7 +336,7 @@ $('jump').onclick=()=>eventAt(focus);
 $('clean').onclick=()=>{clean=!clean;write('clean',clean?'标注':'原画');$('clean').setAttribute('aria-pressed',String(clean));draw()};
 $('timeline').onclick=e=>eventAt(nearest((e.offsetX-7)/($('timeline').clientWidth-14)*(scene.times.length-1)));
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||/^(SELECT|INPUT)$/.test(e.target.tagName))return;
+ if(e.target.closest("#curb")||e.altKey||e.ctrlKey||e.metaKey||/^(SELECT|INPUT)$/.test(e.target.tagName))return;
  if(e.key==='ArrowLeft')$('back').click();else if(e.key==='ArrowRight')$('step').click();
  else if(e.code==='Space'&&e.target.tagName!=='BUTTON')toggle();else return;
  e.preventDefault()
@@ -269,6 +350,48 @@ function initial(){
  const idx=mark<0?0:mark;
  if(scene.events.length)jump(scene.start+scene.events[idx][0],idx);else jump(scene.start)
 }
+function setupCurb(){
+ if(!source.curb)return;
+ $('curb').hidden=false;$('curbLink').hidden=false;
+ const towns=source.curb,selector=$('pollPosition'),get=id=>Number($(id).value);
+ const current=()=>towns[get('curbTown')].groups[get('curbSite')*2+get('curbHeight')];
+ const changed=f=>f.measure[0][0]!==f.measure[1][0];
+ function show(index){
+   const city=get('curbTown'),s=current(),n=s.frames.length;
+   selector.max=n-1;
+   const k=index===undefined?Math.max(0,s.frames.findIndex(changed)):Math.max(0,Math.min(n-1,index));
+   selector.value=k;
+   const f=s.frames[k],a=f.measure;
+   $('curbImg').src='data:image/jpeg;base64,'+f.image;
+   $('oldBand').setAttribute('points',s.wide.map(x=>x.join(',')).join(' '));
+   $('newBand').setAttribute('points',s.road.map(x=>x.join(',')).join(' '));
+   write('curbClock','第 '+(k+1)+' / '+n+' 次 · 模拟帧 '+f.t);
+   write('curbStamp','路段 '+s.segment+' · 图像帧 '+f.id+' · 采样时刻 '+f.at+(f.valid?'':' · 观测不足'));
+   write('roadWidth','按车道 ±'+(s.width/2)+' m');
+   write('curbType',city?'独立复测':'问题发现地');
+   const tab=$('curbData');tab.replaceChildren();
+   for(const [k,r] of a.entries()){
+     const tr=el(tab,'tr');if(k<2&&r[0]!==a[2][0])tr.className='mismatch';
+     for(const value of [['原范围','按车道','参考'][k],r[1].toFixed(2),r[2].toFixed(2),r[3]+r[4],['','迎面','保持','远离'][r[0]]])el(tr,'td',value)
+   }
+   const all=towns[city].summary[get('curbHeight')?'low':'high'];
+   write('curbSummary','该市此高度共 '+all.polls+' 次判断。参考要求换向 '+all.active+' 次。多余建议由 '+all.base.extra+ ' 变为 '+all.road.extra+' 次。');
+   $('oldPoll').disabled=k===0;$('nextPoll').disabled=k===n-1;
+   $('disagree').disabled=!s.frames.some(changed);
+ }
+ for(const id of ['curbTown','curbSite','curbHeight'])$(id).onchange=()=>show();
+ $('curbLink').onclick=()=>{v.pause();$('curb').scrollIntoView({block:'start'});$('curbTown').focus({preventScroll:true})};
+ selector.oninput=()=>show(+selector.value);
+ $('oldPoll').onclick=()=>show(+selector.value-1);
+ $('nextPoll').onclick=()=>show(+selector.value+1);
+ $('disagree').onclick=()=>{const a=current().frames,n=a.length;
+    for(let j=1;j<=n;j++){const i=(+selector.value+j)%n;if(changed(a[i])){show(i);break}}
+ };
+ $('linesOn').onclick=()=>{const hide=$('bounds').style.visibility!=='hidden';$('bounds').style.visibility=hide?'hidden':'visible';write('linesOn',hide?'显示范围':'原画')};
+ $('curbSite').value='1';show();
+ if(location.hash==='#curb')requestAnimationFrame(()=>$('curb').scrollIntoView({block:'start'}));
+}
+setupCurb();
 if(v.readyState>=1)initial();else v.addEventListener('loadedmetadata',initial,{once:true});
 window.addEventListener('hashchange',initial)
 </script></body></html>

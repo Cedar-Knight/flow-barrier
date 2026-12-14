@@ -1,0 +1,30 @@
+[
+  {
+    "clock": 1487.663767,
+    "frame": 256,
+    "gates": [
+      181.72733790240886,
+      124.32595363193165
+    ],
+    "height": 9.0,
+    "key": "new1High",
+    "original": "334015649451dbf45944b7cedf48402a629b20f52621f68ad4c8524642265968",
+    "pitch": 24.0,
+    "sha": "6d34bdfa965b81b67d6cb54d7e4c714be30c2d136725a701c823ec0c20244548",
+    "still": "sixth-new1High.png"
+  },
+  {
+    "clock": 1487.663767,
+    "frame": 256,
+    "gates": [
+      170.65229467016695,
+      132.64079972876348
+    ],
+    "height": 5.5,
+    "key": "new1Low",
+    "original": "abd98a095d3709fb6ce51dd4c437f390cae2f143dd3a1eb06d3bb3776d1a5d22",
+    "pitch": 16.60854,
+    "sha": "0bdaaa24173d46195e83dbdd49d6654d45717b181a963c7a7dbc24a3047db5fc",
+    "still": "sixth-new1Low.png"
+  }
+]

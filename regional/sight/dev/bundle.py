@@ -24,7 +24,7 @@ B=ROOT/'build/regional/bridge'
 DEST=ROOT/'output/Tidal-Vision-Evidence.zip'
 MANIFEST='CONTENTS.sha256'
 TEXT={'.py','.cs','.html','.md','.cjs','.ps1','.cmd','.csv','.txt','.json','.toml'}
-DATA={'.gz','.npz','.onnx'}
+DATA={'.gz','.npz','.onnx','.bin','.log'}
 MEDIA={'.png','.pdf'}
 ALLOWED=TEXT|DATA|MEDIA
 RESTRICTED=re.compile(rb'(?i)(?:[a-z]:[\\/]+users[\\/]+(?!public)|\\.steam[\\/]+userdata|xwechat[_]files|steam[_]login[_]secure)')
@@ -137,6 +137,9 @@ class Inventory:
         name=link(p)
         require('..' not in PurePosixPath(name).parts and '\\' not in name and '\n' not in name,'entry path')
         require(len(name)<201,'long filename '+name)
+        if p.suffix in ('.bin','.log'):
+            require(name in {'build/regional/tornado01/cars.bin','build/regional/tornado01/survey.log',
+                 'build/regional/alpine01/cars.bin','build/regional/alpine01/survey.log'},'unexpected survey file')
         if p.suffix=='.onnx':
             require(name=='build/regional/vision/models/units02/lens.onnx','foreign model')
         self.files[name]=p
@@ -151,7 +154,7 @@ class Inventory:
         for n in ('sight','vision','bridge','show/cadence','show/src'):self.scan(REG/n,types=TEXT|{'.png'})
         for f in ('demo/verify.py','regional/show/dev/film.py','regional/show/verify.py',
                'regional/graph/records.py','regional/graph/diagnostics.py','regional/report/note.py',
-               'study/report/render.py','regional/report/stills.py'):self.add(ROOT/f)
+               'study/report/render.py','regional/report/stills.py','regional/report/sight.py'):self.add(ROOT/f)
 
     def training(self):
         captures=V/'corpus'
@@ -243,6 +246,75 @@ class Inventory:
             require(s['frame']==256 and s['original']==index[s['key'],s['frame']] and
                     s['sha']==file_hash(REG/'bridge/figures'/s['still']),'paired exposure')
 
+    def sixth_map(self):
+        final=REG/'confirm/evidence/summary.json'
+        if not final.is_file():return
+        self.scan(REG/'confirm',types=TEXT|{'.png'})
+        self.scan(REG/'probe')
+        survey=ROOT/'build/regional/tornado01'
+        records={**read(REG/'confirm/layout.json')['survey'],
+                 **read(REG/'confirm/evidence/selection.json')['survey']['extra']}
+        for k,h in records.items():
+            f=survey/k
+            require(f.parent==survey and file_hash(f)==h,'different survey '+k)
+            self.add(f)
+        study=read(final)
+        name=study['name']
+        require(bool(re.fullmatch('[a-zA-Z0-9_-]{1,28}',name)),'extra camera name')
+        base=ROOT/'build/regional/confirm'
+        clip=base/name
+        corpus=clip/'corpus'
+        self.add(corpus/'digests.csv')
+        self.add(corpus/'audit'/(name+'.json'))
+        self.scan(corpus/'score',types=TEXT|{'.gz'})
+        self.scan(corpus/'camera','*/mount.csv')
+        self.scan(clip/'predictions',types={'.json','.npz'})
+        self.scan(clip/'tables','*.csv')
+        self.add(clip/'packet.csv')
+        for d in [base/'captures'/name,ROOT/'build/regional/tornado01',
+                  B/'captures'/read(REG/'bridge/evidence/summary.json')['name']]:
+            if (d/'unchanged.json').is_file():self.add(d/'unchanged.json')
+        for p,h in study['files'].items():
+            require(p in self.files and file_hash(self.files[p])==h,'sixth map source '+p)
+        require(study['images']==3072 and len(list((clip/'predictions').glob('*.npz')))==6,'sixth map coverage')
+
+    def curb_width(self):
+        for site in ('crew01','dam01'):
+            self.add(ROOT/'build/regional'/site/'lanes.csv')
+        evidence=REG/'curb/evidence'
+        self.scan(REG/'curb',types=TEXT|{'.png'})
+        self.scan(REG/'commission',types=TEXT)
+        self.add(REG/'report/commission.py')
+        self.add(ROOT/'output/pdf/Tidal-Camera-Check.pdf')
+        self.add(ROOT/'build/regional/preserve_pairs.py')
+        survey=ROOT/'build/regional/alpine01'
+        records={**read(REG/'curb/layout.json')['survey'],
+                 **read(evidence/'selection.json')['survey']['extra']}
+        for k,h in records.items():
+            path=survey/k
+            require(path.parent==survey and file_hash(path)==h,'survey source '+k)
+            self.add(path)
+        name=read(evidence/'curb.json')['name']
+        require(bool(re.fullmatch('[a-zA-Z0-9]{1,28}',name)),'seventh run')
+        base=ROOT/'build/regional/curb'
+        folder=base/name
+        corpus=folder/'corpus'
+        self.add(survey/'unchanged.json')
+        self.add(base/'captures'/name/'unchanged.json')
+        self.add(corpus/'digests.csv')
+        self.add(corpus/'audit'/(name+'.json'))
+        self.scan(corpus/'score',types=TEXT|{'.gz'})
+        self.scan(corpus/'camera','*/mount.csv')
+        self.scan(folder/'predictions',types={'.json','.npz'})
+        for area in ('confirm','curb'):
+            item=read(evidence/(area+'.json'))
+            sub=ROOT/'build/regional'/area/item['name']
+            require(item['images']==3072 and len(list((sub/'predictions').glob('*.npz')))==6,'road width coverage')
+            pic=read(REG/'curb/figures'/(area+'.json'))
+            match=[v['sha256'] for v in table(sub/'corpus/digests.csv')
+                   if v['clip']==pic['clip'] and int(v['frame'])==pic['frame']]
+            require(match==[pic['original']] and file_hash(REG/'curb/figures'/pic['still'])==pic['sha'],'curb exposure')
+
     def formal(self):
         lock=REG/'sight/matrix.json'
         results=read(REG/'sight/evidence/results.json')
@@ -270,7 +342,7 @@ class Inventory:
     def inspect(self,name):
         p=self.files[name]
         a=p.read_bytes()
-        if p.suffix.lower() in TEXT or p.suffix=='.gz':
+        if p.suffix.lower() in TEXT or p.suffix in ('.gz','.log'):
             b=gzip.decompress(a) if p.suffix=='.gz' else a
             require(not RESTRICTED.search(b),'unexpected local profile in '+name)
             require(not b'\0' in b,'binary file disguised as text '+name)
@@ -292,7 +364,66 @@ class Inventory:
                 info.create_system=3;info.external_attr=0o100644<<16
                 z.writestr(info,data,compress_type=zipfile.ZIP_STORED if stored else zipfile.ZIP_DEFLATED)
                 log[name]=digest(data)
-            emit('README.md',NOTE.encode('utf8'))
+            note=NOTE
+            if 'regional/confirm/evidence/summary.json' in names:
+                note+='''
+
+## Additional city check
+
+Run this separately from the main study.
+
+    python -BS regional/confirm/census.py
+    python -BS regional/confirm/judge.py
+    python -BS regional/bridge/exposure.py
+    python -BS regional/bridge/site_check.py
+
+These check the survey, the paired views, the two sets of slow-traffic votes
+and the separate render and simulation clocks. The last script also checks the
+first-half selection and second-half matched counts. With NumPy, add --geometry
+to census.py for road exclusions, site positions and the vehicle lifetime audit.
+The observer on this city did not change any roads. To re-track the archived
+detections, the mod's interpreter can run the optical observer by itself.
+
+    engine/python.exe -I -B regional/confirm/optical.py '''+read(REG/'confirm/evidence/summary.json')['name']+'\n'
+            note+="""
+
+## Road width and parked cars
+
+These commands compare the mapped band with the original on identical clocks.
+
+    python -BS regional/curb/evaluate.py confirm
+    python -BS regional/curb/evaluate.py curb
+    python -BS regional/curb/busy_score.py
+
+The first city suggested the test. The second was reserved for this question.
+The last command compares four alternatives on previously seen busier streets.
+Use regional/curb/README.md for the separate denominators.
+Recreate the pixel-only measurements with the extracted game package's
+interpreter, retaining -I and -B. The following commands consume the camera
+calibration and cached detector outputs. The full rule uses a separate evaluator.
+
+    engine/python.exe -I -B regional/curb/replay.py confirm
+    engine/python.exe -I -B regional/curb/replay.py curb
+    engine/python.exe -I -B regional/curb/replay.py bridge
+    engine/python.exe -I -B regional/curb/replay.py check-sixth
+    engine/python.exe -I -B regional/curb/replay.py survey
+    engine/python.exe -I -B regional/curb/geometry.py
+    engine/python.exe -I -B regional/curb/busy_views.py
+
+The survey and geometry commands also need the two archived road surveys.
+They check the full site ranking and life histories apart from the observer.
+
+## Camera placement and lane requests
+
+This separate analysis uses only the second halves of the nine paired sites.
+Read regional/commission/README.md and output/pdf/Tidal-Camera-Check.pdf.
+Check the choice, reset reference and votes with the first command. The second
+requires the extracted mod interpreter and reruns tracking from detections.
+
+    python -BS regional/commission/assess.py
+    engine/python.exe -I -B regional/commission/observe.py
+"""
+            emit('README.md',note.encode('utf8'))
             for i,name in enumerate(names,1):
                 emit(name,self.inspect(name),self.files[name].suffix in DATA|MEDIA and not name.endswith('.onnx'))
                 if not i%500:print(i,'of',len(names),flush=True)
@@ -327,14 +458,14 @@ def build(args):
             require(bool(re.fullmatch('[a-zA-Z0-9_-]+',label)),'bad preview path')
             jobs.session(S/label)
         jobs.preview();return
-    jobs.scores();jobs.repeat();jobs.formal();jobs.mounts()
+    jobs.scores();jobs.repeat();jobs.formal();jobs.mounts();jobs.sixth_map();jobs.curb_width()
     for label in args.extra:
         if not re.fullmatch('[a-zA-Z0-9_-]+',label):raise ValueError(label)
         base=S/label
         if not (base/'verified.json').exists():base,=[q.parent for q in base.glob('*/verified.json')]
         require((base/'verified.json').exists(),'missing independent audit '+label)
         jobs.session(base)
-    dest=DEST
+    dest=DEST if not args.candidate else S/(args.staging+'-candidate.zip')
     require(not dest.exists(),'use the existing archive or choose a versioned path')
     work=S/args.staging
     work.mkdir(exist_ok=False)
@@ -348,6 +479,13 @@ def build(args):
                    'regional/sight/subsets.py','regional/sight/road.py','regional/sight/mast.py','regional/sight/acceptance.py','regional/bridge/recheck.py',
                    'regional/sight/dev/reel.py'):
         subprocess.run([sys.executable,'-BS',*script.split()],cwd=test,check=True)
+    if (test/'regional/confirm/evidence/summary.json').is_file():
+        for script in ('regional/confirm/census.py','regional/confirm/judge.py','regional/bridge/exposure.py','regional/bridge/site_check.py'):
+            subprocess.run([sys.executable,'-BS',script],cwd=test,check=True)
+    for area in ('confirm','curb'):
+        subprocess.run([sys.executable,'-BS','regional/curb/evaluate.py',area],cwd=test,check=True)
+    subprocess.run([sys.executable,'-BS','regional/curb/busy_score.py'],cwd=test,check=True)
+    subprocess.run([sys.executable,'-BS','regional/commission/assess.py'],cwd=test,check=True)
     require(not dest.exists(),'archive already exists')
     shutil.copyfile(archive,dest)
     proof=file_hash(archive)
@@ -360,6 +498,7 @@ def build(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--partial',action='store_true')
+    p.add_argument('--candidate',action='store_true',help='Verify a staged release without changing the published copy')
     p.add_argument('--with-scores',action='store_true')
     p.add_argument('--check-tree',action='store_true')
     p.add_argument('--staging',default='release-evidence')
