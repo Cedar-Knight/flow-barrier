@@ -39,6 +39,13 @@ namespace TidalSight {
             }
             if(home||Changing||s.Round==0)return;
             if(movie){
+#if !COUNT_REFERENCE
+                // Show the actual live sensor at a larger size, through the
+                // same HUD action as Z. Never obscure a divider transfer.
+                bool focus=s.Phase==Step.Open&&(choice==Demand.Morning?
+                    s.Time>=608&&s.Time<1060:s.Time>=2240&&s.Time<2700);
+                if(!Complete&&focus!=large){Enlarge();Log("Film zoom "+large+" at "+s.Time);}
+#endif
                 if(Complete){
                     if(exitAt==0){exitAt=now+6;scoreAt=savedFrames;}
                     if(savedFrames-scoreAt>=MovieRate*6)recording=false;
@@ -119,6 +126,17 @@ namespace TidalSight {
                 }
             }
         }
+        private string RecordedLens(){
+#if !COUNT_REFERENCE
+            var v=shown;
+            if(!home&&!Changing&&!Complete&&picture&&!hide&&v!=null&&v.Round==s.Round){
+                var q=v.Total;
+                return ","+v.Site+","+v.Index+","+q.At.ToString("R",Inv)+","+v.Offset.ToString("R",Inv)+","+
+                    (large?1:0)+","+q.Crossed(0)+","+q.Crossed(1)+","+(s.Seen?1:0)+","+s.WestIn+","+s.WestOut;
+            }
+#endif
+            return ",,,,,,,,,,";
+        }
         private System.Collections.IEnumerator RecordGame(){
             int fps=fixedCapture?MovieRate:24;
             var end=new WaitForEndOfFrame();
@@ -127,7 +145,7 @@ namespace TidalSight {
             var tex=new Texture2D(width,height,TextureFormat.RGB24,false);
             using(var index=new StreamWriter(FileAt("frames.csv")))
             using(var stream=new FileStream(FileAt("frames.rgb"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,1024*1024)){
-                index.WriteLine("frame,source_seconds,step,simulation_frame,progress,split,fixed_wait,tidal_wait,fixed_passed,tidal_passed");
+                index.WriteLine("frame,source_seconds,step,simulation_frame,progress,split,fixed_wait,tidal_wait,fixed_passed,tidal_passed,site,lens_frame,lens_t,offset,zoom,pairs_f,pairs_b,vote_ok,vote_f,vote_b");
                 try{
                     while(recording&&state==State.Playing&&n<fps*260){
                         yield return end;
@@ -142,7 +160,7 @@ namespace TidalSight {
                             stream.Write(raw,0,raw.Length);
                             index.WriteLine(n+","+elapsed.ToString("F4",Inv)+","+(home?"Title":s.Phase.ToString())+","+
                                 s.Time+","+s.Motion.ToString("F4",Inv)+","+s.Split+","+s.Fixed.Waiting+","+s.Tidal.Waiting+
-                                ","+s.Fixed.Passed+","+s.Tidal.Passed);
+                                ","+s.Fixed.Passed+","+s.Tidal.Passed+RecordedLens());
                             n++;
                         }
                         savedFrames=n;

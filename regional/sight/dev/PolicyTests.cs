@@ -6,7 +6,54 @@ internal static class PolicyTests {
         return new CounterWindow(t-7,new float[]{128,exposure,8, f,f,f,1,0,.95f,.7f, b,b,b,1,0,.95f,.7f, 15});
     }
     static void Need(bool condition){if(!condition)throw new Exception("Gate regression");}
+    static void BoundaryChecks(){
+        var baseline=Packet(128,2,1);
+        Need(baseline.Valid(121)&&baseline.Valid(149));
+        Need(!baseline.Valid(120.999)&&!baseline.Valid(149.001));
+        Need(Packet(128,2,2,104f).Valid(128));
+        Need(!Packet(128,2,2,103.99f).Valid(128));
+        var gap=(float[])baseline.Values.Clone();
+        gap[2]=21.001f;
+        Need(!new CounterWindow(121,gap).Valid(128));
+        gap[2]=21f;
+        gap[17]=-1;
+        Need(!new CounterWindow(121,gap).Valid(128));
+        for(int k=0;k<18;k++){
+            var values=(float[])baseline.Values.Clone();
+            values[k]=(k%2==0)?float.NaN:float.PositiveInfinity;
+            bool rejected=false;
+            try{new CounterWindow(121,values);}catch(ArgumentException){rejected=true;}
+            Need(rejected);
+        }
+        var rand=new Random(7219);
+        foreach(int count in new[]{1,2,5}){
+            var policy=new OpticalPolicy();
+            var mirror=new OpticalPolicy();
+            var args=new CounterWindow[count];
+            var other=new CounterWindow[count];
+            for(int k=1;k<=3600;k++){
+                int t=k*128;
+                bool moving=rand.Next(7)==0;
+                int width=1+rand.Next(3);
+                bool blind=k%19==0;
+                for(int j=0;j<count;j++){
+                    int f=rand.Next(8),b=rand.Next(8),latency=rand.Next(9)==0?65:0;
+                    int opposite=count==1?0:j==0?1:j==1?0:6-j;
+                    bool absent=blind||rand.Next(12)==0;
+                    args[j]=absent?null:Packet(t-latency,f,b);
+                    other[opposite]=absent?null:Packet(t-latency,b,f);
+                }
+                var target=policy.EvaluateArray(t,width,moving,args);
+                var reverse=mirror.EvaluateArray(t,4-width,moving,other);
+                Need(target+reverse==4&&policy.Usable==mirror.Usable);
+                Need(target>=1&&target<=3&&Math.Abs(width-target)<=1);
+                if(blind||moving||!policy.Usable)Need(target==width);
+            }
+        }
+        Console.WriteLine("Verified validity limits and 10800 paired direction-mirror decisions");
+    }
     public static void Main(){
+        BoundaryChecks();
         for(int sign=-1;sign<=1;sign+=2)foreach(bool single in new bool[]{true,false}){
             Need(OpticalPolicy.Command(2,2,sign,false)==2+sign);
             Need(OpticalPolicy.Command(2+sign,2+sign,-sign,false)==2);

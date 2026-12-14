@@ -34,6 +34,8 @@ def submit(session,python,base):
     threads,a,b=(session/'lens.txt').read_text(encoding='ascii').splitlines()
     argv=[str(python),'-I','-B','-u',str(base/'worker.py'),'--model',str(base/'lens.onnx'),
           '--threads',threads,'--high',a,'--low',b]
+    hardware=session/'device.txt'
+    if hardware.exists():argv+=['--device',hardware.read_text(encoding='ascii').strip()]
     env={k:v for k,v in os.environ.items() if not k.upper().startswith('TIDAL_')}
     env.update(OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
     with ExitStack() as ctx:
@@ -81,11 +83,12 @@ def submit(session,python,base):
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('session',type=Path)
-    cli.add_argument('--python',type=Path,default=WORK/'portable3/python.exe')
+    cli.add_argument('--python',type=Path)
     cli.add_argument('--camera',type=Path)
     cli.add_argument('--save',type=Path)
     opt=cli.parse_args()
-    data=submit(opt.session.resolve(),opt.python.resolve(),(opt.camera or opt.session/'inference').resolve())
+    default='optic5' if (opt.session/'device.txt').is_file() else 'portable3'
+    data=submit(opt.session.resolve(),(opt.python or WORK/default/'python.exe').resolve(),(opt.camera or opt.session/'inference').resolve())
     print(data,flush=True)
     if opt.save:
         with opt.save.open('x',encoding='ascii') as f:json.dump(data,f,indent=2,sort_keys=True)

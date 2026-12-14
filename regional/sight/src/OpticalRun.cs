@@ -34,7 +34,12 @@ namespace TidalSight {
             if(time%Interval!=0)return;
             int n=Profile.Count(singleCamera);
             var input=new CounterWindow[n];
-            for(int j=0;j<n;j++)input[j]=sensor.Totals(round,j);
+            for(int j=0;j<n;j++){
+                var delivered=sensor.Totals(round,j);
+                // The render clock can be a few ticks ahead during recovery.
+                // Drop early exposure stamps before either logging or voting.
+                if(delivered!=null&&delivered.At<=time)input[j]=delivered;
+            }
             var w=input[0];
             var e=singleCamera?null:input[1];
             int pick=policy.EvaluateArray(time,a.current,a.close>=0,input);

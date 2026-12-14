@@ -7,6 +7,7 @@ param(
     [switch]$Five,
     [ValidateRange(0,4)][int]$Slot=2,
     [switch]$VerifyFiles,
+    [switch]$Cpu,
     [ValidateRange(0,8)][int]$Threads=0,
     [ValidateSet('Morning','Evening','Balanced')][string]$Scene='Morning',
     [switch]$Background,
@@ -47,7 +48,7 @@ if($p.format -ne 'TidalSight.v3' -or !($p.high -gt $p.low -and $p.low -ge .045 -
 if(!$Threads){$Threads=[int]$p.threads}
 if($Threads -lt 1 -or $Threads -gt 8){throw 'Bad thread count.'}
 $required=@('TidalSight.dll','engine/python.exe','engine/python313._pth','engine/inventory.csv',
-            'camera/detect.py','camera/frames.py','camera/optics.py','camera/tracking.py','camera/worker.py','camera/lens.onnx')
+            'camera/detect.py','camera/frames.py','camera/optics.py','camera/tracking.py','camera/worker.py','camera/fast.py','camera/lens.onnx')
 foreach($key in $required){
     $file=Join-Path $assets $key
     if(!(Test-Path -LiteralPath $file -PathType Leaf) -or (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $p.files.$key){
@@ -91,6 +92,9 @@ Set-Content -LiteralPath (Join-Path $runDir 'rig.txt') -Value @($Slot,$multiple)
 Set-Content -LiteralPath (Join-Path $runDir 'options.txt') -Value @($Scene,'Spine',$(if($Dual -or $Five){'Vision'+$multiple}else{'Vision1'})) -Encoding ascii
 $inv=[Globalization.CultureInfo]::InvariantCulture
 Set-Content -LiteralPath (Join-Path $runDir 'lens.txt') -Value @($Threads,([double]$p.high).ToString($inv),([double]$p.low).ToString($inv)) -Encoding ascii
+$device=if($Cpu){'cpu'}else{[string]$p.device}
+if($device -notin @('cpu','npu','auto')){throw 'Invalid device in camera profile.'}
+Set-Content -LiteralPath (Join-Path $runDir 'device.txt') -Encoding ascii -Value $device
 Copy-Item -LiteralPath $spec -Destination $runDir
 if($AutoPlay){Set-Content -LiteralPath (Join-Path $runDir 'autoplay.txt') -Value $Scene -Encoding ascii}
 $gameArgs="-screen-fullscreen 0 -screen-width $Width -screen-height $Height -logFile "+'"'+(Join-Path $runDir 'player.log')+'"'

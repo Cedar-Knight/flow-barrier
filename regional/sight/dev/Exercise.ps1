@@ -8,10 +8,12 @@ param(
     [switch]$Dense,
     [string]$Game='D:\steam\steamapps\common\Cities_Skylines',
     [ValidateRange(1,8)][int]$Threads=2,
+    [ValidateRange(1,5)][int]$Workers=1,
     [double]$High=.28,[double]$Low=.09,
     [ValidateRange(960,3840)][int]$Width=1600,
     [ValidateRange(540,2160)][int]$Height=900,
-    [string]$Runtime='portable3',
+    [ValidateSet('npu','cpu','auto')][string]$Device='cpu',
+    [string]$Runtime='optic5',
     [switch]$Audit,[switch]$Movie,[switch]$Exercise,[switch]$Fault,[switch]$DropCamera
 )
 $ErrorActionPreference='Stop'
@@ -21,6 +23,26 @@ if(!$Runtime -or $Runtime -notmatch '^[a-zA-Z0-9_-]+$'){throw 'Runtime directory
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $base=Join-Path $root 'build\regional\sight'
 $camera=Join-Path $root 'regional\vision'
+$city=Join-Path $env:LOCALAPPDATA 'Colossal Order\Cities_Skylines'
+function Get-TidalPlayerState {
+    $savePath=Join-Path $city 'Saves'
+    $files=@()
+    if(Test-Path -LiteralPath $savePath){
+        $files=@(Get-ChildItem -LiteralPath $savePath -File -Recurse -Force|Sort-Object FullName|ForEach-Object {
+            $_.FullName+'|'+$_.LastWriteTimeUtc.Ticks+'|'+$_.Length
+        })
+    }
+    $hash=[Security.Cryptography.SHA256]::Create()
+    try{$stamp=[BitConverter]::ToString($hash.ComputeHash([Text.Encoding]::UTF8.GetBytes(($files -join '|')))).Replace('-','')}
+    finally{$hash.Dispose()}
+    $summary=[ordered]@{save_files=$files.Count;save_metadata=$stamp}
+    foreach($key in 'TidalShow','TidalBarrier'){
+        $f=Join-Path $city "Addons\Mods\$key\$key.dll"
+        $summary[$key]=if(Test-Path -LiteralPath $f -PathType Leaf){(Get-FileHash -LiteralPath $f).Hash}else{''}
+    }
+    $summary|ConvertTo-Json -Compress
+}
+$previousPlayerState=Get-TidalPlayerState
 $folder=Join-Path $base $Name
 $settings=$Cases.Split(';')
 if(!$settings.Count -or $settings.Count -gt 12 -or ($Movie -and $settings.Count -gt 1)){throw 'Count'}
@@ -30,28 +52,42 @@ foreach($c in $settings){
 }
 if(Test-Path -LiteralPath $folder){throw 'Choose a fresh run folder.'}
 if(!($High -gt $Low -and $Low -ge .045 -and $High -lt 1)){throw 'Invalid confidence gates'}
+$isCounter=$Model -eq 'counters'
+if($isCounter -and ($Movie -or $Fault -or $Exercise -or $DropCamera -or $Audit)){
+    throw 'Use the counter harness only for independent physical measurement.'
+}
+if($Device -ne 'cpu' -and $Workers -ne 1){throw 'Use a single serial request stream on NPU.'}
+$mode=if($isCounter){'Reference'}else{'Test'}
 $weights=Join-Path $root "build\regional\vision\models\$Model\lens.onnx"
 $python=Join-Path $base "$Runtime\python.exe"
-if(!(Test-Path -LiteralPath $python) -or !(Test-Path -LiteralPath $weights)){throw 'Local model and runtime required.'}
-& (Join-Path $PSScriptRoot '..\Build.ps1') -Mode Test -Game $Game -Install
+if(!$isCounter -and (!(Test-Path -LiteralPath $python) -or !(Test-Path -LiteralPath $weights))){throw 'Local model and runtime required.'}
+& (Join-Path $PSScriptRoot '..\Build.ps1') -Mode $mode -Game $Game -Install
 [void][IO.Directory]::CreateDirectory($folder)
 $isolated=Join-Path $folder 'inference'
-[void][IO.Directory]::CreateDirectory($isolated)
-foreach($source in 'detect','frames','optics','tracking','worker'){
-    Copy-Item -LiteralPath (Join-Path $camera "$source.py") -Destination $isolated
+if(!$isCounter){
+    [void][IO.Directory]::CreateDirectory($isolated)
+    foreach($source in 'detect','frames','optics','tracking','worker','fast'){
+        Copy-Item -LiteralPath (Join-Path $camera "$source.py") -Destination $isolated
+    }
+    Copy-Item -LiteralPath $weights -Destination $isolated
+}else{
+    Set-Content -LiteralPath (Join-Path $folder 'physical-counters.txt') -Value 'Physical counter reference' -Encoding ascii
 }
-Copy-Item -LiteralPath $weights -Destination $isolated
 $installed=Join-Path $env:LOCALAPPDATA 'Colossal Order\Cities_Skylines\Addons\Mods\TidalSight\TidalSight.dll'
-$dll=Join-Path $base 'Test\TidalSight.dll'
+$dll=Join-Path $base "$mode\TidalSight.dll"
 if((Get-FileHash -LiteralPath $installed).Hash -ne (Get-FileHash -LiteralPath $dll).Hash){throw 'Installed DLL mismatch'}
 $src=Join-Path $PSScriptRoot '..\src'
 $log=@('file,sha256')
 $local=@((Get-Item -LiteralPath $dll),(Get-Item -LiteralPath (Join-Path $PSScriptRoot 'Playback.cs')),
-         (Get-Item -LiteralPath (Join-Path $PSScriptRoot 'ExposureCheck.cs')),
          (Get-Item -LiteralPath (Join-Path $base 'generated\manifest.json')),
-         (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..\compose.py')),
+         (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..\compose.py')))
+if($isCounter){
+    $local+=@(Get-ChildItem -LiteralPath (Join-Path $base 'counter-source') -File)
+}else{
+    $local+=@((Get-Item -LiteralPath (Join-Path $PSScriptRoot 'ExposureCheck.cs')),
          (Get-Item -LiteralPath (Join-Path $base "$Runtime\inventory.csv")))+
        @(Get-ChildItem -LiteralPath $src -File -Filter '*.cs')+@(Get-ChildItem -LiteralPath $isolated -File)
+}
 foreach($f in $local|Sort-Object Name){
     $k=$f.FullName.Substring($root.Length+1).Replace('\','/')
     $log+=($k+','+(Get-FileHash -LiteralPath $f.FullName).Hash)
@@ -67,7 +103,10 @@ Set-Content -LiteralPath (Join-Path $folder 'rig.txt') -Value @($Slot,$multiple)
 $initial=$settings[0].Split(',')
 Set-Content -LiteralPath (Join-Path $folder 'options.txt') -Value @($initial[0],'Spine',('Vision'+$initial[1])) -Encoding ascii
 $inv=[Globalization.CultureInfo]::InvariantCulture
+if(!$isCounter){
 Set-Content -LiteralPath (Join-Path $folder 'lens.txt') -Value @($Threads,$High.ToString($inv),$Low.ToString($inv)) -Encoding ascii
+Set-Content -LiteralPath (Join-Path $folder 'workers.txt') -Value $Workers -Encoding ascii
+Set-Content -LiteralPath (Join-Path $folder 'device.txt') -Value $Device -Encoding ascii
 if($Audit){Set-Content -LiteralPath (Join-Path $folder 'sensor-audit.txt') -Value 'RGB' -Encoding ascii}
 if($Movie){Set-Content -LiteralPath (Join-Path $folder 'record.txt') -Value 'synchronized' -Encoding ascii}
 if($Exercise){Set-Content -LiteralPath (Join-Path $folder 'exercise.txt') -Value 'exercise' -Encoding ascii}
@@ -76,6 +115,12 @@ if($DropCamera){Set-Content -LiteralPath (Join-Path $folder 'drop-camera.txt') -
 $envs=@{SteamAppId='255710';SteamGameId='255710';TIDAL_SIGHT=$folder;
         TIDAL_OPTICAL_HOST=$python;TIDAL_OPTICAL_SCRIPT=(Join-Path $isolated 'worker.py');
         TIDAL_OPTICAL_ONNX=(Join-Path $isolated 'lens.onnx')}
+    $readyMessage='RGB worker ready'
+}else{
+    $envs=@{SteamAppId='255710';SteamGameId='255710';TIDAL_SIGHT=$folder;
+        TIDAL_OPTICAL_HOST=$null;TIDAL_OPTICAL_SCRIPT=$null;TIDAL_OPTICAL_ONNX=$null}
+    $readyMessage='Physical counters ready'
+}
 $argsList="-screen-fullscreen 0 -screen-width $Width -screen-height $Height -logFile " + '"' + $folder + '\player.log"'
 $proc=Start-Process -FilePath (Join-Path $Game 'Cities.exe') -ArgumentList $argsList -WorkingDirectory $Game -WindowStyle Hidden -PassThru -Environment $envs
 Write-Output "Tidal Sight test $Name PID $($proc.Id)"
@@ -92,8 +137,11 @@ while(!$proc.WaitForExit(2500)){
     if($watch.Elapsed.TotalSeconds -gt 2780){throw "Review the dedicated session in $folder"}
 }
 $run=Get-Content -LiteralPath $session -Raw -Encoding utf8
-if($run.Contains('ERROR') -or $run.Contains('TEST TIMEOUT') -or !$run.Contains('RGB worker ready') -or
+if($run.Contains('ERROR') -or $run.Contains('TEST TIMEOUT') -or !$run.Contains($readyMessage) -or
    ([regex]::Matches($run,'COMPLETE round=').Count -ne $settings.Count) -or !$run.Contains('Exit dedicated session')){
     throw "Check $folder"
 }
-Write-Output "$Name passed the launch and completion checks."
+$afterPlayerState=Get-TidalPlayerState
+if($previousPlayerState -cne $afterPlayerState){throw 'Save metadata or comparison mod changed during the experiment.'}
+Set-Content -LiteralPath (Join-Path $folder 'unchanged.json') -Encoding ascii -Value $afterPlayerState
+Write-Output "$Name passed launch, completion, save metadata and control version checks."

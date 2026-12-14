@@ -88,7 +88,7 @@ def drive(a,cams,end,exe,blackout):
     assignment=a['changes']
     expected=list(range(0,end+1,WINDOW))
     check([v['t'] for v in a['votes']]==[d['frame'] for d in a['decisions']]==expected,'decision cadence')
-    records=[];signals=[];predicted=[];ages=[]
+    records=[];signals=[];predicted=[];ages=[];clean=[];rejected=[]
     for t,v,z in zip(expected,a['votes'],a['decisions']):
         active=next((c for c in assignment if c['closed']<t<=c['opened']),None)
         width=allocation(assignment,t-1)
@@ -98,20 +98,33 @@ def drive(a,cams,end,exe,blackout):
         check((width,int(pending!=0),source)==(z['width'],z['moving'],z['source']),f'actuator state at {t}')
         if not pending and z['target']!=width:predicted.append((t,z['target']))
         msg=[str(t),str(width),str(pending),str(restore)]
+        filtered=msg.copy()
         if len(cams)<5:check(not any(v.get(k+'_at') for k in ('m1','m2','m3')),'unassigned site')
         for j,side in enumerate(('w','e','m1','m2','m3') if len(cams)==5 else ('w','e')):
             at=v[side+'_at']
             if at=='':
                 msg.append('-')
+                filtered.append('-')
                 continue
             check(j<len(cams) and at in cams[j],f'unknown packet {at}')
-            check(0<=float(at)<=t,f'future information at {t}')
+            check(0<=float(at),'invalid clock')
             m=cams[j][at]
-            ages.append(t-float(at))
-            msg+=[at]+[m[k] for k in SENSOR]
+            fields=[at]+[m[k] for k in SENSOR]
+            msg+=fields
+            if float(at)>t:
+                # In a serial pilot the renderer was ahead of the simulation
+                # for one vote. CounterWindow.Valid must reject it. Check the
+                # complete stateful sequence again with such packets removed.
+                filtered.append('-')
+                rejected.append(dict(frame=t,site=j,at=float(at)))
+            else:
+                ages.append(t-float(at))
+                filtered+=fields
         signals.append(','.join(msg))
+        clean.append(','.join(filtered))
         records.append([t,z['usable'],z['policy'],z['target']]+[v[side+'_'+k] for side in ('w','e') for k in VOTES])
     decoded=replay(len(cams),signals,exe)
+    if rejected:check(replay(len(cams),clean,exe)==decoded,'decision depends on a future stamp')
     for row,log in zip(decoded,records):
         for k,(x,y) in enumerate(zip(row,log)):
             check(math.isclose(x,y,abs_tol=2e-6,rel_tol=2e-6),f'policy mismatch at {log[0]} field {k}: {x} vs {y}')
@@ -119,7 +132,7 @@ def drive(a,cams,end,exe,blackout):
     if blackout:
         check(not assignment and all(v[1]==0 for v in decoded) and
               all(float(r['model_ms'])==-1 for site in cams for r in site.values()),'blackout allowed a change')
-    return dict(steps=len(decoded),usable=sum(int(v[1]) for v in decoded),age_p50=median(ages),age_p95=pct(ages),
+    return dict(steps=len(decoded),future_rejected=rejected,usable=sum(int(v[1]) for v in decoded),age_p50=median(ages),age_p95=pct(ages),
                 input_digest=hashlib.sha256(('\n'.join(signals)+'\n').encode('ascii')).hexdigest())
 
 
@@ -166,10 +179,10 @@ def road(a,tidal,by_id,injected):
     return seen
 
 
-def paired(a):
+def paired(a,source='Vision'):
     cfg,=a['setup']
     profile=cfg['profile']
-    check(cfg['mechanism']=='Spine' and cfg['policy'] in ('Vision1','Vision2','Vision5') and
+    check(cfg['mechanism']=='Spine' and cfg['policy'] in {source+str(k) for k in (1,2,5)} and
           (cfg['transfer'],cfg['interval'],cfg['hold'])==(TRANSIT,WINDOW,HOLD),'setup')
     check([r['policy'] for r in a['result']]==list(POLICIES),'paired results')
     check([r['swaps'] for r in a['result']]==[0,len(a['changes'])],'count of switches')
@@ -244,12 +257,17 @@ def diagnostics(cams):
 
 def audit(session,exe):
     log=(session/'session.log').read_text(encoding='utf-8-sig')
-    check(all(k in log for k in ('Exit dedicated session','RGB worker ready','COMPLETE round=')) and
+    physical=(session/'physical-counters.txt').is_file()
+    ready='Physical counters ready' if physical else 'RGB worker ready'
+    check(all(k in log for k in ('Exit dedicated session',ready,'COMPLETE round=')) and
           not any(k in log for k in ('ERROR ','Optics fault','TEST TIMEOUT')),'unclean session')
     injected=(session/'fault.txt').is_file()
     dark=(session/'drop-camera.txt').is_file()
     interaction=(session/'exercise.txt').is_file()
-    opt=exposures(session)
+    if physical:
+        check(not (dark or interaction or injected or (session/'inference').exists() or
+                   (session/'optical.csv').exists() or 'RGB worker' in log),'image input in counter reference')
+    opt=None if physical else exposures(session)
     slot,count=(map(int,(session/'rig.txt').read_text(encoding='ascii').splitlines())
                 if (session/'rig.txt').is_file() else (2,2))
     seed=int((session/'seed.txt').read_text(encoding='ascii')) if (session/'seed.txt').is_file() else 3917
@@ -267,25 +285,34 @@ def audit(session,exe):
         check(p.name==f'run-{num:02d}-{profile}' and num==cfg['round'] and
               f'COMPLETE round={num} ' in log,'unlogged or unordered round')
         check(n==1 or n==count,'wrong active sensor rig')
-        cams=[opt[num,j] for j in range(n)]
-        check(all(cams) and {j for r,j in opt if r==num}==set(range(n)),'camera count')
-        groups,last=paired(a)
+        if physical:
+            from counts import packets
+            cams=packets(a,slot,n,SENSOR,WINDOW,check)
+            for v in a['votes']:
+                check(all(v[k]==('' if not v['t'] else str(v['t'])) for k in
+                          ('w_at','e_at','m1_at','m2_at','m3_at')[:n]),'counter period mismatch')
+        else:
+            cams=[opt[num,j] for j in range(n)]
+            check(all(cams) and {j for r,j in opt if r==num}==set(range(n)),'camera count')
+        groups,last=paired(a,'Counter' if physical else 'Vision')
         drive_result=drive(a,cams,last,exe,dark)
         positions=road(a,groups['tidal'],{t['id']:t for t in groups['tidal']},injected)
         detail=stats(a,groups)
-        detail.update(diagnostics(cams));detail.update(drive_result)
+        if not physical:detail.update(diagnostics(cams))
+        detail.update(drive_result)
+        detail['measurement']='engine' if physical else 'camera'
         detail.update(session=session.name,number=num,profile=profile,sites=n,slot=slot if n==1 else None,seed=seed,
                       blackout=dark,interruption=injected,
                       rows=sum(map(len,positions.values())),last=last,files={k:sha(p/(k+'.csv')) for k in KEYS})
         summaries.append(detail);ident.append(profile+','+str(n))
         print(session.name,num,profile,n,'arms',detail['completed'],'changes',detail['swaps'],
               'gain %.3f%%'%(detail['saving']*100),'usable',detail['usable'],'/',detail['steps'],
-              'p95',round(detail['pipe_p95'],2),'ms',flush=True)
+              'engine' if physical else 'p95 %.2f ms'%detail['pipe_p95'],flush=True)
     check(bool(summaries) and cancelled==([1] if interaction else []),'round mismatch')
     if interaction:check('CHECK pause, panel' in log and 'CHECK replay in motion' in log,'manual controls')
     if (session/'lineup.txt').is_file():
         check(ident==(session/'lineup.txt').read_text(encoding='ascii').splitlines(),'missing sessions')
-    return dict(optical=sha(session/'optical.csv'),cancelled=cancelled,rounds=summaries)
+    return dict(optical=None if physical else sha(session/'optical.csv'),cancelled=cancelled,rounds=summaries)
 
 
 if __name__=='__main__':

@@ -16,7 +16,7 @@ namespace TidalSight {
         internal float[] Rects;
     }
 
-    // One local child. Stdin holds complete camera packets only. There is no
+    // Each camera stays with one child. Its input is only complete packets. No
     // shared game memory, network port, output folder or screenshot input.
     internal sealed class OpticalPipe : IDisposable {
         internal const int Width=640,Height=360;
@@ -27,16 +27,19 @@ namespace TidalSight {
             internal float Offset;
             internal byte[] Rgb;
         }
-        private readonly Queue<Job> pending=new Queue<Job>();
+        private readonly Queue<Job>[] pending;
+        private readonly StreamWriter log;
+        private readonly object journal=new object();
+        private int started;
         private readonly bool[] waiting=new bool[5];
         private readonly Preview[] latest=new Preview[5];
-        private readonly Thread thread;
+        private readonly Thread[] threads;
         private readonly object gate=new object();
         private readonly bool record;
         private volatile bool stop;
         private volatile string error;
         private volatile bool ready;
-        private Process child;
+        private readonly Process[] children;
         private readonly string exe,script,model,arguments;
         internal string Error{get{return error;}}
         internal bool Ready{get{return ready;}}
@@ -61,11 +64,27 @@ namespace TidalSight {
                !(hi>lo&&lo>=.045f&&hi<1))throw new Exception("Invalid optical settings");
             arguments="-I -B -u \""+script+"\" --model \""+model+"\" --threads "+workers+
                 " --high "+hi.ToString("R",Host.Inv)+" --low "+lo.ToString("R",Host.Inv);
+            string backend=Host.FileAt("device.txt");
+            string device=File.Exists(backend)?File.ReadAllText(backend).Trim():"cpu";
+            if(device!="cpu"&&device!="auto"&&device!="npu")throw new Exception("Camera processor");
+            arguments+=" --device "+device;
             record=File.Exists(Host.FileAt("sensor-audit.txt"));
-            thread=new Thread(Loop);
-            thread.Name="Tidal local RGB pipe";
-            thread.IsBackground=true;
-            thread.Start();
+            int count=1;
+            string pools=Host.FileAt("workers.txt");
+            if(File.Exists(pools)&&(!int.TryParse(File.ReadAllText(pools).Trim(),out count)||count<1||count>5))
+                throw new Exception("Worker count");
+            pending=new Queue<Job>[count];
+            threads=new Thread[count];children=new Process[count];
+            log=new StreamWriter(Host.FileAt("optical.csv"),false);
+            log.WriteLine("round,site,frame,t,offset,span,valid,gap,pairs_f,in_f,out_f,stock_f,stopped_f,speed_f,quality_f,pairs_b,in_b,out_b,stock_b,stopped_b,speed_b,quality_b,model_ms,wall_ms,boxes");
+            for(int i=0;i<count;i++){
+                int channel=i;
+                pending[i]=new Queue<Job>();
+                threads[i]=new Thread(delegate(){Loop(channel);});
+                threads[i].Name="Tidal local RGB pipe "+i;
+                threads[i].IsBackground=true;
+            }
+            foreach(var task in threads)task.Start();
         }
         internal bool Available(int site){
             lock(gate){return !stop&&ready&&error==null&&!waiting[site];}
@@ -75,8 +94,8 @@ namespace TidalSight {
             lock(gate){
                 if(stop||!ready||error!=null||waiting[site])return false;
                 waiting[site]=true;
-                pending.Enqueue(new Job{Round=round,Site=site,Index=index,Stamp=tick,Offset=offset,Rgb=rgb});
-                Monitor.Pulse(gate);
+                pending[site%pending.Length].Enqueue(new Job{Round=round,Site=site,Index=index,Stamp=tick,Offset=offset,Rgb=rgb});
+                Monitor.PulseAll(gate);
                 return true;
             }
         }
@@ -114,7 +133,9 @@ namespace TidalSight {
             return new Preview{Round=job.Round,Site=job.Site,Index=job.Index,Offset=job.Offset,
                  Total=new CounterWindow(job.Stamp,values),Rgb=job.Rgb,Rects=rects};
         }
-        private void Loop(){
+        private void Loop(int channel){
+            var queue=pending[channel];
+            Process child=null;
             var raws=new Dictionary<string,Stream>();
             try{
                 var info=new ProcessStartInfo(exe,arguments);
@@ -126,7 +147,7 @@ namespace TidalSight {
                     info.EnvironmentVariables.Remove(key);
                 info.EnvironmentVariables["OMP_NUM_THREADS"]="1";
                 info.EnvironmentVariables["OPENBLAS_NUM_THREADS"]="1";
-                child=new Process();child.StartInfo=info;
+                child=new Process();children[channel]=child;child.StartInfo=info;
                 if(!child.Start())throw new Exception("Could not start local camera worker");
                 var worker=child;
                 var errors=new Thread(delegate(){
@@ -138,27 +159,28 @@ namespace TidalSight {
                 });
                 errors.IsBackground=true;errors.Start();
                 using(var w=new BinaryWriter(worker.StandardInput.BaseStream))
-                using(var r=new BinaryReader(worker.StandardOutput.BaseStream))
-                using(var log=new StreamWriter(Host.FileAt("optical.csv"),false)){
-                    log.WriteLine("round,site,frame,t,offset,span,valid,gap,pairs_f,in_f,out_f,stock_f,stopped_f,speed_f,quality_f,pairs_b,in_b,out_b,stock_b,stopped_b,speed_b,quality_b,model_ms,wall_ms,boxes");
-                    CheckMagic(r,"TDL3");ready=true;
-                    Host.Log("RGB worker ready, process "+worker.Id);
+                using(var r=new BinaryReader(worker.StandardOutput.BaseStream)){
+                    CheckMagic(r,"TDL3");
+                    Host.Log("RGB worker ready, process "+worker.Id+" channel "+channel);
+                    if(Interlocked.Increment(ref started)==threads.Length)ready=true;
                     while(!stop){
                         Job job;
                         lock(gate){
-                            while(!stop&&pending.Count==0)Monitor.Wait(gate,1000);
+                            while(!stop&&queue.Count==0)Monitor.Wait(gate,1000);
                             if(stop)break;
-                            job=pending.Dequeue();
+                            job=queue.Dequeue();
                         }
                         var timer=Stopwatch.StartNew();
                         Send(w,job);
                         var packet=Receive(r,job);
                         timer.Stop();
                         lock(gate){latest[job.Site]=packet;waiting[job.Site]=false;}
-                        log.Write(job.Round+","+job.Site+","+job.Index+","+job.Stamp.ToString("R",Host.Inv)+","+job.Offset.ToString("R",Host.Inv));
-                        foreach(float f in packet.Total.Values)log.Write(","+f.ToString("R",Host.Inv));
-                        log.WriteLine(","+timer.Elapsed.TotalMilliseconds.ToString("F4",Host.Inv)+","+packet.Rects.Length/5);
-                        if(job.Index%32==0)log.Flush();
+                        lock(journal){
+                            log.Write(job.Round+","+job.Site+","+job.Index+","+job.Stamp.ToString("R",Host.Inv)+","+job.Offset.ToString("R",Host.Inv));
+                            foreach(float f in packet.Total.Values)log.Write(","+f.ToString("R",Host.Inv));
+                            log.WriteLine(","+timer.Elapsed.TotalMilliseconds.ToString("F4",Host.Inv)+","+packet.Rects.Length/5);
+                            if(job.Index%32==0)log.Flush();
+                        }
                         if(record){
                             string id="camera-"+job.Round+"-"+job.Site+".raw";
                             Stream stream;
@@ -186,10 +208,15 @@ namespace TidalSight {
         }
         public void Dispose(){
             lock(gate){stop=true;Monitor.PulseAll(gate);}
-            if(!thread.Join(4000)){
+            bool done=true;
+            for(int i=0;i<threads.Length;i++){
+                if(threads[i].Join(4000))continue;
+                var child=children[i];
                 try{if(child!=null&&!child.HasExited)child.Kill();}catch(Exception){}
-                thread.Join(2000);
+                done=threads[i].Join(2000)&&done;
             }
+            if(done)lock(journal){log.Dispose();}
+            else Host.Log("Optics fault while shutting down camera child");
         }
     }
 }

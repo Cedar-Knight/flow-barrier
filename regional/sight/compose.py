@@ -54,6 +54,10 @@ def base(name,body):
         body=replace(body,'t,width,west,east,proposal,west_pressure,east_pressure',
              't,w_at,e_at,w_valid,w_vote,w_streak,w_f,w_b,w_room_f,w_room_b,w_conf,e_valid,e_vote,e_streak,e_f,e_b,e_room_f,e_room_b,e_conf,m1_at,m2_at,m3_at')
         body=replace(body,'frame,recent_in,recent_out,in_queue,out_queue,current,target','frame,width,moving,usable,policy,target,source')
+        # New closures require a fresh ballot after opening. Mid-transfer
+        # readings may not schedule a second closure on the next game tick.
+        body=replace(body,'if(a.close<0 && a.current!=a.target) {',
+                         'if(a.close<0 && a.current!=a.target && (cancel||time%Interval==0)) {')
         body=between(body,'            detectors.Close(','            if(cancel)a.target=2;', '            OpticalStep(a);\n')
         body=between(body,'            s.West=detectors.','            s.MinClearance=', '            Status(s);\n')
         body=replace(body,'RecentIn=a.Recent(time+1,0),RecentOut=a.Recent(time+1,1),','')

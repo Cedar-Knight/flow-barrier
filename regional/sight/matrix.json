@@ -1,0 +1,610 @@
+{
+  "actions": "Truth-on-tape agreement is evaluated separately. It does not predict the result of an unobserved control action.",
+  "camera_lock": "0f81c2e43fb99ea2237281c70023d7b5c0d0fe82905907fc9f6aad036386cdc3",
+  "code": {
+    "regional/show/src/Articulation.cs": "362115d7ae7c3fc402c963454f469871cee978fb380b80f0727a21f518b9c6b6",
+    "regional/show/src/Assembly.cs": "fd95d6c6ec680ced52c21188ec4cce60164875b18f48f6f2e242459272335230",
+    "regional/show/src/Corridor.cs": "27e302688b6254cb894b30ed382348a0fb7fc2afce28afcdd77311d5d0eaede7",
+    "regional/show/src/Detectors.cs": "d00c4ccf97cf3675a3d689b5556ea604fba1581ac6096c759da92bdfc43266d9",
+    "regional/show/src/Display.cs": "f07f334a8975f3910accc9eeda89071e5eacc77a4add23c3575cbdbcee2746bf",
+    "regional/show/src/Entry.cs": "e08fdf0ab111807d1492816eea38c6ed6afc7f21913036bf4900c7151f6fbc82",
+    "regional/show/src/Hinges.cs": "8b7b7d7038e695a5aa1e394815ebbc4ce7623cbd431cd460e9f20497b0a2765a",
+    "regional/show/src/Host.cs": "3d6d7566a829f72c33e520285c0c349ccc3435933c33947805a2c7274dcef1a0",
+    "regional/show/src/HudPaint.cs": "a1c990115cff6ade47933d953abd6d690212827082252fbe835c275cc347a5ba",
+    "regional/show/src/Interface.cs": "d84934ebed035c1e77c3d39acba54100bc0b7fc601bde1658c980f2d32561aed",
+    "regional/show/src/Machine.cs": "e9ecd47c0d671859b458ee402fae4e2fdc0adaf58158b7c8824129cdc9531b32",
+    "regional/show/src/MeshKit.cs": "034e19ba46c8b97cc09a925924959030b8b98f74e97d77a4c64bb75bde165dcc",
+    "regional/show/src/Presentation.cs": "891434362b98d63bb311cb83da0e92d640be2b5cfc9643d43300caaa48f290d0",
+    "regional/show/src/Results.cs": "d8e6365bcb52848c656c11e34769211d7fbd2b1921b9cb6f05203491c12bfe53",
+    "regional/show/src/RoadRun.cs": "36c71b0457aa4f962a3902ed07c27bf3cb32d4dd81aa8b7cf30925256bddf263",
+    "regional/show/src/Roads.cs": "720c74314a9ad5eda1c596209051f4d9bc489e152e7d0c5016b8f61b00587cba",
+    "regional/show/src/Stage.cs": "f68efb61984e5e4b670dd82d5df4f4bf4fec83496653c04cef915f1f504589e2",
+    "regional/show/src/Traffic.cs": "669f5e6cba1d36df83b64ea3342435babdf8b246c6338fbc38632fe235e11f65",
+    "regional/sight/Build.ps1": "e2d69bcbfcfe8d5160f1f7d79aa2ff18ef74ac0e83ec7f5d1dbc5f7ab76c8a82",
+    "regional/sight/analyze.py": "6566b489aeb802c4a39994480c4426e3ba3ac4a3a7365f83a68f244cf0a4bfe7",
+    "regional/sight/compose.py": "5c24e61092c9d75956eb345f646497aad2dafa8016a1250c98dc50e82657ed80",
+    "regional/sight/counts.py": "a70fbcc7f87410ccb2c21c3e60c9645ff5c25e983f553528ae6ca6ac833826f6",
+    "regional/sight/design.py": "b5a2296a46e563e8b1719f0e416ca61aa669e71db07d0c69cc85085456e5b59d",
+    "regional/sight/dev/Exercise.ps1": "86439de2832cf7b8dd79c007b58df5b1806f24d885664ef441f8e2284e602af3",
+    "regional/sight/dev/ExposureCheck.cs": "93fbac26ce197bb6d04f4002ea73f803e274d7706bdce380babd21df9b72acfa",
+    "regional/sight/dev/Playback.cs": "56d7dbcadb8d8d79f489724b00c29961bceebaecc4247f4ef5acb8eeacb2acc5",
+    "regional/sight/dev/PolicyTests.cs": "1f5140688a61b96436fc947837d06e8d34c771431ef6b8c8094a9e9c988899a1",
+    "regional/sight/dev/Schedule.cs": "310485575580e318b806d040dabe343801bf7475fda0e8967f95527c60480aae",
+    "regional/sight/dev/Trace.cs": "7b25e7ccf92b0e57e153a58cb9f09406172113b4c888b46755e5765df6bd0fd9",
+    "regional/sight/dev/counts/FixedCounters.cs": "93d2185399b1cfaf738bb75abdcb209057ff8454ee9a2b69e0fecfa92215de2f",
+    "regional/sight/dev/counts/make.py": "9445f60817677b33c61bef77bcfca97383a99246cca351c0a6ea0338b61a9f1a",
+    "regional/sight/run_matrix.py": "9306dc1bfc467a0cd2cfd112768e602b5f2f7a88537b6d7927d07117d8964c94",
+    "regional/sight/src/ArrivalSeed.cs": "0ae1ff6e1277c34a72d58c3899848a8f20949ca8bd022dc0846c13fa2eaa5f79",
+    "regional/sight/src/CameraStand.cs": "00923ad460bc5a5be14dcfb245eadc8aebb1b15f6bbb796769297f8d5b946a27",
+    "regional/sight/src/LensPanel.cs": "10fdd81819f670672535eb89f33a9e0dcfa467f916fe3664516682f71a5cf8a4",
+    "regional/sight/src/MedianView.cs": "eeb51110ab74fc86d65274a91b50b62a8fab43e095e860196df229fb274cb069",
+    "regional/sight/src/OpticalPipe.cs": "66ed81471bdae241a8636faef3b7056e09e964f8cd8cf7070cb3490b479bc953",
+    "regional/sight/src/OpticalPolicy.cs": "60e8eb6806e523e2502e18a9222c83f931111282c910c661d91a31c3f0278c80",
+    "regional/sight/src/OpticalRun.cs": "cc4f0654350566f5245fee99e136cfc046e3c8b788e7a8319b97fe36f63bfe78",
+    "regional/sight/test_plan.md": "6df596187e2b076e8099e00b25f8e367466e891abc54b18b213e65e6738850a8"
+  },
+  "device": "npu",
+  "engine": {
+    "bin/mono.exe": "0a26884845dfdb34f2e59732ecda0504bb71b643f048b66145099731520bf2be",
+    "lib/mono/2.0/mscorlib.dll": "46588fc3c6eabb1d34ac51e11639f2c542824b6b52ea6778738bf0fab8cc0dde"
+  },
+  "engine_sha": "fd584725ad72009a515892435e1251610fd302b460ae162b5f470d97fc83ffaf",
+  "high": 0.55,
+  "hypotheses": [
+    "One centre camera preserves 90 percent of the positive benefit from complete five-site counters.",
+    "The central minimax location saves more time than the sampled location."
+  ],
+  "jobs": [
+    {
+      "cases": [
+        {
+          "method": "centre",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "ends",
+          "profile": "Morning",
+          "size": 2
+        },
+        {
+          "method": "ends",
+          "profile": "Balanced",
+          "size": 2
+        },
+        {
+          "method": "centre",
+          "profile": "Evening",
+          "size": 1
+        },
+        {
+          "method": "ends",
+          "profile": "Evening",
+          "size": 2
+        },
+        {
+          "method": "centre",
+          "profile": "Balanced",
+          "size": 1
+        }
+      ],
+      "design": "local",
+      "index": 1,
+      "name": "field01local",
+      "rig": 2,
+      "save_rgb": true,
+      "seed": 293315,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "random",
+          "profile": "Balanced",
+          "size": 1
+        },
+        {
+          "method": "random",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "random",
+          "profile": "Evening",
+          "size": 1
+        },
+        {
+          "method": "array",
+          "profile": "Evening",
+          "size": 5
+        },
+        {
+          "method": "array",
+          "profile": "Morning",
+          "size": 5
+        },
+        {
+          "method": "array",
+          "profile": "Balanced",
+          "size": 5
+        }
+      ],
+      "design": "dense",
+      "index": 1,
+      "name": "field01dense",
+      "rig": 5,
+      "save_rgb": true,
+      "seed": 293315,
+      "slot": 1
+    },
+    {
+      "cases": [
+        {
+          "method": "loops",
+          "profile": "Balanced",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Morning",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Evening",
+          "size": 5
+        }
+      ],
+      "design": "counters",
+      "index": 1,
+      "name": "field01counters",
+      "rig": 5,
+      "save_rgb": false,
+      "seed": 293315,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "loops",
+          "profile": "Balanced",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Evening",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Morning",
+          "size": 5
+        }
+      ],
+      "design": "counters",
+      "index": 2,
+      "name": "field02counters",
+      "rig": 5,
+      "save_rgb": false,
+      "seed": 159897,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "centre",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "centre",
+          "profile": "Evening",
+          "size": 1
+        },
+        {
+          "method": "ends",
+          "profile": "Morning",
+          "size": 2
+        },
+        {
+          "method": "ends",
+          "profile": "Evening",
+          "size": 2
+        },
+        {
+          "method": "ends",
+          "profile": "Balanced",
+          "size": 2
+        },
+        {
+          "method": "centre",
+          "profile": "Balanced",
+          "size": 1
+        }
+      ],
+      "design": "local",
+      "index": 2,
+      "name": "field02local",
+      "rig": 2,
+      "save_rgb": false,
+      "seed": 159897,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "random",
+          "profile": "Balanced",
+          "size": 1
+        },
+        {
+          "method": "random",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "array",
+          "profile": "Balanced",
+          "size": 5
+        },
+        {
+          "method": "array",
+          "profile": "Morning",
+          "size": 5
+        },
+        {
+          "method": "array",
+          "profile": "Evening",
+          "size": 5
+        },
+        {
+          "method": "random",
+          "profile": "Evening",
+          "size": 1
+        }
+      ],
+      "design": "dense",
+      "index": 2,
+      "name": "field02dense",
+      "rig": 5,
+      "save_rgb": false,
+      "seed": 159897,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "random",
+          "profile": "Balanced",
+          "size": 1
+        },
+        {
+          "method": "random",
+          "profile": "Evening",
+          "size": 1
+        },
+        {
+          "method": "array",
+          "profile": "Morning",
+          "size": 5
+        },
+        {
+          "method": "array",
+          "profile": "Evening",
+          "size": 5
+        },
+        {
+          "method": "random",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "array",
+          "profile": "Balanced",
+          "size": 5
+        }
+      ],
+      "design": "dense",
+      "index": 3,
+      "name": "field03dense",
+      "rig": 5,
+      "save_rgb": false,
+      "seed": 250119,
+      "slot": 4
+    },
+    {
+      "cases": [
+        {
+          "method": "ends",
+          "profile": "Evening",
+          "size": 2
+        },
+        {
+          "method": "ends",
+          "profile": "Morning",
+          "size": 2
+        },
+        {
+          "method": "centre",
+          "profile": "Balanced",
+          "size": 1
+        },
+        {
+          "method": "centre",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "ends",
+          "profile": "Balanced",
+          "size": 2
+        },
+        {
+          "method": "centre",
+          "profile": "Evening",
+          "size": 1
+        }
+      ],
+      "design": "local",
+      "index": 3,
+      "name": "field03local",
+      "rig": 2,
+      "save_rgb": false,
+      "seed": 250119,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "loops",
+          "profile": "Balanced",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Evening",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Morning",
+          "size": 5
+        }
+      ],
+      "design": "counters",
+      "index": 3,
+      "name": "field03counters",
+      "rig": 5,
+      "save_rgb": false,
+      "seed": 250119,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "centre",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "ends",
+          "profile": "Balanced",
+          "size": 2
+        },
+        {
+          "method": "centre",
+          "profile": "Evening",
+          "size": 1
+        },
+        {
+          "method": "ends",
+          "profile": "Morning",
+          "size": 2
+        },
+        {
+          "method": "centre",
+          "profile": "Balanced",
+          "size": 1
+        },
+        {
+          "method": "ends",
+          "profile": "Evening",
+          "size": 2
+        }
+      ],
+      "design": "local",
+      "index": 4,
+      "name": "field04local",
+      "rig": 2,
+      "save_rgb": false,
+      "seed": 402725,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "array",
+          "profile": "Balanced",
+          "size": 5
+        },
+        {
+          "method": "random",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "array",
+          "profile": "Evening",
+          "size": 5
+        },
+        {
+          "method": "random",
+          "profile": "Balanced",
+          "size": 1
+        },
+        {
+          "method": "array",
+          "profile": "Morning",
+          "size": 5
+        },
+        {
+          "method": "random",
+          "profile": "Evening",
+          "size": 1
+        }
+      ],
+      "design": "dense",
+      "index": 4,
+      "name": "field04dense",
+      "rig": 5,
+      "save_rgb": false,
+      "seed": 402725,
+      "slot": 3
+    },
+    {
+      "cases": [
+        {
+          "method": "loops",
+          "profile": "Morning",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Evening",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Balanced",
+          "size": 5
+        }
+      ],
+      "design": "counters",
+      "index": 4,
+      "name": "field04counters",
+      "rig": 5,
+      "save_rgb": false,
+      "seed": 402725,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "centre",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "ends",
+          "profile": "Evening",
+          "size": 2
+        },
+        {
+          "method": "ends",
+          "profile": "Balanced",
+          "size": 2
+        },
+        {
+          "method": "ends",
+          "profile": "Morning",
+          "size": 2
+        },
+        {
+          "method": "centre",
+          "profile": "Evening",
+          "size": 1
+        },
+        {
+          "method": "centre",
+          "profile": "Balanced",
+          "size": 1
+        }
+      ],
+      "design": "local",
+      "index": 5,
+      "name": "field05local",
+      "rig": 2,
+      "save_rgb": false,
+      "seed": 556318,
+      "slot": 2
+    },
+    {
+      "cases": [
+        {
+          "method": "array",
+          "profile": "Balanced",
+          "size": 5
+        },
+        {
+          "method": "random",
+          "profile": "Morning",
+          "size": 1
+        },
+        {
+          "method": "array",
+          "profile": "Morning",
+          "size": 5
+        },
+        {
+          "method": "array",
+          "profile": "Evening",
+          "size": 5
+        },
+        {
+          "method": "random",
+          "profile": "Evening",
+          "size": 1
+        },
+        {
+          "method": "random",
+          "profile": "Balanced",
+          "size": 1
+        }
+      ],
+      "design": "dense",
+      "index": 5,
+      "name": "field05dense",
+      "rig": 5,
+      "save_rgb": false,
+      "seed": 556318,
+      "slot": 0
+    },
+    {
+      "cases": [
+        {
+          "method": "loops",
+          "profile": "Morning",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Evening",
+          "size": 5
+        },
+        {
+          "method": "loops",
+          "profile": "Balanced",
+          "size": 5
+        }
+      ],
+      "design": "counters",
+      "index": 5,
+      "name": "field05counters",
+      "rig": 5,
+      "save_rgb": false,
+      "seed": 556318,
+      "slot": 2
+    }
+  ],
+  "low": 0.13,
+  "model": "units02",
+  "model_sha": "d2c77d5c9f94f17c1654d15c1180113cf723f6d5402a0600f1b140d6511001aa",
+  "name": "Native median camera test",
+  "order": "Sort SHA256 per design and per trial. One permutation covers all sites.",
+  "primary": "Pooled peak saving relative to own 2+2 control, by method. Ratio of centre saving to loops saving.",
+  "reference": "5 complete native counters, every 128 game ticks, one full vehicle update for speed",
+  "seed_source": "Tidal | signed native trials | 5 blocks | 2026-12",
+  "threads": 4,
+  "uncertainty": "Enumerate 3125 joint resamples of five seeds. Both directions and all methods stay together.",
+  "version": 1
+}

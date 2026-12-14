@@ -1,0 +1,66 @@
+[
+  {
+    "anchor": [
+      386.46938602804016,
+      122.42846986197432
+    ],
+    "clock": 30.376252,
+    "frame": 3,
+    "gates": [
+      180.20330891651537,
+      122.42846986197432
+    ],
+    "key": "crew01",
+    "passage": {
+      "any_lead_pixels": "True",
+      "any_vehicle_pixels": "True",
+      "articulated": "False",
+      "id": "0",
+      "key": "crew01",
+      "large": "False",
+      "matched": "0",
+      "occluded": "False",
+      "seen": "1.0",
+      "sign": "1",
+      "speed": "0.44127746178761745",
+      "start": "2.36127390913923",
+      "stop": "25.022753059898356",
+      "token": "7",
+      "x": "4.500035173282919"
+    },
+    "sha": "d5d22b1d0c50a64b2de69adf66a5a65fa7546643ac07b758414497f7f0497d50",
+    "still": "counted.png"
+  },
+  {
+    "anchor": [
+      183.32396555810556,
+      180.20330891651537
+    ],
+    "clock": 53.847878,
+    "frame": 7,
+    "gates": [
+      180.20330891651537,
+      122.42846986197432
+    ],
+    "key": "dam01",
+    "passage": {
+      "any_lead_pixels": "True",
+      "any_vehicle_pixels": "True",
+      "articulated": "False",
+      "id": "0",
+      "key": "dam01",
+      "large": "True",
+      "matched": "",
+      "occluded": "True",
+      "seen": "0.8333333333333334",
+      "sign": "-1",
+      "speed": "0.4200376483597698",
+      "start": "29.4034918128248",
+      "stop": "53.210881552886434",
+      "token": "2",
+      "x": "-6.499850014532452"
+    },
+    "sha": "93da3a28b1027deaa32d93d11a931a07a567abe33f7748de2ce7e8506121d803",
+    "still": "missed.png"
+  }
+]
