@@ -1,0 +1,276 @@
+{
+  "sessions": {
+    "suite": {
+      "game": "1.21.2-f5-steam-win",
+      "display": "1600x900",
+      "traffic_manager": "11.9.4.25100",
+      "old_missing_prefabs": 133,
+      "errors_before_quit": {
+        "Path find error:": 0,
+        "Simulation error:": 0,
+        "NullReferenceException": 0,
+        "InvalidOperationException": 0,
+        "ArgumentOutOfRangeException": 0,
+        "IndexOutOfRangeException": 0,
+        "MissingReferenceException": 0
+      },
+      "errors_after_quit": {
+        "Path find error:": 0,
+        "Simulation error:": 0,
+        "NullReferenceException": 0,
+        "InvalidOperationException": 0,
+        "ArgumentOutOfRangeException": 0,
+        "IndexOutOfRangeException": 0,
+        "MissingReferenceException": 0
+      },
+      "completed_rounds": 4,
+      "aborted_rounds": 1,
+      "clock_recoveries": 2,
+      "clean_exit": true
+    },
+    "recorded": {
+      "game": "1.21.2-f5-steam-win",
+      "display": "1600x900",
+      "traffic_manager": "11.9.4.25100",
+      "old_missing_prefabs": 133,
+      "errors_before_quit": {
+        "Path find error:": 0,
+        "Simulation error:": 0,
+        "NullReferenceException": 0,
+        "InvalidOperationException": 0,
+        "ArgumentOutOfRangeException": 0,
+        "IndexOutOfRangeException": 0,
+        "MissingReferenceException": 0
+      },
+      "errors_after_quit": {
+        "Path find error:": 0,
+        "Simulation error:": 0,
+        "NullReferenceException": 0,
+        "InvalidOperationException": 0,
+        "ArgumentOutOfRangeException": 0,
+        "IndexOutOfRangeException": 0,
+        "MissingReferenceException": 0
+      },
+      "completed_rounds": 2,
+      "aborted_rounds": 0,
+      "clock_recoveries": 0,
+      "clean_exit": true
+    },
+    "release": {
+      "game": "1.21.2-f5-steam-win",
+      "display": "1600x900",
+      "traffic_manager": "11.9.4.25100",
+      "old_missing_prefabs": 133,
+      "errors_before_quit": {
+        "Path find error:": 0,
+        "Simulation error:": 0,
+        "NullReferenceException": 0,
+        "InvalidOperationException": 0,
+        "ArgumentOutOfRangeException": 0,
+        "IndexOutOfRangeException": 0,
+        "MissingReferenceException": 0
+      },
+      "errors_after_quit": {
+        "Path find error:": 0,
+        "Simulation error:": 0,
+        "NullReferenceException": 0,
+        "InvalidOperationException": 0,
+        "ArgumentOutOfRangeException": 0,
+        "IndexOutOfRangeException": 0,
+        "MissingReferenceException": 0
+      },
+      "completed_rounds": 1,
+      "aborted_rounds": 0,
+      "clock_recoveries": 0,
+      "clean_exit": true
+    }
+  },
+  "playback": [
+    "2026-12-14T12:22:52 MENU button 载入潮汐车道演示（退出演示时关闭游戏）",
+    "2026-12-14T12:22:52 TidalShow 1.21.2-f5-steam-win fromMenu=True",
+    "2026-12-14T12:23:48 START round=1 profile=Morning per_arm=200",
+    "2026-12-14T12:24:49 COMPLETE round=1 t=5687 changes=2",
+    "2026-12-14T12:24:52 START round=2 profile=Evening per_arm=200",
+    "2026-12-14T12:25:10 CHECK pause, camera, clean HUD, exit cancel, pace and resume passed at 1456",
+    "2026-12-14T12:25:57 COMPLETE round=2 t=5693 changes=2",
+    "2026-12-14T12:26:00 START round=3 profile=Balanced per_arm=148",
+    "2026-12-14T12:26:53 COMPLETE round=3 t=5686 changes=0",
+    "2026-12-14T12:26:56 START round=4 profile=Morning per_arm=200",
+    "2026-12-14T12:27:11 CHECK requesting replay during transfer at 1461",
+    "2026-12-14T12:27:11 CANCEL round=4 frame=1463 drain before replay",
+    "2026-12-14T12:27:22 START round=5 profile=Morning per_arm=200",
+    "2026-12-14T12:27:29 CHECK injected engine pause at 790",
+    "2026-12-14T12:27:30 Clock held at 7143444 t=792 paused=False forced=True speed=0 won=False failed=False",
+    "2026-12-14T12:27:30 Released private scenario clock at 7143444",
+    "2026-12-14T12:28:02 Clock held at 7146206 t=3554 paused=False forced=True speed=0 won=False failed=False",
+    "2026-12-14T12:28:02 Released private scenario clock at 7146206",
+    "2026-12-14T12:28:29 COMPLETE round=5 t=5671 changes=2",
+    "2026-12-14T12:28:31 CHECK completed suite including a mid-transfer reset",
+    "2026-12-14T12:28:31 Exit dedicated session"
+  ],
+  "video": {
+    "resolution": "1600x900",
+    "frames": 2864,
+    "distinct_reads": 2864,
+    "fps": 30,
+    "chapters": [
+      [
+        "Title",
+        0,
+        0
+      ],
+      [
+        "Open",
+        93,
+        5
+      ],
+      [
+        "Drain",
+        245,
+        1027
+      ],
+      [
+        "Transfer",
+        301,
+        1277
+      ],
+      [
+        "Check",
+        589,
+        1854
+      ],
+      [
+        "Open",
+        653,
+        1982
+      ],
+      [
+        "Drain",
+        868,
+        3589
+      ],
+      [
+        "Transfer",
+        924,
+        3837
+      ],
+      [
+        "Check",
+        1211,
+        4412
+      ],
+      [
+        "Open",
+        1275,
+        4540
+      ],
+      [
+        "Complete",
+        1434,
+        5693
+      ],
+      [
+        "Open",
+        1527,
+        7
+      ],
+      [
+        "Drain",
+        1665,
+        1027
+      ],
+      [
+        "Transfer",
+        1697,
+        1183
+      ],
+      [
+        "Check",
+        1985,
+        1760
+      ],
+      [
+        "Open",
+        2049,
+        1888
+      ],
+      [
+        "Drain",
+        2280,
+        3584
+      ],
+      [
+        "Transfer",
+        2327,
+        3797
+      ],
+      [
+        "Check",
+        2614,
+        4372
+      ],
+      [
+        "Open",
+        2678,
+        4500
+      ],
+      [
+        "Complete",
+        2863,
+        5693
+      ]
+    ],
+    "final_still_extra_frames": 179
+  },
+  "sha256": {
+    "recorded": {
+      "trips": "a126d2327cde048eeaf4000771794bfe1f1fc4e5ed6483536918ab9a5fa8003b",
+      "changes": "66a9c10226994624735071b243a848775abd16fea1e675a8bea1d28ff51b5457",
+      "decisions": "57fdbb70ed9c7f61a28a626d9d963fef26873a0fae80ac6db56f633f246a736e",
+      "samples": "c4e938f93631e1fcef781e4d1c54e718a22f0b245585db7318d153c24ed8783a",
+      "result": "af0a96e5df549cb2ec58529fb53b2583e82bf37daef660cdcac8c253ca79ebeb"
+    },
+    "evening": {
+      "trips": "b5e8ecd68ec402497c1c4c0679e6f0419b5e1edeaed88f3e30df36e81a73302b",
+      "changes": "ad635ea69cb33fcf5080f7384a81ab855d8590df08be3569dd32ca6482e42a57",
+      "decisions": "8ccdcc92c8a3f69a7ae37401b78cc22396f4542745c15fcd9f435d410c01556a",
+      "samples": "55c6c09e0ff84a363e31f89db0e95f03bb5dbb4572b43747c8faac771301597e",
+      "result": "78f78d12313ebd9ea2bdea87089664830ccc856cfd6a17a7317cca4c6f5fabdb"
+    },
+    "evening-repeat": {
+      "trips": "539c1f9f214634283b34b24ffcd0928ec06433bbccecabf0d656d51d49fc5c3d",
+      "changes": "aac1387e817858b2a1fc27f9a3fadea35d11fcd247221d3a402bfd932b966089",
+      "decisions": "33e7d1c74da9db2a72a82fa5ebbdeb9a639cf2a71c0705ed6a83fedbac8cd71e",
+      "samples": "19dd2848c6a0b53176408957a78201b668e20ec1f59debcaf11efd5165e704fc",
+      "result": "945ca0a27e90f84595e98921fe9f353b684ef6fac610700a9a38d6f993ce3cda"
+    },
+    "balanced": {
+      "trips": "28179826de1dab7924d2fb25b17092038fbea7d9aa04d54769fc0d6401fdc37a",
+      "changes": "e0e62a6a06ff28ab69fbe156ad3b8017376573bcec97fa9935b6b00950f9297d",
+      "decisions": "655eebdb12144e55488a5179871c2bcaf04496b8a7e4a0507669fddf57ef5386",
+      "samples": "b6cc22f90ffcb53465cb914845f9f5292d437b97eca6b88beec56f3cc2ac6fdb",
+      "result": "14ffb308dae1469d8acf8e2f3f5ccd1d9fed3bfe22948bb5a652e57d97020498"
+    },
+    "morning": {
+      "trips": "89f6ae469fd3e52b8c16b9ca3c0d57d75a3e5eda99472352b47d1337a27959cd",
+      "changes": "199e084c22cc8897e7bded1cc342e02ea055f6d1d20404746b2939d7d85b234e",
+      "decisions": "c485bd4938d7b958ae51ae0f1f83d679c8d99f6412cdbfc42971e6ce9618683d",
+      "samples": "cbfcb6b8f124a396ab876d2d00bedd643f16a8458b876cabd2a2171c1c1593b2",
+      "result": "968f80595efaf6b806754cb373bd70b459f4a7d10ca67573af1472c2c65c516d"
+    },
+    "replay": {
+      "trips": "0c3b2ebc579d41c1b43e4fd22b51dea3423802ce10dc5bc53a0a4e830a3edd56",
+      "changes": "193cfc728e77dc11975b056a47a95b396b7665785a4c62664faafdfe5d800665",
+      "decisions": "958811f1a47a8cf6410e0c4216ef0c27da19bb3d8bb30a5a8dd03e432c4819fa",
+      "samples": "4b2ab711df274bf85140855517a0d4b9d915f3bd3fa99102026a1d3d01e77ae7",
+      "result": "515cc2ade924033221d8705997d36f9298ad06a2e0e16d8d6b11e6d8a7345801"
+    },
+    "release": {
+      "trips": "bca23e20cf19e9d5302358f452391a5d00fc1c1a42bd72c0a1016ea7bc2518e3",
+      "changes": "ff155e991f599dc6c874af40c2089cc814c88a7f8abb4be4f45cd01969f81dc0",
+      "decisions": "e4a3abb5c96b0226e78733638f115b3266ccf21bbda1ad29c750262836f76ecd",
+      "samples": "b4fee0ebacd56ab46d4e732c9fff1e1dea657fd951e654c1c6d45fd37250fb1d",
+      "result": "61da534d75b331ba16a1893cee9b8b87236a592ba0cd9761444be0f356e2923a"
+    }
+  }
+}

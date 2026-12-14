@@ -10,3 +10,9 @@
 /study/data/watch/cars.csv text eol=crlf
 /study/data/watch/phases.csv text eol=crlf
 /output/pdf/Tidal-Lane-Study.pdf binary
+/output/pdf/Tidal-Show-Results.pdf binary
+/demo/** text=auto eol=lf
+/demo/evidence/**/*.csv text eol=crlf
+/demo/**/*.cmd text eol=crlf
+/*.cmd text eol=crlf
+/demo/**/*.png binary

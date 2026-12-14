@@ -13,3 +13,5 @@ dist/
 !.env.example
 *.log
 /output/Tidal-Evidence.zip
+/output/Tidal-Show.zip
+/output/Tidal-Show.mp4
