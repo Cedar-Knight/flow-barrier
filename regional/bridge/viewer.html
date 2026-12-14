@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Tidal Sight · 同一批车，两个安装高度</title>
+<style>
+:root{color-scheme:dark;--fg:#f2f5f6;--grey:#b6cbd5;--dim:#92aebc;--rule:#2b4554;--sea:#61efc9;--rust:#ffbc86;--ground:#0c1922;--card:#142731;--gold:#ffd380;font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{background:var(--ground);color:var(--fg);width:min(95%,1490px);margin:0 auto}
+h1,h2,p{margin:0}header,footer,.row,.tools,nav,.clusters,.facts,.legend{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+header,footer,.row,.tools,.facts{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);min-height:60px;padding:13px 0}
+h1{font-size:22px;line-height:1.35}h1 span{color:var(--sea);padding-right:9px;font-size:25px}
+h1 small{font-size:14px;color:var(--grey);font-weight:450;padding-left:15px}a{color:var(--sea);text-underline-offset:4px}a:hover{color:var(--fg)}
+button,select,input{font:inherit;color:inherit;accent-color:var(--sea);cursor:pointer;min-width:0}
+button,select{background:#1a3541;border:1px solid #3b5968;padding:6px 12px;border-radius:6px;line-height:1.5}
+button:hover,select:hover{border-color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}button[aria-pressed=true],.go{background:var(--sea);border-color:var(--sea);color:#062127;font-weight:600}
+nav{font-size:13px;gap:19px}section{margin:16px 0}
+h2{font-weight:600;font-size:21px;line-height:1.4}#where{font-size:14px}
+#outcome{margin:6px 0 0;color:var(--grey);font-size:15px}
+#missing{padding:16px;background:#442719;color:var(--rust);border-radius:4px;margin:8px 0}
+#stream{width:1px;height:1px;opacity:.001;position:fixed;bottom:0;left:0;pointer-events:none}
+.views,.analysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.shot{overflow:hidden;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.shot .row{padding:8px 13px;line-height:1.4}
+.big{font-size:18px;font-weight:600}.small,.facts,.sub,footer{color:var(--grey);font-size:13px}
+.shot canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:pointer;background:#070e13}
+.facts{padding:8px 13px;gap:8px;font-size:14px}.facts strong{color:var(--fg)}
+.tag{padding:3px 8px;border-radius:5px;font-size:13px;background:#223c49;color:var(--grey)}
+.pass{background:#19423c;color:var(--sea)}.loss{background:#4e3322;color:var(--rust)}
+.tools{padding:12px 0;flex-wrap:wrap;font-size:14px}
+.slide{flex:1 1 240px;min-width:150px}#counter{font-family:Consolas,monospace;min-width:120px;text-align:center}
+.legend{font-size:13px;margin-top:1px;gap:15px;color:var(--grey)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;display:inline-block;background:var(--badge);border-radius:2px}
+#timeline{display:block;width:100%;height:49px;cursor:crosshair;touch-action:pan-y}
+.analysis{border-top:1px solid var(--rule);padding-top:13px}
+.inspect{padding:6px 6px 7px 0}.inspect .clusters{margin:11px 0}
+.summary{padding:6px 0 7px 18px;border-left:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}th{font-weight:500;color:var(--grey);font-size:13px}tr:last-child td{border-bottom:0}td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}#pick{max-width:100%}#jump{font-size:14px}#detail{font-size:15px}
+#sync{padding:10px 0;text-align:center;color:var(--gold);font-weight:700}
+#notes{border-top:1px solid var(--rule);padding-top:14px;color:var(--grey);font-size:14px;line-height:1.85}
+#notes summary{color:var(--sea);cursor:pointer;display:list-item;width:fit-content}
+#notes p{padding-top:6px;max-width:1060px}
+footer{padding:14px 0 23px}code{font-size:12px;word-break:break-all}
+@media(max-width:1000px){.facts{gap:7px;font-size:13px}.views,.analysis{gap:10px}header{gap:7px}#where{gap:7px}button,select{padding:5px 8px}.tools{gap:8px}}
+@media(max-width:830px){.analysis{grid-template-columns:1fr}.summary{padding:10px 0;border-left:0;border-top:1px solid var(--rule)}.slide{order:-1;flex:1 1 100%}h1 small{display:none}.facts{font-size:12px}.shot .row{gap:6px;padding:7px 9px}.big{font-size:16px}h2{font-size:18px}#outcome{font-size:14px}.tools .clusters{gap:6px}}
+@media(max-width:695px){body{width:94%;font-size:14px}.views{grid-template-columns:1fr}.facts{padding:7px 10px}.row,nav,.legend{gap:8px}#outcome{font-size:13px}#detail{font-size:14px}header{padding:10px 0;min-height:44px}nav{font-size:12px;gap:10px}section{margin:12px 0}#notes,footer,.legend{font-size:12px}#where{justify-content:space-between;width:100%}#where button{flex:1;padding:5px 4px;font-size:13px}#counter{font-size:12px;min-width:97px}.tools,.tools button,.tools select{font-size:13px}.tools{gap:6px}.clusters{gap:6px}.inspect{padding-right:0}table{font-size:13px}th{font-size:12px}#jump{font-size:13px}}
+</style></head>
+<body>
+<header><h1><span>⇄</span>Tidal Sight<small>镜位复测 · By The Dam</small></h1><nav><a id="original" href="Tidal-Camera-Lab.html">原留出测试</a><a href="Tidal-Comparison.html">逐车核验</a><a href="Tidal-Vision.html">换向实录</a></nav></header>
+<div id="sync" hidden>开发录像 · 同画面对齐自检</div>
+<main>
+<section><div class="row"><h2 id="title">同一批车，两个安装高度</h2><div class="clusters" id="where" aria-label="选择道路"></div></div>
+<p id="outcome"></p></section>
+<div id="missing" role="alert" hidden>无法载入视频。请把 Tidal-Mounts.mp4 放在本页旁边，再用 Edge 或 Chrome 打开。下方的逐车数据仍可查看。</div>
+<video id="stream" src="Tidal-Mounts.mp4" preload="auto" muted playsinline aria-hidden="true"></video>
+<div class="views" id="views"></div>
+<div class="tools">
+<div class="clusters"><button id="play" class="go">▶ 播放</button><button id="back" aria-label="退一帧">−1</button><button id="step" aria-label="进一帧">+1</button></div>
+<input type="range" class="slide" id="seek" min="0" step="1" aria-label="本段相机帧" value="0">
+<span id="counter"></span>
+<div class="clusters"><select id="rate" aria-label="回放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="clean">原画</button></div>
+</div>
+<canvas id="timeline" tabindex="0" aria-label="点选某次真实过线，查看相同瞬间的两幅画面"></canvas>
+<div class="legend" id="legend"></div>
+<section class="analysis">
+<div class="inspect"><div class="row"><h2>逐车核验</h2><select id="filter" aria-label="筛选识别结果"></select></div>
+<div class="clusters"><button id="prev">上一趟</button><select id="pick" aria-label="选择过线事件"></select><button id="next">下一趟</button><button id="jump">回到过线帧</button></div>
+<p id="detail"></p><p class="sub">圆圈标记游戏记录的过线位置，可能被桥面挡住。模型需要按顺序通过两条线才能计数。时间轴上方表示远离镜头，下方表示迎面驶来。</p>
+</div>
+<div class="summary">
+<h2>本段统计</h2><table><thead id="cols"></thead><tbody id="numbers"></tbody></table>
+<p class="sub">F1 综合查准率和召回率。远线遮挡按 30 米线附近被场景挡住的车头像素估算。未匹配到实际过线的额外计数单列。</p>
+</div>
+</section>
+<details id="notes"><summary>看实验方法和限制</summary>
+<p>前一次试验的两处桥下镜位漏了 201 次通行。这次重新载入同一座城市，两幅画面同时采样，分别送给同一个冻结模型。镜位对比需要两个渲染目标，每套算法运行时只用其中一个。摄像头仍在中央隔离带，水平位置和 20 米、30 米检测线保持不变。降低高度的同时调整俯角，让 25 米处的投影高度不变。</p>
+<p>每次真值过线必须依次跨过两条线，估计与真值方向相同，第二次过线时间相差不超过 12 个模拟帧，横向误差不超过 2.25 米。一对一匹配后，给两种安装方式使用同一份车辆分母。通过时间轴查阅的是新录像，已知地点的复测不改变原留出分数，也不测量借道收益。</p>
+<p>回放按每秒 15 对图像展示。图像来自游戏独立相机。每个样本的物理时间间隔可能不同。实际推理使用未经视频压缩的 RGB。色框与数字供复核，参考车辆信息不送进检测器。</p></details>
+</main>
+<footer><span>模拟器诊断 · 未在开放街道执行车道换向</span><span id="sample"></span></footer>
+<script type="application/json" id="raw">__PAIRS__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),write=(id,txt)=>$(id).textContent=txt;
+const source=JSON.parse($('raw').textContent),sets=source.parts,v=$('stream');
+const names=['桥下 A','桥下 B','对照道路'],labels=['两边都漏','低位新增','低位漏掉','两边都匹配'],colors=['#f2aa73','#61efc9','#fc8786','#81b9dc'];
+const ncase=e=>2*e[2]+e[3],fmt=x=>x===null?'—':(x*100).toFixed(1)+'%',topic=(i=0)=>source.sync?'自检 '+(i+1):names[i];
+const el=(root,kind,msg='',cls='')=>{const e=document.createElement(kind);e.className=cls;e.textContent=msg;root.appendChild(e);return e};
+let side=-1,scene,frame=-1,focus=-1,filter=-1,clean=false,broken=false,manual=true,selected=[];
+if(source.sync){
+ $('sync').hidden=false;write('title','同步测试 · 左右使用同一个开发镜头');
+ document.querySelector('nav').hidden=true;document.querySelector('nav').style.display='none';$('notes').hidden=true;
+}
+const plates=[0,1].map(n=>{
+ const box=el($('views'),'article','','shot'),a=el(box,'div','','row');
+ const title=el(a,'span','','big'),check=el(a,'span','','tag');
+ const lens=el(box,'canvas');lens.width=640;lens.height=360;lens.setAttribute('aria-label',n?'对比镜头':'原安装镜头');
+ lens.onclick=()=>toggle();const facts=el(box,'div','','facts');
+ return {box,title,check,lens,facts}
+});
+function classify(group){return labels.map((_,i)=>group.filter(x=>ncase(x)===i).length)}
+function chart(){
+ const c=$('timeline'),w=c.clientWidth,h=c.clientHeight,p=window.devicePixelRatio||1;
+ if(!w||!h)return;
+ c.width=Math.round(w*p);c.height=Math.round(h*p);const g=c.getContext('2d');g.scale(p,p);
+ const x=t=>7+(w-14)*t/(scene.times.length-1);
+ g.fillStyle='#273e4b';g.fillRect(0,0,w,h);g.fillStyle='#607989';g.fillRect(4,h/2,w-8,1);
+ for(const [i,e] of scene.events.entries()){
+  g.fillStyle=colors[ncase(e)];g.globalAlpha=filter===-1||filter===ncase(e)?1:.22;
+  g.fillRect(x(e[0])-1,h/2-19*(e[1]===1?1:0),2.5,19);
+  if(i===focus){g.beginPath();g.arc(x(e[0]),h/2-13*e[1],4.1,0,2*Math.PI);g.fill()}
+ }
+ g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(x(frame)-.8,0,1.6,h);
+}
+function draw(){
+ for(const [i,a] of plates.entries()){
+  const g=a.lens.getContext('2d');
+  g.clearRect(0,0,640,360);
+  if(v.readyState<2||broken||v.seeking)continue;
+  g.drawImage(v,640*i,0,640,360,0,0,640,360);
+  if(clean)continue;
+  g.font='600 14px Segoe UI';g.textAlign='center';g.textBaseline='middle';
+  for(const [k,y] of scene.eyes[i].lines.entries()){
+    g.setLineDash([7,4]);g.beginPath();g.moveTo(49,y);g.lineTo(640,y);
+    g.strokeStyle='#071522';g.lineWidth=3.1;g.stroke();g.strokeStyle='#ffd881';g.lineWidth=1.4;g.stroke();
+    g.setLineDash([]);g.fillStyle='#061927ea';g.fillRect(4,y-11,46,22);
+    g.fillStyle='#ffe598';g.fillText(k?'30 m':'20 m',27,y);
+  }
+  for (const [j,e] of scene.events.entries()){
+   if(e[0]!==frame)continue;
+   const [x,y]=e[i+4];
+   g.strokeStyle='#021322';g.lineWidth=5;g.beginPath();g.arc(x,y,j===focus?14:10,0,2*Math.PI);g.stroke();
+   g.strokeStyle=e[i+2]?'#50ffcf':'#ff9e69';g.lineWidth=2.4;g.stroke();
+  }
+ }
+}
+function inspect(k){
+ focus=k;
+ if(k<0){write('detail','该筛选条件下没有通行记录。');return}
+ const e=scene.events[k];
+ $('pick').value=String(k);
+ write('detail','第 '+(k+1)+' 次 · '+(e[1]===1?'远离':'迎面')+' · 图像帧 '+e[0]+' · '+labels[ncase(e)]);
+ const idx=selected.indexOf(k);
+ $('prev').disabled=idx<1;$('next').disabled=idx+1>=selected.length;
+}
+function nearest(t){
+ if(!selected.length)return -1;
+ return selected.reduce((i,k)=>Math.abs(scene.events[k][0]-t)<Math.abs(scene.events[i][0]-t)?k:i,selected[0]);
+}
+function choices(group){
+ filter=group;$('filter').value=String(group);$('pick').replaceChildren();selected=[];
+ scene.events.forEach((e,i)=>{
+   if(group!==-1&&group!==ncase(e))return;
+   selected.push(i);$('pick').add(new Option('#'+(i+1)+' · 帧 '+e[0],i));
+ });
+ for(const k of ['prev','next','jump','pick'])$(k).disabled=selected.length===0;
+ inspect(nearest(frame));chart()
+}
+function populate(k){
+ side=k;scene=sets[k];
+ if(!source.sync){
+   const id=scene.location.toLowerCase();
+   $('original').setAttribute('href','Tidal-Camera-Lab.html#'+id);
+   write('original','原始 '+scene.location);
+ }
+ const length=scene.times.length;$('seek').max=length-1;
+ for(const [i,e] of [...$('where').children].entries())e.setAttribute('aria-pressed',String(k===i));
+ const cc=classify(scene.events);
+ const note=source.sync?'同片源验证，不比较表现。':scene.location+' 原位置重新采集，车流与原片不同。';
+ write('outcome',note+' '+scene.events.length+' 次通行中，降低后多匹配 '+cc[1]+' 次，同时漏掉高位能匹配的 '+cc[2]+' 次。');
+ $('legend').replaceChildren();$('filter').replaceChildren();$('filter').add(new Option('全部 '+scene.events.length,-1));
+ labels.forEach((name,i)=>{
+   const s=el($('legend'),'span');el(s,'i').style.setProperty('--badge',colors[i]);s.append(document.createTextNode(name+' '+cc[i]));
+   const o=new Option(name+' '+cc[i],i);o.disabled=!cc[i];$('filter').add(o);
+ });
+ write('sample',scene.location+' · '+length+' 对同步画面 · 帧号从 0 起');
+ const head=$('cols');head.replaceChildren();const tr=el(head,'tr');el(tr,'th','镜头');
+ for (const [i,e] of scene.eyes.entries()){
+  const plate=plates[i],z=e.result;
+  const title=source.sync?'开发录像 '+(i+1):(i?'低位':'原位');
+  plate.title.textContent=title+'  '+e.height.toFixed(1)+' m';
+  plate.facts.replaceChildren();
+  el(plate.facts,'span','俯角 '+e.angle+'°');
+  el(plate.facts,'strong','匹配 '+z.matched+' / '+z.true);el(plate.facts,'span','漏计 '+(z.true-z.matched)+' 次');
+  el(tr,'th',title);
+ }
+ const body=$('numbers');body.replaceChildren();
+ for(const [name,fn] of [['正确匹配',x=>x.matched+' / '+x.true],['额外计数',x=>x.extra],
+   ['F1',x=>x.f1===null?'—':x.f1.toFixed(3)],['计数误差 WAPE',x=>fmt(x.wape)],['远线遮挡估计',x=>fmt(x.far_loss)]]){
+  const r=el(body,'tr');el(r,'td',name);
+  for(const s of scene.eyes)el(r,'td',fn(s.result))
+ }
+ choices(-1);
+}
+function paint(i,key){
+ const n=Math.max(0,Math.min(source.total-1,i));
+ const k=sets.findIndex(s=>n>=s.start&&n<s.start+s.times.length);
+ if(k<0)return;
+ frame=n-sets[k].start;
+ if(side!==k)populate(k);
+ $('seek').value=String(frame);
+ write('counter',frame+' / '+(scene.times.length-1)+' 帧');
+ inspect(key===undefined?nearest(frame):key);
+ for (const [j,a] of plates.entries()){
+  const active=scene.events.filter(e=>e[0]===frame),good=active.filter(e=>e[j+2]).length;
+  a.check.textContent=active.length?'本帧匹配 '+good+' / '+active.length:'模拟帧 '+scene.times[frame].toFixed(1);
+  a.check.className='tag'+(!active.length?'':good===active.length?' pass':' loss')
+ }
+ chart();draw()
+}
+let pin=null;
+function jump(i,key){
+ v.pause();manual=true;
+ const n=Math.max(0,Math.min(i,source.total-1));pin=key??null;
+ if(v.readyState>=1&&!broken)v.currentTime=(n+.22)/source.fps;
+ paint(n,key);
+}
+function eventAt(i){
+ if(!Number.isInteger(i)||i<0||i>=scene.events.length)return;
+ jump(scene.start+scene.events[i][0],i)
+}
+function toggle(){
+ if(broken)return;
+ if(!v.paused){v.pause();return}
+ if(scene.start+frame>=source.total-1)jump(0);
+ manual=false;pin=null;v.play().catch(()=>{if(v.error)fail()});
+}
+function fail(){broken=true;$('missing').hidden=false;$('play').disabled=true;draw()}
+v.onerror=fail;
+v.onplay=()=>write('play','Ⅱ 暂停');
+v.onpause=()=>{write('play','▶ 播放');if(!manual&&!v.seeking)paint(Math.floor(v.currentTime*source.fps+1e-5))};
+v.onseeked=()=>{if(!v.seeking)paint(Math.floor(v.currentTime*source.fps+1e-5),pin??undefined)};
+v.onloadeddata=draw;
+v.onended=()=>paint(source.total-1);
+if(v.requestVideoFrameCallback){
+ const tick=(_,data)=>{if(!v.paused&&!v.seeking)paint(Math.round(data.mediaTime*source.fps));v.requestVideoFrameCallback(tick)};
+ v.requestVideoFrameCallback(tick)
+}else v.ontimeupdate=()=>{if(!v.seeking&&!v.paused)paint(Math.floor(v.currentTime*source.fps))};
+sets.forEach((s,i)=>{const b=el($('where'),'button',topic(i));b.onclick=()=>jump(s.start)});
+$('play').onclick=toggle;
+$('rate').onchange=()=>v.playbackRate=Number($('rate').value);
+$('seek').oninput=()=>jump(scene.start+Number($('seek').value));
+$('back').onclick=()=>jump(scene.start+frame-1);
+$('step').onclick=()=>jump(scene.start+frame+1);
+$('filter').onchange=()=>{choices(Number($('filter').value));eventAt(focus)};
+$('prev').onclick=()=>eventAt(selected[selected.indexOf(focus)-1]);
+$('next').onclick=()=>eventAt(selected[selected.indexOf(focus)+1]);
+$('pick').onchange=()=>eventAt(Number($('pick').value));
+$('jump').onclick=()=>eventAt(focus);
+$('clean').onclick=()=>{clean=!clean;write('clean',clean?'标注':'原画');$('clean').setAttribute('aria-pressed',String(clean));draw()};
+$('timeline').onclick=e=>eventAt(nearest((e.offsetX-7)/($('timeline').clientWidth-14)*(scene.times.length-1)));
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||/^(SELECT|INPUT)$/.test(e.target.tagName))return;
+ if(e.key==='ArrowLeft')$('back').click();else if(e.key==='ArrowRight')$('step').click();
+ else if(e.code==='Space'&&e.target.tagName!=='BUTTON')toggle();else return;
+ e.preventDefault()
+});
+window.addEventListener('resize',chart);
+paint(0);if(v.error)fail();
+function initial(){
+ let q=sets.findIndex(x=>x.id.toLowerCase()===location.hash.substring(1).toLowerCase());
+ if(q<0)q=0;
+ const scene=sets[q],mark=scene.events.findIndex(e=>ncase(e)===1);
+ const idx=mark<0?0:mark;
+ if(scene.events.length)jump(scene.start+scene.events[idx][0],idx);else jump(scene.start)
+}
+if(v.readyState>=1)initial();else v.addEventListener('loadedmetadata',initial,{once:true});
+window.addEventListener('hashchange',initial)
+</script></body></html>

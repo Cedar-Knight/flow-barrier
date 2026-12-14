@@ -43,7 +43,7 @@ aside .line{font-size:13px;color:var(--grey);padding-bottom:14px}
 tr,td{padding:0}
 .note{font-size:13px;color:var(--grey);margin-top:9px}
 footer{border-top:1px solid var(--rule);padding:17px 0 24px;margin-top:18px;gap:30px;align-items:flex-start}
-footer a{white-space:nowrap}
+footer a{white-space:nowrap}footer .row{flex-wrap:wrap}
 .scope{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);gap:10px;flex-wrap:wrap;padding:11px 0;color:var(--grey);font-size:13px}
 .scope b{font-weight:600;color:#e1ecee}
 .scope button{padding:3px 8px;font-size:13px;color:var(--gold);border-color:#ac8546}
@@ -77,7 +77,7 @@ footer a{white-space:nowrap}
 <div><small>雨 / 雾</small><b id="wet"></b></div>
 <div><small>模型 / 参考框</small><b id="boxes"></b></div>
 </div>
-<div class="scope"><div id="checks"><b>全段单线触发</b><span id="pulses"></span><span id="obstruction"></span></div><button id="warning" hidden></button></div>
+<div class="scope"><div id="checks"><b>全段单线触发</b><span id="pulses"></span><span id="obstruction"></span></div><button id="warning" hidden></button><a id="paired" href="Tidal-Mounts.html" hidden>在同一位置复测高低镜位 →</a></div>
 </section>
 <aside>
 <div class="row between"><h2 id="city"></h2><b class="green" id="id"></b></div>
@@ -97,7 +97,7 @@ footer a{white-space:nowrap}
 <p>模型框为置信度至少 0.30 的检测，参考框由可见轮廓自动生成。图像框按 IoU ≥ 0.50 匹配。过车使用跨帧跟踪，高低阈值为 0.55 和 0.13。缺框不等于漏计。</p>
 <p>单线触发可来自不完整的行程。事后自检在 1,024 帧内连续 12 次只触发一条线时提示复核。远线遮挡率用游戏分层图估算，仅供诊断。</p>
 <p>窗口误差按完整的 256 帧分方向计算。面板与参考框仅供离线核验，城市原有车流未做换向。左右键逐帧，按空格播放。</p></div>
-<div class="row"><a href="Tidal-Vision.html">观看换向</a><a href="Tidal-Comparison.html">逐轮数据</a><a href="pdf/Tidal-Vision-Results.pdf">英文报告</a></div>
+<div class="row"><a href="Tidal-Vision.html">观看换向</a><a href="Tidal-Comparison.html">逐轮数据</a><a href="Tidal-Mounts.html">高低镜位</a><a href="pdf/Tidal-Vision-Results.pdf">英文报告</a></div>
 </footer>
 <script id="data" type="application/json">__JOURNAL__</script>
 <script>
@@ -140,6 +140,8 @@ function set(i){
  text('city',scene.name);text('id',scene.key.toUpperCase());
  text('mount','安装高度 '+scene.height+' m，俯角 '+scene.pitch+'°。沿中心视线近端约 '+scene.near+' m 的路面在画外。');
  const q=scene.stats, g=scene.guard;
+ const nextSite={dam03:'spanA',dam05:'spanB',dam02:'side'}[scene.key];
+ $('paired').hidden=!nextSite;$('paired').setAttribute('href','Tidal-Mounts.html'+(nextSite?'#'+nextSite:''));
  text('pulses','20 m 线 '+g.near+' 次　30 m 线 '+g.far+' 次');
  text('obstruction','远线场景遮挡约 '+pct(g.lost));
  $('warning').hidden=g.first===null;

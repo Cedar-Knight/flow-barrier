@@ -84,6 +84,14 @@ async function start(){
   }
   await p.goto(pathToFileURL(file).href+'#dam03')
   await synced(7*896+await p.evaluate(()=>scenes[7].guard.first))
+  assert(await p.locator('#paired').isVisible())
+  assert.equal(await p.locator('#paired').getAttribute('href'),'Tidal-Mounts.html#spanA')
+  for(const [clip,mount] of [['dam05','spanB'],['dam02','side'],['crew03','']]){
+    await p.goto(pathToFileURL(file).href+'#'+clip)
+    await p.waitForFunction(k=>scene.key===k,clip,{timeout:8000})
+    assert.equal(await p.locator('#paired').isVisible(),!!mount)
+    if(mount)assert.equal(await p.locator('#paired').getAttribute('href'),'Tidal-Mounts.html#'+mount)
+  }
   assert.deepEqual(errors,[])
   const result={frames:total,clips:n,events,decodedSeeks:count,filters:[...seen].sort(),widths:8,
             offline:true,errors,browser:browser.version()}
