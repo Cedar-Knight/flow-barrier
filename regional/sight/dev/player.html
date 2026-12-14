@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Tidal Sight · 观察一条车道的换向</title>
+<style>
+:root{color:#142b3a;background:#f7f8f6;font:15px/1.55 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;--teal:#007565;--blue:#2468b5;--hair:#d7deda;--muted:#52656b;--dark:#0d222f;--accent:#6ae4c7}
+*{box-sizing:border-box}
+body,p,h1,h2{margin:0}
+main,header,footer{width:min(1670px,95vw);margin-inline:auto}
+header,footer,.row,.stats div,.numbers,.sensor,.legend,.clock,.controls{display:flex;align-items:center;gap:12px}
+header{padding:18px 0 16px;justify-content:space-between;border-bottom:1px solid var(--hair);margin-bottom:19px}
+b,button,h1,h2,strong{font-weight:650}
+h1{font-size:clamp(18px,1.52vw,24px);letter-spacing:-.02em}
+h1 small{display:inline-block;margin-left:15px;font-size:14px;font-weight:450;letter-spacing:0;color:var(--muted)}
+.logo{width:35px;height:35px}
+.row{gap:9px}
+button,select,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{padding:6px 11px;line-height:1.4;background:none;border:1px solid transparent;border-radius:6px}
+button,select,a,input{outline-offset:4px}
+button:hover,select:hover{background:#e4eeea}
+button[aria-pressed="true"]{background:var(--dark);color:white}
+button svg{height:18px;vertical-align:-3px}
+.options{border:1px solid #bdccc9;border-radius:9px;display:flex;gap:2px;padding:3px}
+.options button{font-size:14px;font-weight:600;padding:6px min(18px,1.4vw)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,23vw,360px);gap:clamp(17px,1.9vw,32px)}
+.media{min-width:0}
+.screen{display:block;width:100%;background:#071725;position:relative;aspect-ratio:16/9;border-radius:10px 10px 0 0;overflow:hidden}
+video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+#alert{position:absolute;inset:16%;padding:22px;background:var(--dark);color:white;border:1px solid var(--accent);border-radius:8px}
+.controls{color:white;background:var(--dark);min-height:54px;gap:5px;padding:7px 12px;border-radius:0 0 10px 10px}
+.controls button{padding:6px 7px;white-space:nowrap}
+.controls button:hover,.controls select:hover{background:#294959}
+.controls button:disabled{opacity:.48}
+.controls select{font-size:14px;padding:5px 3px;background:var(--dark)}
+.controls select option{background:white;color:var(--dark)}
+#play{min-width:78px;text-align:center;color:var(--dark);background:var(--accent);font-weight:650;margin-right:4px}
+#play:hover{background:white}
+.clock{font-family:Consolas,monospace;font-size:13px;gap:6px}
+.clock span:last-child{color:#b3c8d2}
+input[type=range]{flex:1;min-width:30px;margin:0 9px;height:20px;cursor:pointer;accent-color:var(--accent)}
+aside h2{font-size:clamp(19px,1.48vw,25px);margin:6px 0 4px;line-height:1.5}
+aside section{padding:14px 0;border-bottom:1px solid var(--hair)}
+aside section:first-child{padding-top:3px}
+aside section:last-child{border:0;padding-bottom:0}
+small,.kicker,.legend{font-size:13px;color:var(--muted)}
+.kicker{font-size:12px;font-weight:650;letter-spacing:.09em}
+.muted{font-size:14px;color:var(--muted);line-height:1.68}
+.between{justify-content:space-between}
+.state{font-family:Consolas,monospace;color:var(--teal);font-weight:bold;font-size:15px}
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.key button{font-size:14px;padding:7px 0;border:1px solid #c8d8d3;min-height:36px}
+.key button[aria-current=true]{background:#e2f5ef;border-color:#69b7a5;color:#005446;font-weight:650}
+.stats{margin-top:9px}
+.stats div{display:grid;grid-template-columns:1fr 26% 26%;gap:6px;text-align:right;align-items:center;margin-bottom:3px}
+.stats div :first-child{text-align:left}
+.stats strong{font-size:clamp(20px,1.65vw,28px);line-height:1.3}
+.fixed{color:var(--blue)}
+.tidal{color:var(--teal)}
+.numbers{justify-content:space-between;margin:8px 0 2px;gap:7px}
+.numbers strong{display:block;font-size:22px;font-weight:600;line-height:1.35}
+.numbers small{font-size:12px}
+.sensor{justify-content:space-between;font-size:13px;color:var(--muted);gap:3px;margin-top:7px}
+#vote[data-valid="1"]{color:var(--teal)}
+#vote[data-valid="0"]{color:#925600}
+.segment{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.segment h2,.detail h2{font-size:16px}
+.legend{gap:14px;flex-wrap:wrap}
+.legend span{white-space:nowrap;display:flex;align-items:center;gap:6px}
+.legend span:before{content:"";display:block;width:17px;height:3px;background:currentColor}
+.legend .closed:before{height:11px;background:#f7dca4}
+.legend .tidal:before{height:0;border-top:3px dashed currentColor;background:transparent}
+.chart{padding:4px 0}
+.chart svg{width:100%;height:117px;display:block;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.chart text{font:12px "Segoe UI",sans-serif;fill:#53686b}
+.chart path,.chart line{vector-effect:non-scaling-stroke;fill:none}
+.detail{border-top:1px solid var(--hair);padding:15px 0;display:grid;grid-template-columns:minmax(235px,.8fr) 2fr;gap:3vw;align-items:start}
+.detail h2{display:flex;align-items:center;gap:14px;margin-bottom:5px}
+.detail h2 span{font-size:23px;color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+th,td{padding:4px 9px}
+tr+tr{border-top:1px solid var(--hair)}
+th{font-weight:500;color:var(--muted);font-size:13px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+footer{border-top:1px solid var(--hair);padding:18px 0 25px;align-items:flex-start;font-size:13px;color:var(--muted);justify-content:space-between}
+a{white-space:nowrap;text-underline-offset:3px;color:var(--teal)}
+kbd{border:1px solid #c2d2cf;border-radius:4px;padding:.1em .45em;background:white}
+@media(min-width:1650px){aside section{padding:21px 0}.muted,.key button{font-size:15px}}
+@media(max-width:1100px){aside section{padding:10px 0}.key button{font-size:13px}.controls{gap:1px}.sensor{font-size:12px}.detail{grid-template-columns:1fr}.detail p{max-width:750px}}
+@media(max-width:935px){.grid{grid-template-columns:1fr}.media{display:contents}.screen{margin-bottom:-20px}.grid{gap:17px}.chartbox{order:2}.detail{margin-top:10px;gap:8px}aside{display:grid;grid-template-columns:1fr 1fr;gap:22px}aside section,aside section:first-child{padding:0;border:0}aside section:first-child{grid-column:1/-1}.key{grid-template-columns:repeat(6,minmax(0,1fr))}h1 small{display:none}header{margin-bottom:14px}footer{flex-wrap:wrap}.segment{margin-top:0}}
+@media(max-width:590px){:root{font-size:14px}header{gap:2px;padding:12px 0}.row{gap:4px}.logo{width:25px;height:25px}.options button{font-size:13px;padding:6px 7px}.screen{border-radius:6px 6px 0 0}.controls{padding:5px 6px;flex-wrap:wrap;justify-content:space-between}input[type=range]{order:-1;width:100%;flex:0 0 96%;margin:0 2%}.controls button{padding:5px}.clock{font-size:12px;gap:4px}#play{min-width:62px}.key{grid-template-columns:repeat(3,1fr);gap:8px}aside{grid-template-columns:1fr;gap:15px}aside section+section{border-top:1px solid var(--hair);padding-top:12px}.numbers strong{font-size:20px}.detail{display:block}.tablewrap{overflow:auto;padding:6px 0}table,th{font-size:12px;white-space:nowrap}th,td{padding:4px 5px}.legend,.sensor{font-size:12px}.muted{font-size:13px}#alert{inset:5%;padding:12px}.shortcut{display:none}main,header,footer{width:94vw}}
+</style>
+</head>
+<body>
+<header>
+<div class="row"><svg viewBox="0 0 36 36" aria-hidden="true" class="logo"><path d="M3 12h27l-7-7M33 24H6l7 7" fill="none" stroke="#007565" stroke-width="4.2" stroke-linejoin="round"/></svg><h1>Tidal Sight<small>中央相机与潮汐车道 · 游戏实录</small></h1></div>
+<nav class="options" aria-label="高峰方向"><button id="am" aria-pressed="true">早高峰</button><button id="pm" aria-pressed="false">晚高峰</button></nav>
+</header>
+<main>
+<div class="grid">
+<div class="media">
+<div class="screen"><video id="video" src="Tidal-Vision.mp4" preload="auto" playsinline muted aria-label="两轮游戏录像，上方固定，下方潮汐，左上角为模型画面"></video><div id="alert" role="alert" hidden>无法打开录像。请把 Tidal-Vision.mp4 放在这个 HTML 文件旁，再用 Edge 或 Chrome 打开。</div></div>
+<div class="controls" aria-label="播放控制">
+<button id="play" aria-label="播放或暂停">▶ 播放</button>
+<button id="prev" title="退一帧" aria-label="退一帧"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 3h2v14H4zm13 0L7 10l10 7z"/></svg></button>
+<button id="next" title="进一帧" aria-label="进一帧"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M14 3h2v14h-2zM3 3l10 7L3 17z"/></svg></button>
+<div class="clock"><span id="time">00:00</span><span id="duration"></span></div>
+<input type="range" id="seek" aria-label="录像时间" value="0" min="0" max="1" step="1">
+<select id="speed" aria-label="播放倍速"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="full" title="全屏播放" aria-label="全屏播放"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3H8M12 3h5v5M17 12v5H12M8 17H3v-5"/></svg></button>
+</div>
+<div class="chartbox">
+<div class="segment"><h2>入口等待放行的请求数</h2><div class="legend"><span class="fixed">固定</span><span class="tidal">潮汐</span><span class="closed">借道车道关闭</span></div></div>
+<div class="chart"><svg id="plot" role="img" aria-label="本轮逐帧排队曲线，点击可跳转"></svg></div>
+</div></div>
+<aside>
+<section>
+<div class="row between"><span id="tick" class="kicker">模拟帧 0</span><span id="split" class="state"></span></div>
+<h2 id="phase"></h2>
+<p id="text" class="muted"></p>
+<div class="key" id="markers"></div>
+</section>
+<section>
+<div class="row between"><b>双路对照</b><small>车次</small></div>
+<div class="stats">
+<div><small>车道</small><small>待放行</small><small>已过线</small></div>
+<div class="fixed"><b>固定 2 + 2</b><strong id="fWait">0</strong><strong id="fPass">0</strong></div>
+<div class="tidal"><b>潮汐</b><strong id="tWait">0</strong><strong id="tPass">0</strong></div>
+</div></section>
+<section>
+<div class="row between"><b>中央相机</b><small>20 m / 30 m 双线</small></div>
+<div class="numbers">
+<div><small>进城</small><strong id="f">—</strong></div>
+<div><small>出城</small><strong id="b">—</strong></div>
+<div><small>横移距离</small><strong id="move">—</strong></div>
+</div>
+<div class="sensor"><span id="stamp"></span><span>近 128 模拟帧</span></div>
+<div class="sensor"><span id="input">最近一次决策</span><b id="vote"></b></div>
+</section>
+</aside></div>
+<section class="detail">
+<div><h2 id="short">本轮节省时间 <span id="gain"></span></h2><p class="muted" id="context"></p></div>
+<div class="tablewrap"><table aria-label="本轮每车次平均时间，单位为模拟帧"><thead><tr><th>模拟帧 / 趟</th><th>入口等待</th><th>在途</th><th>合计</th><th>最大排队</th></tr></thead><tbody id="table"></tbody></table></div>
+</section>
+</main>
+<footer><p>这是《城市：天际线》中的专用试验路。车流由程序生成，沿用游戏车辆与寻路。<br>相机依据过线顺序统计车流。决策每 128 个模拟帧读取一次，可能与当前画面不同。<br><span class="shortcut"><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 逐帧　点击曲线定位</span></p><div class="row"><a href="Tidal-Vision.mp4">原始录像</a> · <a href="pdf/Tidal-Vision-Results.pdf">英文报告</a></div></footer>
+<script id="record" type="application/json">__RECORD__</script>
+<script>
+'use strict';
+
+const data=JSON.parse(document.getElementById('record').textContent);
+const $=id=>document.getElementById(id), txt=(id,s)=>{$(id).textContent=s};
+const {fps,frames,scenes}=data, v=$('video'), seek=$('seek'), plot=$('plot');
+const limit=i=>Math.max(0,Math.min(frames-1,i)),pad=i=>String(i).padStart(2,'0');
+const fmt=i=>pad(Math.floor(i/fps/60))+':'+pad(Math.floor(i/fps)%60);
+const lanes=n=>n+' + '+(4-n);
+const phaseNames=['从一颗相机开始','观察两个方向','停止准入，等待清空','护栏横移','车道换向复查','借道通行','停止借道，等待清空','护栏归位','复查原方向','恢复双向通行','本轮结果'];
+let now=0,side=-1,phase=-1,scale,markers=[],maxY,margin=26;
+function notes(s){
+ const m=s.changes[0],q=s.changes[1],incoming=s.peak==='AM';
+ return ['上方道路固定 2 + 2，下方道路由中央相机提供车流估计。两路收到完全相同的请求。',
+ '顺序通过两条线才计入双线流量。控制器还观察低速积压和下游余量，连续两次赞成才允许借道。',
+ '入口红叉亮起。关闭时该车道有 '+m.cars_on_closure+' 辆车。检查实际占用和已分配路径，连续两次确认清空。',
+ '两端轮组先动，68 节护栏依次跟随。中央相机随所在节段移动，每帧按新位置换算道路坐标。',
+ '原来的三段单向道路已反向。仍需检查车道方向、残余车辆和入口，之后才能放车。',
+ (incoming?'进城':'出城')+'增加一条车道。留意待放行数量和过线车次，移栏期间的等待也计入结果。',
+ (q.closed>=5376?'试验进入强制复位。':'控制器发出归还请求。')+'停止准入，仍在行驶的车辆先通过。关闭时车道内有 '+q.cars_on_closure+' 辆车。',
+ '两端轮组向中央移动。护栏正在归位，借道车道继续关闭。',
+ '原有路段反向恢复，入口继续封闭，等待复查完成。',
+ '恢复 2 + 2。试验将等到所有请求完成，以免漏掉最后一批仍在排队的车辆。',
+ '车次均已结束。下方列出单次演示的实测均值。五组独立种子的结果见英文报告。'];
+}
+function tag(label,i,chapter){
+ const el=document.createElement('button');el.textContent=label;el.dataset.frame=i;
+ el.addEventListener('click',()=>jump(i));$('markers').appendChild(el);
+ markers.push({el,chapter});
+}
+function prepare(i){
+ side=i;phase=-1;
+ const s=scenes[i],am=!i,[f,t]=s.result;
+ $('am').setAttribute('aria-pressed',String(am));$('pm').setAttribute('aria-pressed',String(!am));
+ $('markers').replaceChildren();markers=[];
+ tag('相机特写',s.fromFrame+s.firstZoom+4,-1);
+ for(const [j,title] of [[2,'清空'],[3,'移栏'],[5,'借道'],[7,'归还'],[10,'结算']])tag(title,s.chapters[j],j);
+ const benefit=100*(1-t.total_frames/f.total_frames);
+ $('short').firstChild.textContent=benefit>=0?'本轮平均用时减少 ':'本轮平均用时增加 ';
+ txt('gain',Math.abs(benefit).toFixed(2)+'%');
+ txt('context',(am?'早高峰':'晚高峰')+'实录，每条路完成 '+f.trips+' 趟，借道通行 '+t.borrowed+' 趟。合计从请求发出算到过线，含入口等待。');
+ $('table').replaceChildren();
+ for(const [r,label] of [[f,'固定'],[t,'潮汐']]){
+  const tr=document.createElement('tr');tr.className=r.policy==='tidal'?'tidal':'fixed';
+  for(const x of [label,...['entry_frames','road_frames','total_frames'].map(key=>(r[key]/r.trips).toFixed(1)),r.peak_waiting]){
+    const td=document.createElement('td');td.textContent=x;tr.appendChild(td);
+  }
+  $('table').appendChild(tr);
+ }
+ chart();
+}
+function chart(){
+ const s=scenes[side],len=s.series.length,w=plot.clientWidth,h=plot.clientHeight;
+ if(w<75||!s)return;
+ const top=10,bottom=h-22,L=margin,R=w-12;
+ scale=(R-L)/(len-1);const X=n=>(L+scale*n).toFixed(2);
+ maxY=Math.max(10,Math.ceil(Math.max(...s.series.flatMap(r=>[r[2],r[3]]))/10)*10);
+ const Y=k=>bottom-(bottom-top)*k/maxY;
+ const bits=[];
+ for(const [a,b] of [[2,5],[6,9]]){
+  bits.push('<rect fill="#fbe8c3" x="'+X(s.chapters[a]-s.fromFrame)+'" width="'+(s.chapters[b]-s.chapters[a])*scale+'" y="'+top+'" height="'+(bottom-top)+'"/>');
+ }
+ for(const y of [0,maxY/2,maxY]){
+  bits.push('<line x1="'+L+'" x2="'+R+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="#cdd8d5"/><text x="'+(L-6)+'" y="'+(Y(y)+4)+'" text-anchor="end">'+y+'</text>');
+ }
+ for(let t=0;t<len-1;t+=(w<545?30:15)*fps){
+  bits.push('<text x="'+X(t)+'" y="'+(h-4)+'" text-anchor="middle">'+fmt(t+s.fromFrame)+'</text>');
+ }
+ for(const key of [2,3]){
+   let d='M'+X(0)+' '+Y(s.series[0][key]);
+   for(let n=1;n<len;n++)if(s.series[n][key]!==s.series[n-1][key])d+='H'+X(n)+'V'+Y(s.series[n][key]);
+   bits.push('<path stroke-width="2" stroke-linejoin="round" '+(key===2?'stroke="#2468b5"':'stroke="#007565" stroke-dasharray="5 3"')+' d="'+d+'H'+R+'"/>');
+ }
+ bits.push('<line id="cursor" y1="3" y2="'+(bottom+3)+'" stroke="#102633" stroke-width="1.6"/>');
+ plot.innerHTML=bits.join('');point();
+}
+function point(){
+ const cursor=$('cursor');if(!cursor)return;
+ const x=margin+(now-scenes[side].fromFrame)*scale;
+ cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
+}
+function render(i){
+ now=limit(i);
+ const which=now>=scenes[1].fromFrame?1:0;
+ if(side!==which)prepare(which);
+ const s=scenes[side],r=s.series[now-s.fromFrame],t=r[0],j=s.chapters.filter(k=>now>=k).length-1;
+ if(j!==phase){
+  phase=j;txt('text',notes(s)[j]);
+  for(const m of markers)m.el.setAttribute('aria-current',String(m.chapter===j));
+ }
+ markers[0].el.setAttribute('aria-current',String(r[10]===1));
+ txt('time',fmt(now));seek.value=now;
+ txt('phase',phaseNames[j]+([3,7].includes(j)?'  '+Math.round(r[6]/100)+'%':''));
+ txt('tick','模拟帧 '+t);
+ txt('split',([2,3,4,6,7,8].includes(j)?'目标 '+lanes(s.changes[j<5?0:1].new):lanes(j===0?2:r[1])));
+ for(const [n,key] of ['fWait','tWait','fPass','tPass'].entries())txt(key,r[2+n]);
+ const open=r.length>7;
+ txt('f',open?r[11]:'—');txt('b',open?r[12]:'—');txt('move',open?Math.abs(r[9]).toFixed(1)+' m':'—');
+ txt('stamp',open?'相机帧 '+r[7]:(j===10?'采样结束':'等待画面'));
+ txt('input',open?'决策帧 '+(t-t%128)+' · 进 '+r[14]+' / 出 '+r[15]:'最近一次决策');
+ txt('vote',!open?'—':!r[13]?'观测不足':r[16]===r[1]?'维持':'目标 '+lanes(r[16]));
+ $('vote').dataset.valid=open?String(r[13]):'';
+ $('prev').disabled=!now;$('next').disabled=now===frames-1;
+ seek.setAttribute('aria-valuetext',fmt(now)+'，模拟帧 '+t);
+ point();
+}
+function jump(n){
+ const i=limit(Math.round(n));v.currentTime=(i+.25)/fps;render(i);
+}
+function fail(){$('alert').hidden=false}
+function toggle(){
+ if(!v.paused){v.pause();return}
+ if(now===frames-1||v.ended)jump(0);
+ v.play().catch(e=>{if(e.name!=='AbortError')fail()});
+}
+function step(n){v.pause();jump(now+n)}
+function sync(){
+ if(!v.seeking)render(Math.floor(v.currentTime*fps+.0001));
+}
+function onframe(t,m){
+ if(!v.seeking&&!v.paused)render(Math.round(m.mediaTime*fps));
+ v.requestVideoFrameCallback(onframe);
+}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('play').onclick=v.onclick=toggle;
+$('speed').onchange=()=>{v.playbackRate=Number($('speed').value)};
+$('am').onclick=()=>jump(0);$('pm').onclick=()=>jump(scenes[1].fromFrame);
+$('full').onclick=()=>{if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+seek.max=frames-1;seek.oninput=()=>jump(Number(seek.value));
+txt('duration','/ '+fmt(frames));
+v.onplay=()=>txt('play','Ⅱ 暂停');
+v.onpause=()=>{sync();txt('play',v.ended?'↻ 重播':'▶ 播放')};
+v.onended=()=>{render(frames-1);txt('play','↻ 重播')};
+v.onseeked=sync;
+v.onerror=fail;if(v.error)fail();
+if('requestVideoFrameCallback' in v)v.requestVideoFrameCallback(onframe);else v.ontimeupdate=sync;
+plot.addEventListener('click',e=>{const s=scenes[side];jump(s.fromFrame+Math.max(0,Math.min(s.series.length-1,(e.clientX-plot.getBoundingClientRect().left-margin)/scale)))});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||/^(SELECT|INPUT)$/.test(e.target.tagName))return;
+ if(e.code==='Space'&&e.target.tagName==='BUTTON')return;
+ if(e.code==='Space')toggle();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else return;
+ e.preventDefault();
+});
+render(0);
+new ResizeObserver(chart).observe(plot);
+</script>
+</body>
+</html>

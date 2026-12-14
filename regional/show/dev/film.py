@@ -9,8 +9,11 @@ import re
 import subprocess
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from verify import check, check_session, verify_film
+if __package__:
+    from ..verify import check, check_session, verify_film
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from verify import check, check_session, verify_film
 
 FPS = 30
 
@@ -68,7 +71,7 @@ def movie_part(session, morning, base):
     return raw, size, count, chapters
 
 
-def run(args):
+def run(args, part=movie_part, title='Tidal 2 | Reversible lanes'):
     path = args.out.resolve()
     path.parent.mkdir(parents=True,exist_ok=True)
     work = args.work.resolve()
@@ -78,7 +81,7 @@ def run(args):
     n, chapters, sources = 0, [], []
     inputs = []
     for index, s in enumerate((args.am, args.pm)):
-        data, size, count, items = movie_part(s, index==0, n)
+        data, size, count, items = part(s, index==0, n)
         if index:
             check(sources[0]['size'] == size, 'unequal dimensions')
         n += count
@@ -89,7 +92,7 @@ def run(args):
                    '-framerate',str(FPS),'-i',str(data.resolve())]
     meta = work/'chapters.ffmeta'
     subs = work/'English.srt'
-    lines = [';FFMETADATA1','title=Tidal 2 | Reversible lanes','artist=Tidal']
+    lines = [';FFMETADATA1','title='+title,'artist=Tidal']
     subtitles=[]
     # Omit captions on very short drainage intervals. Longer chapters get a short cue.
     for c in chapters:
