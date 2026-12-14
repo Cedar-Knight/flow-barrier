@@ -31,6 +31,14 @@ async function test(){
         ok(Math.abs(entry.gain-method.gain)<1e-7&&$('sensitivity').rows[i].cells[4].textContent===ratio(1-entry.active/examine.fixed),'fixed control arithmetic')
       }
     }
+    let paths=0,rawTicks=0,knots=0,scans=0,stepCount=0
+    ok(pins.length===417&&pins.every(q=>q.length===69),'rig')
+    for(const shape of pins){
+      for(let i=1;i<shape.length;i++){
+        const [x,z]=shape[i],[a,b]=shape[i-1]
+        ok(Math.abs(Math.hypot(x-a,z-b)-2)<1e-10,'rigid link')
+      }
+    }
     let ticks=0,actions=0
     if(raw.subset){
       const q=raw.subset
@@ -116,12 +124,48 @@ async function test(){
       ok(!seek&&$('prevVote').disabled,'back')
       if(r.moves.length){$('grant').click();ok(seek===r.moves[0][2],'first loan')}
       else ok($('grant').disabled,'unexpected loan')
+      ok(r.road.tracks.length===a.n&&$('seeShift').disabled===!r.moves.length,'road coverage')
+      for(const [ix,path] of r.road.tracks.entries()){
+        paths++
+        rawTicks+=path[0]-path[2]+1
+        ok(path.length%3===2&&!trackAt(path,path[2]-1,true)&&!trackAt(path,path[0]+1,true),'visible interval')
+        const s=b.events[ix][4]===1?-1:1
+        ok(trackAt(path,path[1],false)[0]*s>=-.001&&trackAt(path,path[1]-1,false)[0]*s<=.001,'travel direction')
+        for(let k=2;k<path.length;k+=3){
+          const t0=path[k],x=path[k+1]/1000,y=path[k+2]/1000
+          const p0=trackAt(path,t0,false)
+          ok(x===p0[0]&&y===p0[1]&&Math.abs(x)<=79.001,'native position')
+          if(k>2){
+            const t=path[k-3],mid=(t0+t)/2
+            const source=trackAt(path,mid,false)
+            const smooth=trackAt(path,mid,true)
+            ok(source[0]===path[k-2]/1000&&source[1]===path[k-1]/1000&&
+                Math.abs(smooth[0]-(x+source[0])/2)<1e-9&&Math.abs(smooth[1]-(y+source[1])/2)<1e-9,'interpolation')
+          }
+          knots++
+        }
+      }
       let split=2
       for(const move of r.moves){
         const [old,next,c,d,e,f]=move
         ok(old===split&&e-d===416&&f-e===128,'timing')
         ok(phase(c-1).startsWith(old+'+')&&phase(c)==='封口清空','closing')
         ok(phase(d).includes('移')&&phase(e)==='反向后复核'&&phase(f).startsWith(next+'+'),'moving')
+        for(let t=c;t<=f;t++){
+          const u=laneState(t)
+          scans++
+          if(t===f)ok(u.closed===-1&&u.inCount===next,'restored')
+          else{
+            ok(u.inCount===old&&u.closed===Math.min(old,next)&&u.sign===next-old,'lane access')
+            if(t>=d)ok(u.status[1]===0&&u.status[2]===0&&u.status[3]===1,'vehicle present')
+          }
+          if(t>=d&&t<=e){stepCount++;ok(u.rail===t-d,'hinge time')}
+        }
+        const mid=d+208
+        show(mid)
+        ok(hits.length===r.road.tracks.filter(z=>z[2]<=mid&&mid<=z[0]).length,'visible car count')
+        ok(hits.every(v=>Math.abs(v[4]-5*(Math.min(old,next)-1.5))>1),'car in closed strip')
+        ok($('physical').textContent.includes('已确认清空'),'interlock label')
         split=next;segments++
       }
       ok(split===2,'final split')
@@ -139,7 +183,8 @@ async function test(){
       }
       count++;requests+=a.n
     }
-    return {count,segments,vehicle,steps,sites,ticks,actions,trips:requests*2,schedules:refs.size}
+    ok(paths===raw.road.cars&&rawTicks===raw.road.poses&&knots===raw.road.states&&scans===raw.road.scans&&stepCount===raw.road.steps,'native trace totals')
+    return {count,segments,vehicle,steps,sites,ticks,actions,paths,rawTicks,knots,scans,stepCount,trips:requests*2,schedules:refs.size}
   })
   for(const [k,v] of Object.entries({steps:status.steps,count:status.rounds,segments:status.swaps,trips:status.trips,schedules:status.schedules}))assert.equal(result[k],v)
   if(live){assert.equal(result.count,75);assert.equal(result.schedules,15);assert.equal(result.trips,27400)}
@@ -170,6 +215,35 @@ async function test(){
     })),'empty graph')
     if([390,844,1420].includes(width))await p.screenshot({path:path.join(work,'comparison-'+width+'.png'),fullPage:true})
   }
+  await p.locator('#seeShift').click()
+  await p.waitForFunction(()=>anim&&seek>run.moves[0][3]+15)
+  await p.locator('#pauseStreet').click()
+  const stopped=await frame()
+  await p.locator('#street').focus()
+  await p.keyboard.press('ArrowLeft')
+  assert.equal(await frame(),stopped-1)
+  await p.locator('#smooth').uncheck()
+  assert(await p.evaluate(()=>$('streetNote').textContent.includes('毫米')))
+  await p.locator('#seeBack').click()
+  await p.waitForFunction(()=>anim&&seek>run.moves[1][2])
+  await p.locator('#pauseStreet').click()
+  await p.locator('#smooth').check()
+  for(const width of [320,390,760,842,1260,1420]){
+    await p.setViewportSize({width,height:910})
+    await p.evaluate(()=>show(run.moves[0][3]+193))
+    assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&hits.length>0&&
+        hits.every(([i,x,y])=>x>0&&x<$('street').clientWidth&&y>0&&y<$('street').clientHeight)),'street width '+width)
+    if([390,842,1420].includes(width))await p.locator('.corridor').screenshot({path:path.join(work,'road-'+width+'.png')})
+  }
+  const car=await p.evaluate(()=>hits[Math.floor(hits.length/2)])
+  await p.locator('#street').click({position:{x:car[1],y:car[2]}})
+  assert.equal(await p.locator('#vehicle').inputValue(),String(car[0]))
+  await p.locator('#follow').click()
+  await p.waitForFunction(()=>hits.some(v=>v[0]===selected)&&anim)
+  await p.waitForFunction(()=>!anim&&seek===run.road.tracks[selected][0],null,{timeout:20000})
+  await p.evaluate(()=>{navigate('centre','Evening',1);show(run.moves[0][5]+50)})
+  await p.locator('.corridor').screenshot({path:path.join(work,'evening-road.png')})
+  await p.evaluate(()=>navigate('centre','Morning',1))
   if(await p.evaluate(()=>!!raw.subset)){
     await p.locator('#subset summary').click()
     await p.locator('#siteMap button').nth(14).click()

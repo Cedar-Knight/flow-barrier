@@ -5,6 +5,7 @@ import argparse
 import csv
 import io
 from subsets import NAMES,summary as study_subsets
+from road import compile_data,model
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -52,6 +53,8 @@ def build(sessions=None):
                        int(r['usable_mask']),[int(r['target_'+key]) for key in NAMES]]
                        for r in csv.DictReader(io.StringIO(encoded.decode('ascii')))]
         ensure(len(subset['clock'])==subset['trials'],'clock index')
+    poses=compile_data(trials)
+    if not sessions:ensure(poses==read(HEAD/'road.json'),'visible positions')
     review=dashboard(trials,official)
     seen=set()
     for trial in trials:
@@ -60,7 +63,7 @@ def build(sessions=None):
         ensure(key not in seen,'duplicate trial');seen.add(key)
     if not sessions:
         ensure(seen=={(m,i,p) for m in METHODS for i in range(1,6) for p in PROFILES},'missing trial')
-    return dict(subset=subset,sensitivity=fixed,steps=votes['steps'],complete=not sessions,rounds=len(trials),matrix=fingerprint(PLAN),
+    return dict(road=poses['totals'],articulation=model(),subset=subset,sensitivity=fixed,steps=votes['steps'],complete=not sessions,rounds=len(trials),matrix=fingerprint(PLAN),
                 results=fingerprint(HEAD/'results.json') if official else None,
                 schedules=len({r['tape'] for r in trials}),overview=review,pairs=trials,
                 trips=sum(r['directions'][0]['n']*2 for r in trials),
@@ -77,7 +80,7 @@ def publish(sessions=None):
     path=TMP/'preview.html' if sessions else OUT
     path.write_bytes(payload)
     report={k:data[k] for k in ('complete','steps','matrix','results','rounds','trips','swaps','schedules')}
-    report.update(page=fingerprint(path),measurements=sha256(stream.encode('ascii')).hexdigest(),
+    report.update(road=data['road'],page=fingerprint(path),measurements=sha256(stream.encode('ascii')).hexdigest(),
                   code=fingerprint(Path(__file__)),template=fingerprint(HERE/'comparison.html'))
     file=TMP/('preview.json' if sessions else 'page.json')
     file.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n',encoding='utf8',newline='\n')

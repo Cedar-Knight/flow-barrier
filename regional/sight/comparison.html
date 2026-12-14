@@ -118,6 +118,24 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 @media(max-width:880px){.subLayout{grid-template-columns:minmax(0,1fr);gap:5px}.siteCard{padding:16px 0 2px;border:0;border-top:1px solid var(--rule)}}
 @media(max-width:520px){#siteMap{gap:3px}#siteMap button,#siteMap span{font-size:12px}#opportunity{width:100%}#siteMap button{padding:9px 0}.siteCard h3{font-size:15px}}
 @media(max-width:350px){#siteMap button,#siteMap span{font-size:11px}}
+.corridor{border-top:1px solid var(--rule);padding:15px 20px;background:#fff}
+.street-controls,.roadStats,.railReadout{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px}
+.street-controls{gap:7px}.street-controls button,.street-controls label{font-size:13px}
+.street-controls button[hidden]{display:none}
+.street-controls label{display:flex;gap:5px;align-items:center;color:var(--grey);margin-left:5px}
+.street-controls input{accent-color:var(--green)}
+.roadStats{gap:15px;margin:9px 0 5px;color:#415e6c;line-height:1.45}
+.roadStats em{display:inline-block;width:13px;height:8px;margin-right:4px;border-radius:2px}
+.inDot{background:#23cab5;border:1px solid #08776b}.outDot{background:#b2d0ff;border:1px solid #416fb0}
+#streetTime{margin-left:auto}
+#street{height:clamp(155px,14vw,197px);cursor:crosshair;border-radius:6px;background:#19343c;touch-action:pan-y}
+#street:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.railReadout{margin-top:8px;min-height:21px;color:#304e5c;gap:8px 16px}
+.railReadout strong{color:var(--green);font-weight:600}
+#streetNote{margin:5px 0 0;font-size:12.5px}
+#pauseStreet{background:#09695e;color:white;border-color:#09695e}
+@media(max-width:840px){.corridor{padding:13px 14px}.street-controls{gap:5px}.roadStats{gap:6px 12px}}
+@media(max-width:540px){.corridor{padding:12px}.street-controls{gap:5px}.street-controls button{padding:5px 7px}.roadStats,.railReadout{font-size:12px;gap:4px 10px}#street{height:142px}#streetTime{margin:0}#sensorType{display:none}.street-controls label{margin:0;font-size:12px}}
 </style>
 </head>
 <body>
@@ -150,6 +168,18 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 <table aria-label="此刻两条路"><thead><tr><th>模拟帧 <span id="at"></span></th><th>固定</th><th>潮汐</th></tr></thead><tbody id="counts"></tbody></table>
 <p class="sub" id="why"></p>
 </div></div>
+<section class="corridor" aria-label="潮汐路逐帧回放">
+<div class="row spread"><h2>潮汐路上的实际车流</h2>
+<div class="street-controls"><button id="seeShift">▶ 看借道</button><button id="seeBack">▶ 看归还</button><button id="pauseStreet" hidden>暂停</button>
+<label><input id="smooth" type="checkbox" checked> 位置补间</label></div></div>
+<div class="roadStats">
+<span><em class="inDot"></em>进城 →</span><span><em class="outDot"></em>← 出城</span>
+<span id="sensorType"></span><span id="streetTime"></span>
+</div>
+<canvas id="street" tabindex="0" aria-label="车辆位置和移动护栏示意，点选车辆查看这一趟，方向键逐帧，空格播放"></canvas>
+<div class="railReadout"><strong id="streetStep"></strong><span id="physical"></span><span id="articulation"></span></div>
+<p class="sub" id="streetNote"></p>
+</section>
 <section class="votes" aria-label="局部观测与协同决策">
 <div class="row spread"><h2>为什么借道？</h2>
 <div class="navigate-vote"><button id="prevVote" aria-label="上一次决策">上一次</button><span id="iteration"></span><button id="nextVote" aria-label="下一次决策">下一次</button><button id="grant">看借道指令</button></div></div>
@@ -166,7 +196,7 @@ table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:9px 9px;b
 <div class="row spread"><span id="dist" class="sub"></span><span class="sub">全程含入口等待</span></div>
 </div>
 <div class="detail">
-<div class="row spread"><select id="vehicle" aria-label="选择请求编号"></select><span id="side"></span><button id="link">看请求时刻</button></div>
+<div class="row spread"><select id="vehicle" aria-label="选择请求编号"></select><span id="side"></span><button id="link">看请求时刻</button><button id="follow">追踪本车</button></div>
 <table id="trip" aria-label="逐车耗时分解"></table><p id="change" class="sub"></p>
 </div>
 </div>
@@ -294,7 +324,7 @@ function navigate(m,p,b){
  write('why','每趟平均，等待准入'+trend(wait)+'，获准至生成'+trend(lag)+'，入路行驶'+trend(travel)+'。');
  const first=a.peak?a.first_peak:3072;
  const request=a.events.findIndex(e=>e[0]>=first);
- choose(request>=0?request:0);show(first);
+ configureStreet();choose(request>=0?request:0);show(first);
 }
 function counts(arm,t){
  let requested=0,waiting=0,spawning=0,active=0,arrived=0;
@@ -381,7 +411,7 @@ function show(t,auto=false){
  const tbody=$('counts');tbody.replaceChildren();
  ['收到请求','等待准入','等车辆生成','正在行驶','已到终点'].forEach((label,i)=>row(tbody,[label,data[0][i],data[1][i]]));
  for(const btn of $('moments').children)if(btn.dataset.t)btn.setAttribute('aria-pressed',String(Number(btn.dataset.t)===seek));
- drawMain();
+ drawMain();renderStreet(seek);
 }
 function choose(i){
  const [left,right]=run.directions;
@@ -396,7 +426,7 @@ function choose(i){
  for(const [label,a,b] of [['全程',0,3],['入口等待',0,2],['入路后',2,3]])row(body,[label,...v.map(z=>z[b]-z[a])]);
  const change=delta[selected];
  write('change','请求于第 '+v[0][0]+' 帧　'+(change===0?'两条路耗时相同':'潮汐路'+(change>0?'快 ':'慢 ')+Math.abs(change)+' 帧'));
- drawTrips();
+ drawTrips();renderStreet(seek);
 }
 function surface(id){
  const canvas=$(id),w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(3,window.devicePixelRatio||1);
@@ -451,11 +481,181 @@ function drawTrips(){
  segment(c,x(selected),9,x(selected),h-9,'#142d3c',1.5);
  c.beginPath();c.fillStyle='#142d3c';c.arc(x(selected),y(delta[selected]),4.5,0,Math.PI*2);c.fill();
 }
-function stop(){if(anim)cancelAnimationFrame(anim);anim=0;write('play','▶ 播放')}
+// This schematic reads only recorded tidal-road positions after a game has ended.
+function hingeSet(frame){
+ const ease=t=>t<=0?0:t>=1?1:t*t*t*(10+t*(-15+6*t));
+ const p=frame/416,pins=Array(69);
+ let x=0;
+ for(let i=34;i<=68;i++){
+   const u=(68-i)/34,delay=.585*(u+u*u-u*u*u),z=5*(.92*ease((p-delay)/.415)+.08*ease(p));
+   if(i>34)x+=Math.sqrt(4-(z-pins[i-1][1])**2);
+   pins[i]=[x,z];pins[68-i]=[-x,z];
+ }
+ const [endX,endZ,qZ,cZ]=raw.articulation[frame];
+ if(Math.max(Math.abs(endX-pins[68][0]),Math.abs(endZ-pins[68][1]),Math.abs(qZ-pins[17][1]),Math.abs(cZ-pins[34][1]))>1e-8)throw Error('hinge reconstruction');
+ return pins
+}
+const pins=Array.from({length:417},(_,i)=>hingeSet(i));
+function laneState(t){
+ let inCount=2,rail=0,sign=0,closed=-1,status=null,part=-1;
+ for(const [i,[a,b,u,v,z,last]] of run.moves.entries()){
+    if(t<u)break;
+    if(t>=last){inCount=b;continue}
+    part=i;closed=Math.min(a,b);sign=b-a;rail=Math.min(416,Math.max(0,t-v));
+    for(const sample of run.road.gate)if(sample[0]<=t)status=sample;else break;
+    break
+ }
+ return {inCount,rail,closed,status,part,sign}
+}
+function trackAt(trace,t,blend){
+ if(t<trace[2]||t>trace[0])return null;
+ let k=2;
+ while(k+3<trace.length&&trace[k+3]<=t)k+=3;
+ let x=trace[k+1],z=trace[k+2];
+ if(blend&&k+3<trace.length){
+   const r=(t-trace[k])/(trace[k+3]-trace[k]);
+   x+=(trace[k+4]-x)*r;z+=(trace[k+5]-z)*r
+ }
+ return [x/1000,z/1000]
+}
+let hits=[],clipStop=null;
+function renderStreet(t){
+ if(!run||!run.road)return;
+ const blend=$('smooth').checked;
+ const {inCount,rail,closed,status,part,sign}=laneState(t);
+ const [c,w,h]=surface('street');
+ const lane=(h-22)/4,dx=w/168,dy=lane/5,unit=Math.min(dx,dy);
+ const X=x=>w*.5+x*dx,Y=z=>h*.5-z*dy;
+ const base=(inCount-2)*5;
+ const points=pins[rail].map(([x,z])=>[X(x),Y(base+sign*z)]);
+ const inbound='#42e3c1',outbound='#b2cfff',amber='#ffd565',here='#fff8ed',denied='#ff7963';
+ const line=(x,y,x2,y2,col,l=1)=>segment(c,x,y,x2,y2,col,l);
+ c.save();c.fillStyle='#1b3641';c.fillRect(0,0,w,h);
+ for(let j=0;j<4;j++){
+   const z=5*j-7.5,y=Y(z),side=j<inCount?1:-1;
+   c.fillStyle=j===closed?'#573641':j<inCount?'#19383d':'#20354a';
+   c.fillRect(0,y-lane*.5,w,lane);
+   if(j===closed){
+      c.save();c.beginPath();c.rect(0,y-lane*.5,w,lane);c.clip();
+      for(let x=-lane;x<w+lane;x+=15)line(x,y-lane*.5,x+lane,y+lane*.5,'#6e4046',1.5);
+      c.restore()
+   }
+   for(let a=0;a<6;a++){
+     const x=X(-77+[0,30,61,93,124,154][a]),d=Math.min(lane*.2,2.85*dx);
+     if(j===closed){
+       line(x-d,y-d,x+d,y+d,denied,2.5);line(x+d,y-d,x-d,y+d,denied,2.5)
+     }else{
+       const color=side===1?'#52a397':'#6c92be';
+       line(x-side*d,y,x+side*d,y,color,1.6);
+       line(x+side*d,y,x+.2*side*d,y-d*.67,color,1.6);line(x+side*d,y,x+.2*side*d,y+d*.67,color,1.6)
+     }
+   }
+ }
+ for(let i=0;i<=4;i++){
+   const y=Y(-10+5*i),border=i===0||i===4;
+   if(!border)c.setLineDash([Math.max(6,dx*1.9),Math.max(4,dx*1.5)]);
+   line(0,y,w,y,border?'#c6d8dc':'#7b929b',border?1.7:1);
+   c.setLineDash([])
+ }
+ // Pins at exactly 2 m in the simulated road. A short unit moves at each end.
+ const bar=Math.min(6.5,Math.max(3,unit*.96));
+ for(let j=1;j<69;j++){
+    const [x,y]=points[j-1],[u,v]=points[j];
+    line(x,y+1,u,v+1,'#061a24',bar+2)
+ }
+ c.lineCap='butt';
+ for(let j=1;j<69;j++){
+   const [x,y]=points[j-1],[u,v]=points[j];
+   line(x,y,u,v,j%4?'#fec443':'#fff0b5',bar);
+   if(dx>3.15){line(u,v-bar*.52,u,v+bar*.52,'#513605',.85)}
+ }
+ c.lineCap='round';
+ for(const [x,y] of [points[0],points[68]]){
+   const wide=Math.max(9,dx*3.4),deep=Math.min(14,lane*.47);
+   c.fillStyle='#071923';c.fillRect(x-wide*.5,y-deep*.66,wide,deep*1.32);
+   c.fillStyle=amber;c.fillRect(x-wide*.53,y-deep*.44,wide*1.06,deep*.88);
+   c.fillStyle='#6a4c02';c.fillRect(x-wide*.32,y-deep*.21,wide*.64,deep*.42)
+ }
+ // Each mast is 25 m behind the midpoint of its two counting lines.
+ const places=run.slot!==null?[(run.slot-2)*18]:run.method==='ends'?[-36,36]:[-36,-18,0,18,36];
+ if(run.method!=='loops')for(const centre of places){
+   const x=X(centre-25),i=points.findIndex(a=>a[0]>x),[x0,y0]=points[i-1],[x1,y1]=points[i];
+   const y=y0+(y1-y0)*(x-x0)/(x1-x0);
+   c.beginPath();c.arc(x,y,Math.max(3.5,bar*.95),0,2*Math.PI);c.fillStyle='#0a3135';c.fill();
+   c.strokeStyle='#fff';c.lineWidth=1.4;c.stroke();
+   c.beginPath();c.moveTo(x+2.5,y);c.lineTo(x-1.6,y-2);c.lineTo(x-1.6,y+2);c.closePath();c.fillStyle='#68f5df';c.fill()
+ }
+ hits=[];
+ const sx=Math.max(8,Math.min(dx*4.34,lane*.92)),sy=Math.max(5,Math.min(lane*.52,sx*.54));
+ for(const [index,path] of run.road.tracks.entries()){
+   const pos=trackAt(path,t,blend);
+   if(!pos)continue;
+   const x=X(pos[0]),y=Y(pos[1]),sign=run.directions[1].events[index][4]===0?1:-1;
+   hits.push([index,x,y,pos[0],pos[1]]);
+   c.save();c.translate(x,y);if(sign<0)c.rotate(Math.PI);
+   if(index===selected){
+      c.lineWidth=2;c.strokeStyle='#ffe569';c.beginPath();c.roundRect(-sx*.5-3,-sy*.5-3,sx+6,sy+6,4);c.stroke()
+   }
+   c.fillStyle='#081f2a';c.beginPath();c.roundRect(-sx*.5-1,-sy*.5+1,sx+2,sy+1,sy*.25);c.fill();
+   c.fillStyle=sign===1?inbound:outbound;c.beginPath();c.roundRect(-sx*.5,-sy*.5,sx,sy,sy*.25);c.fill();
+   if(sx>9){
+     c.fillStyle='#1b4154';c.beginPath();c.roundRect(-sx*.31,-sy*.355,sx*.55,sy*.71,sy*.19);c.fill();
+     c.fillStyle=sign===1?'#3dbfa9':'#83acd8';c.fillRect(-sx*.16,-sy*.355,sx*.22,sy*.71);
+   }
+   for(const d of [-1,1]){
+     c.fillStyle='#fffbd8';c.fillRect(sx*.36,sy*(d*.29-.07),sx*.13,Math.max(1,sy*.15));
+     c.fillStyle='#e96f4a';c.fillRect(-sx*.5,sy*(d*.29-.07),sx*.085,Math.max(1,sy*.15))
+   }
+   c.restore()
+ }
+ c.restore();
+ write('streetTime','模拟帧 '+t+' · 区间内 '+hits.length+' 辆');
+ const end=base+sign*raw.articulation[rail][1],middle=base+sign*raw.articulation[rail][3];
+ write('streetStep',phase(t));
+ write('physical',status?'封闭道内实测 '+status[1]+' 辆，登记 '+status[2]+' 辆'+(status[3]?' · 已确认清空':' · 等待确认'):'中央护栏偏移 '+base.toFixed(1)+' m');
+ write('articulation',closed<0?'':('端部 '+end.toFixed(2)+' m　中点 '+middle.toFixed(2)+' m　最大关节角 '+raw.articulation[rail][5].toFixed(1)+'°'));
+}
+function configureStreet(){
+ $('seeShift').disabled=!run.moves.length;$('seeBack').disabled=run.moves.length<2;
+ write('sensorType',run.method==='loops'?'五处非图像计数':'◉ 相机朝向右侧');
+ streetNotes()
+}
+function streetNotes(){
+ write('streetNote','点击车身查看单趟。显示中心两侧各 79 米内的记录，纵横比例和车形为示意。'+($('smooth').checked?'车辆位置在前后两次更新间线性补间。':'按原始模拟帧显示车辆位置，坐标保留至毫米。')+'68 节护栏按游戏关节公式重算。轨迹仅用于事后核对。')
+}
+function followSegment(from,to){
+ show(from);
+ startTime=performance.now();startTick=seek;clipStop=to;
+ write('play','Ⅱ 暂停');$('pauseStreet').hidden=false;anim=requestAnimationFrame(advance)
+}
+for(const [index,btn] of ['seeShift','seeBack'].entries())$(btn).onclick=()=>{
+ if(!run.moves[index])return;
+ const move=run.moves[index];
+ followSegment(Math.max(0,move[2]-64),Math.min(run.end,move[5]+112))
+};
+$('pauseStreet').onclick=stop;
+$('smooth').onchange=()=>{streetNotes();renderStreet(seek)};
+$('street').onclick=e=>{
+ const best=hits.map(([i,x,y])=>[Math.hypot(e.offsetX-x,e.offsetY-y),i]).sort((a,b)=>a[0]-b[0])[0];
+ if(best&&best[0]<Math.max(11,$('street').clientWidth/46)){
+   stop();choose(best[1]);document.querySelector('.trips').scrollIntoView({block:'center'})
+ }
+};
+$('street').onkeydown=e=>{
+ if(e.key===' '){e.preventDefault();$('play').click()}
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(seek+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?32:1))}
+};
+$('follow').onclick=()=>{
+ const path=run.road.tracks[selected];
+ followSegment(path[2],path[0]);$('street').scrollIntoView({block:'center'});
+};
+
+function stop(){if(anim)cancelAnimationFrame(anim);anim=0;clipStop=null;$('pauseStreet').hidden=true;write('play','▶ 播放')}
 function advance(now){
- const t=startTick+(now-startTime)*.30;
- show(t,true);
- if(t>=run.end)stop();else anim=requestAnimationFrame(advance)
+ const t=startTick+(now-startTime)*(clipStop===null ? .30 : .060);
+ const limit=clipStop??run.end;
+ show(Math.min(t,limit),true);
+ if(t>=limit)stop();else anim=requestAnimationFrame(advance)
 }
 $('play').onclick=()=>{
  if(anim){stop();return}
@@ -592,7 +792,7 @@ function boot(){
   const el=element($('bars-key'),'span','');element(el,'i','').style.background=shade[i];el.append(document.createTextNode(text))
  }
  navigate(method,profile,block);
- window.addEventListener('resize',()=>{drawMain();drawTrips()});
+ window.addEventListener('resize',()=>{drawMain();drawTrips();renderStreet(seek)});
 }
 boot();
 </script>
