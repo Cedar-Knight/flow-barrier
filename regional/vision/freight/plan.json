@@ -1,0 +1,100 @@
+{
+  "clips": [
+    {
+      "city": "fix",
+      "count": 832,
+      "key": "cargo01",
+      "line": "cargo01,9745,832,4,-267.43565,289.5294,-1083.056,0.890014,-0.077178,0.449354,9.0,24.0,45.0,0.0,0.0,22.0,0.05,0.015",
+      "rank": 8,
+      "reversed": false,
+      "session": "cargo",
+      "split": "train",
+      "survey_freight": 20
+    },
+    {
+      "city": "fix",
+      "count": 832,
+      "key": "cargo02",
+      "line": "cargo02,1137,832,4,-360.27325,294.4441,-1129.928,0.890355,-0.072085,0.449524,9.5,24.0,44.0,0.0,3.0,12.0,0.5,0.035",
+      "rank": 5,
+      "reversed": false,
+      "session": "cargo",
+      "split": "train",
+      "survey_freight": 30
+    },
+    {
+      "city": "fix",
+      "count": 832,
+      "key": "cargo03",
+      "line": "cargo03,32525,832,4,-154.538984,290.872268,-1133.597159,-0.449378,-0.076538,0.890057,9.0,25.0,45.0,0.0,0.0,2.0,0.45,0.05",
+      "rank": 22,
+      "reversed": true,
+      "session": "cargo",
+      "split": "train",
+      "survey_freight": 11
+    },
+    {
+      "city": "fix",
+      "count": 832,
+      "key": "cargo04",
+      "line": "cargo04,15853,832,4,-481.8774,285.0135,-534.8793,-0.999993,0.003742,1e-06,9.0,24.0,45.0,0.0,0.0,13.0,0.0,0.0",
+      "rank": 4,
+      "reversed": false,
+      "session": "cargo",
+      "split": "train",
+      "survey_freight": 13
+    },
+    {
+      "city": "ferry",
+      "count": 832,
+      "key": "haul01",
+      "line": "haul01,17515,832,4,-159.54925,83.2911,722.734425,-0.999623,-0.013004,-0.024166,10.0,25.0,45.0,0.0,0.0,22.0,0.0,0.0",
+      "rank": 14,
+      "reversed": false,
+      "session": "haul",
+      "split": "train",
+      "survey_freight": 10
+    },
+    {
+      "city": "ferry",
+      "count": 832,
+      "key": "haul02",
+      "line": "haul02,17695,832,4,-593.358326,78.179459,792.270365,0.99962,0.013252,0.024167,8.5,23.0,43.0,0.0,0.0,12.0,0.0,0.0",
+      "rank": 25,
+      "reversed": true,
+      "session": "haul",
+      "split": "train",
+      "survey_freight": 13
+    },
+    {
+      "city": "ferry",
+      "count": 832,
+      "key": "haul03",
+      "line": "haul03,23085,832,4,-239.52585,82.2507,720.800975,-0.999552,-0.01764,-0.024164,9.0,25.0,45.0,0.0,0.0,2.0,0.6,0.05",
+      "rank": 15,
+      "reversed": false,
+      "session": "haul",
+      "split": "train",
+      "survey_freight": 8
+    },
+    {
+      "city": "ferry",
+      "count": 832,
+      "key": "haul04",
+      "line": "haul04,10130,832,4,-713.319337,76.691861,789.370352,0.999548,0.01789,0.024164,9.0,24.0,43.0,0.0,3.0,13.0,0.8,0.1",
+      "rank": 28,
+      "reversed": true,
+      "session": "haul",
+      "split": "train",
+      "survey_freight": 7
+    }
+  ],
+  "evidence": "d93d9c45f897b94a92f3f65f9e625d22f61d34e48f6dbaae9a8e128010cbd5d0",
+  "files": {
+    "cargo.txt": "358cb2ff84f1e77b0623ad6f796b27ae77b2d3855604f4cb3ab3a0cfafe89b40",
+    "ferry.csv": "f6d205426b57fc1e389d24ed51bae4564e9b0b77ae7a9a538f8134850b69bc66",
+    "fix.csv": "ee3fae05cf291179e864c2e5cc003e85f46ae675276b6bdb65e5fe7defb30e46",
+    "haul.txt": "ce1b31c7756446aff2a2ed143d6a7f336b61f3a720352379c7b262a8cb658ee9"
+  },
+  "source": "0c704e3712e4022b0f6d58c3a93c2a8a31beb2fccdb518d03745e9da63b9f5bd"
+}
