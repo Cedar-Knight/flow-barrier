@@ -146,6 +146,29 @@ def clip(x,k,gt,est,brief,cache,watch,loss):
                 model=raw,reference=truth,stats={k:metrics[k] for k in ('true','matched','false','missed','f1','volume_wape')})
 
 
+def attach_polls(data):
+    folder=HERE.parent/'sight/shadow'
+    proof=read(folder/'check.json')
+    check(proof['files']['polls.csv']==digest(folder/'polls.csv'),'decision replay changed')
+    scenes={s['key']:s for s in data}
+    stats=dict.fromkeys(('quiet','extra','missed','correct','wrong'),0)
+    for s in data:s['votes']=[]
+    for row in rows(folder/'polls.csv'):
+        s=scenes[row['clip']]
+        u,f,t,a,b,r=[int(row[z]) for z in ('usable','frame','t','proposed','reference','review')]
+        check(u==1 and a in (1,2,3) and b in (1,2,3),'invalid poll')
+        check(s['ticks'][f][0]==round(float(row['received']),2) and t==(len(s['votes'])+1)*128
+              and float(row['received'])<=t and (f==s['n']-1 or s['ticks'][f+1][0]>=t),'clock')
+        kind=(('quiet' if a==2 else 'extra') if b==2 else
+              ('missed' if a==2 else 'correct' if a==b else 'wrong'))
+        stats[kind]+=1
+        s['votes'].append([f,t,a,b,kind,r])
+    check(all(s['votes'] and s['votes'][-1][1]+128>s['ticks'][-1][0] for s in data),'poll coverage')
+    check(all(proof['all']['actual'][k]==n for k,n in stats.items()) and
+          sum(stats.values())==proof['all']['polls'],'replay totals')
+    return stats
+
+
 def page():
     media=read(LAB/'video.json')
     check(media['encoded']==digest(MOVIE) and media['fps']==FPS,'player video')
@@ -163,13 +186,13 @@ def page():
     for x in media['clips']:
         k=x['key']
         data.append(clip(x,k,gt,est,scored['sequences'][k],cache,alerts[k],support[k]))
-    export=dict(fps=FPS,n=media['frames'],scenes=data)
+    export=dict(fps=FPS,n=media['frames'],scenes=data,shadow=attach_polls(data))
     template=(HERE/'gallery.html').read_text(encoding='utf8')
     check(template.count('__JOURNAL__')==1,'viewer template changed')
     payload=json.dumps(export,ensure_ascii=True,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
     PAGE.write_text(template.replace('__JOURNAL__',payload),encoding='utf8',newline='\n')
     to_json(LAB/'gallery.json',dict(media=digest(LAB/'video.json'),performance=digest(root/'metrics.json'),
-        html=digest(PAGE),frames=media['frames'],clips=len(data),events=sum(len(r['events']) for r in data)))
+        html=digest(PAGE),votes=export['shadow'],frames=media['frames'],clips=len(data),events=sum(len(r['events']) for r in data)))
     print(PAGE,media['frames'],'exposures',len(gt),'actual',len(est),'estimated')
 
 

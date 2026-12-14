@@ -66,3 +66,7 @@ $py = '.venv-tidal-vision/Scripts/python.exe'
 6. [describe.py](describe.py) reads the sealed label checks and weather records. Its distance bands count body appearances, so a slow vehicle can contribute repeatedly. [paired_speed.py](paired_speed.py) rotates device order over the same contiguous development images. Its timing excludes game rendering and process transport. Live latency is logged separately in each run's `optical.csv`.
 
 For the shipping model and runtime licenses, see [credits](../sight/CREDITS.md). No original game, game asset library or third-party detector weight is part of the numerical evidence.
+
+### Local road policy on the ten city recordings
+
+The [128-tick decision replay](../sight/shadow.md) keeps the image model and game rule fixed. The [viewer](../../output/Tidal-Camera-Lab.html#dam04-2432) can jump to any of the 391 decisions. The image and reference recommendations agreed 347 times, but only 33 of 72 reference requests got the right direction. There were 36 misses, three opposite requests and five extras. This separate, exploratory replay preserves the original 256-tick advisory results above. No city road changed.

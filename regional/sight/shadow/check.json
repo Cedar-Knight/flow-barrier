@@ -1,0 +1,293 @@
+{
+  "all": {
+    "active": 72,
+    "actual": {
+      "agree": 347,
+      "correct": 33,
+      "extra": 5,
+      "missed": 36,
+      "quiet": 314,
+      "wrong": 3
+    },
+    "polls": 391,
+    "review": 59,
+    "usable": 391,
+    "with_veto": {
+      "agree": 347,
+      "correct": 33,
+      "extra": 5,
+      "missed": 36,
+      "quiet": 314,
+      "wrong": 3
+    }
+  },
+  "bridge": {
+    "active": 20,
+    "actual": {
+      "agree": 54,
+      "correct": 0,
+      "extra": 0,
+      "missed": 20,
+      "quiet": 54,
+      "wrong": 0
+    },
+    "polls": 74,
+    "review": 59,
+    "usable": 74,
+    "with_veto": {
+      "agree": 54,
+      "correct": 0,
+      "extra": 0,
+      "missed": 20,
+      "quiet": 54,
+      "wrong": 0
+    }
+  },
+  "clips": {
+    "crew01": {
+      "active": 0,
+      "actual": {
+        "agree": 41,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 41,
+        "wrong": 0
+      },
+      "polls": 41,
+      "review": 0,
+      "usable": 41,
+      "with_veto": {
+        "agree": 41,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 41,
+        "wrong": 0
+      }
+    },
+    "crew02": {
+      "active": 0,
+      "actual": {
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "wrong": 0
+      },
+      "polls": 40,
+      "review": 0,
+      "usable": 40,
+      "with_veto": {
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "wrong": 0
+      }
+    },
+    "crew03": {
+      "active": 0,
+      "actual": {
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "wrong": 0
+      },
+      "polls": 40,
+      "review": 0,
+      "usable": 40,
+      "with_veto": {
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "wrong": 0
+      }
+    },
+    "crew04": {
+      "active": 0,
+      "actual": {
+        "agree": 37,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 37,
+        "wrong": 0
+      },
+      "polls": 37,
+      "review": 0,
+      "usable": 37,
+      "with_veto": {
+        "agree": 37,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 37,
+        "wrong": 0
+      }
+    },
+    "crew05": {
+      "active": 0,
+      "actual": {
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "wrong": 0
+      },
+      "polls": 40,
+      "review": 0,
+      "usable": 40,
+      "with_veto": {
+        "agree": 40,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "quiet": 40,
+        "wrong": 0
+      }
+    },
+    "dam01": {
+      "active": 16,
+      "actual": {
+        "agree": 35,
+        "correct": 14,
+        "extra": 3,
+        "missed": 2,
+        "quiet": 21,
+        "wrong": 0
+      },
+      "polls": 40,
+      "review": 0,
+      "usable": 40,
+      "with_veto": {
+        "agree": 35,
+        "correct": 14,
+        "extra": 3,
+        "missed": 2,
+        "quiet": 21,
+        "wrong": 0
+      }
+    },
+    "dam02": {
+      "active": 15,
+      "actual": {
+        "agree": 28,
+        "correct": 5,
+        "extra": 2,
+        "missed": 10,
+        "quiet": 23,
+        "wrong": 0
+      },
+      "polls": 40,
+      "review": 0,
+      "usable": 40,
+      "with_veto": {
+        "agree": 28,
+        "correct": 5,
+        "extra": 2,
+        "missed": 10,
+        "quiet": 23,
+        "wrong": 0
+      }
+    },
+    "dam03": {
+      "active": 16,
+      "actual": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 16,
+        "quiet": 21,
+        "wrong": 0
+      },
+      "polls": 37,
+      "review": 25,
+      "usable": 37,
+      "with_veto": {
+        "agree": 21,
+        "correct": 0,
+        "extra": 0,
+        "missed": 16,
+        "quiet": 21,
+        "wrong": 0
+      }
+    },
+    "dam04": {
+      "active": 21,
+      "actual": {
+        "agree": 32,
+        "correct": 14,
+        "extra": 0,
+        "missed": 4,
+        "quiet": 18,
+        "wrong": 3
+      },
+      "polls": 39,
+      "review": 0,
+      "usable": 39,
+      "with_veto": {
+        "agree": 32,
+        "correct": 14,
+        "extra": 0,
+        "missed": 4,
+        "quiet": 18,
+        "wrong": 3
+      }
+    },
+    "dam05": {
+      "active": 4,
+      "actual": {
+        "agree": 33,
+        "correct": 0,
+        "extra": 0,
+        "missed": 4,
+        "quiet": 33,
+        "wrong": 0
+      },
+      "polls": 37,
+      "review": 34,
+      "usable": 37,
+      "with_veto": {
+        "agree": 33,
+        "correct": 0,
+        "extra": 0,
+        "missed": 4,
+        "quiet": 33,
+        "wrong": 0
+      }
+    }
+  },
+  "compiled_polls": 782,
+  "files": {
+    "ballots.py": "6120f64605a38ded941a248edc76baccb1c69336f4f11ac6aa7d67729a5023a2",
+    "camera.csv": "696edc1f56a572103501d3964f5d12ec118be2ffd21deeed1cd7800ac938c3f9",
+    "line_watch.py": "23da00bb19fa4c9d8745a8fbe8d90b5f45bec80714e772772909a71a100bd876",
+    "matrix.json": "9efbf4fae384df9e86945f2cbbfb4c047d8620d616a2e8b8411484fb97e50219",
+    "polls.csv": "8843c1f5c997b5603a606b22bc566804752e23d1749f110b9b8cf3d2c70f1d7e",
+    "run.json": "a45712fb516f6b5f62ebd6d8281a3408cc3900cf568d6b19973cd2b715cf030c",
+    "shadow_camera.py": "e24b4f11d4edbde4635c37a26ac656ccf1afcf9ca219d222e61ce3fe6ccec3f5",
+    "shadow_check.py": "4de8519a6dd2ddbb68b39e7a7ea5f7902bd57522025b5cdf07851c4e793000a3",
+    "shadow_plan.md": "d1c3c11bceb2f1878fe10a83ad1e69635d786a326f640e2ca23a6b2efa4c0985"
+  },
+  "images": 8960,
+  "reference": {
+    "crew01": "3e45ca785ca3c030e28291cd84780218fdb0d47aafd128b0e11abda1fca3b733",
+    "crew02": "048f13ded9e6d6adfc060631984e17e3d640b68ace235f64fb7f5f94845a98a7",
+    "crew03": "1d8d06a331ecb7c0f1818f11c9da9986c394e8ca766ac68b6b6a024b2c65ca31",
+    "crew04": "502ce03cac6e9c458c3783e85bbf9bbbe30075d5cbc733376103fdc1acf32ef5",
+    "crew05": "3b105c9fd30fd6ffa9f5bf288bab85c30aad089fbae540686ba279240ffeda0f",
+    "dam01": "8ca69d60693bb7d03f05eda5a93f65342352c1588f2b13e46247d8c871a97889",
+    "dam02": "8652d212bfd4b05a48b666623042a51f6a1b5dcdad613d8f93cbc195d2afddf1",
+    "dam03": "38039b2e594c677c887b86b290adbb19effb3ac9741a236d964d3c0ab2703d92",
+    "dam04": "c16e32596e83eb0d1464a925d1ff23ad2408146e1532bd374c8574c9837606dc",
+    "dam05": "04c01427b3f48d0ac30031659a0bbd042e6828acf11db1abcdad7b4650e1fcc3"
+  }
+}

@@ -48,6 +48,16 @@ footer a{white-space:nowrap}footer .row{flex-wrap:wrap}
 .scope b{font-weight:600;color:#e1ecee}
 .scope button{padding:3px 8px;font-size:13px;color:var(--gold);border-color:#ac8546}
 .scope button[hidden]{display:none}
+#trial{border-top:1px solid var(--rule);font-size:14px;padding:10px 0}
+#trial summary{cursor:pointer;font-weight:600}
+#trial summary span{margin-left:9px;font-weight:400;color:var(--gold)}
+#trial summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#trial .row{flex-wrap:wrap;margin-top:10px;gap:8px}
+#trial select{max-width:100%;min-width:0;font-size:13px}
+#trial button{padding:5px 10px;font-size:13px}
+#voteNav{background:#10252e;padding:12px 14px;border-radius:8px;margin-top:10px;line-height:1.55}
+#voteNav b{font-weight:600}
+#voteNav span{white-space:normal}
 #checks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 @media(max-width:1020px){body{font-size:14px}.legend{gap:9px;font-size:13px}h1 small{display:none}.metrics b{font-size:16px}main{grid-template-columns:minmax(0,1fr) 285px;gap:17px}.strip{gap:6px}.strip button,.strip select{padding:5px}.strip #play{min-width:64px}.filters button{padding:4px 6px}#mount{font-size:13px}}
 @media(max-width:835px){main{display:block}.stats{margin:0}.metrics{margin-bottom:12px}#events{height:256px}footer{flex-direction:column;gap:10px}aside{border-top:1px solid var(--rule);padding-top:9px}.note{font-size:13px}.metrics{gap:3px;grid-template-columns:repeat(5,1fr)}}
@@ -78,6 +88,12 @@ footer a{white-space:nowrap}footer .row{flex-wrap:wrap}
 <div><small>模型 / 参考框</small><b id="boxes"></b></div>
 </div>
 <div class="scope"><div id="checks"><b>全段单线触发</b><span id="pulses"></span><span id="obstruction"></span></div><button id="warning" hidden></button><a id="paired" href="Tidal-Mounts.html" hidden>在同一位置复测高低镜位 →</a></div>
+<details id="trial"><summary>如果由这个镜头建议换向<span id="voteSummary"></span></summary>
+<div class="row"><select id="sample" aria-label="筛选建议类型"></select><select id="whichVote" aria-label="选择镜位与投票时刻"></select>
+<button id="priorVote" aria-label="上一次建议">←</button><button id="nextVote" aria-label="下一次建议">→</button></div>
+<div id="voteNav"><b id="vLabel"></b><span id="vPlace"></span> <button id="align" hidden>回到该帧</button><div class="row"><span class="green" id="vImage"></span><span class="blue" id="vRef"></span><span class="yellow" id="vWarn"></span></div></div>
+<p class="note">选择一次投票，定位到当时可用的最后一张图。按原时钟每 128 帧判断一次，不计传输延迟。前后都有来车时，规则还会参考低速和区间占用。连续投票可能来自同一波车流。</p>
+<p class="note">固定假设双向各两车道。参考组把同一范围内被遮挡的车也计入同一规则，仅作离线对照。未改变城市道路，未验证这里能否安全借道。</p></details>
 </section>
 <aside>
 <div class="row between"><h2 id="city"></h2><b class="green" id="id"></b></div>
@@ -186,6 +202,7 @@ function paint(n){
  local=current-scene.start;
  $('position').value=local;
  const tick=scene.ticks[local];
+ if($('trial').open)$('align').hidden=menu[$('whichVote').selectedIndex]?.pos===current;
  text('stamp',tick[0].toFixed(1));text('offset',tick[1].toFixed(2)+' m');text('day',tick[2]?'白天':'夜间');
  text('wet',tick[3].toFixed(2)+' / '+tick[4].toFixed(2));text('boxes',scene.model[local].length+' / '+scene.reference[local].length);
  text('clock','#'+local+' / '+(scene.n-1));highlight();overlay()
@@ -213,12 +230,48 @@ function mark(x){clean=x;$('clean').setAttribute('aria-pressed',String(clean));t
 $('clean').onclick=()=>mark(!clean);
 for(const label of ['truth','pred','lines','errors'])$(label).onchange=()=>mark(false);
 document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||/^(SELECT|INPUT)$/.test(e.target.tagName))return;
+ if(e.ctrlKey||e.altKey||e.metaKey||/^(SELECT|INPUT|SUMMARY)$/.test(e.target.tagName))return;
  if(e.code==='Space'&&e.target.tagName==='BUTTON')return;
  if(e.code==='Space')play();else if(e.key==='ArrowLeft')go(current-1);else if(e.key==='ArrowRight')go(current+1);else return;
  e.preventDefault()
 });
+const choice={1:'迎面多一条',2:'维持 2+2',3:'远离多一条'};
+const outcomes={wrong:'方向相反',missed:'漏提',extra:'多提',correct:'方向相同',quiet:'双方均维持'};
+const polls=scenes.flatMap(s=>s.votes.map(([f,t,a,b,kind,alert])=>({s,f,t,a,b,kind,alert,pos:s.start+f})));
+const tally=pack.shadow;
+text('voteSummary','同向 '+tally.correct+' / '+(tally.correct+tally.missed+tally.wrong)+'　选反 '+tally.wrong);
+for(const [k,label] of Object.entries(outcomes))$('sample').add(new Option(label+' · '+tally[k],k));
+$('sample').add(new Option('所有投票 · '+polls.length,'all'));
+let menu=[];
+function selectGroup(k){
+ $('sample').value=k;menu=polls.filter(r=>k==='all'||k===r.kind);
+ $('whichVote').replaceChildren(...menu.map((r,i)=>new Option(r.s.key.toUpperCase()+' · t '+r.t,i)));
+}
+function showVote(i){
+ const r=menu[i];
+ $('whichVote').value=i;
+ $('priorVote').disabled=i===0;$('nextVote').disabled=i===menu.length-1;
+ text('vLabel',outcomes[r.kind]);text('vPlace','　'+r.s.key.toUpperCase()+' · #'+r.f+' · '+(i+1)+' / '+menu.length);
+ text('vImage','图像组　'+choice[r.a]);text('vRef','参考组　'+choice[r.b]);text('vWarn',r.alert?'单线异常已提示':'');
+ $('vLabel').className=['quiet','correct'].includes(r.kind)?'green':'yellow';
+}
+function visitVote(i){
+ if(i<0||i>=menu.length)return;
+ filter=0;showVote(i);go(menu[i].pos);list();
+}
+$('align').onclick=()=>visitVote(Number($('whichVote').value));
+$('priorVote').onclick=()=>visitVote(Number($('whichVote').value)-1);
+$('nextVote').onclick=()=>visitVote(Number($('whichVote').value)+1);
+$('whichVote').onchange=()=>visitVote(Number($('whichVote').value));
+$('sample').onchange=()=>{selectGroup($('sample').value);visitVote(0)};
+$('trial').addEventListener('toggle',()=>{if($('trial').open)visitVote(Math.max(0,$('whichVote').selectedIndex))});
+selectGroup('wrong');$('whichVote').selectedIndex=-1;
 function jump(){
+ const token=location.hash.slice(1).toLowerCase();
+ const record=polls.find(r=>token===r.s.key+'-'+r.t);
+ if(record){
+  $('trial').open=true;selectGroup(record.kind);visitVote(menu.indexOf(record));return
+ }
  const i=scenes.findIndex(s=>s.key===location.hash.slice(1).toLowerCase());
  if(i<0)return;
  const s=scenes[i];filter=0;

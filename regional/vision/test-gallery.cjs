@@ -76,6 +76,31 @@ async function start(){
   await p.locator('#play').click()
   await p.waitForFunction(()=>active===9&&local>10)
   await p.locator('#play').click()
+  await p.locator('#trial summary').click()
+  await synced(8*896+427)
+  const sets={wrong:3,missed:36,extra:5,correct:33,quiet:314,all:391}
+  for(const [key,len] of Object.entries(sets)){
+    if(key!=='wrong')await p.locator('#sample').selectOption(key)
+    const data=await p.evaluate(()=>menu.map(item=>item.pos))
+    assert.equal(data.length,len)
+    assert.equal(await p.locator('#whichVote option').count(),len)
+    await synced(data[0])
+    assert(await p.locator('#priorVote').isDisabled())
+    await p.locator('#nextVote').click();await synced(data[1])
+    await p.locator('#whichVote').selectOption(String(len-1));await synced(data.at(-1))
+    assert(await p.locator('#nextVote').isDisabled())
+    await p.locator('#priorVote').click();await synced(data.at(-2))
+  }
+  await p.goto(pathToFileURL(file).href+'#dam04-2432')
+  await synced(8*896+427)
+  assert.equal(await p.locator('#vImage').textContent(),'图像组　迎面多一条')
+  assert.equal(await p.locator('#vRef').textContent(),'参考组　远离多一条')
+  await p.locator('#step').click();await synced(8*896+428)
+  assert(await p.locator('#align').isVisible())
+  await p.locator('#align').click();await synced(8*896+427)
+  assert(await p.locator('#align').isHidden())
+  await p.locator('#truth').check()
+  await p.screenshot({path:path.join(work,'shadow.png'),fullPage:true})
   for(const w of [320,390,580,834,836,1020,1220,1560]){
     await p.setViewportSize({width:w,height:900})
     assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),'overflow at '+w)
@@ -94,7 +119,7 @@ async function start(){
   }
   assert.deepEqual(errors,[])
   const result={frames:total,clips:n,events,decodedSeeks:count,filters:[...seen].sort(),widths:8,
-            offline:true,errors,browser:browser.version()}
+            decisions:sets,offline:true,errors,browser:browser.version()}
   console.log(result)
   fs.writeFileSync(path.join(work,'checks.json'),JSON.stringify(result,null,2)+'\n')
  }finally{await browser.close()}
