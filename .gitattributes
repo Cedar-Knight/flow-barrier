@@ -43,6 +43,8 @@
 /regional/show/cadence/evidence/factor21/**/setup.csv text eol=lf
 /regional/show/cadence/evidence/rejected/*.csv text eol=crlf
 /regional/show/cadence/evidence/rejected/setup.csv text eol=lf
+/regional/show/cadence/evidence/repeat/factor211/**/*.csv text eol=crlf
+/regional/show/cadence/evidence/repeat/factor211/**/setup.csv text eol=lf
 /regional/sight/evidence/**/*.csv text eol=lf
 /regional/sight/evidence/**/*.onnx binary
 /regional/vision/evidence/**/*.onnx binary

@@ -12,7 +12,7 @@ from pathlib import Path
 import struct
 import sys
 
-from generate import ROOT,BASE,WORK,sha
+from generate import ROOT,BASE,WORK,RENEWED,sha
 sys.path.insert(0,str(ROOT))
 from regional.show.verify import check,check_session,allocation
 from regional.control.messages import Local
@@ -101,10 +101,10 @@ def reconstruct(path,a):
          false_stops=sum(c[9] for c in comparisons),missed_stops=sum(c[10] for c in comparisons))
 
 
-def check_all(source,out):
+def check_all(source,out,build=BASE):
     runs=check_session(source,negative=True)
     stamps=list(rows(source/'build-id.csv'))
-    check(all(sha(BASE/r['name'])==r['sha256'].lower() for r in stamps if r['name'].startswith('regional/')),'sources changed')
+    check(all(sha(build/r['name'])==r['sha256'].lower() for r in stamps if r['name'].startswith('regional/')),'sources changed')
     scores={};allrows=[]
     for path,a in zip(sorted(source.glob('run-*')),runs,strict=True):
         comparisons,s=reconstruct(path,a)
@@ -124,7 +124,7 @@ def check_all(source,out):
         w.writerow('run tick station direction samples slow1 slow16 speed1 speed16 false_stops missed_stops'.split())
         w.writerows(allrows)
     report=dict(source=source.name,assembly=stamps[0]['sha256'],stamp=sha(source/'build-id.csv'),runs=scores,
-                manifest=sha(BASE/'sources.json'),velocity=sha(out/'velocity.csv'))
+                manifest=sha(build/'sources.json'),velocity=sha(out/'velocity.csv'))
     (out/'results.json').write_text(json.dumps(report,indent=2,sort_keys=True,allow_nan=False)+'\n',encoding='ascii',newline='\n')
 
 
@@ -132,5 +132,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('name')
     cli.add_argument('out',type=Path)
+    cli.add_argument('--fresh',action='store_true')
     args=cli.parse_args()
-    check_all(WORK/args.name,args.out)
+    build=RENEWED if args.fresh else BASE
+    check_all(build/'build/regional/show'/args.name,args.out,build)

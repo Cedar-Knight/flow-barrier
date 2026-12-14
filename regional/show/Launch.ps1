@@ -32,7 +32,7 @@ $dll=Join-Path $PSScriptRoot 'TidalBarrier.dll'
 $correction=Join-Path $PSScriptRoot 'cadence\release.json'
 if(!$Legacy -and !(Test-Path -LiteralPath $dll -PathType Leaf) -and (Test-Path -LiteralPath $correction -PathType Leaf)){
     $version=Get-Content -LiteralPath $correction -Raw -Encoding ascii|ConvertFrom-Json
-    $work=Join-Path $base 'build\regional\cadence'
+    $work=Join-Path $base 'build\regional\renewed'
     $published=Join-Path $work 'build\regional\show\unpacked\regional\show\TidalBarrier.dll'
     if(Test-Path -LiteralPath $published -PathType Leaf){
         if((Get-FileHash -LiteralPath $published).Hash -ne $version.assembly){throw 'Tidal 2.1 package mismatch.'}
@@ -40,13 +40,13 @@ if(!$Legacy -and !(Test-Path -LiteralPath $dll -PathType Leaf) -and (Test-Path -
     }else{
         # A source-only clone can regenerate the isolated correction without
         # changing the original study or its frozen policy.
-        & python -B (Join-Path $PSScriptRoot 'cadence\generate.py')
+        & python -B (Join-Path $PSScriptRoot 'cadence\generate.py') --fresh
         if($LASTEXITCODE){throw 'Cannot prepare the corrected sources. Use the standalone package.'}
         & (Join-Path $work 'regional\show\Build.ps1') -Game $Game -Mode Release
         $dll=Join-Path $work 'build\regional\show\Release\TidalBarrier.dll'
         & (Join-Path $work 'regional\show\dev\CheckRelease.ps1') -Game $Game -Dll $dll
     }
-    Write-Output 'Tidal 2.1 / full-cycle road speed'
+    Write-Output 'Tidal 2.1.1 / full-cycle road speed and fresh votes'
     if(!$RunRoot){$RunRoot=Join-Path $base 'build\regional\show\live'}
 }
 if(!(Test-Path -LiteralPath $dll -PathType Leaf)){

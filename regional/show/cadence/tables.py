@@ -2,7 +2,8 @@
 import csv
 import json
 from statistics import mean
-from generate import HERE,WORK,sha
+import argparse
+from generate import HERE,WORK,RENEWED,sha
 
 TARGET=HERE/'evidence'
 
@@ -11,8 +12,8 @@ def require(test):
     if not test:raise ValueError('Changed data in 2.1 report')
 
 
-def table(name,items):
-    dest=TARGET/(name+'.csv')
+def table(target,name,items):
+    dest=target/(name+'.csv')
     if not dest.exists():
         with dest.open('x',encoding='ascii',newline='') as f:
             w=csv.DictWriter(f,fieldnames=list(items[0]),lineterminator='\n')
@@ -22,14 +23,16 @@ def table(name,items):
         require(list(csv.DictReader(f))==[{k:str(v) for k,v in r.items()} for r in items])
 
 
-def build():
-    summary=json.loads((TARGET/'results.json').read_text('ascii'))
+def build(fresh=False):
+    target=TARGET/'repeat' if fresh else TARGET
+    work=RENEWED/'build/regional/show' if fresh else WORK
+    summary=json.loads((target/'results.json').read_text('ascii'))
     name=summary['source']
     factors={}
     runs=[]
     for key,item in summary['runs'].items():
-        source=WORK/name/key
-        folder=TARGET/name/key
+        source=work/name/key
+        folder=target/name/key
         folder.mkdir(parents=True,exist_ok=True)
         for part in ('trips.csv','result.csv','changes.csv','setup.csv'):
             published=folder/part
@@ -49,7 +52,7 @@ def build():
             device=key[1],trips_per_arm=n,fixed_mean=fixed['total_frames']/n,tidal_mean=tidal['total_frames']/n,
             fixed_peak=fixed['peak_waiting'],tidal_peak=tidal['peak_waiting'],gain_pct=item['saving']*100,
             borrowed=tidal['borrowed'],switches=tidal['swaps']))
-    table('rounds',runs)
+    table(target,'rounds',runs)
     groups=[]
     for (policy,mechanism),batch in factors.items():
         peak=[r for r,closed in batch if r['setup']['profile']!='Balanced']
@@ -62,8 +65,11 @@ def build():
              mean_closed=mean(closures),entry_delta=delta('entry_frames'),road_delta=delta('road_frames'),
              gain_pct=100*(1-total('tidal','total_frames')/total('fixed','total_frames')),
              reverse_pct=100*(reverse('tidal')/reverse('fixed')-1)))
-    table('factorial',groups)
+    table(target,'factorial',groups)
     print(len(runs),'records and',len(groups),'matched comparisons')
 
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    cli=argparse.ArgumentParser()
+    cli.add_argument('--fresh',action='store_true')
+    build(cli.parse_args().fresh)

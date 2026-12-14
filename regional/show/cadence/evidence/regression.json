@@ -1,0 +1,65 @@
+{
+  "candidate": 5084,
+  "checks": {
+    "counters": {
+      "checks": 23040,
+      "condition": "a.close<0 && a.current!=a.target && (cancel||time%Interval==0)",
+      "disagreement": 0,
+      "harness": "2fd59c3b0bc5b1ee14211bcea3e9c456a6ffcac63873244c52f409b66b586c95",
+      "road_run": "f7cfb50bf46aa5ea2fde9a6315974515197fd8da15b1c8266c0d5e3f57b0b467",
+      "stale_eligible_ticks": 0
+    },
+    "guarded": {
+      "checks": 46080,
+      "condition": "a.close<0 && a.current!=a.target && (cancel||time%(entryRule?256:Detectors.Interval)==0)",
+      "disagreement": 0,
+      "harness": "44a637550802adc486df01ef0ecc02ba73ed8319f536d1e282196ab0b247f1c1",
+      "road_run": "2ea302c2eae87f4fdbbfee766c7d7c9db9f097dcfbc4e404c2d8170a543675de",
+      "stale_eligible_ticks": 0
+    },
+    "optical": {
+      "checks": 23040,
+      "condition": "a.close<0 && a.current!=a.target && (cancel||time%Interval==0)",
+      "disagreement": 0,
+      "harness": "2fd59c3b0bc5b1ee14211bcea3e9c456a6ffcac63873244c52f409b66b586c95",
+      "road_run": "f7cfb50bf46aa5ea2fde9a6315974515197fd8da15b1c8266c0d5e3f57b0b467",
+      "stale_eligible_ticks": 0
+    },
+    "pilot": {
+      "checks": 46080,
+      "condition": "a.close<0 && a.current!=a.target",
+      "disagreement": 3054,
+      "harness": "c439bb1345d996730f078dc7bcd0c87dac21f732a8436b475f4ca1f32a28742b",
+      "road_run": "d1361ca8e93c9363846465cc161bbaefd0bb5d38e15e54b5bdf58d51f3fe5532",
+      "stale_eligible_ticks": 36
+    }
+  },
+  "inputs": {
+    "build-id.csv": "876829c5f89566540d8868b7574b22f8bdc829d4ccb9abf41d7df0737272f11a",
+    "changes.csv": "8c14bc60a68d028e1b127c0e0bce79346558d063aca5d8dfc5b59a875f5d4258",
+    "decisions.csv": "be773493ea01a0eb0ba56ff66b29a9d21a568769ba78e0543093f42b20bcd5c6",
+    "interlock.csv": "de2f4d8f87ae0d4d0ea3416323f99c94410dc3187b46f7c716a0b5eca0738eaf",
+    "result.csv": "4fa6814a5f0c3b115db41f5a9d22e1e38771978bf0af3588f7f91f3775fdcb81",
+    "setup.csv": "c206cd1e65e96e1635119aced00a42f0e13e3f5ceba7aaecdb0281c01ce17dae",
+    "trips.csv": "741ed7a3ef48dde250827c6bd654fc5d81461efd2a6514c3ced9fb15ac2f5aa7",
+    "votes.csv": "faefb89fd8e28a08dd5c97537801db07e530fd6d6b3feff1f7da0e2906c788aa"
+  },
+  "next": {
+    "current": "2",
+    "frame": "5120",
+    "in_queue": "0",
+    "out_queue": "0",
+    "recent_in": "6",
+    "recent_out": "6",
+    "target": "2"
+  },
+  "prior": {
+    "current": "3",
+    "frame": "4992",
+    "in_queue": "0",
+    "out_queue": "0",
+    "recent_in": "6",
+    "recent_out": "5",
+    "target": "3"
+  }
+}
