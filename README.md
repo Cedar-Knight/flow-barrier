@@ -1,6 +1,28 @@
 # Tidal Lane
 
-## Play the reversible lane demo
+## Watch a lane change direction
+
+[中文交付索引与复核方法](docs/delivery-20261215.md)
+
+[Short game video](output/Tidal-Highlights.mp4) · [Full demo with chapters](output/Tidal-Vision.html) · [English report](output/pdf/Tidal-Vision-Results.pdf) · [Compare all 75 trials](output/Tidal-Comparison.html)
+
+**To play** on Windows, sign into Steam, close Cities: Skylines 1 and run [启动视觉潮汐.cmd](启动视觉潮汐.cmd). Requires the Mass Transit expansion. In the [standalone game package](output/Tidal-Vision.zip), extract everything and run `Start.cmd`. Wait for the mod to load a fresh scenario. Press **Space** to begin. The two roads receive identical requests. The upper one stays at 2+2. On the lower one, watch the last car leave, the wheeled divider shift and the arrows reverse. **M** shows the camera on the divider. **Z** enlarges it. **C** changes only the player's view. **1 / 2 / 3** select morning, evening or balanced demand. [中文操作说明](regional/sight/使用说明.md)
+
+| Version | What drives the decision | Measured change on the test strip |
+|---|---|---|
+| [3.0](regional/sight/README.md) | One central camera or local observations from several cameras | The central camera cut mean peak time by **31.11%** over ten matched rounds. |
+| [2.1.1](regional/show/cadence/README.md) | Two nonvisual counting stations, with fresh votes after reopening | The two-station setup cut mean peak time by **29.83%**. [Launch](启动分节护栏.cmd) · [Report](output/pdf/Tidal-Regional-Results.pdf) |
+| [1.0](demo/README.md) | Game state and a transfer vehicle | Morning and evening recordings saved **24.8%** and **27.5%**. |
+
+Each number compares a setup with its own simultaneous fixed road. The experiments used different schedules. The main gain on the short strip came from waiting less to enter. Under balanced demand all 25 rounds in version 3.0 kept 2+2. The mod generates the requests and controls admissions. Vehicles move in the game. A separate check for traffic and assigned paths must confirm clearance before the barrier moves. The 68 sections use kinematic animation.
+
+**Limits.** The game trials changed lanes on dedicated test roads. [Seven city environments](regional/curb/README.md) supplied traffic observations at different stages. No player save was converted. See [a stopped queue](output/Tidal-Camera-Lab.html#dam04-2432), [two camera heights](output/Tidal-Mounts.html) and [which drivers lost time](regional/sight/findings.md). The [regional model](regional/README.md) tests limited observation and random disruptions across city networks separately.
+
+**Offline files.** Extract [the viewing pack](output/Tidal-Watch.zip) for playback without the game. The [evidence pack](output/Tidal-Vision-Evidence.zip) contains the numerical records and reproduction scripts. Large videos, model files and ZIPs are local deliverables. The original game assets stay with the game. For the later second-half test, see the [one-page camera check](output/pdf/Tidal-Camera-Check.pdf) and [decision ledger](regional/commission/README.md).
+
+**Verify locally.** Double-click [复核潮汐实验.cmd](复核潮汐实验.cmd). It checks the two required ZIPs and recomputes the traffic, city and placement results using the included Python runtime. No game launch is needed. For a portable check, copy [Check-Tidal.ps1](output/Check-Tidal.ps1), Tidal-Vision.zip and Tidal-Vision-Evidence.zip into a short writable Windows directory. Run `powershell.exe -NoProfile -File .\Check-Tidal.ps1` there. Allow about 1 GB of temporary space. Use `-FilesOnly` for hashes alone or `-Full` for the extended checks. The verifier expects this exact release.
+
+## Original 1.0 demo
 
 [启动潮汐车道.cmd](启动潮汐车道.cmd) · [中文操作说明](demo/README.md) · [One-page results](output/pdf/Tidal-Show-Results.pdf) · [Trip records](demo/evidence/README.md)
 
@@ -10,7 +32,7 @@ Watch the lane close, empty and reverse as the transfer vehicle moves the barrie
 
 The local delivery includes `output/Tidal-Show.mp4` and `output/Tidal-Show.zip`. Run `python -BS demo/verify.py` for the offline checks. The demo uses game state only. It leaves existing city routes alone.
 
-## Research experiments
+## Earlier nonvisual experiments
 
 [English research report](output/pdf/Tidal-Lane-Study.pdf) · [Comparison table](study/results/key-results.csv) · [Methods and reproduction](study/README.md) · [Design record](study/design.md) · [Audited results](study/results/summary.json)
 

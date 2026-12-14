@@ -1,0 +1,161 @@
+{
+  "compatibility": "Explicit sequential addition in stock only, matching the Python 3.10 forecast file byte for byte.",
+  "conflict": "1755 runtime files verified before an intentional folder conflict. Unrelated file preserved.",
+  "core": {
+    "sha256": "9aed389215ec3865f609b9885cab6f9af0a1d941415f8543fade115ba88e6654",
+    "steps": [
+      "regional/sight/dev/bundle.py --check-tree",
+      "regional/sight/replicate.py",
+      "regional/vision/crosscheck.py",
+      "regional/commission/assess.py"
+    ]
+  },
+  "date": "2026-12-15",
+  "extended": {
+    "sha256": "552449008be3bbe61dc53f1297b6b76280745dee44b80078438e315af9003870",
+    "steps": [
+      "regional/sight/dev/bundle.py --check-tree",
+      "regional/sight/replicate.py",
+      "regional/vision/crosscheck.py",
+      "regional/commission/assess.py",
+      "regional/vision/line_support.py",
+      "regional/vision/partitions.py",
+      "regional/sight/paired.py",
+      "regional/sight/replay_check.py",
+      "regional/sight/rate_check.py",
+      "regional/sight/shadow_check.py",
+      "regional/sight/direction_check.py",
+      "regional/sight/test_stock.py",
+      "regional/sight/stock_trial.py",
+      "regional/sight/stock_check.py",
+      "regional/sight/ballots.py",
+      "regional/sight/fixed_check.py",
+      "regional/sight/subsets.py",
+      "regional/sight/road.py",
+      "regional/sight/mast.py",
+      "regional/sight/acceptance.py",
+      "regional/bridge/recheck.py",
+      "regional/sight/dev/reel.py",
+      "regional/confirm/census.py",
+      "regional/confirm/judge.py",
+      "regional/bridge/exposure.py",
+      "regional/bridge/site_check.py",
+      "regional/curb/evaluate.py confirm",
+      "regional/curb/evaluate.py curb",
+      "regional/curb/busy_score.py",
+      "regional/commission/observe.py",
+      "regional/curb/geometry.py",
+      "regional/curb/replay.py survey"
+    ]
+  },
+  "files": {
+    "Tidal-Atlas.html": {
+      "bytes": 538065,
+      "sha256": "ae2c694436ab005f37609756da93688b83c0eb18a3274bb14ea26ef263bcc8b8"
+    },
+    "Tidal-Camera-Lab.html": {
+      "bytes": 3229395,
+      "sha256": "693cb597428b1b1ad892cc91f60068cbb542440109812a622398bbc2de6e8531"
+    },
+    "Tidal-Camera-Lab.mp4": {
+      "bytes": 99042839,
+      "sha256": "354fabf9e9f9ec205f45f7c2bea6a522e6663322a41f4a54777952a370da1f7f"
+    },
+    "Tidal-Comparison.html": {
+      "bytes": 6540227,
+      "sha256": "d0e3da5c411d5e367bdcbf2616c46e0085dd359d688e02360155dfd5a41932fc"
+    },
+    "Tidal-Highlights.mp4": {
+      "bytes": 90381654,
+      "sha256": "0bbcea2d5cd52f35c7696ced6301125d9d047d4bf175f7bb9ee2831d6d12a9c5"
+    },
+    "Tidal-Mounts.html": {
+      "bytes": 15891824,
+      "sha256": "9b30e47dfa3b466037e4a9177537a227b40ccd6dc241fca529f070ec2ae2996d"
+    },
+    "Tidal-Mounts.mp4": {
+      "bytes": 46749566,
+      "sha256": "dda04510ac44eb20fa39e904964340ba757eaeb12e41c0503395de1cbdd81edf"
+    },
+    "Tidal-Regional-2.1.1.zip": {
+      "bytes": 56428,
+      "members": 7,
+      "sha256": "b1d0930c9a457c791d1beb16ab0fc8bf580d540622a8093c1f5191200a0fcc33"
+    },
+    "Tidal-Regional-Evidence.zip": {
+      "bytes": 572085968,
+      "members": 69021,
+      "sha256": "a450440c1e4b9560ee19a3887ffe1b3abe0e7227ca2df08baeddee18ee865c84"
+    },
+    "Tidal-Regional.html": {
+      "bytes": 110301,
+      "sha256": "2b475da60e55c7cdb4474bf56e51948461941382637138543a488c848e1853e7"
+    },
+    "Tidal-Regional.mp4": {
+      "bytes": 132437124,
+      "sha256": "190d15db937c337c3b6aff7dee18d9055d727089847838847ff1751d92107213"
+    },
+    "Tidal-Show.mp4": {
+      "bytes": 148714693,
+      "sha256": "d3fcfac991f5034e2340d14b7b17b82f3bf835765fc605eb9f1e63289a82a694"
+    },
+    "Tidal-Show.zip": {
+      "bytes": 401346,
+      "members": 74,
+      "sha256": "082aa1a6081ec6164a48fe0fa974c26c841a85318c9726434f4ab1dccc0f5d56"
+    },
+    "Tidal-Vision-Evidence.zip": {
+      "bytes": 234462921,
+      "members": 3146,
+      "sha256": "e719479ffe8db74a9bd69372592e4b58e6afbf28d506d0a8272940702d53d963"
+    },
+    "Tidal-Vision.html": {
+      "bytes": 352978,
+      "sha256": "f42eef6738040ea86655fd277a46c677a775ac2a8dd319aa5645af738d9bc9fb"
+    },
+    "Tidal-Vision.mp4": {
+      "bytes": 192545105,
+      "sha256": "314cf7d602c430b27e1ffaadc99f0ff22c6d47a1623d878e27a896d28aa610c8"
+    },
+    "Tidal-Vision.zip": {
+      "bytes": 154893973,
+      "members": 1772,
+      "sha256": "22d70a7afa6989d249163467c324b68472a154233517af32901801f67e9cc4a9"
+    },
+    "Tidal-Watch.zip": {
+      "bytes": 461754381,
+      "members": 12,
+      "sha256": "9c870621ac8285d0e042296978073f32b718daa4cac9a3e64dad06d8a7b32cc4"
+    },
+    "pdf/Tidal-Camera-Check.pdf": {
+      "bytes": 116405,
+      "sha256": "3f91bc501521b536231c25f5171ad621d9bb797f82574319a8596099afbfec8a"
+    },
+    "pdf/Tidal-Regional-Results.pdf": {
+      "bytes": 4433527,
+      "sha256": "126c9520c14ecbf5a9f41852368088d30d635622d54d1932b6c0af02ebf41ae9"
+    },
+    "pdf/Tidal-Vision-Results.pdf": {
+      "bytes": 13888941,
+      "sha256": "b871df8e9e5b1762df89cd5ba31e27a0a2f3a2a315dacb8cf2e478e657e203c2"
+    }
+  },
+  "installed": {
+    "TidalBarrier": "af724db12f66ba0183355acd1cbed9c8809b7c5e5f51e1a7f3e3d249559b50f6",
+    "TidalShow": "517eaaf9c60bc96ab256d148ed038fe231b602269be18c7972904bc01cf294ca",
+    "TidalSight": "6fa7fa524742a445191b0cd752d7ab51b6d56ef0fc99426490e61699e8a8b012"
+  },
+  "invalid_zip": "rejected before extraction",
+  "offline_viewer": {
+    "browser": "159.0.4402.55",
+    "errors": [],
+    "manifest": "781ed03dd62804f8c4b496a83dd6cd75fb8479bfc09253c37d4bc5560794b5a3",
+    "offline": true,
+    "pages": 4,
+    "preview": true,
+    "sequences": 3,
+    "sites": 3
+  },
+  "scope": "Local delivery. Hashes of packages and playback files under output.",
+  "sha256_of_check_script": "0a1976d3a84e6e0fe66cd44b46ed81756dff72954543f822f3a0d12e81fbe759"
+}

@@ -56,3 +56,6 @@
 
 /output/Tidal-Mounts.html text eol=lf
 /output/pdf/Tidal-Camera-Check.pdf binary
+
+/output/Check-Tidal.ps1 text eol=lf
+/docs/evidence/20261215-receipt.json text eol=lf
