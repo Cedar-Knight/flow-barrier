@@ -1,0 +1,11 @@
+# Does the queue survive a green light?
+
+This is an exploratory follow-up to the [fixed comparisons](../protocol.md). The same exit at node 17368 served the westbound flow in six runs. All used one vehicle arm at a time. Arm 35778 had 320 ticks of green per 1,504-tick cycle. The untreated A/A sessions are outside this diagnostic.
+
+[queue_cycles.py](../road/queue_cycles.py) checks the manual signal and the file digests. The approach covers the final 60 m upstream of the junction centre, within 9 m laterally, with a westbound lane assignment. Direction follows the current lane template. A slot in withdrawal has no assigned direction. A vehicle counts as near-stopped when raw engine speed is below 0.10. Samples occur every eight ticks. At a change, use the signal command that applied during the preceding eight ticks. The opening and closing samples are taken 320 ticks apart. This test tracks standing traffic only.
+
+- The [signal totals](../evidence/street/exit_queue.csv) show 32,839 of 33,724 near-stop observations during red (97.38%). The measured red exposure was 19,344 of 24,384 sample intervals (79.33%). The last incomplete cycle contributes exposure but no additional full green.
+- The [cycle records](../evidence/street/green_cycles.csv) include every complete green. The waiting count was positive at 117 of 126 openings. It was zero at the ending snapshot for all 117. These groups include the tests that failed a movement or use check. They are diagnostic observations, not treatment effects.
+- The [position check](../evidence/street/exit_positions.csv) follows the original waiting lifetimes independent of subsequent road assignment. Of 445 vehicle observations at green start, 431 have all 41 samples through green end. These 431 left the observation area either longitudinally or laterally. The remaining 14 are unconfirmed. A turn can leave the area. There is no credit for an arrival at a destination.
+
+This patch of road often had a red queue. A short queue in this location did not reliably indicate a lack of through lanes. For the next experiment, test for residual queues across cycles, a sustained surplus of arrivals over discharge, and space downstream before seeking clearance. Compare an ordinary signal adjustment on its own. A gate that declines to lend a lane on this map may be making a useful decision.
