@@ -23,6 +23,8 @@ namespace TidalCity {
         internal readonly Summary[] times;
         private readonly Road[] roads;
         private readonly short[][] map;
+        private readonly int[] comparable;
+        private const short MissingChange=short.MinValue;
         internal readonly int count,steps,anchor;
         internal readonly int[] trial;
         internal readonly int[] focus;
@@ -34,7 +36,12 @@ namespace TidalCity {
         internal readonly Color clear,busy,blocked,unknown;
         internal bool enabled,detail;
         internal int selected,drawn,rounds,frame;
-        internal Summary Current{get{return times[selected];}}
+        internal int Sides{get{return trial==null?2:3;}}
+        internal int Side{get{return selected/steps;}}
+        internal bool Changes{get{return Side==2;}}
+        internal Summary Current{get{return times[Changes?selected-steps:selected];}}
+        internal Summary MatchedControl{get{return times[selected%steps];}}
+        internal int Observed{get{return Changes?comparable[selected%steps]:Current.observed;}}
         private static float F(string s){return float.Parse(s,Host.Inv);}
         private static Vector3 Read(string[] f,int k){return new Vector3(F(f[k]),F(f[k+1]),F(f[k+2]));}
         internal RoadLayer(){
@@ -102,7 +109,8 @@ namespace TidalCity {
                 Host.Log("Scripted comparison anchor="+trial[0]+" opened="+trial[2]+" return="+trial[3]);
             }
             times=new Summary[steps*2];
-            map=new short[times.Length][];
+            map=new short[steps*Sides][];
+            comparable=new int[steps];
             using(var file=File.OpenRead(Host.FileAt("overlay.bin")))
             using(var input=new BinaryReader(file)){
                 for(int i=0;i<times.Length;i++){
@@ -120,6 +128,22 @@ namespace TidalCity {
                     if(v.observed!=n)throw new Exception("Coverage mismatch");
                 }
                 if(file.Position!=file.Length)throw new Exception("Overlay length");
+            }
+            // Stored map units are tenths of one percentage point. A change
+            // of -0.1 pp is valid, so reserve a separate missing-data code.
+            if(trial!=null){
+                using(var stream=new BinaryWriter(File.Open(Host.FileAt("changes.bin"),FileMode.CreateNew))){
+                    for(int i=0;i<steps;i++){
+                        var row=map[2*steps+i]=new short[count];
+                        for(int j=0;j<count;j++){
+                            int a=map[i][j],b=map[i+steps][j];
+                            short value=(a<0||b<0)?MissingChange:(short)(b-a);
+                            row[j]=value;
+                            if(value!=MissingChange)comparable[i]++;
+                            stream.Write(value);
+                        }
+                    }
+                }
             }
             var props=Singleton<InfoManager>.instance.m_properties;
             var traffic=props.m_modeProperties[(int)InfoManager.InfoMode.Traffic];
@@ -149,6 +173,7 @@ namespace TidalCity {
         private static Color Opaque(Color c){c.a=1;return c;}
         internal string StudyValue(int index){
             int n=map[selected][focus[index]];
+            if(Changes)return n==MissingChange?"—":(n*.1f).ToString("+0.0;-0.0;0.0",Host.Inv);
             return n<0?"—":(n*.1f).ToString("F1",Host.Inv)+"%";
         }
         internal string Extent(Camera camera){
@@ -163,6 +188,11 @@ namespace TidalCity {
             return string.Format(Host.Inv,"{0},{1},{2:F4},{3:F4},{4:F4},{5:F4}",n,missed,x0,x1,y0,y1);
         }
         internal Color Shade(int sample){
+            if(Changes){
+                if(sample==MissingChange)return unknown;
+                Color calm=new Color32(215,229,242,255);
+                return Color.Lerp(calm,sample<0?clear:blocked,Mathf.Clamp01(Math.Abs(sample)/250f));
+            }
             if(sample<0)return unknown;
             float k=Mathf.Clamp01(sample/500f);
             return k<=.5f?Color.Lerp(clear,busy,k*2):Color.Lerp(busy,blocked,k*2-1);
@@ -177,7 +207,8 @@ namespace TidalCity {
                 // conceal observations on the carriageway beneath it.
                 for(int pass=0;pass<2;pass++)for(int j=0;j<count;j++){
                     var road=roads[j];
-                    if((values[j]<0)!=(pass==0)||!info.m_bounds.Intersects(road.bounds))continue;
+                    bool missing=Changes?values[j]==MissingChange:values[j]<0;
+                    if(missing!=(pass==0)||!info.m_bounds.Intersects(road.bounds))continue;
                     Color color=Shade(values[j]);
                     color.a=pass==0?.82f:1f;
                     float size=road.width*(detail?.62f:1.12f);

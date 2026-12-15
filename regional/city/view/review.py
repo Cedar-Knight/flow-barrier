@@ -1,4 +1,4 @@
-"""Reconcile native traffic-layer frames and camera geometry against audited A/A logs."""
+"""Verify clock, road data and native traffic cameras for A/A and A/B playback."""
 import argparse
 import csv
 import json
@@ -8,6 +8,14 @@ import numpy as np
 import cv2
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from audit import RUNS,EVID,check,rows,write_csv,to_json,audit,digest
+
+def changes(image,raw):
+    a,b=image
+    shared=(a>=0)&(b>=0)
+    expected=np.where(shared,b-a,-32768)
+    check(raw.shape==expected.shape and np.array_equal(raw,expected),'Incorrect paired difference map')
+    check(np.all(raw[shared]>=-1000) and np.all(raw[shared]<=1000),'Map change range')
+    return shared
 
 def data(folder):
     spec=json.loads((folder/'maps.json').read_text())
@@ -46,11 +54,23 @@ def data(folder):
         check(enough==int(r['colored']) and enough+int(r['sparse'])+int(r['empty'])==len(ids),'Missing-data mask')
         records[side,t]=dict(frame=int(r['frame']),observed=enough,points=int(r['car_samples']),
             standing=int(r['stopped']),study=[int(c[j]) for j in links])
+    if 'comparison' in spec:
+        delta=np.fromfile(folder/'changes.bin',dtype='<i2').reshape(image.shape[1:])
+        shared=changes(image,delta)
+        for i,row in enumerate(delta):
+            t=256+128*i
+            a,b=records[0,t],records[1,t]
+            records[2,t]=dict(frame=a['frame'],observed=int(shared[i].sum()),
+                city_pp=round(100*(b['standing']/b['points']-a['standing']/a['points']),5),
+                fewer=int(np.count_nonzero((row<0)&shared[i])),more=int(np.count_nonzero(row>0)),
+                same=int(np.count_nonzero(row==0)),
+                study=[int(row[j]) if shared[i,j] else None for j in links])
+    else:check(not (folder/'changes.bin').exists(),'Unexpected difference map')
     return records,len(ids),[ids[j] for j in links]
 
-def paired(a,b):
+def paired(a,b,other=1):
     check(a['source_frame']==b['source_frame'] and a['tick']==b['tick'] and a['zoom']==b['zoom'],'Mismatched visual pair')
-    check(a['run']=='0' and b['run']=='1','Duplicate comparison')
+    check(a['run']=='0' and b['run']==str(other),'Duplicate comparison')
     def delta(fields):
         return np.linalg.norm([float(a[k])-float(b[k]) for k in fields]).item()
     return delta('xyz'),delta(('fx','fy','fz'))
@@ -64,36 +84,40 @@ def review(folder,output,strict=True):
     frames=list(rows(folder/'images.csv'))
     clip=(folder/'capture.txt').read_text().strip()=='Clip'
     span=96 if clip else 1
-    check(len(frames)==span*4 and len({r['background_frame'] for r in frames})==1,'Replay length or moving background')
+    arms=3 if 'comparison' in spec else 2
+    check(len(frames)==span*2*arms and len({r['background_frame'] for r in frames})==1,'Replay length or moving background')
     log=(folder/'survey.log').read_text(encoding='utf8')
     check('Replay controls OK clicks=6' in log,'Buttons not exercised')
     rehearsal=(folder/'capture.txt').read_text().strip()=='Rehearsal'
     if rehearsal:check('play pause jump lock exit' in log and 'Transport OK stages=' in log,'Missing play and seek test')
+    if rehearsal and arms==3:check('Change map OK lock seek focus' in log,'Missing change layer test')
     for n,r in enumerate(frames):
         side,t=int(r['run']),int(r['tick'])
         q=records[side,t]
         target=anchor-128*max(0,5-n%span//12) if clip else anchor
         check(t==target,'Unexpected timeline step')
         check(int(r['image'])==n and r['mode']=='TrafficRoutes' and int(r['drawn'])>0,'No overlay')
-        check(side==n//span%2 and int(r['zoom'])==n//(span*2),'Shot sequence')
+        check(side==n//span%arms and int(r['zoom'])==n//(span*arms),'Shot sequence')
         check(int(r['observed'])==q['observed'] and q['frame']==int(r['source_frame']),'Wrong sample')
         check(r['unity']==r['overlay_frame'] and int(r['clicks'])>=6,'Outdated native layer')
         check((int(r['width']),int(r['height']))==(1600,900),'Replay size')
         if n:check(int(r['unity'])>int(frames[n-1]['unity']),'Render clock')
     if clip:check((folder/'view.rgb').stat().st_size==len(frames)*1600*900*3,'Missing RGB data')
     matches=[]
-    for side in (0,2):
+    for side in (0,arms):
         for k in range(span):
-            a,b=frames[side*span+k],frames[(side+1)*span+k]
-            metres,aim=paired(a,b)
+            subset=[frames[(side+j)*span+k] for j in range(arms)]
+            a=subset[0]
+            deltas=[paired(a,b,j) for j,b in enumerate(subset[1:],1)]
+            metres,aim=map(max,zip(*deltas))
             stable=(not clip or 48<=k<80)
-            outside=max(int(a['outside']),int(b['outside']))
+            outside=max(int(v['outside']) for v in subset)
             if stable and strict:
                 check(metres<=.03 and aim<=.0002,'Camera not settled')
                 check(outside==0,'Road endpoints outside presentation area')
-            matches.append([side//2,k,a['tick'],int(stable),round(metres,6),round(aim,8),outside])
+            matches.append([side//arms,k,a['tick'],int(stable),round(metres,6),round(aim,8),outside])
     stills=[]
-    for i in range(4):
+    for i in range(arms*2):
         ix=i*span+(72 if clip else 0)
         file=folder/('view-'+str(ix)+'.png')
         pixels=cv2.imread(str(file))
@@ -101,17 +125,24 @@ def review(folder,output,strict=True):
         r=frames[ix]
         # GenericTabFocused in the game's default atlas is cyan. Only test
         # the active/inactive tab ordering, not a fixed target colour.
-        brightness=[float(pixels[147:171,a:b,0].mean()) for a,b in ((40,163),(173,292))]
-        check(brightness[i%2]>brightness[1-i%2]+30,'Wrong selected tab')
-        stills.append(dict(name=file.name,sha=digest(file),side=i%2,zoom=i//2,
-            tick=int(r['tick']),**records[i%2,int(r['tick'])]))
+        tabs=((40,163),(173,292)) if arms==2 else ((42,115),(128,212),(223,291))
+        brightness=[float(pixels[147:171,a:b,0].mean()) for a,b in tabs]
+        check(all(brightness[i%arms]>value+30 for j,value in enumerate(brightness) if j!=i%arms),'Wrong selected tab')
+        stills.append(dict(name=file.name,sha=digest(file),side=i%arms,zoom=i//arms,
+            tick=int(r['tick']),**records[i%arms,int(r['tick'])]))
     stable=[x for x in matches if x[3]]
     result=dict(run=folder.name,scenario='Fix the Traffic',group='A/B' if 'comparison' in spec else 'A/A',
         sources=spec['names'],anchor=anchor,study=study,links=count,
-        renders=len(frames),initial_clicks=6,clicks=int(frames[-1]['clicks']),paired_intervals=len(records)//2,
+        renders=len(frames),initial_clicks=6,clicks=int(frames[-1]['clicks']),paired_intervals=len(records)//arms,
         rehearsed_transport=rehearsal,
         matched_checks=len(stable),max_position_m=max(x[4] for x in stable),max_aim_delta=max(x[5] for x in stable),
         max_outside=max(x[6] for x in stable),stills=stills)
+    if arms==3:
+        result.update(changes_sha256=digest(folder/'changes.bin'),change_cells=count*result['paired_intervals'],
+            unit='Study road values are in tenths of a percent or tenths of a percentage point on the change layer.')
+        fields='tick observed fewer same more city_pp'
+        write_csv(output/'changes.csv',fields,([t]+[row[k] for k in fields.split()[1:]]
+            for (side,t),row in records.items() if side==2))
     write_csv(output/'pairs.csv','zoom i tick stable delta_m forward_delta outside',matches)
     write_csv(output/'images.csv',list(frames[0]),(r.values() for r in frames))
     to_json(output/'view.json',result)

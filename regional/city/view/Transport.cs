@@ -43,7 +43,7 @@ namespace TidalCity {
         }
         private void Toggle(){
             playing=!playing;
-            if(playing&&Index==layer.steps-1)Select(layer.Current.run,0,layer.detail);
+            if(playing&&Index==layer.steps-1)Select(layer.Side,0,layer.detail);
             next=Time.realtimeSinceStartup+.42f;
             RefreshTransport();
         }
@@ -51,13 +51,13 @@ namespace TidalCity {
             playing=false;
             int target=0;
             foreach(int i in marks)if(i>Index){target=i;break;}
-            Select(layer.Current.run,target,layer.detail);
+            Select(layer.Side,target,layer.detail);
         }
         internal void Advance(float now){
             if(!playing||now<next)return;
             next=now+.42f;
             if(Index>=layer.steps-2)playing=false;
-            Select(layer.Current.run,Math.Min(Index+1,layer.steps-1),layer.detail);
+            Select(layer.Side,Math.Min(Index+1,layer.steps-1),layer.detail);
         }
         internal void CheckTransport(){
             int start=Index;
@@ -74,7 +74,15 @@ namespace TidalCity {
                 if(Index!=marks[(first+k)%marks.Count])throw new Exception("Jump control");
             }
             runB.SimulateClick();
-            if(layer.Current.run!=1||Index!=start)throw new Exception("Clock lock");
+            if(layer.Side!=1||Index!=start)throw new Exception("Clock lock");
+            if(change!=null){
+                change.SimulateClick();
+                later.SimulateClick();focus.SimulateClick();
+                if(layer.Side!=2||Index!=start+1||!layer.detail)throw new Exception("Change map seek");
+                earlier.SimulateClick();focus.SimulateClick();
+                if(layer.Side!=2||Index!=start||layer.detail)throw new Exception("Change map lock");
+                Host.Log("Change map OK lock seek focus");
+            }
             runA.SimulateClick();
             leave.SimulateClick();
             if(!leaveRequested)throw new Exception("Quit control");

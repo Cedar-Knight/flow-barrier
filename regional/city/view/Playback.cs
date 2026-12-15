@@ -15,7 +15,7 @@ namespace TidalCity {
         private StreamWriter frameInfo;
         private FileStream stream;
         private const int Fps=24;
-        private const int Frames=Fps*16;
+        private int Images{get{return layer.Sides*2*(clip?Fps*4:1);}}
         private bool Playback(){
             if(recorded)return true;
             if(fault!=null)throw new Exception(fault);
@@ -60,17 +60,18 @@ namespace TidalCity {
                 hud.Advance(now);
                 zoomLevel=Mathf.MoveTowards(zoomLevel,layer.detail?1f:0f,Mathf.Clamp(now-zoomTime,0,.15f)/.72f);
                 zoomTime=now;k=Mathf.SmoothStep(0f,1f,zoomLevel);
-                side=layer.Current.run;step=layer.selected%layer.steps;detail=layer.detail;
+                side=layer.Side;step=layer.selected%layer.steps;detail=layer.detail;
             }else if(clip){
-                side=(i/(4*Fps))%2;
-                detail=i>=8*Fps;
-                k=Mathf.SmoothStep(0f,1f,Mathf.Clamp01((i-7.6f*Fps)/(1.1f*Fps)));
+                side=(i/(4*Fps))%layer.Sides;
+                int switchAt=layer.Sides*4*Fps;
+                detail=i>=switchAt;
+                k=Mathf.SmoothStep(0f,1f,Mathf.Clamp01((i-switchAt+.4f*Fps)/(1.1f*Fps)));
                 // Identical forward play for both runs, then hold the same
                 // evaluation window so that the two views can be compared.
                 step=Math.Max(0,step-5+Math.Min(5,(i%(4*Fps))/(Fps/2)));
             }else{
-                detail=i>=2;
-                side=i%2;k=detail?1f:0f;
+                detail=i>=layer.Sides;
+                side=i%layer.Sides;k=detail?1f:0f;
             }
             if(!manual&&hud.clicks==0){
                 if(Time.frameCount<=viewStart+3)return false;
@@ -95,7 +96,7 @@ namespace TidalCity {
             while(layer!=null&&!recorded&&fault==null){
                 yield return endFrame;
                 if(layer==null)yield break;
-                if(Time.frameCount-viewStart<(rendered==0?64:clip?1:rendered==2?64:16))continue;
+                if(Time.frameCount-viewStart<(rendered==0?64:clip?1:rendered==layer.Sides?64:16))continue;
                 try{
                     WriteImage();
                     viewStart=Time.frameCount;
@@ -126,7 +127,7 @@ namespace TidalCity {
             }
             if(!clip||rendered%96==72)File.WriteAllBytes(FileAt("view-"+rendered+".png"),framePixels.EncodeToPNG());
             frameInfo.WriteLine(rendered+","+Time.frameCount+","+sm.m_currentFrameIndex+","+p.frame+","+p.tick+","+
-                p.run+","+(layer.detail?1:0)+","+p.observed+","+layer.drawn+","+info.CurrentMode+","+
+                layer.Side+","+(layer.detail?1:0)+","+layer.Observed+","+layer.drawn+","+info.CurrentMode+","+
                 Triple(position)+","+Triple(rotation)+","+Triple(forward)+","+w+","+h+","+
                 layer.Extent(cam)+","+hud.clicks+","+layer.frame);
             if(rendered%24==0||!clip){
@@ -134,7 +135,7 @@ namespace TidalCity {
                     " overlayFrame="+layer.frame+" unity="+Time.frameCount);
                 frameInfo.Flush();
             }
-            if(++rendered==(clip?Frames:4)){
+            if(++rendered==Images){
                 recorded=true;
                 Log("Replay finished count="+rendered+" draws="+layer.rounds);
             }

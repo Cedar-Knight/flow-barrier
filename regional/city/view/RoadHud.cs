@@ -12,7 +12,9 @@ namespace TidalCity {
         private readonly UILabel stamp,stops,observed,total,cursor,progress;
         private readonly UILabel[] local;
         private readonly UISprite played;
-        private readonly UIButton runA,runB,focus,earlier,later;
+        private readonly UIButton runA,runB,change,focus,earlier,later;
+        private readonly UILabel totalLabel,shareLabel,coverageLabel,studyLabel,low,mid,high,keyLabel;
+        private readonly UISprite[] scaleBar=new UISprite[60];
         internal int clicks;
         private readonly Backdrop backdrop=new Backdrop();
         private const int Width=346;
@@ -59,16 +61,32 @@ namespace TidalCity {
             return square;
         }
         internal void Select(int side,int step,bool detail){
+            if(side<0||side>=layer.Sides)throw new Exception("Unknown comparison layer");
             layer.selected=side*layer.steps+Mathf.Clamp(step,0,layer.steps-1);
             layer.detail=detail;
             var r=layer.Current;
+            var a=layer.MatchedControl;
+            bool delta=layer.Changes;
             runA.normalBgSprite=side==0?"GenericTabFocused":"GenericTab";
             runB.normalBgSprite=side==1?"GenericTabFocused":"GenericTab";
             runA.textColor=side==0?White:Muted;runB.textColor=side==1?White:Muted;
+            if(change!=null){
+                change.normalBgSprite=delta?"GenericTabFocused":"GenericTab";
+                change.textColor=delta?White:Muted;
+            }
             stamp.text="模拟帧  "+r.frame.ToString("N0",Host.Inv);
-            stops.text=(r.Share*100).ToString("F1",Host.Inv)+"%";
-            observed.text=r.observed.ToString("N0",Host.Inv)+" / "+layer.count.ToString("N0",Host.Inv);
-            total.text=(r.readings/32f).ToString("N0",Host.Inv);
+            totalLabel.text=delta?"平均在途车辆变化":"平均在途车辆";
+            shareLabel.text=delta?"静止占比差（百分点）":"近乎静止样本占比";
+            coverageLabel.text=delta?"两轮均充足":"样本充足路段";
+            studyLabel.text=delta?"路段差（百分点）":"试验路段  ·  静止占比";
+            stops.text=delta?((r.Share-a.Share)*100).ToString("+0.0;-0.0;0.0",Host.Inv):(r.Share*100).ToString("F1",Host.Inv)+"%";
+            observed.text=layer.Observed.ToString("N0",Host.Inv)+" / "+layer.count.ToString("N0",Host.Inv);
+            total.text=delta?((r.readings-a.readings)/32f).ToString("+0;-0;0",Host.Inv):(r.readings/32f).ToString("N0",Host.Inv);
+            for(int j=0;j<scaleBar.Length;j++)scaleBar[j].color=layer.Shade(j*500/59-(delta?250:0));
+            low.text=delta?"-25":"0%";
+            mid.text=delta?"0":"25%";
+            high.text=delta?"+25":"50% +";
+            keyLabel.text=delta?"观测不足   ·   换向试验减未借道":"观测不足";
             for(int i=0;i<local.Length;i++)local[i].text=layer.StudyValue(i);
             int index=layer.selected%layer.steps+1;
             cursor.text=layer.Status(r)+"    "+index+" / "+layer.steps;
@@ -80,7 +98,7 @@ namespace TidalCity {
         // Exercise the actual in-game event handlers. The capture director
         // selects its next shot through the same controls as manual playback.
         internal void Navigate(int side,int step,bool detail){
-            if(layer.Current.run!=side)(side==0?runA:runB).SimulateClick();
+            if(layer.Side!=side)(side==0?runA:side==1?runB:change).SimulateClick();
             if(layer.detail!=detail)focus.SimulateClick();
             int delta=step-layer.selected%layer.steps;
             for(int n=0;n<Math.Abs(delta);n++)(delta<0?earlier:later).SimulateClick();
@@ -117,29 +135,32 @@ namespace TidalCity {
             bool trial=layer.trial!=null;
             Text(trial?"全城对照回放":"全城基线回放",20,67,310,32,1.03f,Accent);
             Text(trial?"单路脚本试验  ·  过去 256 帧":"两次均未启用  ·  过去 256 帧",20,97,318,27,.85f,Muted);
-            runA=Button(trial?"未借道":"记录 A",17,134,153,()=>Select(0,layer.selected%layer.steps,layer.detail));
-            runB=Button(trial?"换向试验":"记录 B",175,134,153,()=>Select(1,layer.selected%layer.steps,layer.detail));
-            foreach(var b in new[]{runA,runB}){
+            runA=Button(trial?"未借道":"记录 A",17,134,trial?97:153,()=>Select(0,layer.selected%layer.steps,layer.detail));
+            runB=Button(trial?"换向试验":"记录 B",trial?118:175,134,trial?112:153,()=>Select(1,layer.selected%layer.steps,layer.detail));
+            if(trial)change=Button("变化",234,134,94,()=>Select(2,layer.selected%layer.steps,layer.detail));
+            foreach(var b in new[]{runA,runB,change}){
+                if(b==null)continue;
                 b.hoveredBgSprite="GenericTabHovered";
                 b.focusedBgSprite="GenericTabFocused";
                 b.pressedBgSprite="GenericTabPressed";
             }
             stamp=Text("",21,181,307,31,.96f,White);
-            Text("平均在途车辆",21,216,218,28,.88f,Muted);
+            totalLabel=Text("",21,216,218,28,.88f,Muted);
             total=Text("",239,215,86,29,.96f,White,true);
-            Text("近乎静止样本占比",21,248,196,28,.93f,White);
+            shareLabel=Text("",21,248,209,28,.89f,White);
             stops=Text("",213,245,112,34,1.13f,Accent,true);
-            Text("样本充足路段",21,281,165,27,.88f,Muted);
+            coverageLabel=Text("",21,281,165,27,.88f,Muted);
             observed=Text("",174,281,150,27,.88f,White,true);
-            for(int j=0;j<60;j++)Patch(layer.Shade(j*500/59),22+j*5,324,6,13);
-            Text("0%",21,341,85,25,.84f,Muted);
-            Text("25%",149,341,75,25,.84f,Muted);
-            Text("50% +",224,341,99,25,.84f,Muted,true);
+            for(int j=0;j<60;j++)scaleBar[j]=Patch(layer.Shade(j*500/59),22+j*5,324,6,13);
+            low=Text("",21,341,85,25,.84f,Muted);
+            mid=Text("",149,341,48,25,.84f,Muted);
+            mid.textAlignment=UIHorizontalAlignment.Center;
+            high=Text("",224,341,99,25,.84f,Muted,true);
             Patch(layer.unknown,22,375,24,13);
-            Text("观测不足",55,367,274,30,.86f,Muted);
+            keyLabel=Text("",55,367,274,30,.80f,Muted);
             Patch(new Color32(143,172,189,95),15,402,316,1);
             Patch(layer.selectedColor,22,422,24,13);
-            Text("试验路段  ·  静止占比",55,411,202,32,.90f,White);
+            studyLabel=Text("",55,411,202,32,.90f,White);
             Text(layer.length.ToString("F0",Host.Inv)+" m",205,411,118,32,.93f,Accent,true);
             local=new UILabel[layer.focus.Length];
             bool compact=local.Length>2;
@@ -147,11 +168,11 @@ namespace TidalCity {
                 int left=compact?22+i/2*159:22;
                 int line=443+27*(i%2);
                 Text("路段 "+layer.focusSegments[i],left,line,compact?86:175,27,compact?.74f:.86f,Muted);
-                local[i]=Text("",left+(compact?83:177),line,compact?60:124,28,compact?.75f:.93f,White,true);
+                local[i]=Text("",left+(compact?83:177),line,compact?66:124,28,compact?.74f:.93f,White,true);
             }
-            earlier=Button("<",17,515,67,()=>Select(layer.Current.run,layer.selected%layer.steps-1,layer.detail));
-            later=Button(">",90,515,67,()=>Select(layer.Current.run,layer.selected%layer.steps+1,layer.detail));
-            focus=Button("Corridor",163,515,165,()=>Select(layer.Current.run,layer.selected%layer.steps,!layer.detail));
+            earlier=Button("<",17,515,67,()=>Select(layer.Side,layer.selected%layer.steps-1,layer.detail));
+            later=Button(">",90,515,67,()=>Select(layer.Side,layer.selected%layer.steps+1,layer.detail));
+            focus=Button("Corridor",163,515,165,()=>Select(layer.Side,layer.selected%layer.steps,!layer.detail));
             if(interactive)CreateTransport();
             // Historical playback has its own clock. Cover unrelated balances
             // and the paused scene's live clock with an in-game transport bar.

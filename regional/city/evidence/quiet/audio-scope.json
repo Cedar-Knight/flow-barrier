@@ -1,0 +1,21 @@
+[
+    {
+        "variant":  "Rehearsal",
+        "methods":  149,
+        "references":  1300,
+        "setters":  [
+                        "System.Void AudioManager::set_MuteAll(System.Boolean)",
+                        "System.Void AudioManager::set_MuteRadio(System.Boolean)",
+                        "System.Void UnityEngine.AudioListener::set_pause(System.Boolean)",
+                        "System.Void UnityEngine.AudioListener::set_volume(System.Single)"
+                    ]
+    },
+    {
+        "variant":  "Watch",
+        "methods":  146,
+        "references":  1267,
+        "setters":  [
+
+                    ]
+    }
+]

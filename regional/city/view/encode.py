@@ -10,9 +10,9 @@ from review import check,review,RUNS,EVID,to_json,digest
 ROOT=EVID.parents[2]
 FFMPEG=ROOT/'build/demo/encoder/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe'
 H,W=900,1600
-N,FPS=384,24
+FPS=24
 
-def validate_video(path,raw,stills):
+def validate_video(path,raw,stills,N):
     cap=cv2.VideoCapture(str(path))
     check(cap.isOpened() and abs(cap.get(cv2.CAP_PROP_FPS)-FPS)<.001,'Expected 24 fps')
     ref=np.memmap(raw,dtype='u1',mode='r',shape=(N,H,W,3))
@@ -36,6 +36,7 @@ def validate_video(path,raw,stills):
 def render(folder,path,encoder):
     evidence=EVID/'view'/folder.name
     details=review(folder,evidence)
+    N=576 if details['group']=='A/B' else 384
     check(details['renders']==N,'Need clip mode')
     raw=folder/'view.rgb'
     check(raw.stat().st_size==N*H*W*3,'Unexpected RGB length')
@@ -48,7 +49,7 @@ def render(folder,path,encoder):
         '-movflags','+faststart',str(temp)]
     try:
         subprocess.run(args,check=True,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-        results=validate_video(temp,raw,{k:folder/f'view-{k}.png' for k in range(72,N,96)})
+        results=validate_video(temp,raw,{k:folder/f'view-{k}.png' for k in range(72,N,96)},N)
         results.update(run=folder.name,group=details['group'],video_sha256=digest(temp),
                        raw_sha256=digest(raw),encoder_sha256=digest(encoder))
         os.replace(temp,path)
