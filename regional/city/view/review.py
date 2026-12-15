@@ -91,9 +91,18 @@ def review(folder,output,strict=True):
     rehearsal=(folder/'capture.txt').read_text().strip()=='Rehearsal'
     if rehearsal:check('play pause jump lock exit' in log and 'Transport OK stages=' in log,'Missing play and seek test')
     if rehearsal and arms==3:check('Change map OK lock seek focus' in log,'Missing change layer test')
+    shown=records
+    whole=(folder/'overview.json').exists()
+    if whole:
+        path=EVID/'view'/'-'.join(reversed(spec['names']))
+        check(rehearsal and arms==3 and 'Overview controls OK clock lock start modes' in log,'Whole-run controls')
+        if __package__:from .whole_check import inspect
+        else:from whole_check import inspect
+        shown,anchor=inspect(folder,path,records)
+        check('Overview checked links='+str(count)+' common='+str(shown[2,anchor]['observed']) in log,'Whole-run readback')
     for n,r in enumerate(frames):
         side,t=int(r['run']),int(r['tick'])
-        q=records[side,t]
+        q=shown[side,t]
         target=anchor-128*max(0,5-n%span//12) if clip else anchor
         check(t==target,'Unexpected timeline step')
         check(int(r['image'])==n and r['mode']=='TrafficRoutes' and int(r['drawn'])>0,'No overlay')
@@ -129,7 +138,7 @@ def review(folder,output,strict=True):
         brightness=[float(pixels[147:171,a:b,0].mean()) for a,b in tabs]
         check(all(brightness[i%arms]>value+30 for j,value in enumerate(brightness) if j!=i%arms),'Wrong selected tab')
         stills.append(dict(name=file.name,sha=digest(file),side=i%arms,zoom=i//arms,
-            tick=int(r['tick']),**records[i%arms,int(r['tick'])]))
+            tick=int(r['tick']),**shown[i%arms,int(r['tick'])]))
     stable=[x for x in matches if x[3]]
     result=dict(run=folder.name,scenario='Fix the Traffic',group='A/B' if 'comparison' in spec else 'A/A',
         sources=spec['names'],anchor=anchor,study=study,links=count,
@@ -138,6 +147,9 @@ def review(folder,output,strict=True):
         matched_checks=len(stable),max_position_m=max(x[4] for x in stable),max_aim_delta=max(x[5] for x in stable),
         max_outside=max(x[6] for x in stable),stills=stills)
     if arms==3:
+        if whole:
+            result.update(overview=digest(folder/'overview.json'),whole_map=digest(folder/'whole.bin'),
+                totals=shown[2,anchor])
         result.update(changes_sha256=digest(folder/'changes.bin'),change_cells=count*result['paired_intervals'],
             unit='Study road values are in tenths of a percent or tenths of a percentage point on the change layer.')
         fields='tick observed fewer same more city_pp'

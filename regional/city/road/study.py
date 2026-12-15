@@ -57,13 +57,18 @@ def document():
         left,right=arms
         changes={k+'_pp':round(right[k+'_pct']-left[k+'_pct'],5) for k in ('city','corridor')}
         status=config[0]['screen_result']
-        if status=='passed':
+        if config[0]['restored'] and config[0]['return_probe']:
             diff=list(rows(evidence/'differences.csv'))
             proof=json.loads((root/trial/'verification.json').read_text())
-            check(proof['mechanism_verified'],'Unverified trial')
+            check(proof['mechanism_verified']==(status=='passed'),'Verification label changed')
+            for filename in ('conditions.json','timing.json'):
+                details=json.loads((evidence/filename).read_text())
+                check(details['mechanism_verified']==proof['mechanism_verified'] and
+                      details['diagnostic_only']==(status!='passed'),'Diagnostic result promoted')
             for k in ('city','corridor'):
                 row,=[r for r in diff if r['phase']=='all' and r['zone']==k]
                 check(abs(changes[k+'_pp']-float(row['difference_pp']))<1e-5,'Window check')
+        else:check(status!='passed','No complete handback check')
         pairs.append(dict(label=label,trial=trial,control=control,result=status,
             weather='natural' if label=='Pilot' else 'dry-v1',loan_to='17368' if reverse else '24701',
             linked=config[0]['linked'],opened=config[0]['opened'],restored=config[0]['restored'],

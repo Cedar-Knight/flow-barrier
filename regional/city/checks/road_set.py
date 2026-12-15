@@ -55,12 +55,19 @@ def result(folder,out):
             status='admission_flag'
         elif verification.get('side_turn',{}).get('verified') is False:
             status='turn_flag'
+        elif verification.get('west_inlet',{}).get('verified') is False:
+            status='inlet_flag'
         elif verification.get('rail',{}).get('verified') is False:
             status='rail_flag'
+        elif verification.get('internal_access',{}).get('verified') is False:
+            status='crossing_flag'
         else:raise ValueError('Missing refusal code')
     x['screen_result']=status
     x['turn_limit']=int((folder/'turn-limit.txt').is_file())
+    x['west_inlet']=int((folder/'west-inlet.txt').is_file())
     x['rail']=int((folder/'rail.txt').is_file())
+    x['channel']=int((folder/'channel.txt').is_file())
+    x['curb_freeze']=int((folder/'curb-freeze.txt').is_file())
     to_json(out/'account.json',x)
     return x
 

@@ -36,6 +36,7 @@ namespace TidalCity {
                 cam.DisableFocusEffects();
                 cam.m_freeCamera=false;
                 layer=new RoadLayer();hud=new RoadHud(layer,manual||rehearse);
+                if(manual&&layer.Overview){layer.all=true;hud.Select(2,layer.anchor,false);}
                 layer.enabled=true;
                 viewStart=Time.frameCount;
                 zoomTime=Time.realtimeSinceStartup;
@@ -76,7 +77,7 @@ namespace TidalCity {
             if(!manual&&hud.clicks==0){
                 if(Time.frameCount<=viewStart+3)return false;
                 hud.Exercise();
-                if(rehearse)hud.CheckTransport();
+                if(rehearse){hud.CheckTransport();hud.TestOverview();}
             }
             if(!manual)hud.Navigate(side,step,detail);
             Vector3 wide=new Vector3(-580,300,-1330);

@@ -7,7 +7,7 @@ using Bezier=ColossalFramework.Math.Bezier3;
 namespace TidalCity {
     // Draw a thin guide on each side of the selected lane. These lines
     // belong to the measurement UI. They do not represent a physical barrier.
-    internal sealed class LiveHud : TrafficLayer,IDisposable {
+    internal sealed partial class LiveHud : TrafficLayer,IDisposable {
         private readonly Backdrop backdrop=new Backdrop();
         private readonly UIView view;
         private readonly UIPanel panel;
@@ -82,6 +82,9 @@ namespace TidalCity {
             status=Text("",21,103,316,31,.94f,white);
             counters=Text("等待第一次扫描",21,137,316,30,.87f,white);
             frame=Text("",21,171,316,32,.87f,new Color32(198,206,217,255));
+#if CITY_RAIL
+            CreateSection();
+#endif
             active=true;
             RenderManager.RegisterRenderableManager(this);
             panel.BringToFront();
@@ -132,6 +135,9 @@ namespace TidalCity {
 #endif
             }
             frame.text="原生车流    ·    试验帧  "+t.ToString("N0",Host.Inv);
+#if CITY_RAIL
+            Section(state,returning);
+#endif
         }
         public override void EndOverlay(RenderManager.CameraInfo info){
             if(!active)return;

@@ -9,7 +9,7 @@ using Bezier=ColossalFramework.Math.Bezier3;
 namespace TidalCity {
     // Read-only traffic layer. The live city's traffic buffers are never
     // overwritten with historical observations.
-    internal sealed class RoadLayer : TrafficLayer {
+    internal sealed partial class RoadLayer : TrafficLayer {
         public struct Summary {
             public int run,tick,frame,residents,readings,standing,located,mapStanding,observed,empty,sparse;
             public float Share{get{return standing/(float)readings;}}
@@ -39,9 +39,9 @@ namespace TidalCity {
         internal int Sides{get{return trial==null?2:3;}}
         internal int Side{get{return selected/steps;}}
         internal bool Changes{get{return Side==2;}}
-        internal Summary Current{get{return times[Changes?selected-steps:selected];}}
-        internal Summary MatchedControl{get{return times[selected%steps];}}
-        internal int Observed{get{return Changes?comparable[selected%steps]:Current.observed;}}
+        internal Summary Current{get{return all?total[Changes?1:Side]:times[Changes?selected-steps:selected];}}
+        internal Summary MatchedControl{get{return all?total[0]:times[selected%steps];}}
+        internal int Observed{get{return Changes?(all?both:comparable[selected%steps]):Current.observed;}}
         private static float F(string s){return float.Parse(s,Host.Inv);}
         private static Vector3 Read(string[] f,int k){return new Vector3(F(f[k]),F(f[k+1]),F(f[k+2]));}
         internal RoadLayer(){
@@ -145,6 +145,7 @@ namespace TidalCity {
                     }
                 }
             }
+            Totals();
             var props=Singleton<InfoManager>.instance.m_properties;
             var traffic=props.m_modeProperties[(int)InfoManager.InfoMode.Traffic];
             Host.Log("Native traffic colors "+traffic.m_activeColor+" "+traffic.m_targetColor+" "+traffic.m_negativeColor+
@@ -172,7 +173,7 @@ namespace TidalCity {
         }
         private static Color Opaque(Color c){c.a=1;return c;}
         internal string StudyValue(int index){
-            int n=map[selected][focus[index]];
+            int n=Use[focus[index]];
             if(Changes)return n==MissingChange?"—":(n*.1f).ToString("+0.0;-0.0;0.0",Host.Inv);
             return n<0?"—":(n*.1f).ToString("F1",Host.Inv)+"%";
         }
@@ -201,7 +202,7 @@ namespace TidalCity {
             if(!enabled)return;
             try{
                 var overlay=Singleton<RenderManager>.instance.OverlayEffect;
-                var values=map[selected];
+                var values=Use;
                 int n=0;
                 // Below-sample links are drawn first. Never let a grey ramp
                 // conceal observations on the carriageway beneath it.

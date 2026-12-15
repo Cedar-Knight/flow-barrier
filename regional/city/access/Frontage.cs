@@ -115,12 +115,18 @@ namespace TidalCity {
             }
             active=list.ToArray();
             Admission.Prepare(api,street);
+#if CITY_CURB_FREEZE
+            Parking.Prepare(api,street);
+#endif
             Host.Log("Through-only access enabled for "+active.Length+" private templates");
         }
         internal static void Stop(){
             active=null;
             if(api==null)return;
             try{
+#if CITY_CURB_FREEZE
+                Parking.Stop(api);
+#endif
                 Admission.Stop(api);
                 api.Unpatch(method,filter);
                 if(adjacent!=null){

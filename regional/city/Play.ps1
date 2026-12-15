@@ -16,6 +16,16 @@ if(!$Baseline){
         throw 'Unverified road or viewer.'
     }
     $settings.Compare=$key
+    if($choice.overview){
+        if($choice.overview -cnotmatch '^[a-zA-Z0-9]+$'){throw 'Invalid overview receipt.'}
+        $qa=Get-Content -LiteralPath "$path\$($choice.overview)\view.json" -Raw|ConvertFrom-Json
+        if($qa.anchor -ne 32768 -or $qa.rehearsed_transport -ne $true -or
+            $qa.overview -ne $choice.overview_sha256 -or $qa.max_outside -ne 0 -or
+            (Get-FileHash -LiteralPath "$path\$key\overview.json").Hash -ne $choice.overview_sha256){
+            throw 'Full interval has changed.'
+        }
+        $settings.Overview=$true
+    }
     $path=Join-Path $path $key
 }
 $map=Get-Content -LiteralPath "$path\maps.json" -Raw|ConvertFrom-Json

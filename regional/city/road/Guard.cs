@@ -152,6 +152,9 @@ namespace TidalCity {
             for(int i=1;i<stopped.Length;i++){
                 if(((VehicleParked.Flags)stopped[i].m_flags&(VehicleParked.Flags.Created|VehicleParked.Flags.Deleted))!=VehicleParked.Flags.Created)continue;
                 Vector3 p=stopped[i].m_position;
+#if CITY_CURB_FREEZE
+                if(Parking.Inside(p))currentParked.Add(i);
+#endif
 #if CITY_RAIL
                 if(InRegion(p)){
                     var profile=stopped[i].Info;
@@ -187,7 +190,20 @@ namespace TidalCity {
 #if CITY_TURN
             if(now==Street.Borrowed)sideTurn.Install(tick);
 #endif
+#if CITY_CHANNEL
+            if(state==Street.Borrowed&&now==Street.Reserved)inside.Remove(tick,"OFF");
+#endif
             street.Apply(state,now);
+#if CITY_WEST
+            if(now==Street.Borrowed)inlet.Install(tick);
+#endif
+#if CITY_CHANNEL
+            if(now==Street.Borrowed)inside.Install(tick);
+#endif
+#if CITY_CURB_FREEZE
+            if(action=="WITHDRAW")Parking.Toggle(true);
+            if(action=="RESTORED")Parking.Toggle(false);
+#endif
 #if CITY_TURN
             if(state==Street.Borrowed&&now==Street.Reserved)sideTurn.Withdraw(tick);
 #endif
@@ -202,6 +218,9 @@ namespace TidalCity {
             if(!gapGate)return true;
             int requested=back?entered+street.holdFor:street.requestAt;
             if(tick==requested)Note(back?"ASK_RETURN":"ASK",state,r);
+#if CITY_WEST
+            if(back&&tick==requested)inlet.Release(tick,"OFF");
+#endif
 #if CITY_CURB
             if(back)CheckDrain(r,tick==requested);
 #endif
@@ -213,16 +232,31 @@ namespace TidalCity {
 #if CITY_TURN
         private SideTurn sideTurn;
 #endif
+#if CITY_WEST
+        private Inlet inlet;
+#endif
+#if CITY_CHANNEL
+        private Inside inside;
+#endif
         private void OpenStreetFiles(){
             street=Host.Current;
             if(street==null)return;
             gapGate=File.Exists(Host.FileAt("gap.txt"));
             guard=Open("checks");
+#if CITY_WEST
+            inlet=new Inlet(street);
+#endif
 #if CITY_RAIL
             BeginRail();
 #endif
 #if CITY_TURN
             sideTurn=new SideTurn(street);
+#endif
+#if CITY_CHANNEL
+            inside=new Inside(street);
+#endif
+#if CITY_CURB_FREEZE
+            BeginCurb();
 #endif
             OpenRepairs();
             footprints=Open("footprints");
@@ -254,6 +288,15 @@ namespace TidalCity {
         }
         private void CloseStreetFiles(){
             if(guard==null)return;
+#if CITY_CURB_FREEZE
+            if(parkedLog!=null)parkedLog.Dispose();
+#endif
+#if CITY_CHANNEL
+            if(inside!=null)inside.Dispose();
+#endif
+#if CITY_WEST
+            if(inlet!=null)inlet.Dispose();
+#endif
 #if CITY_RAIL
             if(railLog!=null)railLog.Dispose();
             if(exposure!=null)exposure.Dispose();
@@ -281,6 +324,9 @@ namespace TidalCity {
             if(due&&!scan){street.Verify(state);Reservations(ref r);}
             if((scan||due)&&r.allocation==0)r.invalid++;
             Physical(ref r,tick%4==0,true);
+#if CITY_CURB_FREEZE
+            CountCurb(scan);
+#endif
 #else
             Physical(ref r,tick%4==0,scan||gated);
 #endif
@@ -321,8 +367,14 @@ namespace TidalCity {
                 return;
             }
             if(state==Street.Borrowed){
+#if CITY_WEST
+                inlet.Sample(tick);
+#endif
 #if CITY_TURN
                 sideTurn.Inspect(tick);
+#endif
+#if CITY_CHANNEL
+                inside.Sample(tick);
 #endif
                 if(tick==entered+128){Query(true);Network("-borrowed");}
                 if(tick-entered>=street.holdFor&&CanWithdraw(true,r)){
@@ -342,6 +394,9 @@ namespace TidalCity {
                 // Cancel without ever setting the opposite direction. No movement
                 // has begun, so existing users may keep their original routes.
                 street.Apply(state,Street.Base);Note("CANCEL_SAME_DIRECTION",Street.Base,r);
+#if CITY_CURB_FREEZE
+                Parking.Toggle(false);
+#endif
                 state=Street.Base;entered=tick;finished=true;return;
             }
             if(clearHits<2)return;

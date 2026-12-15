@@ -12,7 +12,10 @@ param(
     [switch]$Gap,
     [switch]$Drain,
     [switch]$TurnLimit,
+    [switch]$WestInlet,
     [switch]$Rail,
+    [switch]$Channel,
+    [switch]$CurbFreeze,
     [switch]$Dry,
     [switch]$Reverse,
     [ValidateSet('Strict','Moving','Verified','Civil','Stable')][string]$Eligibility='Civil',
@@ -22,6 +25,7 @@ param(
     [ValidateRange(0,240)][int]$CaptureRate=0,
     [ValidateSet('Stills','Clip','Rehearsal','Watch')][string]$Capture='Stills',
     [ValidatePattern('^[A-Za-z0-9]+-[A-Za-z0-9]+$')][string]$Compare,
+    [switch]$Overview,
     [switch]$Film,
     [switch]$ThroughOnly,
     [switch]$Curb,
@@ -51,6 +55,7 @@ if($Reverse -and $Mode -notin @('Street','View')){throw 'Use reverse orientation
 if($Frames%8){throw 'Use a whole number of sample intervals.'}
 if($Frames -gt 32768 -and !$Film){throw 'Extra time is for documenting a live return, outside the paired study.'}
 if($Compare -and $Mode -ne 'View'){throw 'Historical pair requires View mode.'}
+if($Overview -and (!$Compare -or $Capture -notin @('Watch','Rehearsal'))){throw 'Use the interactive comparison player for the full interval.'}
 if($Film -and ($Mode -ne 'Street' -or $Player -ne 'Graphics' -or $Speed -ne 1 -or $CaptureRate -lt 12 -or $CaptureRate -gt 60)){
     throw 'Use -Film with Street Graphics speed 1 and a capture rate from 12 to 60.'
 }
@@ -61,11 +66,17 @@ if($Drain){
     $Separate=$true
 }
 if($Separate){$Curb=$true}
+if($WestInlet -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or !$Reverse -or $Site -ne 3 -or $Hold%32)){
+    throw 'The west inlet requires a reverse Site 3 loan with the search gate, existing light and a hold divisible by 32.'
+}
 if($TurnLimit -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Reverse -or $Site -ne 3)){
     throw 'The side-turn test requires a forward Site 3 loan with the search gate and existing light.'
 }
 if($Rail -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Reverse -or $Site -ne 3)){
     throw 'The articulated rail requires the surveyed forward Site 3 strip, gate and light.'
+}
+if(($Channel -or $CurbFreeze) -and (!$Rail -or !$TurnLimit)){
+    throw 'Use the internal channel or parking test with the rail and side turn.'
 }
 if($Gap -and $Mode -ne 'Street'){throw 'Gap selection is available only for Street.'}
 if($Curb){$ThroughOnly=$true}
@@ -114,9 +125,18 @@ if($Rail){
     $paths+=@("$base\spine","$PSScriptRoot\spine")
     $tool+=@("$PSScriptRoot\spine\build.py","$PSScriptRoot\..\show\src\Articulation.cs")
 }
+if($WestInlet){
+    $refs+='/define:CITY_WEST'
+    $paths+=@("$PSScriptRoot\west")
+}
 if($TurnLimit){
     $refs+='/define:CITY_TURN'
     $paths+=@("$PSScriptRoot\turns")
+}
+if($Channel -or $CurbFreeze){
+    $paths+=@("$PSScriptRoot\channel")
+    if($Channel){$refs+='/define:CITY_CHANNEL'}
+    if($CurbFreeze){$refs+='/define:CITY_CURB_FREEZE'}
 }
 if($EndSignals){
     $manager=Join-Path $Workshop 'TrafficManager.dll'
@@ -194,6 +214,15 @@ if($Mode -eq 'View'){
         Copy-Item -LiteralPath "$data\$leaf" -Destination $folder
     }
     Copy-Item -LiteralPath "$data\maps.json" -Destination $folder
+    if($Overview){
+        $totals=Get-Content "$data\overview.json" -Raw|ConvertFrom-Json
+        if(($totals.names -join ' ') -cne ($map.names -join ' ')){throw 'Wrong whole-run inputs.'}
+        foreach($leaf in 'maps.json','total.csv','link_counts.csv'){
+            if((Get-FileHash -LiteralPath "$data\$leaf").Hash -ne $totals.files.$leaf){throw 'Whole-run inputs changed.'}
+            if($leaf -ne 'maps.json'){Copy-Item -LiteralPath "$data\$leaf" -Destination $folder}
+        }
+        Copy-Item -LiteralPath "$data\overview.json" -Destination $folder
+    }
     Set-Content "$folder\capture.txt" -Value $Capture -Encoding ascii
 }
 if($Mode -in @('Street','Camera','View')){
@@ -212,7 +241,10 @@ if($Mode -in @('Street','Camera','View')){
     if($Gap){Set-Content "$folder\gap.txt" -Encoding ascii -Value 'empty-return'}
     if($Drain){Set-Content "$folder\drain.txt" -Encoding ascii -Value 'no-new-approach'}
     if($TurnLimit){Set-Content "$folder\turn-limit.txt" -Encoding ascii -Value 'side-v1'}
+    if($WestInlet){Set-Content "$folder\west-inlet.txt" -Encoding ascii -Value 'inner-v1'}
     if($Rail){Set-Content "$folder\rail.txt" -Encoding ascii -Value 'surveyed-v1'}
+    if($Channel){Set-Content "$folder\channel.txt" -Encoding ascii -Value 'inside-v1'}
+    if($CurbFreeze){Set-Content "$folder\curb-freeze.txt" -Encoding ascii -Value 'new-offers-v1'}
     if($Mode -eq 'Camera'){
         Set-Content "$folder\capture.txt" -Encoding ascii -Value "$CaptureRate"
         Set-Content "$folder\tracker.txt" -Encoding ascii -Value $Tracker

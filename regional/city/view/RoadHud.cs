@@ -81,7 +81,8 @@ namespace TidalCity {
             studyLabel.text=delta?"路段差（百分点）":"试验路段  ·  静止占比";
             stops.text=delta?((r.Share-a.Share)*100).ToString("+0.0;-0.0;0.0",Host.Inv):(r.Share*100).ToString("F1",Host.Inv)+"%";
             observed.text=layer.Observed.ToString("N0",Host.Inv)+" / "+layer.count.ToString("N0",Host.Inv);
-            total.text=delta?((r.readings-a.readings)/32f).ToString("+0;-0;0",Host.Inv):(r.readings/32f).ToString("N0",Host.Inv);
+            float times=layer.SetSize;
+            total.text=delta?((r.readings-a.readings)/times).ToString("+0;-0;0",Host.Inv):(r.readings/times).ToString("N0",Host.Inv);
             for(int j=0;j<scaleBar.Length;j++)scaleBar[j].color=layer.Shade(j*500/59-(delta?250:0));
             low.text=delta?"-25":"0%";
             mid.text=delta?"0":"25%";
@@ -94,6 +95,7 @@ namespace TidalCity {
             played.width=1040f*index/layer.steps;
             focus.text=detail?"返回全城":"查看试验路段";
             if(transport!=null)RefreshTransport();
+            DrawMode();
         }
         // Exercise the actual in-game event handlers. The capture director
         // selects its next shot through the same controls as manual playback.
@@ -134,7 +136,7 @@ namespace TidalCity {
             Patch(new Color32(143,172,189,95),15,60,316,1);
             bool trial=layer.trial!=null;
             Text(trial?"全城对照回放":"全城基线回放",20,67,310,32,1.03f,Accent);
-            Text(trial?"单路脚本试验  ·  过去 256 帧":"两次均未启用  ·  过去 256 帧",20,97,318,27,.85f,Muted);
+            scopeTitle=Text(trial?"单路脚本试验  ·  过去 256 帧":"两次均未启用  ·  过去 256 帧",20,97,318,27,.85f,Muted);
             runA=Button(trial?"未借道":"记录 A",17,134,trial?97:153,()=>Select(0,layer.selected%layer.steps,layer.detail));
             runB=Button(trial?"换向试验":"记录 B",trial?118:175,134,trial?112:153,()=>Select(1,layer.selected%layer.steps,layer.detail));
             if(trial)change=Button("变化",234,134,94,()=>Select(2,layer.selected%layer.steps,layer.detail));
@@ -170,10 +172,10 @@ namespace TidalCity {
                 Text("路段 "+layer.focusSegments[i],left,line,compact?86:175,27,compact?.74f:.86f,Muted);
                 local[i]=Text("",left+(compact?83:177),line,compact?66:124,28,compact?.74f:.93f,White,true);
             }
-            earlier=Button("<",17,515,67,()=>Select(layer.Side,layer.selected%layer.steps-1,layer.detail));
-            later=Button(">",90,515,67,()=>Select(layer.Side,layer.selected%layer.steps+1,layer.detail));
+            earlier=Button("<",17,515,67,()=>Increment(-1));
+            later=Button(">",90,515,67,()=>Increment(1));
             focus=Button("Corridor",163,515,165,()=>Select(layer.Side,layer.selected%layer.steps,!layer.detail));
-            if(interactive)CreateTransport();
+            if(interactive){CreateTransport();ModeButton();}
             // Historical playback has its own clock. Cover unrelated balances
             // and the paused scene's live clock with an in-game transport bar.
             int y=(int)view.fixedHeight-154;
@@ -186,7 +188,7 @@ namespace TidalCity {
             played=Patch(new Color32(71,193,223,255),373,y+49,15,12);
             for(int k=0;k<=8;k++)Patch(new Color32(184,204,208,180),373+k*130,y+67,1,8);
             progress=Text("",1435,y+16,393,35,1.02f,White,true);
-            Text("底图已暂停  ·  每 128 帧更新着色",1435,y+55,393,35,.89f,Muted,true);
+            clockNote=Text("底图已暂停  ·  每 128 帧更新着色",1435,y+55,393,35,.89f,Muted,true);
             panel.BringToFront();
             Select(0,layer.anchor,false);
         }

@@ -3,7 +3,7 @@ import argparse
 import json
 from review import EVID,RUNS,rows,to_json,check,digest
 
-def publish(rehearsal,clip):
+def publish(rehearsal,clip,overview=None):
     path=EVID/'view'
     study=json.loads((EVID/'street/selection.json').read_text())
     a,b=study['control'],study['trial']
@@ -26,11 +26,24 @@ def publish(rehearsal,clip):
     check(movie['group']=='A/B' and movie['run']==clip and movie['decoded']==576 and
           digest(EVID.parents[2]/'output/Tidal-City-AB.mp4')==movie['video_sha256'],'Wrong video')
     manifest=dict(trial=b,control=a,rehearsal=rehearsal,clip=clip,maps_sha256=digest(pair/'maps.json'))
+    if overview:
+        check(overview.isalnum() and overview not in (rehearsal,clip),'Invalid overview label')
+        receipt=json.loads((path/overview/'view.json').read_text())
+        check(receipt['anchor']==32768 and receipt['sources']==[a,b] and receipt['rehearsed_transport'] and
+              receipt['renders']==6 and receipt['max_outside']==0 and receipt['max_position_m']<=.03 and
+              receipt['max_aim_delta']<=.0002 and receipt['overview']==digest(pair/'overview.json') and
+              receipt['whole_map']==digest(RUNS/overview/'whole.bin') and
+              receipt['changes_sha256']==digest(RUNS/rehearsal/'changes.bin'),'Whole-run proof')
+        spec=json.loads((pair/'overview.json').read_text())
+        for file,sha in spec['files'].items():
+            check(digest(pair/file)==sha==digest(RUNS/overview/file),'Whole-run data changed')
+        manifest.update(overview=overview,overview_sha256=receipt['overview'])
     to_json(path/'current.json',manifest)
     print(manifest)
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('rehearsal');cli.add_argument('clip')
+    cli.add_argument('--overview')
     a=cli.parse_args()
-    publish(a.rehearsal,a.clip)
+    publish(a.rehearsal,a.clip,a.overview)

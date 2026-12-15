@@ -42,12 +42,17 @@ namespace TidalCity {
             jump.text=i==layer.steps-1?"回到起点":"下一阶段";
         }
         private void Toggle(){
+            if(layer.all){
+                layer.all=false;
+                Select(layer.Side,0,layer.detail);
+            }
             playing=!playing;
             if(playing&&Index==layer.steps-1)Select(layer.Side,0,layer.detail);
             next=Time.realtimeSinceStartup+.42f;
             RefreshTransport();
         }
         private void Jump(){
+            if(layer.all){ToggleOverview();return;}
             playing=false;
             int target=0;
             foreach(int i in marks)if(i>Index){target=i;break;}

@@ -10,7 +10,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from audit import RUNS,EVID,audit,check,rows,write_csv,to_json,read_vehicles,digest
 from spacing import screen
 from side_turn import side_turn
+from west import inlet
 from articulated import review as rail_review
+from inside import audit as channel_review
 from frontage import query_audit,local_endpoints
 from phases import validate_phases
 from admission import admission
@@ -352,20 +354,28 @@ def examine(folder,out):
     movement_ok=bool(verdict and expanded and overlap==0 and not interior)
     junction=side_turn(folder,individual)
     junction_ok=junction is None or junction['verified']
+    approach=inlet(folder,individual)
+    if approach is not None:junction_ok=junction_ok and approach['verified']
     rail=rail_review(folder,out,strip,control['frames'])
     rail_ok=rail is None or rail['verified']
+    access_channel=channel_review(folder,out,control)
+    channel_ok=access_channel is None or access_channel['verified']
     report=dict(schedule='scripted',guard=control,network=maps,vehicles=actors,repath=routing,
         dry_condition=weather(folder),
         endpoint_rule=access,interior_endpoint_events=interior,signal_control=validate_phases(folder),
         mechanical_sequence_and_traffic=verdict,opposing_overlap_pair_samples=overlap,
         expanded_screen=expanded,movement_screen_passed=movement_ok,upstream_followup_passed=followup_ok,
         search_gate=fence,search_gate_passed=gate_ok,
-        mechanism_verified=movement_ok and followup_ok and gate_ok and junction_ok and rail_ok)
+        mechanism_verified=movement_ok and followup_ok and gate_ok and junction_ok and rail_ok and channel_ok)
     if rail:
         report['rail']=rail
+        report['internal_access']=access_channel
     if junction:
         report['side_turn']=junction
         rows_out(out/'side-turn.csv',list(rows(folder/'side-turn.csv')))
+    if approach is not None:
+        report['west_inlet']=approach
+        rows_out(out/'west.csv',list(rows(folder/'west.csv')))
     rows_out(out/'vehicles.csv',individual)
     rows_out(out/'samples.csv',traces)
     rows_out(out/'endpoints.csv',ends)
