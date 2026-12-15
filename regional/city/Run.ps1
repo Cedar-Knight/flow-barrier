@@ -12,6 +12,7 @@ param(
     [switch]$Gap,
     [switch]$Drain,
     [switch]$TurnLimit,
+    [switch]$Rail,
     [switch]$Dry,
     [switch]$Reverse,
     [ValidateSet('Strict','Moving','Verified','Civil','Stable')][string]$Eligibility='Civil',
@@ -63,6 +64,9 @@ if($Separate){$Curb=$true}
 if($TurnLimit -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Reverse -or $Site -ne 3)){
     throw 'The side-turn test requires a forward Site 3 loan with the search gate and existing light.'
 }
+if($Rail -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Reverse -or $Site -ne 3)){
+    throw 'The articulated rail requires the surveyed forward Site 3 strip, gate and light.'
+}
 if($Gap -and $Mode -ne 'Street'){throw 'Gap selection is available only for Street.'}
 if($Curb){$ThroughOnly=$true}
 if($EndSignals -and $Mode -ne 'Street'){throw 'Manual phases require a Street trial.'}
@@ -103,6 +107,13 @@ if($Mode -in @('Street','Camera','View')){
     $paths+=@("$PSScriptRoot\road")
 }
 if($Mode -eq 'View' -or $Film){$paths+=@("$PSScriptRoot\screen")}
+if($Rail){
+    & $python -B "$PSScriptRoot\spine\build.py"
+    if($LASTEXITCODE){throw 'Rail preparation failed.'}
+    $refs+='/define:CITY_RAIL'
+    $paths+=@("$base\spine","$PSScriptRoot\spine")
+    $tool+=@("$PSScriptRoot\spine\build.py","$PSScriptRoot\..\show\src\Articulation.cs")
+}
 if($TurnLimit){
     $refs+='/define:CITY_TURN'
     $paths+=@("$PSScriptRoot\turns")
@@ -201,6 +212,7 @@ if($Mode -in @('Street','Camera','View')){
     if($Gap){Set-Content "$folder\gap.txt" -Encoding ascii -Value 'empty-return'}
     if($Drain){Set-Content "$folder\drain.txt" -Encoding ascii -Value 'no-new-approach'}
     if($TurnLimit){Set-Content "$folder\turn-limit.txt" -Encoding ascii -Value 'side-v1'}
+    if($Rail){Set-Content "$folder\rail.txt" -Encoding ascii -Value 'surveyed-v1'}
     if($Mode -eq 'Camera'){
         Set-Content "$folder\capture.txt" -Encoding ascii -Value "$CaptureRate"
         Set-Content "$folder\tracker.txt" -Encoding ascii -Value $Tracker

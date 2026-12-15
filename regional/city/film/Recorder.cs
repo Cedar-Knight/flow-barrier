@@ -37,6 +37,9 @@ namespace TidalCity {
         private Process encoder;
         private Stream feed;
         private StreamWriter frames;
+#if CITY_RAIL
+        private StreamWriter targets;
+#endif
         private Texture2D pixels;
 
         partial void PrepareReplay(){
@@ -61,7 +64,13 @@ namespace TidalCity {
             if(!encoder.Start())throw new Exception("No video encoder");
             feed=encoder.StandardInput.BaseStream;
             frames=new StreamWriter(FileAt("live.csv"));
-            frames.WriteLine("frame,unity,time,clock,action_t,action,state,returning,overlay,u0,v0,u1,v1,displayed,heading,read_at,bodies,units,unresolved");
+            string header="frame,unity,time,clock,action_t,action,state,returning,overlay,u0,v0,u1,v1,displayed,heading,read_at,bodies,units,unresolved";
+#if CITY_RAIL
+            header+=",pose,newest,zoom,joint,focus_x,focus_y,residual,stroke,guides";
+            targets=new StreamWriter(FileAt("tabs.csv"));
+            targets.WriteLine("frame,link,orange_x,orange_y,white_x,white_y");
+#endif
+            frames.WriteLine(header);
             pixels=new Texture2D(w,h,TextureFormat.RGB24,false);
             StartCoroutine(RecordLive());
         }
@@ -87,6 +96,9 @@ namespace TidalCity {
                 while(scans.Count>0&&scans.Peek().at<=aimed)lastScan=scans.Dequeue();
             }
             live.Scan(lastScan.at,lastScan.bodies,lastScan.units,lastScan.unresolved);
+#if CITY_RAIL
+            live.follower.Update(aimed,cue.at,displayed,cue.state,cue.returning);
+#endif
             live.Show((int)aimed,displayed,cue.state,cue.returning);
             prepared=Time.frameCount;
         }
@@ -105,12 +117,19 @@ namespace TidalCity {
                     var rgb=pixels.GetRawTextureData();
                     if(rgb.Length!=w*h*3)throw new Exception("RGB size changed");
                     feed.Write(rgb,0,rgb.Length);
+                    string details="";
+                    bool capture=images==64||images%768==320||(cue.state==3&&images%(filmRate*4)==0);
+#if CITY_RAIL
+                    details=live.follower.Inspect(images,camera,targets,live.borderDrawn);
+                    if((live.follower.working&&images%12==0)||images==24||images==48)capture=true;
+                    if(images%128==0)targets.Flush();
+#endif
                     frames.WriteLine(images+","+Time.frameCount+","+aimed.ToString("R",Inv)+","+Clock+","+
                          cue.at+","+cue.action+","+cue.state+","+(cue.returning?1:0)+","+live.drawn+","+
                          a.x.ToString("F4",Inv)+","+a.y.ToString("F4",Inv)+","+b.x.ToString("F4",Inv)+","+b.y.ToString("F4",Inv)+","+displayed+","+
-                         live.heading+","+lastScan.at+","+lastScan.bodies+","+lastScan.units+","+lastScan.unresolved);
+                         live.heading+","+lastScan.at+","+lastScan.bodies+","+lastScan.units+","+lastScan.unresolved+details);
                     if(images%128==0)frames.Flush();
-                    if(images==64||images%768==320||(cue.state==3&&images%(filmRate*4)==0)){
+                    if(capture){
                         File.WriteAllBytes(FileAt("live-"+images+".png"),pixels.EncodeToPNG());
                     }
                     recordedTime=aimed;images++;
@@ -122,6 +141,9 @@ namespace TidalCity {
             if(live!=null){live.Dispose();live=null;}
             if(pixels!=null)Destroy(pixels);
             if(frames!=null)frames.Dispose();
+#if CITY_RAIL
+            if(targets!=null)targets.Dispose();
+#endif
             if(encoder!=null){
                 try{
                     if(feed!=null)feed.Close();

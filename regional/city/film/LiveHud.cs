@@ -16,6 +16,10 @@ namespace TidalCity {
         internal readonly float distance,yaw;
         internal int drawn;
         internal int heading;
+#if CITY_RAIL
+        internal readonly Follow follower;
+        internal bool borderDrawn;
+#endif
         private int aim;
         private readonly Bezier[] border;
         private readonly Bezier[][] guides=new Bezier[3][];
@@ -34,6 +38,10 @@ namespace TidalCity {
             return v;
         }
         internal LiveHud(Street street){
+#if CITY_RAIL
+            follower=new Follow(street);
+            follower.Update(0,0,"BASE",0,false);
+#endif
             var first=street.links[0];
             var last=street.links[street.links.Length-1];
             a=first.witness[first.towardsEnd?0:16];
@@ -88,7 +96,11 @@ namespace TidalCity {
         internal void Show(int t,string action,int state,bool returning){
             if(t<64||Time.frameCount%12==0)backdrop.Keep(view,panel,false);
             var camera=ToolsModifierControl.cameraController;
+#if CITY_RAIL
+            follower.Aim((a+b)*.5f,yaw,distance);
+#else
             camera.SetOverrideModeOn((a+b)*.5f,new Vector2(yaw,56),distance);
+#endif
             color=state==0?normal:state==3?reversed:closed;
             aim=state==0?-1:state==3?1:0;
             stage.textColor=color;
@@ -110,6 +122,14 @@ namespace TidalCity {
                 }
                 stage.text=(returning?"归还中":"借用前")+"   ·   "+message;
                 status.text="标记车道已封口，暂停放行";
+#if CITY_RAIL
+                if(follower.working){
+                    stage.text=follower.Progress(returning);
+                    status.text="车道已封口，逐帧复核净空";
+                }else if(follower.pose>0&&follower.pose<416){
+                    stage.text="护栏暂停   ·   等待复核";
+                }
+#endif
             }
             frame.text="原生车流    ·    试验帧  "+t.ToString("N0",Host.Inv);
         }
@@ -117,13 +137,26 @@ namespace TidalCity {
             if(!active)return;
             var overlay=Singleton<RenderManager>.instance.OverlayEffect;
             Color tint=color;tint.a=.9f;
-            foreach(var b in border)overlay.DrawBezier(info,tint,b,.31f,.05f,.05f,-1f,1600f,false,true);
-            foreach(var b in guides[aim+1])overlay.DrawBezier(info,tint,b,.39f,.03f,.03f,-1f,1600f,false,true);
+#if CITY_RAIL
+            borderDrawn=!follower.inShot;
+            if(borderDrawn)
+#endif
+            {
+#if CITY_RAIL
+                foreach(var b in border)overlay.DrawBezier(info,tint,b,.14f,.05f,.05f,-1f,1600f,false,true);
+#else
+                foreach(var b in border)overlay.DrawBezier(info,tint,b,.31f,.05f,.05f,-1f,1600f,false,true);
+#endif
+                foreach(var b in guides[aim+1])overlay.DrawBezier(info,tint,b,.39f,.03f,.03f,-1f,1600f,false,true);
+            }
             heading=aim;
             drawn=Time.frameCount;
         }
         public void Dispose(){
             active=false;
+#if CITY_RAIL
+            follower.Dispose();
+#endif
             backdrop.Dispose();
             if(panel!=null)UnityEngine.Object.Destroy(panel.gameObject);
         }

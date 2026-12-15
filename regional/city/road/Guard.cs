@@ -112,6 +112,15 @@ namespace TidalCity {
                 if((cars[i].m_flags&Vehicle.Flags.Spawned)==0)continue;
                 var point=cars[i].GetLastFramePosition();
                 bool seen=false,near=false,tracked=false;
+#if CITY_RAIL
+                if(InRegion(point)){
+                    var profile=cars[i].Info;
+                    if(profile==null)r.invalid++;
+                    else if(RailOverlap(i,point,cars[i].GetLastFrameData().m_rotation,profile.m_generatedInfo.m_size,ref r)){
+                        r.live++;seen=true;
+                    }
+                }
+#endif
                 foreach(var e in street.links){
                     if((point-e.mid).sqrMagnitude>135*135)continue;
                     var info=cars[i].Info;
@@ -143,6 +152,15 @@ namespace TidalCity {
             for(int i=1;i<stopped.Length;i++){
                 if(((VehicleParked.Flags)stopped[i].m_flags&(VehicleParked.Flags.Created|VehicleParked.Flags.Deleted))!=VehicleParked.Flags.Created)continue;
                 Vector3 p=stopped[i].m_position;
+#if CITY_RAIL
+                if(InRegion(p)){
+                    var profile=stopped[i].Info;
+                    if(profile==null)r.invalid++;
+                    else if(RailOverlap(-i,p,stopped[i].m_rotation,profile.m_generatedInfo.m_size,ref r)){
+                        r.parked++;continue;
+                    }
+                }
+#endif
                 foreach(var e in street.links){
                     if((p-e.mid).sqrMagnitude>135*135)continue;
                     var info=stopped[i].Info;
@@ -163,6 +181,9 @@ namespace TidalCity {
         private void Set(int now,string action,Reading r){
             if(state!=Street.Base&&state!=Street.Borrowed&&
                (!first||!r.Empty||clearHits<2||tick<missingUntil))throw new Exception("Transition without clearance");
+#if CITY_RAIL
+            if(!RailLatched(action))throw new Exception("Unlatched rail");
+#endif
 #if CITY_TURN
             if(now==Street.Borrowed)sideTurn.Install(tick);
 #endif
@@ -197,6 +218,9 @@ namespace TidalCity {
             if(street==null)return;
             gapGate=File.Exists(Host.FileAt("gap.txt"));
             guard=Open("checks");
+#if CITY_RAIL
+            BeginRail();
+#endif
 #if CITY_TURN
             sideTurn=new SideTurn(street);
 #endif
@@ -230,6 +254,10 @@ namespace TidalCity {
         }
         private void CloseStreetFiles(){
             if(guard==null)return;
+#if CITY_RAIL
+            if(railLog!=null)railLog.Dispose();
+            if(exposure!=null)exposure.Dispose();
+#endif
 #if CITY_TURN
             if(sideTurn!=null)sideTurn.Dispose();
 #endif
@@ -242,19 +270,28 @@ namespace TidalCity {
         }
         private void StreetStep(){
             if(street==null||tick==0)return;
-            // Sample real vehicle bodies every four ticks, and in every protected
-            // transfer frame. Traffic truth is never used to request a loan.
+            // Sample real vehicle bodies every tick. Save detailed witnesses
+            // every fourth tick. This clearance path cannot request a loan.
             bool gated=state==Street.Withdrawn||state==Street.Reserved;
             bool scan=tick%32==0;
             Reading r=new Reading();
             if(scan){street.Verify(state);Reservations(ref r);scans++;}
+#if CITY_RAIL
+            bool due=BeforeRail();
+            if(due&&!scan){street.Verify(state);Reservations(ref r);}
+            if((scan||due)&&r.allocation==0)r.invalid++;
+            Physical(ref r,tick%4==0,true);
+#else
             Physical(ref r,tick%4==0,scan||gated);
+#endif
             bool available=missingUntil<0||tick>=missingUntil;
+#if CITY_RAIL
+            AdvanceRail(due,scan,available,r);
+#endif
             if(gated){
                 protection.WriteLine(tick+","+state+","+(returning?1:0)+","+(first?1:0)+","+(available?1:0)+","+
                     r.live+","+r.parked+","+r.onPath+","+(scan?1:0)+","+r.invalid+","+r.pending+","+r.matches);
-                // No physical motion in the Day 1 timing test. Cancel all
-                // accumulated dwell, even on a one-frame crossing between scans.
+                // Cancel accumulated dwell, even on a one-frame crossing between scans.
                 // Never invert or reopen until a fresh, continuous dwell succeeds.
                 if(!available||!r.Empty){
                     clearHits=0;
@@ -299,6 +336,9 @@ namespace TidalCity {
             if(!available){Note("NO_SIGNAL",state,r);return;}
             if(!first&&r.matches>0&&tick-entered>=128&&tick%128==0)Redirect();
             if(!first&&!returning&&state==Street.Withdrawn&&tick>=duration-street.holdFor-1536){
+#if CITY_RAIL
+                if(railStep!=0)return;
+#endif
                 // Cancel without ever setting the opposite direction. No movement
                 // has begun, so existing users may keep their original routes.
                 street.Apply(state,Street.Base);Note("CANCEL_SAME_DIRECTION",Street.Base,r);
@@ -310,6 +350,9 @@ namespace TidalCity {
                 Note(retry?"REARM":"CLEAR_WAIT",state,r);retry=false;return;
             }
             if(state==(returning?Street.Reserved:Street.Withdrawn)){
+#if CITY_RAIL
+                if(railStep!=RailTarget)return;
+#endif
                 if(tick-entered>=416)Set(returning?Street.Withdrawn:Street.Reserved,"INVERT_CLOSED",r);
                 return;
             }

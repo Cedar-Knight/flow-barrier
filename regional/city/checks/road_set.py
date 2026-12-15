@@ -13,6 +13,9 @@ def result(folder,out):
     probes=sorted({int(q['tick']) for q in rows(folder/'routes.csv')})
     restored=actions.get('RESTORED')
     x['after_return_ticks']=x['scanned_to']-restored if restored else None
+    x['rail_contacts']=None
+    x['rail_approved']=None
+    x['unknown_approach']=None
     x['probes']=len(probes)
     x['return_probe']=int((restored+128) in probes) if restored else None
     if x['completed'] and (folder/'owners.csv').is_file() and (folder/'fleet.csv').exists():
@@ -33,6 +36,11 @@ def result(folder,out):
         status='short_followup'
     else:
         verification=examine(folder,out)
+        if 'rail' in verification:
+            x['rail_contacts']=verification['rail']['body']['contacts']
+            x['rail_approved']=int(verification['rail']['verified'])
+        if 'side_turn' in verification:
+            x['unknown_approach']=verification['side_turn']['unknown_approach']
         if verification['mechanism_verified']:
             status='passed'
         elif not verification['mechanical_sequence_and_traffic']:
@@ -47,9 +55,12 @@ def result(folder,out):
             status='admission_flag'
         elif verification.get('side_turn',{}).get('verified') is False:
             status='turn_flag'
+        elif verification.get('rail',{}).get('verified') is False:
+            status='rail_flag'
         else:raise ValueError('Missing refusal code')
     x['screen_result']=status
     x['turn_limit']=int((folder/'turn-limit.txt').is_file())
+    x['rail']=int((folder/'rail.txt').is_file())
     to_json(out/'account.json',x)
     return x
 

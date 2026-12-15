@@ -1,0 +1,64 @@
+import sys
+from pathlib import Path
+import unittest
+import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'road'))
+import articulated as rail
+
+class RailProof(unittest.TestCase):
+    @staticmethod
+    def records():
+        state=0;since=0;arm=False;back=False;pose=0
+        ledger=[];protected={};scheduled={};events={}
+        # Two 416 tick dwells, two full strokes, 128 tick end stops.
+        gates={
+            32:('WITHDRAW',1),96:('CLEAR_WAIT',1),928:('INVERT_CLOSED',2),
+            1056:('OPEN',3),1152:('RETURN_WITHDRAW',2),1216:('CLEAR_WAIT',2),
+            2048:('INVERT_CLOSED',1),2176:('RESTORED',0)}
+        for tick in range(1,2209):
+            move=513<=tick<=928 or 1633<=tick<=2048
+            scan=move or tick%32==0
+            new=pose+(-1 if back else 1)*move
+            r=dict.fromkeys(rail.LABELS,0)
+            r.update(tick=tick,state=state,returning=int(back),armed=int(arm),entered=since,before=pose,
+                after=new,due=int(move),scan=int(scan),signal=1,units=9000*scan)
+            pose=new
+            ledger.append(r)
+            if state in (1,2):protected[tick]=r.copy()
+            if tick%32==0:scheduled[tick]=dict(**r,available=1)
+            if tick in gates:
+                action,future=gates[tick]
+                events[tick]=[dict(action=action,old=state,new=future)]
+                state=future;since=tick
+                if action=='CLEAR_WAIT':arm=True
+                if action in ('RESTORED','OPEN'):arm=False
+                if action=='RETURN_WITHDRAW':back=True
+        return ledger,protected,scheduled,events
+
+    def test_stroke(self):
+        result=rail.timing(*self.records())
+        self.assertEqual([result['on_ticks'],result['extra_path_scans']],[832,806])
+        self.assertEqual(result['spans'],[[513,928,0,416],[1633,2048,416,0]])
+
+    def test_bad_step(self):
+        for key in ('physical','parked','current','reservations','unknown','pending','signal','scan','contacts','due','after','armed','entered'):
+            data=self.records()
+            a=data[0][524];a[key]=int(not a[key]);data[1][525][key]=a[key]
+            with self.subTest(reason=key),self.assertRaises(ValueError):rail.timing(*data)
+
+    def test_early_or_missing_movement(self):
+        for k,v in [(309,1),(513,0),(929,415),(1203,0),(2081,1)]:
+            data=self.records()
+            data[0][k-1]['after']=v
+            with self.assertRaises(ValueError):rail.timing(*data)
+        ledger,*context=self.records()
+        with self.assertRaises(ValueError):rail.timing(ledger[1:],*context)
+
+    def test_cars_and_parked(self):
+        log=[dict(before=0,boxes=2,contacts=1,swept_live=1,swept_parked=1)]
+        samples=np.array([[1,101,0,0,1.5,3,1,.38],[1,-9,0,6,-1,3,1,-.12]])
+        self.assertEqual(rail.exposure(samples,log,None)['closest_vehicle'],-9)
+        for a,b in ((0,.1),(1,0),(2,1),(7,.5)):
+            copy=samples.copy()
+            copy[0,a]=b
+            with self.assertRaises(ValueError):rail.exposure(copy,log,None)

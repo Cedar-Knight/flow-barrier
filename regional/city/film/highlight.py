@@ -49,6 +49,16 @@ def plan(folder,metadata,gallery,script,timeline):
         (first('INVERT_CLOSED',True)-2*fps,restored+4*fps,'restoration')]
     if any(r['action']=='PROTECTED_HOLD' for r in actions):
         hold=first('PROTECTED_HOLD');spans.append((hold-fps,hold+2*fps,'veto'))
+    if 'rail' in metadata:
+        spans.append((0,3*fps,'divider'))
+        pieces=[]
+        for r in timeline:
+            if r['stroke']!='MOVE':continue
+            i=int(r['frame'])
+            if not pieces or i>pieces[-1][1]+1:pieces.append([i,i])
+            else:pieces[-1][1]=i
+        for start,end in pieces:
+            spans.append((start-2*fps,end+2*fps,'return_rail' if int(timeline[start]['returning']) else 'deploy_rail'))
     return merge(spans,fps,len(index)),natural
 
 def confirm(raw,cut,fps,source):
@@ -82,6 +92,10 @@ def export(name,output):
     proof=json.loads((EVID/'street'/name/'verification.json').read_text())
     audit=json.loads((EVID/'street'/name/'audit.json').read_text())
     check(proof['mechanism_verified'] and audit['files']['actions.csv']==digest(folder/'actions.csv'),'Unverified street')
+    if 'rail' in proof:
+        check('rail' in meta and proof['rail']['verified'] and meta['rail']['ledger']==digest(folder/'rail.csv')==
+              proof['rail']['files']['rail.csv'] and meta['rail']['projections']==digest(folder/'tabs.csv'),
+              'Unverified divider film')
     timeline=list(rows(folder/'live.csv'))
     windows,example=plan(folder,meta,list(rows(out/'vehicles.csv')),proof['guard'],timeline)
     fps=meta['fps']

@@ -16,6 +16,10 @@ CITY=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(CITY/'road'))
 import prove as proof
 from audit import check,rows,RUNS,EVID,to_json,write_csv,digest
+if __package__:
+    from . import visible
+else:
+    import visible
 
 def sequence(folder,frames):
     events=list(rows(folder/'actions.csv'))
@@ -51,14 +55,16 @@ def sequence(folder,frames):
                 measurement=(int(s['physical'])+int(s['parked']),int(s['reservations']),int(s['pending'])+int(s['unknown']))
             check(tuple(int(r[k]) for k in ('bodies','units','unresolved'))==measurement,'Incorrect displayed count')
         u,v,x,y=[float(r[k]) for k in ('u0','v0','u1','v1')]
-        check(.01<u<x<.99 and .1<min(v,y) and max(v,y)<.9,'Off-screen road or inverted guide')
+        close='pose' in r and visible.placement(r)
+        if close:check(u<x,'Inverted street axis')
+        else:check(.01<u<x<.99 and .1<min(v,y) and max(v,y)<.9,'Off-screen road or inverted guide')
         if idx==0 or any(r[k]!=previous[k] for k in ('displayed','state','returning')):
             sections.append(dict(frame=idx,tick=round(tick,3),event=display,returning=int(ret),state=state))
         previous=r
     check(frames and j==len(events),'Video cuts off the last action')
     return sections
 
-def decode(movie,frames,fps):
+def decode(movie,frames,fps,targets=None,samples=None):
     cap=cv2.VideoCapture(str(movie))
     check(cap.isOpened() and abs(cap.get(cv2.CAP_PROP_FPS)-fps)<.005,'Video clock')
     cnt=0
@@ -73,6 +79,10 @@ def decode(movie,frames,fps):
             # Test every frame at low spatial resolution, and all uncompressed
             # stills pixel by pixel. The HUD is intentionally in the picture.
             check(pix[::12,::12,1].std()>8,'Blank or unrendered scene')
+            if targets is not None and frames[cnt]['stroke']=='MOVE':
+                hits,contrast,warm=visible.optical(pix,targets[cnt])
+                samples.append(dict(frame=cnt,tick=frames[cnt]['time'],pose=frames[cnt]['pose'],
+                    returning=int(frames[cnt]['returning']),matched=hits,contrast=contrast,warmth=warm))
             if cnt in refs:
                 raw=cv2.imread(str(refs[cnt]))
                 check(raw is not None and raw.shape==pix.shape,'Missing lossless sample')
@@ -92,7 +102,11 @@ def analyse(folder,out,partial=False):
     native=(folder/'survey.log').read_text(encoding='utf8')
     check(f'Recorded live images={len(frames)} fps={fps}' in native,'Unfinished encoder')
     movie=folder/'street.mp4'
-    video=decode(movie,frames,fps)
+    use_rail=(folder/'rail.txt').is_file()
+    check(use_rail==('pose' in frames[0]),'Unverified rail film')
+    targets=visible.projected(folder,frames) if use_rail else None
+    tests=[]
+    video=decode(movie,frames,fps,targets,tests)
     clock=np.array([float(r['time']) for r in frames])
     lead=np.array([int(r['clock']) for r in frames])-clock
     steps=np.diff(clock)
@@ -120,6 +134,7 @@ def analyse(folder,out,partial=False):
         median_step=round(float(np.median(steps)),3),max_step=round(float(max(steps)),3),
         max_lead=round(float(max(lead)),3),min_lead=round(float(min(lead)),3),
         check_images=video,sections=sections,linked_lifetimes=dict(Counter(c['phase'] for c in gallery)))
+    if use_rail:summary['rail']=visible.summary(folder,out,frames,tests,partial)
     to_json(out/('partial.json' if partial else 'film.json'),summary)
     proof.rows_out(out/'events.csv',sections)
     proof.rows_out(out/'vehicles.csv',gallery)
