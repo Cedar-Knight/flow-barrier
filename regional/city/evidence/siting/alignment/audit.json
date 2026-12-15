@@ -1,0 +1,21 @@
+{
+  "files": {
+    "exposures.csv": "fb06c13aca8a01091c62f67fd2acd2cbd04a3e94c76a4eadfe0b003a264dbbc9",
+    "points.csv": "8538602e2724c3fe99a5dc4dbf00622353af38a041d4fc5ca889203b9a6dd138",
+    "summary.csv": "7425e00a1b5c5d8c381915f9cb0887eab8a54929c1d3369a20426f6904616785"
+  },
+  "reference": {
+    "joints": 57129,
+    "max_mm": 1.596,
+    "p95_mm": 1.1886,
+    "sha256": "226e16289fc3ef721e3e79e145e6327a0da8f9bd5189e6f93ca5b186b8929845",
+    "source": "line05"
+  },
+  "sources": {
+    "alignment.md": "433f03887983c447027876a149a2d6646e387e769bea82137b0e6b9ab23bc6f5",
+    "lanes.csv": "04cfe9bd64c47bc404a9b8b21395750c7dbf68ae1b6231904e4237f661ff1fda",
+    "potential.csv": "a2f15bb4b40f062e0a0cfb1286ec7b80a8bb44dcb3aeb15abcb8081e39876013",
+    "profiles.csv": "a1f6521911b453478c3296ea863b0f4c1ac66cb62bfaa18b6ea21c8fbf0ba0af",
+    "streets.csv": "10c87d79d8092580eb997f6beb616dc431b6132c528a811e6ffcff58e88d4811"
+  }
+}

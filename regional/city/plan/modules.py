@@ -11,14 +11,17 @@ from layouts import EVID,HERE,digest,rows,to_json,check,write_csv
 sys.path.insert(0,str(HERE.parent/'spine'))
 from build import configure,SOURCE
 
-def geometry(links):
+def lateral_profile(links):
     check(links>=2 and links%2==0,'Even link count required')
     u=1-np.abs(np.linspace(-1,1,links+1))
     t=np.arange(417)[:,None]/416
     def smooth(v):
         x=np.clip(v,0,1)
         return (10-15*x+6*x*x)*x*x*x
-    z=6*(.92*smooth((t-.585*u*(1+u-u*u))/.415)+.08*smooth(t))
+    return 6*(.92*smooth((t-.585*u*(1+u-u*u))/.415)+.08*smooth(t))
+
+def geometry(links):
+    z=lateral_profile(links)
     dz=np.diff(z,axis=1)
     if np.max(abs(dz))>=2:return False,None,None
     dx=np.sqrt(4-dz**2)

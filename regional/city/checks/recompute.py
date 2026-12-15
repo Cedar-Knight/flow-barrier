@@ -475,6 +475,8 @@ def cameras():
     from slow_labels import audit as check_slow
     from layout_ledger import verify as check_layouts
     check_layouts(E/'siting/layouts')
+    from axis_audit import verify as verify_curves
+    verify_curves(CITY)
     from instant_ledger import verify as instant_check
     for proof in sorted((E/'depth').glob('*/summary.json')):
         audit_depth(proof.parent)
