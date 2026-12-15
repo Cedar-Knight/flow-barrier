@@ -109,11 +109,24 @@ def validate(root):
         ledger=p/'clock.csv.gz'
         require(summary['ledger']==sha(ledger) and summary['run']==name,'Changed film clock')
         street=root/'street'/name
-        with (street/'motion.csv').open() as f:
-            positions=series(csv.DictReader(f),summary['limit'])
+        if (street/'cancelled_rail.json').is_file():
+            cancelled=read(street/'cancelled_rail.json')
+            require(cancelled['movement_ticks']==0 and cancelled['checked_ticks']==summary['limit'] and
+                    cancelled['raw_ledger']==summary['rail'] and not (street/'motion.csv').exists() and
+                    not (p/'film.json').exists() and not (p/'highlight.json').exists(),'Invalid cancellation')
+            positions=series([],summary['limit'])
+        else:
+            with (street/'motion.csv').open() as f:
+                positions=series(csv.DictReader(f),summary['limit'])
         with gzip.open(ledger,'rt') as f:
             result=compare(csv.DictReader(f),positions)
         require(all(summary[k]==v for k,v in result.items()),'Mismatched clock audit')
+        if (p/'cancelled.json').exists():
+            info=read(p/'cancelled.json')
+            require((street/'cancelled_rail.json').exists() and result['motion']==0 and
+                    result['passed'] and not info['admitted'] and info['clock']==sha(file)
+                    and info['frames']==result['frames'] and info['name']==name and
+                    info['frame_ledger']==summary['frames_source'],'Invalid cancelled clip')
         proof=street/'verification.json'
         if proof.exists():
             require(read(proof)['rail']['files']['rail.csv']==summary['rail'],'Unmatched mechanism')

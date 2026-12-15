@@ -1,0 +1,14 @@
+{
+  "departure_body.csv": "55aeee9714b7be9fb48a9fe3a2c0d3c1d4ea808f2e2030a8a580ad011a13c6c9",
+  "departure_samples.csv": "f2daca66572ec547814de534be16f99a987f6ddc9d31608362046855667b24b0",
+  "note": "x and z are local metres. dx and dz are half extents of the projected box. x10 and z10 are world decimetres.",
+  "source": {
+    "cars.bin": "2b26b2f09161cd931053b37c127980339d147646f35180ae030836e5311f66bb",
+    "envelope.csv": "f0a9089bf6657bc41944b45f8d617231259f95dedc298d62d7423e07f95c7373",
+    "pins.csv": "121a2245f6f4ed48791922ff1fa21d738e669bd16db617a227ccafc92fddbc50"
+  },
+  "world_origin_m": [
+    -574.989136,
+    -320.312317
+  ]
+}

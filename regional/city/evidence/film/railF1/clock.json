@@ -1,0 +1,21 @@
+{
+  "display_ahead": 90,
+  "display_mismatch": 81,
+  "first": 10.4761,
+  "frames": 19111,
+  "frames_source": "07fd6a24b9b259bad790f587375bf3cee26d1d6950de099bd26d7db983edf087",
+  "last": 57343.0886,
+  "latest_error_steps": 2.3e-05,
+  "latest_mismatch": 0,
+  "ledger": "81b0d83a2b2ab3ccd06e346c57e92ef5c68a438b06d5be4d723c7f648dc07c3c",
+  "limit": 57344,
+  "limited_frames": 0,
+  "max_limit_ticks": 0.0,
+  "motion": 280,
+  "passed": false,
+  "peak_error_steps": 3.314905,
+  "rail": "ac7abea4ba5866d664589d2bebe1e9e6976cca7d7fe33fd895fac92d98f11c8f",
+  "run": "railF1",
+  "source": "reference",
+  "stale_counts": 0
+}

@@ -1,0 +1,3 @@
+id,state,begin,end,samples,advancing,worst_tick,pose,min_gap_m,model,identity
+15358,3,44046,44061,16,0,44046,416,-1.948159,Hatchback,9698
+15358,3,44078,44093,16,0,44078,416,-1.784145,Hatchback,9698

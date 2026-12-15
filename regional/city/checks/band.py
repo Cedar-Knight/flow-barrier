@@ -13,11 +13,12 @@ def gauge(data):
     check(len(records)==len(data)==50,'Band coverage')
     results=[]
     for n in (512,1024):
+        check({ray for nn,ray in records if nn==n}==set(range(-1,24)),'Band angle coverage')
         a=records[n,-1]
         x0,x1,rows,pixels=[int(a[k]) for k in ('x0','x1','rows','pixels')]
         # 400 x 500 mm target, plus two out-of-height witnesses.
         check(abs(x0-.4*n)<=1 and abs(x1+1-.6*n)<=1 and abs(rows-.25*n)<=1 and
-              pixels==rows*(x1-x0+1),'Reference rectangle or height clipping failed')
+              pixels==rows*(x1-x0+1) and float(a['scale'])==1,'Reference rectangle or height clipping failed')
         maximum=0;ray=-1
         for i in range(24):
             b=records[n,i]

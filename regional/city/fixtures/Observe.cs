@@ -23,6 +23,9 @@ namespace TidalCity {
         private static float lampScale;
         private static int lamps;
         private static bool measured;
+#if CITY_GRADE
+        private static StreamWriter materials;
+#endif
         internal static void Measure(){
             if(lamp==null||measured)return;
             measured=true;
@@ -35,6 +38,10 @@ namespace TidalCity {
             if(!CitiesHarmony.API.HarmonyHelper.IsHarmonyInstalled)throw new Exception("CitiesHarmony missing");
             catalog=new StreamWriter(Host.FileAt("fixtures.csv"));
             catalog.WriteLine("shot,focus,frame,segment,name,x,y,z,metres_w,metres_h,metres_d,scale,yaw,active,lower_radius_m");
+#if CITY_GRADE
+            materials=new StreamWriter(Host.FileAt("materials.csv"));
+            materials.WriteLine("shot,frame,segment,name,x,y,z,decal,shader");
+#endif
             observer=typeof(Fixtures).GetMethod("Record",BindingFlags.Public|BindingFlags.Static);
             api=new Harmony(Owner);
             foreach(var m in typeof(PropInstance).GetMethods(BindingFlags.Public|BindingFlags.Static)){
@@ -82,6 +89,12 @@ namespace TidalCity {
                 if(lamps>0&&(info.m_mesh!=lamp||lampScale!=scale))Host.Log("ERROR Lamp geometry differs");
                 lamp=info.m_mesh;lampScale=scale;lamps++;
             }
+#if CITY_GRADE
+            string shader=info.m_material==null||info.m_material.shader==null?"unknown":info.m_material.shader.name;
+            materials.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                "{0},{1},{2},{3},{4:R},{5:R},{6:R},{7},{8}",pass,watch,id.NetSegment,key,
+                position.x,position.y,position.z,info.m_isDecal?1:0,shader.Replace(',',' ')));
+#endif
             catalog.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
                 "{0},{1},{2},{3},{4},{5:R},{6:R},{7:R},{8:R},{9:R},{10:R},{11:R},{12:R},{13},{14:R}",
                 pass,focus,watch,id.NetSegment,key,position.x,position.y,position.z,s.x,s.y,s.z,scale,angle,active?1:0,LowerRadius(info.m_mesh,scale)));
@@ -89,6 +102,9 @@ namespace TidalCity {
         internal static void Stop(){
             watch=-1;
             Host.Log("Fixture lamp observations="+lamps+" measured="+measured);
+#if CITY_GRADE
+            if(materials!=null){materials.Dispose();materials=null;}
+#endif
             if(catalog!=null){catalog.Dispose();catalog=null;}
             foreach(var m in patched)api.Unpatch(m,observer);
             patched.Clear();
@@ -153,6 +169,12 @@ namespace TidalCity {
             File.WriteAllBytes(FileAt("station-"+shot+".png"),bitmap.EncodeToPNG());
             Log("Observed fixtures "+segment+" frame="+Time.frameCount);
             try{Fixtures.Measure();}catch(Exception e){Log("Band sample error "+e);}
+#if CITY_GRADE
+            if(shot==0){
+                try{TemplateLevel.Test();}
+                catch(Exception e){Log("Template probe failure "+e);}
+            }
+#endif
             arrived=Time.frameCount;waiting=false;shot++;
         }
         partial void EndReplay(){

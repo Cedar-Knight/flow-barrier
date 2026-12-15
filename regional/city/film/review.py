@@ -109,7 +109,11 @@ def analyse(folder,out,partial=False):
     movie=folder/'street.mp4'
     use_rail=(folder/'rail.txt').is_file()
     check(use_rail==('pose' in frames[0]),'Unverified rail film')
-    targets=visible.projected(folder,frames) if use_rail else None
+    cancelled=any(x['event']=='CANCEL_SAME_DIRECTION' for x in sections)
+    if cancelled:
+        check(not partial and use_rail and all(int(f['state'])<2 and float(f['pose'])==0 and
+              f['stroke']!='MOVE' for f in frames),'Movement in cancelled capture')
+    targets=visible.projected(folder,frames) if use_rail and not cancelled else None
     tests=[]
     video=decode(movie,frames,fps,targets,tests)
     clock=np.array([float(r['time']) for r in frames])
@@ -120,6 +124,17 @@ def analyse(folder,out,partial=False):
     check(0<=clock[0]<100,'Invalid start')
     if not partial:check(span-100<=clock[-1]<=span,'Limited capture interval')
     else:check('INTERRUPTED' in native or 'finished=False' in native,'Partial label on a finished exchange')
+    if cancelled:
+        # A recording of a refusal cannot qualify as a crossing or a highlight.
+        check(timings['motion']==0 and timings['frames']==len(frames) and
+              sections[-1]['event']=='CANCEL_SAME_DIRECTION','Incomplete cancelled recording')
+        summary=dict(name=folder.name,digest=digest(movie),frame_ledger=digest(folder/'live.csv'),
+            clock=digest(out/'clock.json'),admitted=False,reason='Cancelled in the original direction',
+            fps=fps,frames=len(frames),check_images=video,sections=sections)
+        to_json(out/'cancelled.json',summary)
+        proof.rows_out(out/'events.csv',sections)
+        print(folder.name,'cancelled',len(frames),'frames,',len(video),'stills')
+        return summary
     gallery=[]
     control=None if partial else proof.safety(folder,True)
     if control and control['opened'] and control['restored']:

@@ -1,0 +1,24 @@
+{
+  "decoded": 1195,
+  "first_passage_second": 26.05,
+  "fps": 20,
+  "linked_example": {
+    "end_before": "13459",
+    "end_s": "672.95",
+    "first_frame": "13190",
+    "first_s": "659.5",
+    "first_tick": "39576",
+    "identity": "8496",
+    "last_tick": "40384",
+    "metres": "320.0",
+    "phase": "borrowed",
+    "vehicle": "7984"
+  },
+  "max_frame_mean_error": 1.50647,
+  "mean_abs_error": 0.75727,
+  "rule": "Chronological selections at source rate. First linked borrower. No synthetic frames or audio.",
+  "run": "railF2",
+  "seconds": 59.75,
+  "source_sha256": "65ca18c05d547a8f467d282bd8a1b913e5e5a26a020b4ec238a569ef7f10add8",
+  "video_sha256": "4837d0967c03fe43b85c28f8cb1bdc98deb7b2f4138703db5f6a3cc909374fad"
+}

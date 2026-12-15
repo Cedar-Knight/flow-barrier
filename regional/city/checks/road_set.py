@@ -50,6 +50,11 @@ def result(folder,out):
     elif x['cancelled']:
         if (folder/'rail.txt').exists():
             item=articulated.cancelled(folder,out,list(rows(folder/'strip.csv')),x['planned'])
+            if (folder/'arrivals.txt').exists():
+                import arrivals
+                policy=arrivals.review(folder,out,inside.SEG)
+                check(policy['restored'],'Access policy still active after cancellation')
+                to_json(out/'cancelled_curb.json',policy)
             x['rail_contacts']=item['body']['contacts']
             x['rail_approved']=0
         status='cancelled'
@@ -99,6 +104,9 @@ def result(folder,out):
     x['film']=int((folder/'film.txt').is_file())
     x['channel']=int((folder/'channel.txt').is_file())
     x['curb_freeze']=int((folder/'curb-freeze.txt').is_file())
+    if x['rail_profile']=='bow-v4':
+        from cache_bypass import archive
+        archive(folder,out.parents[1])
     to_json(out/'account.json',x)
     return x
 

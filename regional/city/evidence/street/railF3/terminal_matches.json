@@ -1,0 +1,20 @@
+{
+  "excerpts": "52dd2ae64d7497a48130ecc73f89cca984c349a664a515aa378f900cb7391e8d",
+  "source": {
+    "cars.bin": "2b26b2f09161cd931053b37c127980339d147646f35180ae030836e5311f66bb",
+    "curb-ends.csv": "35587a6a979bc3e302ca092d6b1bf2dd4139fc2d61064b861ad43df2f57e30ff",
+    "fleet.csv": "31b8e6ede641924b5c2f9925284ddcab2ebb297c5804d301c8e536d18fd846dd",
+    "life.csv": "d67c9912a087cce6021a620826fb8edd172d886932cb4b77bf82c7046fef950d",
+    "segments.csv": "6f66b8bbff97ab793f09b027a692217eea00792f958355a04f2225881aba81a2",
+    "strip.csv": "bd4bf6e2e67a0efd7f85e1f4ca206f0de3ccc6a8f94c4c01e2f6034f4edb587f"
+  },
+  "summary": {
+    "endpoint_polls": 502,
+    "farthest": null,
+    "matched_polls": 346,
+    "sole_end_polls": 0,
+    "sole_scans": 0,
+    "unique_over_250m": 0,
+    "unique_sole": 0
+  }
+}

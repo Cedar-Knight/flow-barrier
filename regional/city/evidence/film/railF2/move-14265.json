@@ -1,0 +1,15 @@
+{
+  "name": "railF2",
+  "rule": "Closest observed pose to 208 out of 416 with at least three visible reflector pairs.",
+  "selected": {
+    "contrast": "153.0",
+    "frame": "14265",
+    "matched": "9",
+    "pose": "209",
+    "returning": "1",
+    "tick": "42799",
+    "warmth": "198.0"
+  },
+  "sha256": "ba97e6e4daf90fe446da5cc5a6ce3e377cac9e5a833763e99af27f0c2f7a4790",
+  "source": "65ca18c05d547a8f467d282bd8a1b913e5e5a26a020b4ec238a569ef7f10add8"
+}

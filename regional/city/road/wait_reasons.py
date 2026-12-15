@@ -1,5 +1,6 @@
 """Count the overlap of path vetoes, vehicle presence and missing clearance."""
-from collections import Counter
+from collections import Counter,defaultdict
+import gzip
 import json
 from prove import RUNS,EVID,rows,rows_out,check,digest
 
@@ -22,7 +23,14 @@ def study(name):
     times={r['action']:int(r['tick']) for r in rows(path/'actions.csv')}
     start=times['WITHDRAW'];opening=times['OPEN']
     holders={int(r['tick']):r for r in rows(folder/'holders.csv')}
+    # Keep the small native file verbatim so an offline check can associate
+    # multiple units with one owner without using the original simulation.
+    raw=path/'owners.csv'
+    (folder/'owners.csv.gz').write_bytes(gzip.compress(raw.read_bytes(),compresslevel=6,mtime=0))
+    census=defaultdict(list)
+    for r in rows(raw):census[int(r['tick'])].append(r)
     data=[]
+    solo=[]
     for r in rows(path/'checks.csv'):
         t=int(r['tick'])
         if not start<t<=opening:continue
@@ -30,13 +38,25 @@ def study(name):
         expected=t%256==0
         check((holder is not None)==expected,'Owner sampling interval')
         services=None
+        only=None
+        distance=None
         if expected:
             count=int(holder['vehicle_slots'])
             services=int(holder['service_lifetimes'])
-            check(int(holder['path_units'])==int(r['reservations']),'Reservation count')
+            pool=census.get(t,[])
+            units={item['unit'] for item in pool}
+            ids={item['id'] for item in pool if item['type']=='vehicle'}
+            check(len(units)==int(holder['path_units'])==int(r['reservations']) and len(ids)==count,
+                  'Reservation count')
+            if len(units)>1 and len(ids)==1 and all(q['type']=='vehicle' for q in pool):
+                only=int(next(iter(ids)))
+                dist={float(q['distance']) for q in pool}
+                check(len(dist)==1,'Inconsistent owner distance')
+                distance=next(iter(dist))
+                solo.append((t,distance))
         data.append(dict(run=name,tick=t,kind=classify(r),
             **{k:int(r[k]) for k in ('available','pending','unknown','reservations','physical','parked','current')},
-            vehicles=count if expected else None,services=services))
+            vehicles=count if expected else None,services=services,single_holder=only,midpoint_m=distance))
     check([r['tick'] for r in data]==list(range(start+32,opening+1,32)),'Incomplete readiness history')
     subtotal=Counter(r['kind'] for r in data)
     service=[r for r in data if r['services'] is not None and r['reservations']]
@@ -44,6 +64,7 @@ def study(name):
         for k in ('signal','unresolved','path_only','path_and_body','body_only','clear_at_poll')},
         path_only_pct=round(subtotal['path_only']*100/len(data),4),
         owner_polls_with_routes=len(service),with_service=sum(r['services']>0 for r in service),
+        multiple_units_one_vehicle=len(solo),farthest_single_m=max((x[1] for x in solo),default=None),
         last_route=max((r['tick'] for r in data if r['reservations']),default=None))
     return summary,data
 

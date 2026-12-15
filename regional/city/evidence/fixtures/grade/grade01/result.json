@@ -1,0 +1,30 @@
+{
+  "files": {
+    "crossfalls.csv": "08deccb227c95d15e1ddeec33c31cae677794cde71f78c225c4badb962235545",
+    "fixtures.csv": "bf1cccec7f2520e983411f02a5a4f4b6bc598f8c6b02ad7b2be3811b8d5d1b56",
+    "materials.csv": "6c0087e69dfb404c0810b2a0fb45b78e26f15da68caeeceb2b7364975184ab6e",
+    "template.csv": "5488d34cab33795730e3c8f6ce5a2a7b3abd866f4551fe4912246d19613b4749"
+  },
+  "raw": {
+    "crossfalls.csv": "4e2ea9708ba317293ce1c1f57cb6bcb6c5ca2d8ed3d24cc0e2d95f0d8e1ca6cc",
+    "fixtures.csv": "0335cd03d41bb9dbe471a99b7b2f3b7c96c946cff2889e097708242fa8c33910",
+    "materials.csv": "03ce52adeafb8b8dad508b9a0f24c19ab8a82408d97599c42d15e24aa306f77b",
+    "stations.csv": "db09a4e5ae95ec04b8c22c741b618c59e36f295445b849e7c78445130348de4c",
+    "survey.log": "a146a4c3b002c5d407b1a61ef0ff2014a10124be157ab4c7a41b689f00a17df2",
+    "template.csv": "b29ea32c55ad39707b41f59397e2b5e07ccbbc8bb64fe013b4d98cba7b858680",
+    "versions.csv": "e2df9208f8b6698ea4e45de8ca429a0851d0c70b43537a1b67225b3a092df97d"
+  },
+  "run": "grade01",
+  "test": {
+    "calibrated": false,
+    "decal_flags": 10,
+    "manhole_observations": 10,
+    "position_count": 5,
+    "profile": {},
+    "projection": null,
+    "sample_count": 6,
+    "shaders": [
+      "Custom/Props/Decal/Solid"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "first": "a01b69e47872588e84b813d7c8c8a1e3d91df9b880b4b86ac34dad9e98a7198e",
+  "paths": "961ff343439c4015ec26d812dc5a5876c17a656eb19fa1347a005064aa0db965",
+  "source": {
+    "actions.csv": "668a8698d202ea6b8ac63f5c754544bc048c586333a8e659382fa9300efab602",
+    "cars.bin": "2c7fe5ee3530028ee3c0a3716e7d99f776ab5d773bdc0a0127bbbadf08e67770",
+    "life.csv": "0bac5510f46c7d3ab5d2f94fb8af7697b93e451bbb58e6b3c50515b61143e4eb"
+  },
+  "summary": {
+    "arrival_steps": null,
+    "departure_steps": null,
+    "earlier_donor": [],
+    "end_inclusive": 29248,
+    "exposure": 24640,
+    "first_within_8": 4149,
+    "observed_new": 4149,
+    "opening": {
+      "both": 0,
+      "curb_only": 0,
+      "curb_without_other_lane_veto": 0,
+      "neither": 52,
+      "polls": 398,
+      "route_only": 346
+    },
+    "outside_on_first": [],
+    "slot5_first": 28,
+    "start_exclusive": 4608,
+    "through": 4,
+    "went_west_outside": []
+  }
+}

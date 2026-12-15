@@ -1,0 +1,25 @@
+{
+  "admitted": false,
+  "clock": "2514213b5fbc278ef981e93a329ed0a51751308d8e2140ecc95e2ae1b6f4ce7a",
+  "fps": 20,
+  "frames": 19111,
+  "max_mae": 2.836,
+  "projections": "e618bcf5b443b25685422b992da22cdfe1efd636fc44df4fe69a10fb78469376",
+  "reason": "Unsynchronised annotation and joint pose",
+  "run": "railF1",
+  "sequence_error": null,
+  "sha256": "ab5da5e83fab234957cedb9b8224d49bc20a04a52d4723989db5c941f67dbc5d",
+  "stills": 79,
+  "visibility": [
+    {
+      "confirmed": 140,
+      "confirmed_pct": 100.0,
+      "frames": 140
+    },
+    {
+      "confirmed": 140,
+      "confirmed_pct": 100.0,
+      "frames": 140
+    }
+  ]
+}

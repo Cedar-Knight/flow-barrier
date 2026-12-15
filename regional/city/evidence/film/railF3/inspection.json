@@ -1,0 +1,27 @@
+{
+  "decoded": 1427,
+  "episodes": 2,
+  "explanation": "Static envelope overlap in a rejected trial. Every frame carries the notice. No efficacy claim.",
+  "fps": 20,
+  "frames_with_flag": 11,
+  "index": "c8cdf3f64774f2597daffdc14fd4b804906b99cd58580613bb28b3d99df3025a",
+  "linked_example": {
+    "end_before": "13968",
+    "end_s": "698.4",
+    "first_frame": "13741",
+    "first_s": "687.05",
+    "first_tick": "41232",
+    "identity": "9038",
+    "last_tick": "41912",
+    "metres": "322.5",
+    "phase": "borrowed",
+    "vehicle": "11354"
+  },
+  "max_unlabelled_area_error": 1.54953,
+  "proof": "18ccc3c61e5b65ee93f20dda9c657261e00865b54b6ee41758209d986a422c87",
+  "purpose": "rejected-static-envelope-v1",
+  "run": "railF3",
+  "seconds": 71.35,
+  "source_sha256": "699deb0455640e0d736e57b49c22da66a3b1771722dd2ca276adaa7466355e0e",
+  "video_sha256": "fbaad357d3944a08ba945b3e8b37b3c985d13ef5c050611d897a2a6e194d66ee"
+}

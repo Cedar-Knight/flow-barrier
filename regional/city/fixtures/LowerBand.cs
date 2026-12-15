@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace TidalCity {
     internal static class LowerBand {
-        private static Mesh Calibration(){
+        internal static Mesh Calibration(){
             // Use the same built-in one-metre primitive in both passes. The
             // shared mesh belongs to Unity and must not be destroyed.
             Mesh cube=Resources.GetBuiltinResource<Mesh>("Cube.fbx");
