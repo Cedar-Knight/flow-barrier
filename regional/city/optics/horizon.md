@@ -1,0 +1,7 @@
+# Decision duration diagnostic
+
+This is a supplementary analysis, added after fitting the site order on rank01 and before processing rank02. It changes neither the frozen ranking nor any control rule. Use the original 128-tick polls, without overlap. Score the selected subset, both road ends and all five image streams. Count neutral, missing, reversed and retained calls explicitly. Include an always-neutral comparator. Record raw votes and a simple two-poll persistence check to reveal short false alarms. The second check suppresses a single call. Missing inputs break a streak and remain missing.
+
+Take each consecutive run of a single nonzero reference sign as one observed episode. Never bridge neutral polls, changes of sign or the break between experiments. Record left and right censoring, the first matching call, the number of later consecutive reference polls, and the maximum observed duration. A single 128-tick poll is a sample window. Its recommendation is available only at its end.
+
+For scale only, compare the remaining observed duration at a first call with the measured request-to-open times from [the three scripted trials](../evidence/street/exchange_times.csv). The clocks are in simulation ticks. These different runs cannot tell us the counterfactual opening time, queue remaining on arrival or benefits of activation. No true label, decision or opening action is sent back to the game. No additional tuning on rank02.
