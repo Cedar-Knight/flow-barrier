@@ -13,7 +13,7 @@ from metrics import EVID,RUNS,check,rows,save,to_json,digest,analyse
 from examples import validate,run as original_frames
 from depth_match import match,aggregate
 
-def estimates(folder,stage):
+def estimates(folder,stage,instant=None):
     settings=json.loads((folder/'worker.json').read_text())
     for src,expected in settings.items():
         check(Path(src).name==src and digest(stage/src)==expected,'Sensor implementation changed '+src)
@@ -56,6 +56,8 @@ def estimates(folder,stage):
                 outputs.append(dict(box=features[obj.index,:4].tolist(),stopped=bool(obj.stopped),
                                     sign=int(obj.sign),weak=obj.key<0))
             observed[site,index]=dict(t=at,objects=outputs,proposals=n)
+            if instant is not None:
+                observed[site,index]['inventory']=instant(instances[site].track,packet,features,float(row['model_ms'])>=0)
         check(not f.read(1),'Unmatched feature packets')
     check(residual<.01 and len(instances)==5,'Optical replay mismatch')
     return observed,round(float(residual),7)
