@@ -1,0 +1,48 @@
+{
+  "exclusion": "",
+  "files": {
+    "fixtures.csv": "622ada8833c7eb98e59d3f177c6283403f6cde863c3533a6a96d170631185872",
+    "light-base.csv": "fdb98c05e028738595134c1c99d799f33c9ffd2d0577afc211a3fb3b53091bbd",
+    "stations.csv": "157850234e11ed12187982738d7296467a10c331427491145b450c1321aacc5e"
+  },
+  "raw": {
+    "fixtures.csv": "67d6ce2898ebdfb509e3274130d42f91821c810030ae0d3f099c0548955ddbd6",
+    "light-base.csv": "ff58618e0b178c0801f7c54247712070e1cb9929c3eca9554ecc5c5d70d6eee1",
+    "station-0.png": "f663d2d2361976ed7d38770c124e5729f68d0743614e3ec495e6fb7e2c63f07d",
+    "station-1.png": "8db6d5d99938dfc794096f1db183a28b1ba26660dac302ed650e696699655605",
+    "station-10.png": "eb24511e8ae7878c29fe6a9e84a46d2a1bbc5e184cb1449af47d6a8497bd6acd",
+    "station-11.png": "b7cfec77e00fc243d868d3b53759b16b7755c7d57bafc07ef293c57601fe7c96",
+    "station-2.png": "5b645c7a815e1eb1170eef5022c5487098465063ed231b30f6af562aa36a1619",
+    "station-3.png": "1b557eb2542d7fa7563cddb8627c7ea716f138f2fb1c1362e16d1d4866c1331e",
+    "station-4.png": "33ea3fc811916e68f4bf76c5b6eff36f84c14c2ab56066cfb236bfd05c9092f9",
+    "station-5.png": "ea678fd842737f38f06ef7eb22c515c609e25e5915628b4dd0921cb5873ad411",
+    "station-6.png": "d4b2002094c946ed0e242385be272ffd2cfe2efb30cc6c92c2c76bbf15751104",
+    "station-7.png": "24109767168364f1e23fed3787a924200ef55ebccb46383db1ae228ba9385ac7",
+    "station-8.png": "365ab070e752724f6dfe9a1271d9c7425ed92403d7243f0047a6710efc53f209",
+    "station-9.png": "ba2e044a7753df700dc739b33d391af8c03d308953557cfabae5dd183b6eb861",
+    "stations.csv": "167bc3117e4804a79a6e6c1ece63c9d4accd874bc04a71c541ea7e93239b5469",
+    "survey.log": "e854db34fa4679faa3fed191683465cecd41693a6bc53a37103a9a5488a36837",
+    "versions.csv": "dcc0d46bb635aa23790edf96363f8500d8ba90bc85d1c08ad024f4f7bd36c068"
+  },
+  "result": {
+    "high_m": 1.5,
+    "low_m": -0.5,
+    "radius_m": 0.282,
+    "rays": 24,
+    "views": [
+      {
+        "maximum_at": 2,
+        "padded_m": 0.28185347,
+        "projection": 0.2734375,
+        "size": 512
+      },
+      {
+        "maximum_at": 2,
+        "padded_m": 0.27793884,
+        "projection": 0.2734375,
+        "size": 1024
+      }
+    ]
+  },
+  "run": "fixture04"
+}

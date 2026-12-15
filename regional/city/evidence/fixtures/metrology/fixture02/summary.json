@@ -1,0 +1,29 @@
+{
+  "exclusion": "Reference rectangle or height clipping failed",
+  "files": {
+    "fixtures.csv": "eb1881dda3e0bef104bfe899dcf13c0e14b3f887ce95e59b831788dbf4b1982b",
+    "light-base.csv": "b15404da4587ed43309d8273e1c001cc9ee0d3106d5c6e601b0aeda55749611c",
+    "stations.csv": "5d1dd4d607841ea5151013971a66edc6ea7097e32fb9c6d0b85cb4da564911ce"
+  },
+  "raw": {
+    "fixtures.csv": "e06ad1a0100ca15223ddeaa511479fb8d1f695193f1f12986e536c8018a4a1e0",
+    "light-base.csv": "29c5610a474887ae70d13c7c4db505e83ea9af1c26609b5b0139e33f87a3dbc2",
+    "station-0.png": "5cfb32f36d96017794d4d4fbb11669ba93d328099b4c527eadf8a09e9bc74b4e",
+    "station-1.png": "8d3f4599b6cf2cb33f411610d1730e46117924ad3b8565145974ca4ada6424a8",
+    "station-10.png": "b70977a595c48a07d3bef384dcfaf1f8cd544de90627612caacef9d74f37bd29",
+    "station-11.png": "b957431d7c3486afe530db7f7c6230cd9948aaf807724a520dbde2ff6b8bc5e3",
+    "station-2.png": "f8f3d6b701b20e1330bfc595432a9f9918babcd29f2b3ace3c32f5d9f42b978d",
+    "station-3.png": "869bbdae97586fae6ebbbb737d904c421c2be4f8c3e867ac867c3adaefbe5ba5",
+    "station-4.png": "b10ad8b933c0921db9369455bfe722b8524d47de4497b8ca728fb892272ef1ae",
+    "station-5.png": "cac123d2ee689a0fe30a5589b3eeff0f1ee7b654f44a5c17db67db5ac7ce7838",
+    "station-6.png": "b50e5acbdcf0f99f0c97a6994078ab9083a7a843249559505ffbc88bab6cb2f7",
+    "station-7.png": "e28411d5c906343c0a70854db6ef54c5080609b09aee2be09b3b2ed3ddf67221",
+    "station-8.png": "8a41eea2091bf1558bd3ed1d871c7864cc116aefe96ca8860378d6a01b59fbd3",
+    "station-9.png": "17570c12e623f2fa051943472c05ca7f784ef3ca4334d4b6ffc607af48d318e8",
+    "stations.csv": "88867bede0d0d057f1c5b7f5a11679822238dc5ea400ba207ed73155f201c7a3",
+    "survey.log": "96ae4dddf61c1d1f3a6f8e4f5e203afbf01f0e45ea634d99ee138843ff2cbef3",
+    "versions.csv": "3b528abbfb16eadb3a95c48d77870a8f8dd89fb74a73c6a812e5508e184e2ca0"
+  },
+  "result": null,
+  "run": "fixture02"
+}

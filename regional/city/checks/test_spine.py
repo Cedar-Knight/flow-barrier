@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 import unittest
 import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'road'))
 import articulated as rail
 
@@ -49,6 +50,26 @@ class RailProof(unittest.TestCase):
                for i,j in enumerate((35778,5620,35006,2739))]
         self.assertEqual(rail.geometry(chain,links,6)['shift_m'],6)
         with self.assertRaises(ValueError):rail.geometry(chain,links,5)
+        with self.assertRaises(ValueError):rail.geometry(chain,links,6,True)
+        home=.60*np.sin(np.pi*np.linspace(-136,136,137)/42)**2
+        arc=home+(1-home/6)*z
+        bends=np.column_stack([np.zeros(417),np.sqrt(4-np.diff(arc,axis=1)**2).cumsum(axis=1)])
+        bends-=bends[:,[68]].copy()
+        curved=np.stack([bends-575,chain[:,:,1],arc-320.3123],axis=2)
+        self.assertLess(rail.geometry(curved,links,6,True)['max_articulation_deg'],10)
+        with self.assertRaises(ValueError):rail.geometry(curved,links,6)
+        r=np.random.default_rng(100)
+        where=r.uniform(-140,140,size=1024)
+        along=r.uniform(.2,7,size=len(where))
+        side=r.uniform(-6,6,size=len(where))
+        size=r.uniform(.01,4,size=len(where))
+        estimate=rail.arc_margin(where,side,along,size,bends[0],arc[0])
+        for j,(q,d) in enumerate(zip(where,along)):
+            tags=set()
+            for k in range(136):
+                if bends[0,k]<=q+d+.12 and bends[0,k+1]>=q-d-.12:tags.update((k,k+1))
+            picked=home[list(tags or {0 if q<0 else 136})]
+            self.assertAlmostEqual(estimate[j],max(picked.min()-side[j],side[j]-picked.max())-size[j]-.12)
 
     def test_opposite_stroke(self):
         # Solve the nominal flat 5 m configuration independently, then rotate.
@@ -110,7 +131,7 @@ class RailProof(unittest.TestCase):
             (Path(d)/'rail.txt').write_text('centre-v3')
             with self.assertRaises(ValueError):rail.profile(Path(d))
             (Path(d)/'end-guard.txt').write_text('terminal-v1')
-            for item,width in [('centre-v3',6),('inset-v2',5),('surveyed-v1',4),('v3',None)]:
+            for item,width in [('bow-v4',6),('centre-v3',6),('inset-v2',5),('surveyed-v1',4),('v3',None)]:
                 (Path(d)/'rail.txt').write_text(item)
                 if width:self.assertEqual(rail.profile(Path(d)),width)
                 else:

@@ -18,12 +18,20 @@ LABELS=('tick','state','returning','armed','entered','before','after','due','sca
 
 def profile(folder):
     marker=(folder/'rail.txt').read_text().strip()
-    options={'surveyed-v1':4,'inset-v2':5,'centre-v3':6}
+    options={'surveyed-v1':4,'inset-v2':5,'centre-v3':6,'bow-v4':6}
     check(marker in options,'Unknown stroke')
-    if marker=='centre-v3':check((folder/'end-guard.txt').is_file(),'Missing approach guard')
+    if marker in ('centre-v3','bow-v4'):check((folder/'end-guard.txt').is_file(),'Missing approach guard')
     return options[marker]
 
-def geometry(points,strip,shift=4):
+def offset():
+    return .30*(1-np.cos(np.pi*np.arange(-136,138,2)/21))
+
+def abscissas(z):
+    dx=np.sqrt(4-np.diff(z,axis=-1)**2)
+    right=np.cumsum(dx[...,N//2:],axis=-1)
+    return np.concatenate([-right[...,::-1],np.zeros_like(z[...,:1]),right],axis=-1)
+
+def geometry(points,strip,shift=4,bow=False):
     check(shift in (4,5,6),'Unknown geometry')
     setback=shift-1.5
     check(points.shape==(STEPS+1,N+1,3) and np.isfinite(points).all(),'Bad pin data')
@@ -45,8 +53,10 @@ def geometry(points,strip,shift=4):
     check(abs(cz+sign*320.3123-4.5+setback)<.001,'Wrong carriageway')
     check(abs(last-first-328)<.02,'Unexpected apron')
     check(np.max(np.abs(x+x[:,::-1]-2*cx))<.0004 and np.all(np.diff(x,axis=1)>0),'Chain not centred')
-    check(np.max(np.abs(x[0]-np.linspace(cx-136,cx+136,N+1)))<.0003,'Anchor spacing')
-    check(np.max(np.abs(z[0]-cz))<.0003 and np.max(np.abs(z[-1]-cz-shift))<.0003,'Shift envelope')
+    check(not bow or (shift==6 and not west),'Unsurveyed curvature')
+    home=offset() if bow else np.zeros(N+1)
+    check(np.max(np.abs(x[0]-cx-abscissas(home)))<.0003,'Anchor spacing')
+    check(np.max(np.abs(z[0]-cz-home))<.0003 and np.max(np.abs(z[-1]-cz-shift))<.0003,'Shift envelope')
     check(np.max(np.abs(z-z[:,::-1]))<.0003 and np.min(np.diff(z,axis=0))>=-.0002,'Unexpected reversal')
     check(np.max(abs(y-286))<2 and np.max(np.abs(np.diff(y,axis=1)))<.04,'Height error')
     # Reconstruct the stock demo's delayed endpoint profile independently.
@@ -56,7 +66,7 @@ def geometry(points,strip,shift=4):
         v=np.clip(v,0.,1.)
         return v**3*(10-15*v+6*v**2)
     phase=.585*(s+s*s-s**3)
-    ideal=cz+shift*(.92*smooth((q-phase)/.415)+.08*smooth(q))
+    ideal=cz+home+(shift-home)*(.92*smooth((q-phase)/.415)+.08*smooth(q))
     check(np.max(abs(z-ideal))<.0003,'Profile not reproduced')
     dx,dy,dz=np.diff(points,axis=1).transpose(2,0,1)
     planar=np.max(np.abs(np.hypot(dx,dz)-2))
@@ -75,7 +85,8 @@ def knots(folder,strip):
     raw=raw.reshape((STEPS+1,N+1,5))
     check(np.all(raw[:,:,0]==np.arange(STEPS+1)[:,None]) and np.all(raw[:,:,1]==np.arange(N+1)),'Pins out of order')
     check((int(strip[0]['slot'])==6)==(folder/'reverse.txt').is_file(),'Rotation flag changed')
-    return geometry(raw[:,:,2:],strip,profile(folder)),raw[:,:,2:]
+    bow=(folder/'rail.txt').read_text().strip()=='bow-v4'
+    return geometry(raw[:,:,2:],strip,profile(folder),bow),raw[:,:,2:]
 
 def timing(ledger,protected,scheduled,events,partial=False):
     # Validate independently of the guard's own 'due' and 'armed' fields.
@@ -133,6 +144,21 @@ def timing(ledger,protected,scheduled,events,partial=False):
         forward=[changes[0][0],changes[0][-1]],backward=[changes[1][0],changes[1][-1]],
         on_ticks=sum(len(v) for v in changes),missing_signal_motion=0)
 
+def arc_margin(x,z,dx,dz,xp,zp):
+    # Keep both joints of every intersected link. Outside the projected
+    # span, the last joint still screens the roller.
+    edge=np.float32(x)
+    left=np.maximum(0,np.searchsorted(xp,np.float32(edge-np.float32(dx)-np.float32(R)),'left')-1)
+    right=np.minimum(len(xp)-1,np.searchsorted(xp,np.float32(edge+np.float32(dx)+np.float32(R)),'right'))
+    check((left<=right).all(),'Negative joint span')
+    lo=zp[left]
+    hi=lo.copy()
+    for k in range(1,int((right-left).max(initial=0))+1):
+        p=zp[np.minimum(left+k,right)]
+        np.minimum(lo,p,out=lo)
+        np.maximum(hi,p,out=hi)
+    return np.maximum(lo-z,z-hi)-dz-R
+
 def exposure(samples,ledger,points,episodes=None,shift=4):
     check(shift in (4,5,6),'Unknown exposure')
     check(samples.ndim==2 and samples.shape[1]==8 and len(samples)>0 and np.isfinite(samples).all(),'Body projections')
@@ -147,12 +173,19 @@ def exposure(samples,ledger,points,episodes=None,shift=4):
     check(np.all(abs(x)<=136+R+dx+.0001) and np.all(abs(z-shift/2)<=shift/2+4+dz+.0001),'Rectangle filter')
     margin=np.where(phase==STEPS,abs(z-shift),abs(z))-dz-R
     sign=-1 if points is not None and points[0,0,0]>points[0,-1,0] else 1
+    bow=points is not None and np.ptp(points[0,:,2])>.1
+    if bow:
+        use=phase==0
+        home=offset()
+        margin[use]=arc_margin(x[use],z[use],dx[use],dz[use],abscissas(home),home)
     for i in np.nonzero((phase>0)&(phase<STEPS))[0]:
         pts=points[int(phase[i])]
         xp=(pts[:,0]-points[0,N//2,0])*sign
-        zp=(pts[:,2]-points[0,0,2])*sign
+        zp=(pts[:,2]-points[0,N//2,2])*sign
         a=(xp[:-1]<=(x[i]+dx[i]+R))&(xp[1:]>=(x[i]-dx[i]-R))
-        check(a.any(),'Missing adjacent link')
+        if not a.any():
+            margin[i]=abs(z[i]-zp[0 if x[i]<0 else -1])-dz[i]-R
+            continue
         included=zp[np.r_[a,False]|np.r_[False,a]]
         margin[i]=max(included.min()-z[i],z[i]-included.max())-dz[i]-R
     check(np.max(abs(gap-margin))<.0005,'Envelope distance mismatch')

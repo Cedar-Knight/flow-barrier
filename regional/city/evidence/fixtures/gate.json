@@ -1,0 +1,10 @@
+{
+  "files": {
+    "fitting.csv": "41394c5be811c13464b350be2a0cf1bb7e05bdd61c63f84832619cfc350a9851",
+    "lamp-gate.csv": "fb04a55272d92e224308b7097df1abc144e335b875ad5f03edda6db26b03e423",
+    "predictions.csv": "6a9ad311dda7e4a02195791f4f21e18a0dafb58d7679769e8077e669a2cfe072"
+  },
+  "minimum_m": 0.05,
+  "radius_m": 0.3,
+  "source": "fixture04"
+}

@@ -55,7 +55,11 @@ namespace TidalCity {
         // Bound the full span of all pins that could intersect the projected
         // vehicle box, including both adjoining links. Preserve the worst case.
         internal float Separation(int step,float x,float z,float dx,float dz){
+#if CITY_BOW
+            if(step==Articulation.Steps)
+#else
             if(step==0||step==Articulation.Steps)
+#endif
                 return Mathf.Abs(z-(step==0?0:(float)Articulation.Shift))-dz-Radius;
             var tab=Articulation.Table;
             float lo=float.MaxValue,hi=float.MinValue;
@@ -65,6 +69,9 @@ namespace TidalCity {
                 float a=(float)tab.Z[step,j],b=(float)tab.Z[step,j+1];
                 lo=Math.Min(lo,Math.Min(a,b));hi=Math.Max(hi,Math.Max(a,b));
             }
+            // A curved end shortens the projected span slightly. Keep the
+            // adjacent terminal pin in the bound even beyond the final joint.
+            if(lo>hi)lo=hi=(float)tab.Z[step,x<0?0:Articulation.Count];
             return Mathf.Max(lo-z,z-hi)-dz-Radius;
         }
     }

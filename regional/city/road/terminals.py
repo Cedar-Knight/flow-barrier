@@ -38,7 +38,7 @@ def review(folder,out,ledger):
         check(not (folder/'curb-screen.csv').exists() and not (folder/'curb-ends.csv').exists(),'Unmarked terminal screen')
         return
     check(marker.read_text().strip()=='terminal-v1' and (folder/'arrivals.txt').exists() and
-          not (folder/'reverse.txt').exists() and (folder/'rail.txt').read_text().strip() in ('inset-v2','centre-v3'),'Wrong screen profile')
+          not (folder/'reverse.txt').exists() and (folder/'rail.txt').read_text().strip() in ('inset-v2','centre-v3','bow-v4'),'Wrong screen profile')
     def load(name):
         return [{k:int(v) for k,v in x.items()} for x in rows(folder/name)]
     a,b=load('curb-screen.csv'),load('curb-ends.csv')

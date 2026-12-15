@@ -18,6 +18,9 @@ namespace TidalCity {
         }
         private void BeginRail(){
             railMap=new Alignment(street);
+#if CITY_BOW
+            InspectLamps();
+#endif
             railLog=Open("rail");
             railLog.WriteLine("tick,state,returning,armed,entered,before,after,due,scan,units,signal,physical,parked,current,reservations,unknown,pending,swept_live,swept_parked,boxes,contacts");
             // Diagnostic witnesses only. This stream never grants clearance.

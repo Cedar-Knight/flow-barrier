@@ -1,0 +1,33 @@
+{
+  "files": {
+    "axis-136.csv.gz": "1a1b53a7244047c70947543cff83f637e520c4f2f83d61fc41e5dd4e2ab47614",
+    "axis-46.csv.gz": "d7be8ae5ca6097e26f3789e93c857891d002e24f4b1eec7a434bc46f7d95447e",
+    "axis-48.csv.gz": "2537be7fd72f6070d001c86304810209ed1dcadf3d5d41bb8fba66e5bf8b470c",
+    "fixtures.csv": "e24dcf25bde749e3c17d2890cf66ce0a6c5d70e3202737f636486f7ff315e6e8",
+    "projections.csv": "4f72680f40d085098e87f200159f44c815ad298af262fb2868e986243b4c20c4",
+    "stations.csv": "7d4583fd46e8699525ae3cbe569fe26110d26aeec61747252f16af6d10aa1bc2"
+  },
+  "observations": 104,
+  "paused": "7124227",
+  "poses": 417,
+  "radius": 0.12,
+  "raw": {
+    "fixtures.csv": "a03e2becbb1f5ae846aa9552af319bc7fdcca41e0e43e1be4808251cc7bd0d77",
+    "station-0.png": "1bc8f5575969031e2beae5154f8eddbe9278ca3147a7ea34f16c7a946d2aab94",
+    "station-1.png": "1b9862492643fd4ca008970a166388125dd60370aa90cddd10f6cf909e0bcd38",
+    "station-10.png": "901e8b1261108090c900726f9b5b090f08d00b9be9bf6dbecd93196d8eb2a3b7",
+    "station-11.png": "e13cb0361453b96d10b57228f28a0cada636f2465cd124024b530b098d44ffe8",
+    "station-2.png": "80397f930a6b30871ea9db1f51f35695b8851e77f700ea41dcf49361e930a53f",
+    "station-3.png": "e4defda6464fdf97e3a1d8b5fdd3c16ff0d326b1d464da4d3321aa31f9e4e242",
+    "station-4.png": "ada3a56723b2a7bb4ed1b3dbb843eaa297974ea8ded9de300ad118160b06dae5",
+    "station-5.png": "3badeb117635a5bf9f1ba78dd3a2fc60341feb3cf3c2b66f4d150a34ede17f84",
+    "station-6.png": "a2b085ead0abc04e6acfab38f5f6b22cd49eb92a0c64d2b363d231a9dd13d2cc",
+    "station-7.png": "5c130970d709f9c6405819dcd551c5099381c325ca05857e4f56ac607706e7b4",
+    "station-8.png": "dc00455f693527e2cf5cd35956cf752d66df0b5db49c01d6095f66d6c8894909",
+    "station-9.png": "755f0f754bfc7d2cf5c88e7ea8efb94d0ccce58f83edc0129db9dbabbdcfc18d",
+    "stations.csv": "7ce392be561a8f9546495461adc2c24c140ccb64839120bc7210950b1c8d8537"
+  },
+  "repeat": 52,
+  "run": "fixture01",
+  "unique": 52
+}
