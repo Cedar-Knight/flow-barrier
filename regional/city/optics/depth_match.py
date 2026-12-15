@@ -44,7 +44,8 @@ def match(truth,observations,light):
             if label=='road' and int(obs['sign'])!=(1 if float(item['x'])>0 else -1):label='direction'
             recognized[slot]=label
         outputs.append(dict(item=j,slot=slot,reason=label,stopped=int(obs['stopped']),extra=int(obs['weak']),
-            side=obs['sign'],iou=round(iou,5) if iou is not None else None))
+            side=obs['sign'],iou=round(iou,5) if iou is not None else None,
+            **dict(zip(('x0','y0','x1','y1'),map(float,obs['box']),strict=True))))
     vehicles=[]
     for r in truth:
         if role(r)!='road':continue

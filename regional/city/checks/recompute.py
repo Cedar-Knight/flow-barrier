@@ -396,12 +396,35 @@ def isolation():
     check(meta['foreground_hits']==meta['visible_to_user']==0 and meta['restored']==meta['sessions'],'Unexpected desktop or sound result')
     check(all(x['save_metadata']=='unchanged' and int(x['restored'])==int(x['sessions']) for x in log),'Restoration or save metadata')
     print(f"Background launches   {len(log)}    game session restores   {meta['restored']}")
+    legacy=path/'previous'
+    if (legacy/'probe.json').exists():
+        dev=read(legacy/'probe.json')
+        for k in ('sound.csv','notices.csv','isolation.csv'):
+            check(sha(legacy/k)==dev['verified_files'][k],'Archived development log '+k)
+        sound=table(legacy/'sound.csv')
+        watch=table(legacy/'isolation.csv')
+        check(all(r['pid']==str(dev['pid']) for r in sound+watch) and
+              len(watch)==dev['desktop']['checks'] and all(r['interactive_windows']==r['foreground']=='0' for r in watch),
+              'Development desktop')
+        reads=[r for r in sound if r['action'] in ('attach','reapply','sample')]
+        i,=[i for i,r in enumerate(sound) if r['action']=='process_exit']
+        check(not any('error' in r['action'] for r in sound) and sound[-1]['action']=='end' and
+              all(r['muted']=='1' for r in reads) and len(reads)==dev['mute']['checks'] and i==len(reads),
+              'Development session lifetime')
+        attached={r['session']:(r['original_muted'],r['session_level']) for r in reads if r['action']=='attach'}
+        restored={r['session']:(r['muted'],r['session_level']) for r in sound[i+1:] if r['action']=='restore'}
+        check(attached and attached==restored and len(restored)==len(sound)-2-i==dev['mute']['restored'] and
+              dev['save_metadata']=='unchanged' and dev['ticks']==512 and dev['samples']==65,'Development session restore')
+        print(f"Historical probe   {len(watch)} window checks   {len(reads)} audio checks   {len(restored)} restores")
 
 def cameras():
     sys.path.insert(0,str(CITY/'checks'))
     from camera_replay import verify
     path=E/'eyes'
     verify(path)
+    from depth_ledger import verify as audit_depth
+    for proof in sorted((E/'depth').glob('*/summary.json')):
+        audit_depth(proof.parent)
     timing=table(path/'blocks.csv')
     score=table(path/'accuracy.csv')
     for group in table(path/'envelope.csv'):
