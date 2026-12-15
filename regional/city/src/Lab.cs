@@ -94,7 +94,7 @@ namespace TidalCity {
             if(sm.m_currentFrameIndex!=progressFrame){
                 progressTime=now;progressFrame=sm.m_currentFrameIndex;notice=0;milestoneHandled=false;
             }else if(!milestoneHandled&&now-progressTime>=1.5f&&sm.ForcedSimulationPaused&&
-                     Clock>=0&&sm.m_metaData.m_CityName==Name&&Mode=="Street"&&
+                     Clock>=0&&sm.m_metaData.m_CityName==Name&&(Mode=="Street"||Mode=="Camera")&&
                      ColossalFramework.UI.UIView.GetModalComponent()!=null&&
                      ColossalFramework.UI.UIView.GetModalComponent().name=="UnlockingPanel"){
                 // Only the game's own milestone notice in this disposable

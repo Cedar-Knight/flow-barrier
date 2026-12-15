@@ -1,0 +1,5 @@
+# Replacement process for the interrupted time holdout
+
+The first test reload, rank02, stalled on the game's population milestone at simulation tick 20,498. The 70-second no-progress check terminated the run. No subset scores from the incomplete reload enter the comparison. It remains in the audio and desktop census. Only the known milestone panel on the named disposable map is dismissed in the replacement, using the same test as on street runs. No other forced pauses are released.
+
+Before restarting, the replacement name is rank02r. Use the unchanged plan and selection, recording one full 24,576-tick run from a fresh process. The test interval is still ticks 12,289–24,576, with the first 256 ticks excluded. Keep the same cameras, readers, tracker, pace, coverage rules, labels and holdout scoring code. The [runner](reload.py) supplies the new folder name to the original scorer and checks both the run specification and the unmodified ranking. No result from the original partial interval is spliced in. Any delay due to a milestone counts in measured wall time.
