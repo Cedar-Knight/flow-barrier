@@ -1,0 +1,73 @@
+# Local historical player. Nothing runs without an explicit -Open request.
+[CmdletBinding()]
+param([switch]$Open,[switch]$Check,[switch]$Baseline,
+      [string]$Game='D:\steam\steamapps\common\Cities_Skylines',
+      [string]$Workshop='D:\steam\steamapps\workshop\content\255710\1637663252')
+$ErrorActionPreference='Stop'
+if($Open.IsPresent -eq $Check.IsPresent){throw 'Choose -Check or -Open.'}
+
+function Confirm-PlayerFile {
+    param([string]$Path,[string]$Expected)
+    if($Expected -notmatch '^[0-9a-f]{64}$' -or !(Test-Path -LiteralPath $Path -PathType Leaf) -or
+       (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $Expected){
+        throw "File missing or changed. $Path"
+    }
+}
+$index=Join-Path $PSScriptRoot 'manifest.json'
+Confirm-PlayerFile $index '__MANIFEST__'
+$info=Get-Content -Raw -Encoding UTF8 -LiteralPath $index | ConvertFrom-Json
+$which=if($Baseline){'AA'}else{'AB'}
+$local=Join-Path $PSScriptRoot $which
+$items=$info.profiles.$which
+$dll=Join-Path $PSScriptRoot 'TidalCity.dll'
+Confirm-PlayerFile $dll $info.player
+foreach($entry in $info.host.PSObject.Properties){
+    $file=if($entry.Name -eq 'TMPE.API.dll'){Join-Path $Workshop $entry.Name}else{Join-Path $Game $entry.Name}
+    Confirm-PlayerFile $file $entry.Value
+}
+foreach($entry in $items.PSObject.Properties){
+    if($entry.Name -cnotmatch '^[a-z_]+[.](csv|bin|txt|json)$'){throw 'Invalid player input'}
+    Confirm-PlayerFile (Join-Path $local $entry.Name) $entry.Value
+}
+function Read-Setting {
+    param([string]$Name)
+    (Get-Content -LiteralPath (Join-Path $local $Name) -Encoding ASCII) -join '|'
+}
+if((Read-Setting 'capture.txt') -cne 'Watch' -or (Read-Setting 'lab.txt') -cne 'View|3|Graphics' -or
+   (Read-Setting 'survey.txt') -cne 'Fix the Traffic|512'){throw 'Only historical playback is allowed.'}
+$extra=$null
+if(!$Baseline -and $info.scene){
+    $movie=Join-Path $PSScriptRoot 'Tidal-City-Street.mp4'
+    Confirm-PlayerFile $movie $info.scene.digest
+    $decoder=$info.scene.decoder
+    if((Test-Path -LiteralPath $decoder -PathType Leaf) -and
+       (Get-FileHash -LiteralPath $decoder).Hash -eq $info.scene.decoder_hash){
+        $extra=@($decoder,$movie,$info.scene.name,"$($info.scene.rate)","$($info.scene.frames)",$info.scene.orientation)
+    }else{
+        Write-Warning 'The local video decoder is unavailable. Map playback remains available.'
+    }
+}
+if($Check){
+    Write-Output "Checked $which player, $(@($items.PSObject.Properties).Count) inputs. Film enabled=$([bool]$extra)"
+    return
+}
+
+$folder=Join-Path ([System.IO.Path]::GetTempPath()) ('Tidal-Player-'+[Guid]::NewGuid().ToString('N'))
+$Frames=512
+$CompileOnly=$false
+__GUARD__
+__SAVES__
+New-Item -ItemType Directory -Path $folder | Out-Null
+foreach($entry in $items.PSObject.Properties){
+    $target=Join-Path $folder $entry.Name
+    Copy-Item -LiteralPath (Join-Path $local $entry.Name) -Destination $target
+    Confirm-PlayerFile $target $entry.Value
+}
+if($extra){
+    Set-Content -LiteralPath (Join-Path $folder 'scene.txt') -Value $extra -Encoding UTF8
+}
+Write-Output "Opening $which. Please use the exit button on the comparison panel. Log folder $folder"
+Confirm-PlayerFile $dll $info.player
+__INSTALL__
+__FOREGROUND__
+__CLEANUP__
