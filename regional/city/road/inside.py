@@ -122,6 +122,10 @@ def audit(folder,out,control,partial=False):
         result.update(channel=stats,verified=result['verified'] and stats['verified'] and not test['loan_transfers'])
         write_csv(out/'channel.csv',list(records[0]),(r.values() for r in records))
     else:check(not (folder/'channel.csv').exists(),'Missing channel settings')
+    from arrivals import review as arrival_review
+    arrivals=arrival_review(folder,out,SEG)
+    if arrivals is not None:
+        result.update(arrivals=arrivals,verified=result['verified'] and arrivals['verified'])
     if (folder/'curb-freeze.txt').exists():
         check((folder/'curb-freeze.txt').read_text().strip()=='new-offers-v1' and
               (folder/'curb-stopped.txt').read_text().strip()=='released','Parking policy or release')

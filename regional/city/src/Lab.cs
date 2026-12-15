@@ -16,7 +16,11 @@ namespace TidalCity {
         private const int LabMaxTicks=61440;
 #elif CITY_EXTENDED
         private const float LabLimit=1780f;
+#if CITY_RGB
+        private const int LabMaxTicks=32768;
+#else
         private const int LabMaxTicks=61440;
+#endif
 #else
         private const float LabLimit=1000f;
         private const int LabMaxTicks=32768;

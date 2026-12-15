@@ -46,10 +46,20 @@ namespace TidalCity {
         // pedestrian search can transfer to/from a lane on the same segment.
         // Reject just this graph edge. Do not reassign a driver or choose
         // a replacement destination. All other search edges remain native.
-        public static void Transfer(NetSegment __instance,int refIndex,ref int laneIndex,
+        public static void Transfer(NetSegment __instance,int refIndex,
+#if CITY_ARRIVAL
+                                    VehicleInfo.VehicleCategory vehicleCategories,
+#endif
+                                    ref int laneIndex,
                                     ref uint laneID,ref bool __result){
             var sites=active;
             if(!__result||sites==null)return;
+#if CITY_ARRIVAL
+            if(Arrival.Decline(__instance,refIndex,laneIndex,laneID,vehicleCategories)){
+                __result=false;laneIndex=-1;laneID=0;
+                return;
+            }
+#endif
             foreach(var at in sites){
                 if(__instance.m_infoIndex!=at.info||__instance.m_startNode!=at.a||__instance.m_endNode!=at.b)continue;
                 bool from=refIndex==at.slot&&laneIndex>=0&&laneIndex<at.walking.Length&&at.walking[laneIndex];
@@ -111,6 +121,10 @@ namespace TidalCity {
                 transfer=typeof(Frontage).GetMethod("Transfer",BindingFlags.Static|BindingFlags.Public);
                 if(adjacent==null||transfer==null||adjacent.GetParameters()[0].Name!="refIndex")
                     throw new MissingMethodException("Pedestrian transfer");
+#if CITY_ARRIVAL
+                if(adjacent.GetParameters()[3].Name!="vehicleCategories")throw new MissingMethodException("Arrival category");
+                Arrival.Prepare(street);
+#endif
                 api.Patch(adjacent,postfix:new HarmonyMethod(transfer));
             }
             active=list.ToArray();
@@ -126,6 +140,9 @@ namespace TidalCity {
             try{
 #if CITY_CURB_FREEZE
                 Parking.Stop(api);
+#endif
+#if CITY_ARRIVAL
+                Arrival.Stop();
 #endif
                 Admission.Stop(api);
                 api.Unpatch(method,filter);

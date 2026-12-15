@@ -18,6 +18,7 @@ param(
     [switch]$Inset,
     [switch]$Channel,
     [switch]$CurbFreeze,
+    [switch]$ArrivalGate,
     [switch]$Dry,
     [switch]$Reverse,
     [ValidateSet('Strict','Moving','Verified','Civil','Stable')][string]$Eligibility='Civil',
@@ -61,6 +62,10 @@ $extended=$Frames -gt 32768 -and !$Film
 if($extended -and (!$LaneRefresh -or $Player -ne 'Headless' -or $Mode -ne 'Street')){
     throw 'Extra time is limited to separate street films and lane-refresh diagnostics.'
 }
+# Use the same longer wall-time watchdog on both paced ranking runs.
+# This does not increase the permitted sample count or change the clocks.
+$longCamera=$Mode -eq 'Camera' -and $CaptureRate -gt 0 -and $Frames -ge 12288 -and $Frames -le 32768
+if($longCamera){$extended=$true}
 if($Compare -and $Mode -ne 'View'){throw 'Historical pair requires View mode.'}
 if($Overview -and (!$Compare -or $Capture -notin @('Watch','Rehearsal'))){throw 'Use the interactive comparison player for the full interval.'}
 if($Breakdown -and !$Overview){throw 'Full-interval categories require the full map.'}
@@ -87,6 +92,9 @@ if($TurnLimit -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain 
 if($Inset -and !$Rail){throw 'The inset is only surveyed for Rail.'}
 if($Rail -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Reverse -or $Site -ne 3)){
     throw 'The articulated rail requires the surveyed forward Site 3 strip, gate and light.'
+}
+if($ArrivalGate -and (!$Channel -or !$LaneRefresh -or $CurbFreeze)){
+    throw 'Arrival filtering requires Channel and LaneRefresh without CurbFreeze.'
 }
 if(($Channel -or $CurbFreeze) -and (!$Rail -or !$TurnLimit)){
     throw 'Use the internal channel or parking test with the rail and side turn.'
@@ -151,6 +159,7 @@ if($TurnLimit){
 if($Channel -or $CurbFreeze){
     $paths+=@("$PSScriptRoot\channel")
     if($Channel){$refs+='/define:CITY_CHANNEL'}
+    if($ArrivalGate){$refs+='/define:CITY_ARRIVAL'}
     if($CurbFreeze){$refs+='/define:CITY_CURB_FREEZE'}
 }
 if($EndSignals){
@@ -207,7 +216,10 @@ function Get-CitySaveState {
 }
 $original=@(Get-CitySaveState)
 New-Item -ItemType Directory -Path $folder | Out-Null
-if($extended){Set-Content "$folder\extended.txt" -Encoding ascii -Value 'long-follow-up'}
+if($extended){
+    $reason=if($longCamera){'camera-watchdog'}else{'long-follow-up'}
+    Set-Content "$folder\extended.txt" -Encoding ascii -Value $reason
+}
 Set-Content -LiteralPath "$folder\survey.txt" -Value @('Fix the Traffic',"$Frames") -Encoding ascii
 Set-Content -LiteralPath "$folder\lab.txt" -Value @($Mode,"$Speed",$Player) -Encoding ascii
 if($Film){
@@ -275,6 +287,7 @@ if($Mode -in @('Street','Camera','View')){
         Set-Content "$folder\rail.txt" -Encoding ascii -Value $profile
     }
     if($Channel){Set-Content "$folder\channel.txt" -Encoding ascii -Value 'inside-v1'}
+    if($ArrivalGate){Set-Content "$folder\arrivals.txt" -Encoding ascii -Value 'walk-in-v1'}
     if($CurbFreeze){Set-Content "$folder\curb-freeze.txt" -Encoding ascii -Value 'new-offers-v1'}
     if($Mode -eq 'Camera'){
         Set-Content "$folder\capture.txt" -Encoding ascii -Value "$CaptureRate"

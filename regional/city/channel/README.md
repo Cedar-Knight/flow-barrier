@@ -17,3 +17,14 @@ The first rail moved 416 steps each way. Two steps were vetoed and retried. Four
 - No user save or global configuration edits. The internal gates use the native [TM:PE path finder](https://github.com/CitiesSkylinesMods/TMPE/blob/master/TLM/TLM/Custom/PathFinding/CustomPathFind.cs) and the existing reverse search gate. Neither a route graph nor an approval by a connector is accepted as proof that drivers obey the geometry.
 
 The two switches can run independently on top of `-Rail -TurnLimit`. The first combined run checks fit. The result stays exploratory. A benefit study needs matched curb policy, signals and initial conditions in both arms. An unobserved emergency event in one run cannot establish priority access.
+
+## Street access follow-up
+
+In `line02`, eight of the nine vehicles with a nonpositive divider margin had a lane 5 to sidewalk 1 transfer in their recorded route. The ninth was an ambulance. One of the eight also had 16 overlap ticks with a through vehicle. Parking retention by itself leaves this conflict unresolved. The four drivers who completed the borrowed crossing stayed in their own channel.
+
+Keep the measured [inset profile](../spine/README.md), lane-only refresh, internal connections, signals and filters on the borrowed lane. Compare two new exploratory reloads with a 49,152-tick horizon. Both allow the game to offer roadside parking.
+
+1. `line03` has no additional filter on donor arrivals. This checks whether the last-stage rejection of offers was associated with turning across the divider.
+2. `line04` adds `-ArrivalGate`. During the closed, reversed and return stages, decline the passenger-car transfer from sidewalk 1 to lane 5 in the [reverse path search](https://github.com/CitiesSkylinesMods/TMPE/blob/master/TLM/TLM/Custom/PathFinding/CustomPathFind.cs). This is an arrival when the trip runs forward. Existing journeys and parked cars stay intact. Keep the reverse query for departures. Restrict this experiment to the private road variants, the four measured links and the selected lane IDs. Check both directions on both sides before withdrawal and immediately after every change. Count real search steps separately from test queries. A search rejection can affect route choice or prevent a visit. It cannot be counted as a completed trip.
+
+Retain the adverse outcomes and analyse each condition individually. Verify original traffic after return, side access and parking losses, through traffic, internal changes of lane, opposing pairs and all body projections. With a single observation per condition, neither a drop in conflicts nor a change in road use can be attributed to one feature. The test cannot demonstrate priority access for every service vehicle.

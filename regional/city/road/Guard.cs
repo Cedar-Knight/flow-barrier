@@ -208,6 +208,9 @@ namespace TidalCity {
 #if CITY_TURN
             if(state==Street.Borrowed&&now==Street.Reserved)sideTurn.Withdraw(tick);
 #endif
+#if CITY_ARRIVAL
+            Arrival.Inspect(street,now,tick);
+#endif
             Note(action,now,r);
             state=now;entered=tick;clearHits=0;
             gapHits=0;
@@ -321,6 +324,9 @@ namespace TidalCity {
         private void StreetStep(){
             if(street==null||tick==0)return;
             ObserveStock();
+#if CITY_ARRIVAL
+            if(tick==32)Arrival.Inspect(street,state,tick);
+#endif
             // Sample real vehicle bodies every tick. Save detailed witnesses
             // every fourth tick. This clearance path cannot request a loan.
             bool gated=state==Street.Withdrawn||state==Street.Reserved;
@@ -402,7 +408,11 @@ namespace TidalCity {
                 // Cancel without ever setting the opposite direction. No movement
                 // has begun, so existing users may keep their original routes.
                 AboutToChange();
-                street.Apply(state,Street.Base);Note("CANCEL_SAME_DIRECTION",Street.Base,r);
+                street.Apply(state,Street.Base);
+#if CITY_ARRIVAL
+                Arrival.Inspect(street,Street.Base,tick);
+#endif
+                Note("CANCEL_SAME_DIRECTION",Street.Base,r);
 #if CITY_CURB_FREEZE
                 Parking.Toggle(false);
 #endif
