@@ -34,7 +34,7 @@ def tally(road,reverse,neighbours):
              receiver=int(spare[j]) if observed[j] else None) for j in range(len(margin))]
     return stats,data
 
-def survey(folder,context,meta,chains):
+def survey(folder,context,meta,chains,bins=BINS,coverage=None):
     from sites import Graph,graph_id,city_index
     from view.pair import projection
     graph=Graph(folder)
@@ -42,15 +42,18 @@ def survey(folder,context,meta,chains):
         check(digest(folder/key)==context['files'][key],'Unmatched raw file '+key)
     cars,index=city_index(graph,folder)
     ok,proof=projection(folder,cars)
-    check(proof==meta and int(cars['t'].max())==WIDTH*BINS,'A/A projection')
+    check(int(cars['t'].max())==WIDTH*bins,'Survey horizon')
+    if meta is not None:check(proof==meta,'A/A projection')
+    else:check(coverage is not None,'Missing projection record')
+    if coverage is not None:coverage[folder.name]=proof
     links={}
     for leg,raw in index.items():
         if leg<0:continue
         ids=raw[ok[raw]&(cars['t'][raw]>0)]
         times=(cars['t'][ids].astype(int)-1)//WIDTH
-        links[leg]=np.array([np.bincount(times,minlength=BINS),np.bincount(times[cars['v100'][ids]<10],minlength=BINS)])
+        links[leg]=np.array([np.bincount(times,minlength=bins),np.bincount(times[cars['v100'][ids]<10],minlength=bins)])
     def gather(codes):
-        return sum((links[k] for k in set(codes) if k in links),np.zeros((2,BINS),int))
+        return sum((links[k] for k in set(codes) if k in links),np.zeros((2,bins),int))
     results=[];series=[]
     for i,chain in enumerate(chains):
         for step in (1,-1):

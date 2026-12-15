@@ -1,0 +1,51 @@
+{
+  "bins": 128,
+  "chains": "10c87d79d8092580eb997f6beb616dc431b6132c528a811e6ffcff58e88d4811",
+  "definition": "05936f3bd8ffa95629ab562e65625cc28c515cc1958038f1c927e90569b6b821",
+  "files": {
+    "durations.csv": "965696babed169cf596f0f2162791b41cfe504f5888f5fd868222c7b9ca636af",
+    "histories.csv": "0314594be33f95b8c35695a2e73d808bc0e657c50092bca50850b4c46acc0c1b",
+    "periods.csv": "8dec4ffc029f8b5092f028471add04ec4cc9133417dc0a58b78017c90870ad3d",
+    "roads.csv": "5cf32afc44226b20040837afe4c28ecc8592fa981d89008772db2759cda65a8e"
+  },
+  "levels": [
+    5632,
+    11328,
+    16064
+  ],
+  "period": 256,
+  "sources": {
+    "dryC1": {
+      "no_slot": 50455,
+      "outside_4m": 1026759,
+      "raw": 9255947,
+      "residual_m_p50": 0.046,
+      "residual_m_p95": 8.66,
+      "slot_matched": 9205492,
+      "within_4m": 8178733
+    },
+    "shadow05": {
+      "no_slot": 54918,
+      "outside_4m": 1006252,
+      "raw": 9486076,
+      "residual_m_p50": 0.043,
+      "residual_m_p95": 8.494,
+      "slot_matched": 9431158,
+      "within_4m": 8424906
+    },
+    "westC1": {
+      "no_slot": 53946,
+      "outside_4m": 1046687,
+      "raw": 9466494,
+      "residual_m_p50": 0.046,
+      "residual_m_p95": 8.758,
+      "slot_matched": 9412548,
+      "within_4m": 8365861
+    }
+  },
+  "times": {
+    "dryT1": 10560,
+    "long04": 15296,
+    "westT1": 4864
+  }
+}

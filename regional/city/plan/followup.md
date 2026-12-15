@@ -1,0 +1,9 @@
+# Demand duration in the three 32,768-tick controls
+
+Recorded before extending the short A/A screen. The arm outcomes and short road histories were already known. This is a diagnostic to plan the next study. Keep all earlier estimates and the placement test unchanged.
+
+Use every no-loan arm in the three pilot and follow-up comparisons. These controls have the same fixed signal schedule at node 17368. Use the same 35 chains, both directions in physical coordinates, all 128 consecutive 256-tick intervals after tick zero and the original projection and queue rules. A positive interval needs at least one more near-stopped vehicle on average in one direction and a measured exit with a near-stop fraction at most 35% across at least eight vehicle samples. Do not fill intervals with missing observations. This is a proxy for spare downstream capacity.
+
+Measure each uninterrupted spell. Include boundary spells and mark censoring. Report the lower envelope of the three within-run maxima by direction. These maxima need not occur at the same clock time. Also measure the longest sequence active at identical ticks across all three controls. Report all candidates and retain the original geometry screen. Do not move any road into the eligible set on these data.
+
+For scale, allow 512 ticks to detect persistent excess, the fastest measured request-to-open time across the three scripted arms, and one additional 256-tick interval after opening. Compare the same criterion at the median and longest measured times. This scale is a planning choice. Green intervals, junction layout, path holders, travel times, spillback and dispatch can differ on another road. Earlier permission to seek a new route can change future demand. This screen cannot demonstrate a saving, rule out predictive control or substitute for live clearance.
