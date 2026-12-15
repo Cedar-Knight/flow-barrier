@@ -15,18 +15,26 @@ VETO=('physical','parked','current','reservations','unknown','pending')
 LABELS=('tick','state','returning','armed','entered','before','after','due','scan','units','signal',
         *VETO,'swept_live','swept_parked','boxes','contacts')
 
-def geometry(points,strip):
+def profile(folder):
+    marker=(folder/'rail.txt').read_text().strip()
+    options={'surveyed-v1':4,'inset-v2':5}
+    check(marker in options,'Unknown stroke')
+    return options[marker]
+
+def geometry(points,strip,shift=4):
+    check(shift in (4,5),'Unknown geometry')
+    setback=shift-1.5
     check(points.shape==(STEPS+1,N+1,3) and np.isfinite(points).all(),'Bad pin data')
     x,y,z=points.transpose(2,0,1)
     check([int(s['segment']) for s in strip]==[35778,5620,35006,2739] and
           all(int(s['slot'])==7 and int(s['positive'])==0 for s in strip),'Unsurveyed strip')
     cx=(float(strip[0]['bx'])+float(strip[-1]['ax']))/2
-    cz=float(strip[0]['bz'])-2.5
-    check(max(abs(float(s[k])-cz-2.5) for s in strip for k in ('az','bz'))<.001,'Curved baseline')
+    cz=float(strip[0]['bz'])-setback
+    check(max(abs(float(s[k])-cz-setback) for s in strip for k in ('az','bz'))<.001,'Curved baseline')
     check(abs(float(strip[-1]['ax'])-float(strip[0]['bx'])-328)<.02,'Unexpected apron')
     check(np.max(np.abs(x+x[:,::-1]-2*cx))<.0004 and np.all(np.diff(x,axis=1)>0),'Chain not centred')
     check(np.max(np.abs(x[0]-np.linspace(cx-136,cx+136,N+1)))<.0003,'Anchor spacing')
-    check(np.max(np.abs(z[0]-cz))<.0003 and np.max(np.abs(z[-1]-cz-4))<.0003,'Shift envelope')
+    check(np.max(np.abs(z[0]-cz))<.0003 and np.max(np.abs(z[-1]-cz-shift))<.0003,'Shift envelope')
     check(np.max(np.abs(z-z[:,::-1]))<.0003 and np.min(np.diff(z,axis=0))>=-.0002,'Unexpected reversal')
     check(np.max(abs(y-286))<2 and np.max(np.abs(np.diff(y,axis=1)))<.04,'Height error')
     # Reconstruct the stock demo's delayed endpoint profile independently.
@@ -36,7 +44,7 @@ def geometry(points,strip):
         v=np.clip(v,0.,1.)
         return v**3*(10-15*v+6*v**2)
     phase=.585*(s+s*s-s**3)
-    ideal=cz+4*(.92*smooth((q-phase)/.415)+.08*smooth(q))
+    ideal=cz+shift*(.92*smooth((q-phase)/.415)+.08*smooth(q))
     check(np.max(abs(z-ideal))<.0003,'Profile not reproduced')
     dx,dy,dz=np.diff(points,axis=1).transpose(2,0,1)
     planar=np.max(np.abs(np.hypot(dx,dz)-2))
@@ -45,7 +53,7 @@ def geometry(points,strip):
     travel=np.max(np.linalg.norm(np.diff(points,axis=0),axis=2))
     check(planar<.00025 and full<.001 and turn<10 and travel<.09,'Unstable pins')
     return dict(links=N,step_count=STEPS,span_m=272,apron_m=round((float(strip[-1]['ax'])-float(strip[0]['bx'])-272)/2,4),
-        shift_m=4,screen_radius_m=R,max_plan_error_mm=round(float(planar)*1000,4),max_xyz_error_mm=round(float(full)*1000,4),
+        shift_m=shift,screen_radius_m=R,max_plan_error_mm=round(float(planar)*1000,4),max_xyz_error_mm=round(float(full)*1000,4),
         max_articulation_deg=round(float(turn),5),max_step_m=round(float(travel),6),
         end_lead_m=round(float(z[STEPS//2,0]-z[STEPS//2,N//2]),4))
 
@@ -54,9 +62,9 @@ def knots(folder,strip):
     check(raw.shape==((STEPS+1)*(N+1),5),'Missing knot rows')
     raw=raw.reshape((STEPS+1,N+1,5))
     check(np.all(raw[:,:,0]==np.arange(STEPS+1)[:,None]) and np.all(raw[:,:,1]==np.arange(N+1)),'Pins out of order')
-    return geometry(raw[:,:,2:],strip),raw[:,:,2:]
+    return geometry(raw[:,:,2:],strip,profile(folder)),raw[:,:,2:]
 
-def timing(ledger,protected,scheduled,events):
+def timing(ledger,protected,scheduled,events,partial=False):
     # Validate independently of the guard's own 'due' and 'armed' fields.
     stage=0;back=False;first=False;since=0;step=0
     changes=[[],[]];refused=[];extra=0;segments=[]
@@ -102,12 +110,18 @@ def timing(ledger,protected,scheduled,events):
             stage=int(e['new'])
             if int(e['old'])!=stage:since=t
             if kind in ('RESTORED','OPEN'):check(step==goal and ok,'Opening before latch')
+    if partial:
+        check(stage!=0 and step==len(changes[0])-len(changes[1]),'Unexpected partial rail state')
+        return dict(extra_path_scans=extra,stopped_due=refused,spans=segments,final_step=step,end_state=stage,
+            forward_ticks=len(changes[0]),backward_ticks=len(changes[1]),on_ticks=sum(len(v) for v in changes),
+            missing_signal_motion=0)
     check(stage==0 and step==0 and [len(s) for s in changes]==[STEPS,STEPS],'Incomplete rail cycle')
     return dict(extra_path_scans=extra,stopped_due=refused,spans=segments,
         forward=[changes[0][0],changes[0][-1]],backward=[changes[1][0],changes[1][-1]],
         on_ticks=sum(len(v) for v in changes),missing_signal_motion=0)
 
-def exposure(samples,ledger,points,episodes=None):
+def exposure(samples,ledger,points,episodes=None,shift=4):
+    check(shift in (4,5),'Unknown exposure')
     check(samples.ndim==2 and samples.shape[1]==8 and len(samples)>0 and np.isfinite(samples).all(),'Body projections')
     tick,key,phase,x,z,dx,dz,gap=samples.T
     idx=tick.astype(np.int64)-1
@@ -117,8 +131,8 @@ def exposure(samples,ledger,points,episodes=None):
     check(len(np.unique(tick.astype(np.int64)*1000000+key.astype(np.int64)))==len(tick),'Duplicate vehicle sample')
     poses=np.array([r['before'] for r in ledger])
     check(np.array_equal(poses[idx],phase),'Stale pin references')
-    check(np.all(abs(x)<=136+R+dx+.0001) and np.all(abs(z-2)<=6+dz+.0001),'Rectangle filter')
-    margin=np.where(phase==STEPS,abs(z-4),abs(z))-dz-R
+    check(np.all(abs(x)<=136+R+dx+.0001) and np.all(abs(z-shift/2)<=shift/2+4+dz+.0001),'Rectangle filter')
+    margin=np.where(phase==STEPS,abs(z-shift),abs(z))-dz-R
     for i in np.nonzero((phase>0)&(phase<STEPS))[0]:
         pts=points[int(phase[i])]
         xp=pts[:,0]-points[0,N//2,0]
@@ -128,7 +142,7 @@ def exposure(samples,ledger,points,episodes=None):
         included=zp[np.r_[a,False]|np.r_[False,a]]
         margin[i]=max(included.min()-z[i],z[i]-included.max())-dz[i]-R
     check(np.max(abs(gap-margin))<.0005,'Envelope distance mismatch')
-    in_strip=((z+dz)>=-R)&((z-dz)<=4+R)
+    in_strip=((z+dz)>=-R)&((z-dz)<=shift+R)
     counts={}
     for label,mask in (('boxes',np.ones_like(idx,dtype=bool)),('contacts',gap<=0),
                       ('swept_live',in_strip&(key>0)),('swept_parked',in_strip&(key<0))):
@@ -154,22 +168,45 @@ def exposure(samples,ledger,points,episodes=None):
                     pose=int(phase[worst]),min_gap_m=round(float(gap[worst]),6)))
     return counts
 
-def review(folder,out,strip,end):
+def cancelled(folder,out,strip,end):
+    shift=profile(folder)
+    events=list(rows(folder/'actions.csv'))
+    changes=[r for r in events if r['old']!=r['new']]
+    check([r['action'] for r in changes]==['WITHDRAW','CANCEL_SAME_DIRECTION'],'Unexpected cancellation')
+    begin,stop=[int(r['tick']) for r in changes]
+    ledger=[{k:int(v) for k,v in r.items()} for r in rows(folder/'rail.csv')]
+    check(len(ledger)==end and tuple(ledger[0])==LABELS,'Cancelled rail coverage')
+    for t,r in enumerate(ledger,1):
+        check(t==r['tick'] and r['state']==int(begin<t<=stop) and not r['returning'] and
+              r['after']==r['before']==0 and min(r.values())>=0,'Cancelled after movement')
+    geom,points=knots(folder,strip)
+    body=exposure(np.loadtxt(folder/'envelope.csv',skiprows=1,delimiter=','),ledger,points,shift=shift)
+    result=dict(cancelled=stop,closed_ticks=stop-begin,checked_ticks=end,geometry=geom,body=body,
+                due_ticks=sum(r['due'] for r in ledger),movement_ticks=0,verified_exchange=False,
+                raw_ledger=digest(folder/'rail.csv'))
+    to_json(out/'cancelled_rail.json',result)
+    return result
+
+def review(folder,out,strip,end,partial=False):
     marker=folder/'rail.txt'
     if not marker.exists():
         check(not any((folder/(f+'.csv')).exists() for f in ('pins','rail','envelope')),'Unmarked rail')
         return None
-    check(marker.read_text().strip()=='surveyed-v1','Unexpected rail')
+    shift=profile(folder)
     events=defaultdict(list)
     for e in rows(folder/'actions.csv'):events[int(e['tick'])].append(e)
     ledger=[{k:int(v) for k,v in r.items()} for r in rows(folder/'rail.csv')]
     check(len(ledger)==end and tuple(ledger[0])==LABELS,'Rail schema or duration')
     def keyed(name):
         return {int(r['tick']):r for r in rows(folder/(name+'.csv'))}
-    timing_result=timing(ledger,keyed('protection'),keyed('checks'),events)
+    timing_result=timing(ledger,keyed('protection'),keyed('checks'),events,partial)
     geom,pts=knots(folder,strip)
     episodes=[]
-    body=exposure(np.loadtxt(folder/'envelope.csv',skiprows=1,delimiter=','),ledger,pts,episodes)
+    from targets import review as behaviour
+    samples=np.loadtxt(folder/'envelope.csv',skiprows=1,delimiter=',')
+    body=exposure(samples,ledger,pts,episodes,shift)
+    witness=behaviour(folder,out,samples,(pts[0,N//2,0],pts[0,N//2,2]))
+    if witness is not None:body['behaviour']=witness
     if episodes:
         labels={int(v['id']):v['name'] for v in rows(folder/'fleet.csv')}
         seen=defaultdict(list)
@@ -183,7 +220,7 @@ def review(folder,out,strip,end):
             episode['identity']=int(current['identity']) if current else None
         write_csv(out/'rail_contacts.csv',list(episodes[0]),(r.values() for r in episodes))
     unknown=sum(r['unknown']>0 for r in ledger)
-    accepted=body['contacts']==0 and body['min_gap_m']>.0005 and unknown==0
+    accepted=not partial and body['contacts']==0 and body['min_gap_m']>.0005 and unknown==0
     # Keep every motion and veto record around the stroke, and all close calls.
     fields=list(LABELS)
     archive=[r for r in ledger if r['due'] or r['contacts'] or r['unknown'] or r['before']!=r['after']]
@@ -191,5 +228,5 @@ def review(folder,out,strip,end):
     result=dict(verified=accepted,geometry=geom,movement=timing_result,body=body,unknown_ticks=unknown,
         files={name:digest(folder/name) for name in ('rail.csv','pins.csv','envelope.csv')},
         interpretation='Simulation tick projections, conservative rectangular envelope, no structural or real-road validation.')
-    to_json(out/'rail.json',result)
+    to_json(out/('partial_rail.json' if partial else 'rail.json'),result)
     return result

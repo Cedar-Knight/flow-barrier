@@ -13,7 +13,9 @@ param(
     [switch]$Drain,
     [switch]$TurnLimit,
     [switch]$WestInlet,
+    [switch]$LaneRefresh,
     [switch]$Rail,
+    [switch]$Inset,
     [switch]$Channel,
     [switch]$CurbFreeze,
     [switch]$Dry,
@@ -26,6 +28,8 @@ param(
     [ValidateSet('Stills','Clip','Rehearsal','Watch')][string]$Capture='Stills',
     [ValidatePattern('^[A-Za-z0-9]+-[A-Za-z0-9]+$')][string]$Compare,
     [switch]$Overview,
+    [switch]$Breakdown,
+    [ValidatePattern('^[A-Za-z0-9]{1,40}$')][string]$Scene,
     [switch]$Film,
     [switch]$ThroughOnly,
     [switch]$Curb,
@@ -39,7 +43,7 @@ param(
     [ValidateSet('Original','Median','Persistent')][string]$Tracker='Original',
     [switch]$BatchRead,
     [ValidateRange(1,3)][int]$Speed=3,
-    [ValidateRange(512,49152)][int]$Frames=8192,
+    [ValidateRange(512,61440)][int]$Frames=8192,
     [string]$Game='D:\steam\steamapps\common\Cities_Skylines',
     [string]$Workshop='D:\steam\steamapps\workshop\content\255710\1637663252',
     [switch]$CompileOnly
@@ -53,9 +57,14 @@ if($Capture -eq 'Rehearsal' -and $Mode -ne 'View'){throw 'Rehearsal requires Vie
 if($Dry -and $Mode -ne 'Street'){throw 'Use fixed weather only for a Street experiment.'}
 if($Reverse -and $Mode -notin @('Street','View')){throw 'Use reverse orientation on a Street or View only.'}
 if($Frames%8){throw 'Use a whole number of sample intervals.'}
-if($Frames -gt 32768 -and !$Film){throw 'Extra time is for documenting a live return, outside the paired study.'}
+$extended=$Frames -gt 32768 -and !$Film
+if($extended -and (!$LaneRefresh -or $Player -ne 'Headless' -or $Mode -ne 'Street')){
+    throw 'Extra time is limited to separate street films and lane-refresh diagnostics.'
+}
 if($Compare -and $Mode -ne 'View'){throw 'Historical pair requires View mode.'}
 if($Overview -and (!$Compare -or $Capture -notin @('Watch','Rehearsal'))){throw 'Use the interactive comparison player for the full interval.'}
+if($Breakdown -and !$Overview){throw 'Full-interval categories require the full map.'}
+if($Scene -and (!$Overview -or $Mode -ne 'View' -or $Site -ne 3)){throw 'Use verified footage with the whole-run comparison.'}
 if($Film -and ($Mode -ne 'Street' -or $Player -ne 'Graphics' -or $Speed -ne 1 -or $CaptureRate -lt 12 -or $CaptureRate -gt 60)){
     throw 'Use -Film with Street Graphics speed 1 and a capture rate from 12 to 60.'
 }
@@ -66,12 +75,16 @@ if($Drain){
     $Separate=$true
 }
 if($Separate){$Curb=$true}
+if($LaneRefresh -and ($Mode -ne 'Street' -or $Shadow -or $Site -ne 3)){
+    throw 'The lane-only update is surveyed only on the four-link test road.'
+}
 if($WestInlet -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or !$Reverse -or $Site -ne 3 -or $Hold%32)){
     throw 'The west inlet requires a reverse Site 3 loan with the search gate, existing light and a hold divisible by 32.'
 }
 if($TurnLimit -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Reverse -or $Site -ne 3)){
     throw 'The side-turn test requires a forward Site 3 loan with the search gate and existing light.'
 }
+if($Inset -and !$Rail){throw 'The inset is only surveyed for Rail.'}
 if($Rail -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Reverse -or $Site -ne 3)){
     throw 'The articulated rail requires the surveyed forward Site 3 strip, gate and light.'
 }
@@ -113,13 +126,15 @@ if($LASTEXITCODE){throw 'Isolation build failed.'}
 $refs='mscorlib','System','System.Core','ICities','UnityEngine','ColossalManaged','Assembly-CSharp','Assembly-CSharp-firstpass' |
     ForEach-Object {"/reference:$managed\$_.dll"}
 $paths=@("$base\generated","$PSScriptRoot\src")
+if($extended){$refs+='/define:CITY_EXTENDED'}
 if($Mode -in @('Street','Camera','View')){
     $tool+=@("$PSScriptRoot\configure.py","$PSScriptRoot\plan\streets.csv")
     $paths+=@("$PSScriptRoot\road")
 }
 if($Mode -eq 'View' -or $Film){$paths+=@("$PSScriptRoot\screen")}
 if($Rail){
-    & $python -B "$PSScriptRoot\spine\build.py"
+    $metres=if($Inset){5}else{4}
+    & $python -B "$PSScriptRoot\spine\build.py" $metres
     if($LASTEXITCODE){throw 'Rail preparation failed.'}
     $refs+='/define:CITY_RAIL'
     $paths+=@("$base\spine","$PSScriptRoot\spine")
@@ -155,9 +170,15 @@ if($Curb){
 if($Film){
     $refs+='/define:CITY_FILM'
     $paths+=@("$PSScriptRoot\film")
+}
+if($Film -or $Scene){
     $encoder=Join-Path $root 'build\demo\encoder\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v7.1.exe'
     if(!(Test-Path -LiteralPath $encoder -PathType Leaf)){throw 'Demo encoder not found.'}
     $tool+=@($encoder)
+    if($Scene){
+        $clipData=& "$PSScriptRoot\view\Stage.ps1" -Name $Scene -Root $root -Pair $Compare
+        $tool+=@("$PSScriptRoot\view\Stage.ps1")
+    }
 }
 if($Mode -eq 'View'){
     $refs+='/define:CITY_VIEW'
@@ -186,12 +207,17 @@ function Get-CitySaveState {
 }
 $original=@(Get-CitySaveState)
 New-Item -ItemType Directory -Path $folder | Out-Null
+if($extended){Set-Content "$folder\extended.txt" -Encoding ascii -Value 'long-follow-up'}
 Set-Content -LiteralPath "$folder\survey.txt" -Value @('Fix the Traffic',"$Frames") -Encoding ascii
 Set-Content -LiteralPath "$folder\lab.txt" -Value @($Mode,"$Speed",$Player) -Encoding ascii
 if($Film){
     Set-Content -LiteralPath "$folder\film.txt" -Value @("$CaptureRate",$encoder) -Encoding utf8
 }
 if($Mode -eq 'View'){
+    if($Scene){
+        Set-Content -LiteralPath "$folder\scene.txt" -Value @($encoder,$clipData.Path,$Scene,"$($clipData.Rate)","$($clipData.Frames)") -Encoding utf8
+        Set-Content -LiteralPath "$folder\scene-digest.txt" -Value $clipData.Digest -Encoding ascii
+    }
     $data=Join-Path $PSScriptRoot 'evidence\view'
     $files=@('roads.csv','timeline.csv','overlay.bin')
     if($Compare){
@@ -215,6 +241,7 @@ if($Mode -eq 'View'){
     }
     Copy-Item -LiteralPath "$data\maps.json" -Destination $folder
     if($Overview){
+        if($Breakdown){Set-Content "$folder\breakdown.txt" -Value 'display-precision-v1' -Encoding ascii}
         $totals=Get-Content "$data\overview.json" -Raw|ConvertFrom-Json
         if(($totals.names -join ' ') -cne ($map.names -join ' ')){throw 'Wrong whole-run inputs.'}
         foreach($leaf in 'maps.json','total.csv','link_counts.csv'){
@@ -241,8 +268,12 @@ if($Mode -in @('Street','Camera','View')){
     if($Gap){Set-Content "$folder\gap.txt" -Encoding ascii -Value 'empty-return'}
     if($Drain){Set-Content "$folder\drain.txt" -Encoding ascii -Value 'no-new-approach'}
     if($TurnLimit){Set-Content "$folder\turn-limit.txt" -Encoding ascii -Value 'side-v1'}
+    if($LaneRefresh){Set-Content "$folder\refresh.txt" -Encoding ascii -Value 'lanes-v1'}
     if($WestInlet){Set-Content "$folder\west-inlet.txt" -Encoding ascii -Value 'inner-v1'}
-    if($Rail){Set-Content "$folder\rail.txt" -Encoding ascii -Value 'surveyed-v1'}
+    if($Rail){
+        $profile=if($Inset){'inset-v2'}else{'surveyed-v1'}
+        Set-Content "$folder\rail.txt" -Encoding ascii -Value $profile
+    }
     if($Channel){Set-Content "$folder\channel.txt" -Encoding ascii -Value 'inside-v1'}
     if($CurbFreeze){Set-Content "$folder\curb-freeze.txt" -Encoding ascii -Value 'new-offers-v1'}
     if($Mode -eq 'Camera'){

@@ -38,7 +38,7 @@ namespace TidalCity {
             float index=7+57*(s*s*(3-2*s));
             joint=Mathf.FloorToInt(index);
             var p=Vector3.Lerp(divider.At(joint),divider.At(joint+1),index-joint);
-            target=new Vector3(p.x,p.y+.45f,divider.site.middle.z+2f);
+            target=new Vector3(p.x,p.y+.45f,divider.site.middle.z+Alignment.MidTravel);
             inShot=blend>.001f;
         }
         internal void Aim(Vector3 midpoint,float yaw,float wide){

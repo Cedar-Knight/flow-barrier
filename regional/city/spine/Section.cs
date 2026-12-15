@@ -45,7 +45,7 @@ namespace TidalCity {
             var series=Articulation.Table.Z;
             for(int j=0;j<linksBar.Length;j++){
                 float z=Mathf.Lerp((float)(series[a,j]+series[a,j+1]),(float)(series[b,j]+series[b,j+1]),pose-a)*.5f;
-                linksBar[j].relativePosition=new Vector3(344+8*j,barY+75-z*11.5f,0);
+                linksBar[j].relativePosition=new Vector3(344+8*j,barY+75-z*(46f/(float)Articulation.Shift),0);
                 linksBar[j].color=color;
             }
             float end=Mathf.Lerp((float)series[a,0],(float)series[b,0],pose-a);

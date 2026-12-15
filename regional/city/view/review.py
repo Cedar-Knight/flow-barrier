@@ -157,6 +157,19 @@ def review(folder,output,strict=True):
             for (side,t),row in records.items() if side==2))
     write_csv(output/'pairs.csv','zoom i tick stable delta_m forward_delta outside',matches)
     write_csv(output/'images.csv',list(frames[0]),(r.values() for r in frames))
+    if (folder/'breakdown.txt').is_file():
+        check(whole and rehearsal,'Unexpected breakdown player')
+        if __package__:from .whole_check import split_capture
+        else:from whole_check import split_capture
+        z=result['totals']
+        logrow='Overview split %d %d %d excluded %d'%(z['fewer'],z['same'],z['more'],count-z['observed'])
+        check(logrow in log and 'Overview loan shortcut '+str(spec['comparison']['middle']) in log,
+              'Breakdown or study shortcut not exercised')
+        result['breakdown']=[split_capture(cv2.imread(str(folder/f'view-{i}.png')),z) for i in (2,5)]
+    if (folder/'scene.txt').is_file():
+        check(whole and rehearsal,'Unexpected scene test')
+        from scene_review import inspect as check_scene
+        result['scene']=check_scene(folder,output,log,frames)
     to_json(output/'view.json',result)
     to_json(output/'audit.json',lab)
     print({k:v for k,v in result.items() if k!='stills'})

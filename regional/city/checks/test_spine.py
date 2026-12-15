@@ -54,6 +54,23 @@ class RailProof(unittest.TestCase):
         ledger,*context=self.records()
         with self.assertRaises(ValueError):rail.timing(ledger[1:],*context)
 
+    def test_inset_end_stop_and_width(self):
+        log=[dict(before=416,boxes=2,contacts=1,swept_live=1,swept_parked=0)]
+        samples=np.array([[1,101,416,0,4.75,3,.25,-.12],[1,-9,416,6,9.1,3,.4,3.58]])
+        r=rail.exposure(samples,log,None,shift=5)
+        self.assertEqual((r['contacts'],r['closest_vehicle']),(1,101))
+        for shift in (4,6):
+            with self.assertRaises(ValueError):rail.exposure(samples,log,None,shift=shift)
+
+    def test_profile_marks(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for item,width in [('inset-v2',5),('surveyed-v1',4),('v3',None)]:
+                (Path(d)/'rail.txt').write_text(item)
+                if width:self.assertEqual(rail.profile(Path(d)),width)
+                else:
+                    with self.assertRaises(ValueError):rail.profile(Path(d))
+
     def test_cars_and_parked(self):
         log=[dict(before=0,boxes=2,contacts=1,swept_live=1,swept_parked=1)]
         samples=np.array([[1,101,0,0,1.5,3,1,.38],[1,-9,0,6,-1,3,1,-.12]])

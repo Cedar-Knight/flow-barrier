@@ -10,8 +10,13 @@ namespace TidalCity {
         internal static int LabSpeed;
         internal static volatile int Clock=-1;
 #if CITY_FILM
-        private const float LabLimit=3200f;
-        private const int LabMaxTicks=49152;
+        // A long-held service route can clear late. Leave time to observe
+        // native traffic in the original direction after restoration.
+        private const float LabLimit=4400f;
+        private const int LabMaxTicks=61440;
+#elif CITY_EXTENDED
+        private const float LabLimit=1780f;
+        private const int LabMaxTicks=61440;
 #else
         private const float LabLimit=1000f;
         private const int LabMaxTicks=32768;

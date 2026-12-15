@@ -175,7 +175,7 @@ namespace TidalCity {
             earlier=Button("<",17,515,67,()=>Increment(-1));
             later=Button(">",90,515,67,()=>Increment(1));
             focus=Button("Corridor",163,515,165,()=>Select(layer.Side,layer.selected%layer.steps,!layer.detail));
-            if(interactive){CreateTransport();ModeButton();}
+            if(interactive){CreateTransport();ModeButton();SceneButton();}
             // Historical playback has its own clock. Cover unrelated balances
             // and the paused scene's live clock with an in-game transport bar.
             int y=(int)view.fixedHeight-154;
@@ -189,6 +189,7 @@ namespace TidalCity {
             for(int k=0;k<=8;k++)Patch(new Color32(184,204,208,180),373+k*130,y+67,1,8);
             progress=Text("",1435,y+16,393,35,1.02f,White,true);
             clockNote=Text("底图已暂停  ·  每 128 帧更新着色",1435,y+55,393,35,.89f,Muted,true);
+            CreateDistribution(y);
             panel.BringToFront();
             Select(0,layer.anchor,false);
         }
@@ -196,6 +197,7 @@ namespace TidalCity {
             backdrop.Keep(view,panel,false);
         }
         internal void Dispose(){
+            DisposeScene();
             backdrop.Dispose();
             if(panel!=null)UnityEngine.Object.Destroy(panel.gameObject);
         }

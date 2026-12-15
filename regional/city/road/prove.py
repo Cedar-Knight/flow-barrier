@@ -11,6 +11,7 @@ from audit import RUNS,EVID,audit,check,rows,write_csv,to_json,read_vehicles,dig
 from spacing import screen
 from side_turn import side_turn
 from west import inlet
+from stock import review as retention
 from articulated import review as rail_review
 from inside import audit as channel_review
 from frontage import query_audit,local_endpoints
@@ -360,13 +361,16 @@ def examine(folder,out):
     rail_ok=rail is None or rail['verified']
     access_channel=channel_review(folder,out,control)
     channel_ok=access_channel is None or access_channel['verified']
+    parked=retention(folder,out)
+    stock_ok=parked is None or parked['verified']
     report=dict(schedule='scripted',guard=control,network=maps,vehicles=actors,repath=routing,
         dry_condition=weather(folder),
         endpoint_rule=access,interior_endpoint_events=interior,signal_control=validate_phases(folder),
         mechanical_sequence_and_traffic=verdict,opposing_overlap_pair_samples=overlap,
         expanded_screen=expanded,movement_screen_passed=movement_ok,upstream_followup_passed=followup_ok,
         search_gate=fence,search_gate_passed=gate_ok,
-        mechanism_verified=movement_ok and followup_ok and gate_ok and junction_ok and rail_ok and channel_ok)
+        mechanism_verified=movement_ok and followup_ok and gate_ok and junction_ok and rail_ok and channel_ok and stock_ok)
+    if parked is not None:report['parked_retention']=parked
     if rail:
         report['rail']=rail
         report['internal_access']=access_channel

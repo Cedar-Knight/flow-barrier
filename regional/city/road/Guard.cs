@@ -182,6 +182,7 @@ namespace TidalCity {
             Host.Log("ROAD "+tick+" "+name+" "+state+"->"+now+" live="+r.live+" reserved="+r.matches+" invalid="+r.invalid+" pending="+r.pending);
         }
         private void Set(int now,string action,Reading r){
+            AboutToChange();
             if(state!=Street.Base&&state!=Street.Borrowed&&
                (!first||!r.Empty||clearHits<2||tick<missingUntil))throw new Exception("Transition without clearance");
 #if CITY_RAIL
@@ -243,6 +244,10 @@ namespace TidalCity {
             if(street==null)return;
             gapGate=File.Exists(Host.FileAt("gap.txt"));
             guard=Open("checks");
+            if(street.laneRefresh){
+                streetStock=Open("street-stock");
+                streetStock.WriteLine("tick,offset,state,id,model,owner,x,y,z,count");
+            }
 #if CITY_WEST
             inlet=new Inlet(street);
 #endif
@@ -288,6 +293,7 @@ namespace TidalCity {
         }
         private void CloseStreetFiles(){
             if(guard==null)return;
+            if(streetStock!=null)streetStock.Dispose();
 #if CITY_CURB_FREEZE
             if(parkedLog!=null)parkedLog.Dispose();
 #endif
@@ -300,6 +306,7 @@ namespace TidalCity {
 #if CITY_RAIL
             if(railLog!=null)railLog.Dispose();
             if(exposure!=null)exposure.Dispose();
+            if(nearDivider!=null)nearDivider.Dispose();
 #endif
 #if CITY_TURN
             if(sideTurn!=null)sideTurn.Dispose();
@@ -313,6 +320,7 @@ namespace TidalCity {
         }
         private void StreetStep(){
             if(street==null||tick==0)return;
+            ObserveStock();
             // Sample real vehicle bodies every tick. Save detailed witnesses
             // every fourth tick. This clearance path cannot request a loan.
             bool gated=state==Street.Withdrawn||state==Street.Reserved;
@@ -393,6 +401,7 @@ namespace TidalCity {
 #endif
                 // Cancel without ever setting the opposite direction. No movement
                 // has begun, so existing users may keep their original routes.
+                AboutToChange();
                 street.Apply(state,Street.Base);Note("CANCEL_SAME_DIRECTION",Street.Base,r);
 #if CITY_CURB_FREEZE
                 Parking.Toggle(false);

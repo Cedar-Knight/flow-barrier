@@ -59,6 +59,7 @@ namespace TidalCity {
                     int a=whole[0][i],b=whole[1][i];
                     short value=(a<0||b<0)?MissingChange:(short)(b-a);
                     if(value!=MissingChange)both++;
+                    Classify(value);
                     whole[2][i]=value;f.Write(value);
                 }
             }
@@ -88,13 +89,14 @@ namespace TidalCity {
             scope.text=layer.all?"返回分时回放":"查看全程汇总";
             scopeTitle.text=layer.all?"单路脚本试验  ·  包含封口与归还":"单路脚本试验  ·  过去 256 帧";
             clockNote.text=layer.all?"底图已暂停  ·  全程样本只统计一次":"底图已暂停  ·  每 128 帧更新着色";
+            ShowDistribution();
             if(!layer.all)return;
             var n=layer.Current.tick.ToString("N0",Host.Inv);
             stamp.text="全程   "+n+" 帧";
             cursor.text=layer.Side==0?"全程   ·   未借道":layer.Side==1?"全程   ·   换向试验":"全程   ·   试验减未借道";
             progress.text="试验帧   1 – "+n;
             difference.text="试验道路近停差   "+layer.WholeRoadChange.ToString("+0.00;-0.00;0.00",Host.Inv)+" 个百分点";
-            transport.text="从头播放";jump.text="分时回放";
+            transport.text="从头播放";jump.text=HasBars?"借道时段":"分时回放";
             played.width=1040f;
         }
         internal void TestOverview(){
@@ -106,7 +108,11 @@ namespace TidalCity {
             if(!layer.Changes||layer.Observed<1||!layer.all)throw new Exception("Overview difference");
             scope.SimulateClick();
             if(layer.all||Index!=before||!layer.Changes)throw new Exception("Return to time window");
-            scope.SimulateClick();jump.SimulateClick();
+            if(HasBars){
+                Select(2,0,layer.detail);scope.SimulateClick();jump.SimulateClick();
+                if(Index!=layer.anchor)throw new Exception("Loan shortcut lost");
+                Host.Log("Overview loan shortcut "+layer.Current.tick);
+            }else{scope.SimulateClick();jump.SimulateClick();}
             if(layer.all||Index!=before)throw new Exception("Cannot exit whole-run mode");
             scope.SimulateClick();transport.SimulateClick();
             if(layer.all||Index!=0||!playing)throw new Exception("Restart from summary");

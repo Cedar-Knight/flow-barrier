@@ -25,6 +25,17 @@ if(!$Baseline){
             throw 'Full interval has changed.'
         }
         $settings.Overview=$true
+        if($choice.breakdown){
+            if($qa.breakdown.Count -ne 2){throw 'Unverified citywide chart.'}
+            $settings.Breakdown=$true
+        }
+        if($choice.scene){
+            if($choice.scene -cnotmatch '^[A-Za-z0-9]+$' -or $choice.scene -cne $qa.scene.run -or
+               $qa.scene.video_sha256 -cne $choice.scene_sha256 -or $qa.scene.return_to_road -ne $true){
+                throw 'The player does not match the street rehearsal.'
+            }
+            $settings.Scene=$choice.scene
+        }
     }
     $path=Join-Path $path $key
 }

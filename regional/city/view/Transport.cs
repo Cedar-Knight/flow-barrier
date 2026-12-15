@@ -52,7 +52,11 @@ namespace TidalCity {
             RefreshTransport();
         }
         private void Jump(){
-            if(layer.all){ToggleOverview();return;}
+            if(layer.all){
+                if(HasBars){playing=false;layer.all=false;Select(layer.Side,layer.anchor,layer.detail);}
+                else ToggleOverview();
+                return;
+            }
             playing=false;
             int target=0;
             foreach(int i in marks)if(i>Index){target=i;break;}

@@ -105,7 +105,8 @@ internal static class CityDesktop {
             // End the game's own switches before adding the Unity player switches.
             string command="-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile \""+
                 Path.Combine(root,"player.log")+"\" -- -noaudio "+flags;
-            long limit=File.Exists(Path.Combine(root,"film.txt"))?3320000:1120000;
+            long limit=File.Exists(Path.Combine(root,"film.txt"))?4520000:
+                File.Exists(Path.Combine(root,"extended.txt"))?1900000:1120000;
             using(var log=new StreamWriter(new FileStream(Path.Combine(root,"isolation.csv"),FileMode.CreateNew,FileAccess.Write,FileShare.Read))){
                 log.WriteLine("ms,pid,lab_windows,lab_visible,interactive_windows,foreground,cpu_ms,working_mb");
                 var pi=Launch(key,Path.Combine(args[0],"Cities.exe"),command);

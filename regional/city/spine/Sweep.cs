@@ -8,7 +8,7 @@ using TidalBarrier;
 namespace TidalCity {
     internal sealed partial class Export {
         private Alignment railMap;
-        private StreamWriter railLog,exposure;
+        private StreamWriter railLog,exposure,nearDivider;
         private int railStep,checkedBoxes,sweepLive,sweepParked,contacts;
         private int RailTarget {get{return returning?0:Articulation.Steps;}}
         private bool RailLatched(string action){
@@ -20,6 +20,9 @@ namespace TidalCity {
             railMap=new Alignment(street);
             railLog=Open("rail");
             railLog.WriteLine("tick,state,returning,armed,entered,before,after,due,scan,units,signal,physical,parked,current,reservations,unknown,pending,swept_live,swept_parked,boxes,contacts");
+            // Diagnostic witnesses only. This stream never grants clearance.
+            nearDivider=Open("near-divider");
+            nearDivider.WriteLine("tick,id,identity,model,flags,source,target,path,index,parking,arriving,waiting,step,gap,x,z,to_x,to_z,last_x,last_z");
             exposure=Open("envelope");
             exposure.WriteLine("tick,id,step,x,z,dx,dz,gap");
             var k=Articulation.Table;
@@ -61,10 +64,20 @@ namespace TidalCity {
             float dz=Mathf.Abs(right.z)+Mathf.Abs(fwd.z)+Mathf.Abs(up.z);
             float dy=Mathf.Abs(right.y)+Mathf.Abs(fwd.y)+Mathf.Abs(up.y);
             if(Mathf.Abs(c.x)>136+Alignment.Radius+dx||Mathf.Abs(c.y)>4+dy||
-               Mathf.Abs(c.z-2)>6+dz)return false;
+               Mathf.Abs(c.z-Alignment.MidTravel)>Alignment.MidTravel+4+dz)return false;
             checkedBoxes++;
             float gap=railMap.Separation(railStep,c.x,c.z,dx,dz);
             if(gap<=0)contacts++;
+            if(id>0&&(gap<=0||(gap<.5f&&tick%8==0))){
+                var v=ColossalFramework.Singleton<VehicleManager>.instance.m_vehicles.m_buffer[id];
+                var a=v.GetTargetPos(0);
+                var b=v.GetTargetPos(3);
+                nearDivider.WriteLine(tick+","+id+","+generation[id]+","+v.m_infoIndex+","+(uint)v.m_flags+","+
+                    v.m_sourceBuilding+","+v.m_targetBuilding+","+v.m_path+","+v.m_pathPositionIndex+","+
+                    (((v.m_flags&Vehicle.Flags.Parking)!=0)?1:0)+","+(((v.m_flags&Vehicle.Flags.Arriving)!=0)?1:0)+","+
+                    (((v.m_flags&Vehicle.Flags.WaitingPath)!=0)?1:0)+","+railStep+","+gap.ToString("R",Inv)+","+
+                    F(position.x)+","+F(position.z)+","+F(a.x)+","+F(a.z)+","+F(b.x)+","+F(b.z));
+            }
             exposure.WriteLine(tick+","+id+","+railStep+","+c.x.ToString("R",Inv)+","+c.z.ToString("R",Inv)+","+
                 dx.ToString("R",Inv)+","+dz.ToString("R",Inv)+","+gap.ToString("R",Inv));
             if(c.z+dz < -Alignment.Radius||c.z-dz>Articulation.Shift+Alignment.Radius)return false;
@@ -81,7 +94,7 @@ namespace TidalCity {
             railLog.WriteLine(tick+","+state+","+(returning?1:0)+","+(first?1:0)+","+entered+","+before+","+railStep+","+
                 (due?1:0)+","+(scan||due?1:0)+","+r.allocation+","+(signal?1:0)+","+r.live+","+r.parked+","+r.onPath+","+
                 r.matches+","+r.invalid+","+r.pending+","+sweepLive+","+sweepParked+","+checkedBoxes+","+contacts);
-            if(tick%512==0){railLog.Flush();exposure.Flush();}
+            if(tick%512==0){railLog.Flush();exposure.Flush();nearDivider.Flush();}
 #if CITY_FILM
             RailFrames.Record(tick,railStep);
 #endif

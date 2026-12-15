@@ -14,7 +14,7 @@ namespace TidalCity {
         internal readonly Link[] links;
         internal readonly ushort[] nodes;
         internal readonly int requestAt,holdFor,missingAt;
-        internal readonly bool inject;
+        internal readonly bool inject,laneRefresh;
         internal sealed class Link {
             public ushort id,original;
             public byte slot;
@@ -84,6 +84,9 @@ namespace TidalCity {
             ushort[] ids=IDs(spec[0]);
             nodes=IDs(spec[1]);requestAt=int.Parse(spec[2]);holdFor=int.Parse(spec[3]);missingAt=int.Parse(spec[4]);
             inject=missingAt>=0;
+            laneRefresh=File.Exists(Host.FileAt("refresh.txt"));
+            if(laneRefresh&&(ids.Length!=4||!(spec[0]=="35778 5620 35006 2739"||spec[0]=="2739 35006 5620 35778")))
+                throw new InvalidOperationException("No curb survey on this street");
             if(ids.Length<2||ids.Length>6||nodes.Length!=ids.Length+1||requestAt<128||holdFor<128||
                new HashSet<ushort>(nodes).Count!=nodes.Length)throw new Exception("Bad street");
             var net=Singleton<NetManager>.instance;
@@ -208,10 +211,21 @@ namespace TidalCity {
             foreach(var e in links)net.m_segments.m_buffer[e.id].Info=e.palette[next];
             foreach(var e in links){
                 net.m_segments.m_buffer[e.id].UpdateLanes(e.id,false);
-                net.UpdateSegment(e.id);
+                // The broad segment rebuild also tells the game to re-evaluate
+                // parked vehicles. No geometry or curb changes in this test.
+                if(laneRefresh){
+                    net.UpdateSegmentFlags(e.id);
+                    net.UpdateSegmentRenderer(e.id,true);
+                    net.UpdateSegmentColors(e.id);
+                }else net.UpdateSegment(e.id);
             }
             foreach(var node in nodes){
-                net.UpdateNode(node);
+                if(laneRefresh){
+                    net.m_nodes.m_buffer[node].UpdateLaneConnection(node);
+                    net.UpdateNodeFlags(node);
+                    net.UpdateNodeRenderer(node,true);
+                    net.UpdateNodeColors(node);
+                }else net.UpdateNode(node);
                 for(int i=0;i<8;i++){
                     ushort id=net.m_nodes.m_buffer[node].GetSegment(i);
                     if(id!=0)routing.RequestRecalculation(id,true);

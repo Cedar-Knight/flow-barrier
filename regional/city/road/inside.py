@@ -15,19 +15,20 @@ def wanted(lanes):
     check(len(edges)==NS,'Repeated interior connector')
     return edges
 
-def channel(rows_,stages,lanes,opened,withdrawn):
+def channel(rows_,stages,lanes,opened,withdrawn,partial=False):
     interval=range(opened+32,withdrawn+1,32)
-    plan=[(0,'BASE'),(opened,'ON')]+[(t,'SAMPLE') for t in interval]+[(withdrawn,'OFF')]
+    plan=[(0,'BASE'),(opened,'ON')]+[(t,'SAMPLE') for t in interval]+[(withdrawn,'CLEANUP' if partial else 'OFF')]
     check([(int(r['tick']),r['event']) for r in rows_]==plan,'Channel scan coverage')
     for r in rows_:
         n=NS if r['event'] in ('ON','SAMPLE') else 0
         check((int(r['owned']),int(r['connections']),int(r['mismatched']),int(r['uturn_changed']))==(n,n,0,0),
               'TM:PE channel readback')
     a,b,c=stages
-    check(a and a==c,'Restored interior links')
+    if partial:check(a and b==c,'Incomplete end-of-run channel')
+    else:check(a and a==c,'Restored interior links')
     goal=wanted(lanes)
-    return dict(expected=len(goal),routed=len(b),missing=sorted(goal-b),extra=sorted(b-goal),
-        reads=len(interval),before=len(a),after=len(c),verified=bool(goal==b))
+    return dict(incomplete=partial,expected=len(goal),routed=len(b),missing=sorted(goal-b),extra=sorted(b-goal),
+        reads=len(interval),before=len(a),after=len(c),registered=bool(goal==b),verified=bool(goal==b and not partial))
 
 def parking(ledger,states,withdraw,restore):
     fields=('offers','declined','existing','present','added','removed')
@@ -52,7 +53,9 @@ def parking(ledger,states,withdraw,restore):
         else:check(not(cur['declined'] or cur['added'] or cur['removed']),'Curb initialisation')
         history.append(cur)
     at=history[expected.index(withdraw)];end=history[expected.index(restore)]
+    first=history[expected.index(withdraw+32)]
     return dict(initial_stock=history[0]['present'],stock_at_withdrawal=at['present'],stock_at_restoration=end['present'],
+        first_32_removals=first['removed']-at['removed'],first_32_additions=first['added']-at['added'],
         added_while_closed=end['added']-at['added'],removed_while_closed=end['removed']-at['removed'],
         final_stock=history[-1]['present'],offers=history[-1]['offers'],declined=history[-1]['declined'],
         existing_queries=history[-1]['existing'],readback=True)
@@ -102,20 +105,20 @@ def traffic(folder,out,t0,t1,original,changed):
                 loan_transfers=sum(r['loan_transfers'] for r in observed),
                 ambulance_ids=[r['identity'] for r in observed if r['model']=='Ambulance'])
 
-def audit(folder,out,control):
+def audit(folder,out,control,partial=False):
     if not (folder/'rail.txt').is_file():return None
     changes={v['action']:int(v['tick']) for v in rows(folder/'actions.csv')}
-    a,b=changes['OPEN'],changes['RETURN_WITHDRAW']
-    withdraw,restore=changes['WITHDRAW'],changes['RESTORED']
+    a,b=changes['OPEN'],control['frames'] if partial else changes['RETURN_WITHDRAW']
+    withdraw,restore=changes['WITHDRAW'],control['frames'] if partial else changes['RESTORED']
     test=traffic(folder,out,withdraw,restore,a,b)
-    result=dict(traffic=test,verified=not test['direct_crossings'])
+    result=dict(traffic=test,incomplete=partial,verified=not partial and not test['direct_crossings'])
     if (folder/'channel.txt').exists():
         check((folder/'channel.txt').read_text().strip()=='inside-v1','Unexpected internal access')
         def edges(suffix):
             return {(int(v['node']),int(v['lane']),int(v['target'])) for v in rows(folder/('turns'+suffix+'.csv'))
                     if int(v['node']) in MID}
         records=list(rows(folder/'channel.csv'))
-        stats=channel(records,[edges(k) for k in ('','-borrowed','-end')],rows(folder/'lanes-borrowed.csv'),a,b)
+        stats=channel(records,[edges(k) for k in ('','-borrowed','-end')],rows(folder/'lanes-borrowed.csv'),a,b,partial)
         result.update(channel=stats,verified=result['verified'] and stats['verified'] and not test['loan_transfers'])
         write_csv(out/'channel.csv',list(records[0]),(r.values() for r in records))
     else:check(not (folder/'channel.csv').exists(),'Missing channel settings')
@@ -126,6 +129,12 @@ def audit(folder,out,control):
         states={int(v['tick']):int(v['state']) for v in rows(folder/'checks.csv')}
         check(len(states)==control['frames']//32,'Missing curb clock')
         result['parking']=parking(records,states,withdraw,restore)
+        # Reject an abrupt loss of the entire initial stock after a road edit.
+        # The finer transition audit tests each identity separately when enabled.
+        p=result['parking']
+        p['empty_after_refresh']=p['stock_at_withdrawal']>0 and p['first_32_removals']>=p['stock_at_withdrawal']
+        result['verified']=result['verified'] and not p['empty_after_refresh']
+        if partial:p['stock_at_end']=p.pop('stock_at_restoration')
         write_csv(out/'curb.csv',list(records[0]),(r.values() for r in records))
     else:check(not (folder/'curb.csv').exists(),'Undeclared parking policy')
     return result

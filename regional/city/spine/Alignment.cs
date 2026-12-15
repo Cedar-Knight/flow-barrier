@@ -6,7 +6,9 @@ using TidalBarrier;
 
 namespace TidalCity {
     internal sealed class Alignment {
-        internal const float Radius=.120f,Setback=2.50f;
+        // The stop in 3+1 remains 1.50 m beyond the loan centre in both profiles.
+        internal const float Radius=.120f,Setback=(float)Articulation.Shift-1.50f;
+        internal const float MidTravel=.5f*(float)Articulation.Shift;
         internal readonly Vector3 middle;
         private readonly Vector3[] stations=new Vector3[65];
         internal Alignment(Street street){

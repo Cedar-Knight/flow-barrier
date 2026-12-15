@@ -51,6 +51,10 @@ namespace TidalCity {
                 info.SetCurrentMode(InfoManager.InfoMode.TrafficRoutes,InfoManager.SubInfoMode.Paths);
             int step=layer.anchor;
             if(Time.frameCount-viewStart<5||Time.frameCount%16==0)hud.Isolate();
+            if(hud.InClip){
+                if(hud.TickScene())recorded=true;
+                return false;
+            }
             int i=rendered;
             bool detail;
             float k;
@@ -97,6 +101,11 @@ namespace TidalCity {
             while(layer!=null&&!recorded&&fault==null){
                 yield return endFrame;
                 if(layer==null)yield break;
+                if(rehearse&&rendered==Images){
+                    try{hud.SampleScene(framePixels);}
+                    catch(Exception e){fault=e.ToString();}
+                    continue;
+                }
                 if(Time.frameCount-viewStart<(rendered==0?64:clip?1:rendered==layer.Sides?64:16))continue;
                 try{
                     WriteImage();
@@ -137,7 +146,8 @@ namespace TidalCity {
                 frameInfo.Flush();
             }
             if(++rendered==Images){
-                recorded=true;
+                if(rehearse&&hud.HasClip)hud.TestScene();
+                else recorded=true;
                 Log("Replay finished count="+rendered+" draws="+layer.rounds);
             }
         }

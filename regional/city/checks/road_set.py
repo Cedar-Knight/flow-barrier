@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'road'))
 from prove import check,rows,rows_out,to_json,RUNS,EVID,examine
 from accounts import account
-import holds
+import holds,stock,inside,articulated
 
 def result(folder,out):
     x=account(folder,out)
@@ -17,6 +17,19 @@ def result(folder,out):
     x['rail_approved']=None
     x['unknown_approach']=None
     x['probes']=len(probes)
+    x['lane_refresh']=int((folder/'refresh.txt').is_file())
+    x['parked_lost_next']=x['curb_lost_32']=None
+    if x['completed'] and (x['cancelled'] or x['restored'] and x['after_return_ticks']>=32):
+        if x['lane_refresh']:
+            item=stock.review(folder,out)
+            x['parked_lost_next']=item['lost_next_tick']
+        if (folder/'curb-freeze.txt').exists():
+            records=list(rows(folder/'curb.csv'))
+            states={int(v['tick']):int(v['state']) for v in rows(folder/'checks.csv')}
+            info=inside.parking(records,states,actions['WITHDRAW'],x['restored'] or x['cancelled'])
+            x['curb_lost_32']=info['first_32_removals']
+            rows_out(out/'curb.csv',records)
+            to_json(out/'curb.json',info)
     x['return_probe']=int((restored+128) in probes) if restored else None
     if x['completed'] and (folder/'owners.csv').is_file() and (folder/'fleet.csv').exists():
         holds.analyse(folder,out)
@@ -25,8 +38,20 @@ def result(folder,out):
     elif not x['completed']:
         status='truncated'
     elif not x['original_at_end']:
+        if (folder/'rail.txt').exists():
+            item=articulated.review(folder,out,list(rows(folder/'strip.csv')),x['planned'],True)
+            x['rail_contacts']=item['body']['contacts']
+            x['rail_approved']=0
+            if x['end_state']==3:
+                access=inside.audit(folder,out,dict(frames=x['planned']),True)
+                if 'parking' in access:x['curb_lost_32']=access['parking']['first_32_removals']
+                to_json(out/'partial_access.json',access)
         status='ended_borrowed' if x['end_state']==3 else 'ended_closed'
     elif x['cancelled']:
+        if (folder/'rail.txt').exists():
+            item=articulated.cancelled(folder,out,list(rows(folder/'strip.csv')),x['planned'])
+            x['rail_contacts']=item['body']['contacts']
+            x['rail_approved']=0
         status='cancelled'
     elif not x['opened']:
         status='never_opened'
@@ -61,6 +86,8 @@ def result(folder,out):
             status='rail_flag'
         elif verification.get('internal_access',{}).get('verified') is False:
             status='crossing_flag'
+        elif verification.get('parked_retention',{}).get('verified') is False:
+            status='parked_flag'
         else:raise ValueError('Missing refusal code')
     x['screen_result']=status
     x['turn_limit']=int((folder/'turn-limit.txt').is_file())

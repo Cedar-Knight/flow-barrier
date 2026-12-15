@@ -4,6 +4,25 @@ from pathlib import Path
 import numpy as np
 from audit import check,rows,digest
 
+def split_capture(image,totals):
+    # Fixed native player capture is 1600 by 900 and uses a 1920 by 1080 canvas.
+    # Validate the category layout directly from interior pixel samples.
+    check(image.shape==(900,1600,3),'Breakdown resolution')
+    counts=[int(totals[k]) for k in ('fewer','same','more')]
+    common=sum(counts)
+    check(common==totals['observed'] and common>0,'Breakdown counts')
+    edges=np.rint((401+np.rint(1040.*np.cumsum([0,*counts])/common))*5/6).astype(int)
+    line=image[852:860].astype(float)
+    colors=np.array([[114,195,151],[234,223,207],[86,94,216]])
+    details=[]
+    for a,b,c in zip(edges,edges[1:],colors):
+        check(b-a>12,'Category too narrow for this trial')
+        error=np.max(abs(line[:,a+3:b-3]-c),axis=2)
+        good=float(np.mean(error<15))
+        check(good>.98,'Incorrect category colour or width')
+        details.append(round(good,5))
+    return dict(counts=counts,edges=edges.tolist(),match=details)
+
 def inspect(folder,home,frames):
     summary=json.loads((folder/'overview.json').read_text())
     check(digest(folder/'overview.json')==digest(home/'overview.json'),'Overview specification')

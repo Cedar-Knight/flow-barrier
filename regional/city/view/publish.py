@@ -38,6 +38,16 @@ def publish(rehearsal,clip,overview=None):
         for file,sha in spec['files'].items():
             check(digest(pair/file)==sha==digest(RUNS/overview/file),'Whole-run data changed')
         manifest.update(overview=overview,overview_sha256=receipt['overview'])
+        if 'breakdown' in receipt:
+            check(len(receipt['breakdown'])==2 and all(r['counts']==[spec['fewer'],spec['same'],spec['more']]
+                  and min(r['match'])>.98 for r in receipt['breakdown']),'Breakdown player')
+            manifest['breakdown']=True
+        if 'scene' in receipt:
+            scene=receipt['scene']
+            check(scene['run'].isalnum() and scene['run'] not in (a,b) and scene['return_to_road'] and
+                  scene['video_sha256']==digest(EVID.parents[2]/'output/Tidal-City-Street.mp4') and
+                  len(scene['stills'])==5,'Invalid scene viewer evidence')
+            manifest.update(scene=scene['run'],scene_sha256=scene['video_sha256'])
     to_json(path/'current.json',manifest)
     print(manifest)
 

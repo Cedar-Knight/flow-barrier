@@ -23,7 +23,9 @@ namespace TidalCity {
         internal static bool Inside(Vector3 v){
             var site=map;if(site==null)return false;
             var d=v-site.middle;
-            return Mathf.Abs(d.x)<=144f&&Mathf.Abs(d.y)<=4&&d.z>=6.7f&&d.z<=10.5f;
+            // Curb limits are tied to the road, independent of rail travel.
+            float z=d.z-Alignment.Setback;
+            return Mathf.Abs(d.x)<=144f&&Mathf.Abs(d.y)<=4&&z>=4.2f&&z<=8f;
         }
         public static void Redirect(ushort ignoreParked,Vector3 parkPos,ref bool __result){
             if(!__result||!Inside(parkPos))return;
