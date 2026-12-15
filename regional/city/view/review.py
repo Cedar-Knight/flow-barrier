@@ -11,9 +11,24 @@ from audit import RUNS,EVID,check,rows,write_csv,to_json,audit,digest
 
 def data(folder):
     spec=json.loads((folder/'maps.json').read_text())
-    check(spec['names']==['quietB','quietC'] and spec['cadence']==8 and spec['window']==256,'Wrong reference pair')
+    check(spec['cadence']==8 and spec['window']==256,'Wrong reference clock')
+    manifest=EVID/'view'
+    if 'comparison' in spec:
+        a,b=spec['names']
+        check(a.isalnum() and b.isalnum() and a!=b,'Wrong pair')
+        manifest=manifest/(b+'-'+a)
+        from pair import compare_street
+        _,expected=compare_street(a,b)
+        check(spec['comparison']==expected,'Historical arm mismatch')
+        check(list(map(int,(folder/'focus.txt').read_text().splitlines()[0].split()))==expected['segments'],
+            'Wrong on-screen corridor')
+        check('trial.txt' in spec['files'] and 'Scripted comparison anchor='+str(expected['middle'])+' ' in
+            (folder/'survey.log').read_text(encoding='utf8'),'Missing intervention header')
+    else:
+        check(spec['names']==['quietB','quietC'] and not (folder/'trial.txt').exists(),'Wrong reference pair')
+    check(spec==json.loads((manifest/'maps.json').read_text()),'Altered map identity')
     for file,sha in spec['files'].items():
-        check(digest(folder/file)==sha==digest(EVID/'view'/file),'Replay input mismatch '+file)
+        check(digest(folder/file)==sha==digest(manifest/file),'Replay input mismatch '+file)
     ids=[int(r['segment']) for r in rows(folder/'roads.csv')]
     check(len(set(ids))==len(ids) and len(ids)>0,'Duplicate link')
     timeline=list(rows(folder/'timeline.csv'))
@@ -44,6 +59,8 @@ def review(folder,output,strict=True):
     lab=audit(folder)
     check(lab['mode']=='View','Expect a view capture')
     records,count,study=data(folder)
+    spec=json.loads((folder/'maps.json').read_text())
+    anchor=spec.get('comparison',{}).get('middle',6144)
     frames=list(rows(folder/'images.csv'))
     clip=(folder/'capture.txt').read_text().strip()=='Clip'
     span=96 if clip else 1
@@ -53,6 +70,8 @@ def review(folder,output,strict=True):
     for n,r in enumerate(frames):
         side,t=int(r['run']),int(r['tick'])
         q=records[side,t]
+        target=anchor-128*max(0,5-n%span//12) if clip else anchor
+        check(t==target,'Unexpected timeline step')
         check(int(r['image'])==n and r['mode']=='TrafficRoutes' and int(r['drawn'])>0,'No overlay')
         check(side==n//span%2 and int(r['zoom'])==n//(span*2),'Shot sequence')
         check(int(r['observed'])==q['observed'] and q['frame']==int(r['source_frame']),'Wrong sample')
@@ -85,7 +104,8 @@ def review(folder,output,strict=True):
         stills.append(dict(name=file.name,sha=digest(file),side=i%2,zoom=i//2,
             tick=int(r['tick']),**records[i%2,int(r['tick'])]))
     stable=[x for x in matches if x[3]]
-    result=dict(run=folder.name,scenario='Fix the Traffic',group='A/A',study=study,links=count,
+    result=dict(run=folder.name,scenario='Fix the Traffic',group='A/B' if 'comparison' in spec else 'A/A',
+        sources=spec['names'],anchor=anchor,study=study,links=count,
         renders=len(frames),initial_clicks=6,clicks=int(frames[-1]['clicks']),paired_intervals=len(records)//2,
         matched_checks=len(stable),max_position_m=max(x[4] for x in stable),max_aim_delta=max(x[5] for x in stable),
         max_outside=max(x[6] for x in stable),stills=stills)

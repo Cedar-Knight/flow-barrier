@@ -93,7 +93,9 @@ def record(path,out):
     for name,items in [('services',incidents),('candidates',candidate),('baseline',baselines)]:
         if items:write_csv(out/(name+'.csv'),list(items[0]),[list(r.values()) for r in items])
     to_json(out/'buildings.json',dict(run=path.name,records=len(bldg),file=digest(path/'buildings.csv'),
-        missing_access=sum(q['access']=='0' for q in bldg),using_road_query='road' in bldg[0],buffer_m=52,
+        missing_access=sum(q['access']=='0' for q in bldg),using_road_query='road' in bldg[0],
+        lookup='FindPathPosition' if 'entry_x' in bldg[0] else 'FindSegment' if 'road' in bldg[0] else 'none',
+        linked_by_query=sum(int(q.get('road',0))>0 for q in bldg),buffer_m=52,
         end_margin_m=8,axis='line between outer node centres',event_proxy='first or last lifetime sample, or adjacent opposite slots on one segment'))
     for c in candidate:print(c['site'],c['near_emergency'],c['aa_lifetimes'],c['aa_emergency'],c['aa_access_proxy'])
     return candidate

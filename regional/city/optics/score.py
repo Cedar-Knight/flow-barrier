@@ -92,8 +92,12 @@ def summary(data):
     for r in data:group[r['run'],r['block'],r['budget']].append(r)
     for (run,b,n),raw in group.items():
         good=[r for r in raw if r['usable']]
+        all_votes=[r for r in raw if r['side']=='f']
         votes=[r for r in good if r['side']=='f']
         act=[r for r in votes if r['ref_vote']]
+        support=sum(bool(r['ref_vote']) for r in all_votes)
+        check(len(raw)==2*len(all_votes) and len(good)==2*len(votes),'Directional coverage')
+        check(all(bool(r['usable'])==(r['rgb_vote'] is not None) for r in raw),'Missing prediction leaked into decision')
         def mae(a,b):
             return round(float(np.mean([abs(r[a]-r[b]) for r in good])),4) if good else None
         def agree(votes):
@@ -103,7 +107,9 @@ def summary(data):
             counts_mae=mae('rgb_pairs','truth_pairs'),stock_mae=mae('rgb_stock','truth_stock'),
             slow_proxy_mae=mae('rgb_slow','truth_stopped'),agreement=agree(votes),
             active=len(act),correct_active=agree(act),false_actions=sum(not r['ref_vote'] and bool(r['rgb_vote']) for r in votes),
-            reverse_calls=sum(r['ref_vote']==-r['rgb_vote'] for r in act))
+            reverse_calls=sum(r['ref_vote']==-r['rgb_vote'] for r in act),
+            neutral_misses=sum(not r['rgb_vote'] for r in act),active_all=support,
+            unavailable_active=support-len(act),no_reading=len(all_votes)-len(votes))
 
 def main():
     cmd=argparse.ArgumentParser()

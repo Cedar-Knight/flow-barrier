@@ -8,6 +8,7 @@ from audit import audit,digest,RUNS,EVID,to_json,sound,isolation,inspect_log
 from spacing import screen
 from frontage import query_audit
 from phases import validate_phases
+from admission import admission
 
 def policy(folder):
     if not ((folder/'repath.txt').exists() or (folder/'shadow.txt').exists()):return 'none'
@@ -72,6 +73,8 @@ def account(folder,output):
     result=dict(run=folder.name,mode=baseline if shadow else 'repath' if (folder/'repath.txt').exists() else 'natural_drain',
         eligibility=policy(folder),service_vehicles=service if fleet.exists() else None,
         planned=planned,scanned_to=observed,completed=int(complete),original_at_end=int(original),
+        end_state=int(control[-1]['new']) if control else int(checks[-1]['state']),
+        drain=int((folder/'drain.txt').is_file()),
         request=int(params[2]),drop=int(params[4]),opened=events.get('OPEN'),restored=events.get('RESTORED'),
         cancelled=events.get('CANCEL_SAME_DIRECTION'),first_hold=next((int(e['tick']) for e in control if e['action']=='PROTECTED_HOLD'),None),
         no_signal_checks=sum(r['action']=='NO_SIGNAL' for r in control),checks=len(checks),
@@ -79,8 +82,12 @@ def account(folder,output):
         censored=sum(q['track']=='censored' for q in status),untracked=sum(q['track']=='untracked' for q in status),
         released=sum(q['track']=='released' for q in status),bookings_256=sum(q['booked_at_256'] for q in status),
         failed=sum(q['failed_samples']>0 for q in status),changed_target=sum(q['od_changes']>0 for q in status))
+    result.update(gap=int((folder/'gap.txt').is_file()),withdrawn=events.get('WITHDRAW'),
+        return_requested=events.get('ASK_RETURN'),return_withdrawn=events.get('RETURN_WITHDRAW'),
+        actual_hold=(events['RETURN_WITHDRAW']-events['OPEN']) if 'RETURN_WITHDRAW' in events else None)
     if 'OPEN' in events:
-        data=dict(request=int(params[2]),opened=events['OPEN'],hold=int(params[3]),restored=events.get('RESTORED',planned+1))
+        data=dict(request=events['WITHDRAW'],opened=events['OPEN'],hold=events.get('RETURN_WITHDRAW',observed)-events['OPEN'],
+                  restored=events.get('RESTORED',planned+1))
         traces=[];ends=[]
         usage,witness=traversals(folder,list(rows(folder/'strip.csv')),data,traces,ends)
         rows_out(output/'endpoints.csv',ends)
@@ -100,6 +107,11 @@ def account(folder,output):
     access=query_audit(folder)
     if access is not None:to_json(output/'access.json',access)
     if complete:
+        gate=admission(folder)
+        if gate:
+            to_json(output/'drain.json',gate)
+            for f in ('drain.csv','admission.csv'):
+                rows_out(output/f,list(rows(folder/f)))
         phases=validate_phases(folder)
         if phases is not None:to_json(output/'junctions.json',phases)
     if (folder/'footprints.csv').exists():
@@ -109,7 +121,7 @@ def account(folder,output):
         to_json(output/'proximity.json',spacing)
         to_json(output/'coverage.json',coverage)
         rows_out(output/'contacts.csv',contacts)
-    if original and not shadow:
+    if original and not shadow and 'WITHDRAW' in events:
         validated=safety(folder,allow_cancel=True)
         to_json(output/'guard.json',validated)
     to_json(output/'audit.json',proof)

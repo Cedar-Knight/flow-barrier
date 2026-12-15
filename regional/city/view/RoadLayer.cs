@@ -23,7 +23,8 @@ namespace TidalCity {
         internal readonly Summary[] times;
         private readonly Road[] roads;
         private readonly short[][] map;
-        internal readonly int count,steps;
+        internal readonly int count,steps,anchor;
+        internal readonly int[] trial;
         internal readonly int[] focus;
         internal readonly Vector3 left,right;
         internal readonly float length;
@@ -89,6 +90,17 @@ namespace TidalCity {
             lines=File.ReadAllLines(Host.FileAt("timeline.csv"));
             steps=(lines.Length-1)/2;
             if(steps*2!=lines.Length-1||steps<1)throw new Exception("Pair count");
+            anchor=Math.Min(46,steps-1);
+            if(File.Exists(Host.FileAt("trial.txt"))){
+                string[] settings=File.ReadAllLines(Host.FileAt("trial.txt"));
+                if(settings.Length!=2||settings[0]!=inputFocus[0])throw new Exception("Wrong comparison road");
+                trial=Array.ConvertAll(settings[1].Split(' '),int.Parse);
+                if(trial.Length!=5||trial[0]%128!=0||trial[0]-896<trial[2]||trial[0]>=trial[3]||
+                   trial[1]>=trial[2]||trial[3]>=trial[4]||trial[4]>steps*128+128)
+                    throw new Exception("Invalid intervention clock");
+                anchor=trial[0]/128-2;
+                Host.Log("Scripted comparison anchor="+trial[0]+" opened="+trial[2]+" return="+trial[3]);
+            }
             times=new Summary[steps*2];
             map=new short[times.Length][];
             using(var file=File.OpenRead(Host.FileAt("overlay.bin")))
@@ -124,6 +136,15 @@ namespace TidalCity {
             unknown=new Color32(149,158,166,255);
             Host.Log("Replay verified roads="+count+" matched intervals="+steps);
             RenderManager.RegisterRenderableManager(this);
+        }
+        internal string Status(Summary record){
+            if(trial==null)return record.run==0?"记录 A":"记录 B";
+            if(record.run==0)return "关闭  2 + 2";
+            if(record.tick<=trial[1])return "原向  2 + 2";
+            if(record.tick<=trial[2])return "封闭排空";
+            if(record.tick<=trial[3])return "已借道  3 + 1";
+            if(record.tick<=trial[4])return "归还排空";
+            return "已恢复  2 + 2";
         }
         private static Color Opaque(Color c){c.a=1;return c;}
         internal string StudyValue(int index){

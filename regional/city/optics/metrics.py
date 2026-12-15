@@ -18,6 +18,17 @@ def pct(num,den):
 def metric(x,q=50):
     return quant(x,q) if len(x) else None
 
+def check_poll(r,found):
+    check(int(found['complete_tick'])<=int(r['tick']),'Polled before worker reply')
+    check(all(float(r[k])==float(found[k]) for k in ('span','valid','gap')),'Altered camera window')
+    at=float(r['sample_t'])
+    check(abs(at-float(found['t']))<.001,'Stale substitution')
+    delay=int(r['tick'])-at
+    check(abs(float(r['age'])-delay)<.001,'Inconsistent age')
+    good=0<=delay<=28 and float(found['valid'])>=104 and float(found['gap'])<=21 and float(found['model_ms'])>=0
+    check(r['usable']==str(int(good)),'Freshness predicate differs')
+    return good,delay
+
 def save(folder,file,table):
     if not table:return
     fields=list(table[0])
@@ -56,6 +67,10 @@ def analyse(folder, verify=True):
     check(width%256==0 and width>=512,'Use multiples of 256 ticks')
     poses=list(rows(folder/'poses.csv'))
     survey=(folder/'survey.log').read_text(encoding='utf8')
+    clip_file=folder/'range.txt'
+    far=int(clip_file.read_text().strip()) if clip_file.exists() else 550
+    if clip_file.exists():check(f'Station far clip m={far}' in survey,'Wrong lens range')
+    tracker=(folder/'tracker.txt').read_text().strip() if (folder/'tracker.txt').exists() else 'Original'
     check(len(re.findall('Session mute confirmed camera block ',survey))==len(counts),'Block mute check')
     motion={int(r['tick']):float(r['wall_ms']) for r in rows(folder/'cost.csv')}
     sample,computed,lookup=defaultdict(list),defaultdict(list),defaultdict(list)
@@ -91,6 +106,7 @@ def analyse(folder, verify=True):
         sites_used={(round(float(r['x']),1),round(float(r['z']),1)) for r in poses[:budget]}
         extent=np.ptp(np.array(list(sites_used)),axis=0)
         parameters=dict(run=folder.name,block=block,budget=budget,locations=len(sites_used),readback=meta['readback']['mode'],
+                        tracker=tracker,workers=meta['workers'],far_m=far,
                         width_m=round(float(extent[0]),1),
                         depth_m=round(float(extent[1]),1),capture=rate,readers=int(pool),period=interval,rig=int(rig))
         polling=defaultdict(int)
@@ -118,12 +134,8 @@ def analyse(folder, verify=True):
                     warmup+=1
                     continue
                 found=lookup_frames[i]
-                at=float(r['sample_t'])
-                check(abs(at-float(found['t']))<.001,'Stale substitution')
-                delay=int(r['tick'])-at
+                good,delay=check_poll(r,found)
                 lag.append(delay)
-                good=0<=delay<=28 and float(r['valid'])>=104 and float(r['gap'])<=21 and float(found['model_ms'])>=0
-                check(good==bool(int(r['usable'])),'Freshness predicate differs')
                 if good:
                     usable+=1
                     polling[int(r['tick'])//8]+=1

@@ -9,20 +9,24 @@ param(
     [ValidateRange(-1,32768)][int]$Drop=-1,
     [switch]$Repath,
     [switch]$Shadow,
+    [switch]$Gap,
+    [switch]$Drain,
     [ValidateSet('Strict','Moving','Verified','Civil','Stable')][string]$Eligibility='Civil',
     [ValidatePattern('^[0-9,]+$')][string]$Budgets='5',
     [ValidateRange(1,8)][int]$Readers=2,
     [ValidateRange(3,16)][int]$Period=8,
     [ValidateRange(0,240)][int]$CaptureRate=0,
     [ValidateSet('Stills','Clip')][string]$Capture='Stills',
+    [ValidatePattern('^[A-Za-z0-9]+-[A-Za-z0-9]+$')][string]$Compare,
     [switch]$Film,
     [switch]$ThroughOnly,
     [switch]$Curb,
     [switch]$Separate,
     [switch]$EndSignals,
     [ValidateRange(85,3000)][int]$Rig=350,
+    [ValidateRange(60,550)][int]$LensRange=550,
     [ValidateRange(1,5)][int]$Workers=1,
-    [ValidateSet('Near','Ranked','Distinct','Spread')][string]$Layout='Distinct',
+    [ValidateSet('Near','Ranked','Distinct','Spread','Corridor')][string]$Layout='Distinct',
     [ValidateSet('auto','npu','cpu')][string]$Device='auto',
     [ValidateSet('Original','Median','Persistent')][string]$Tracker='Original',
     [switch]$BatchRead,
@@ -34,13 +38,20 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($Frames%8){throw 'Use a whole number of sample intervals.'}
+if($Compare -and $Mode -ne 'View'){throw 'Historical pair requires View mode.'}
 if($Film -and ($Mode -ne 'Street' -or $Player -ne 'Graphics' -or $Speed -ne 1 -or $CaptureRate -lt 12 -or $CaptureRate -gt 60)){
     throw 'Use -Film with Street Graphics speed 1 and a capture rate from 12 to 60.'
 }
 if(($Repath -or $Shadow) -and ($Mode -ne 'Street' -or ($Repath -and $Shadow))){throw 'Choose a single Street routing mode.'}
+if($Drain){
+    if($Mode -ne 'Street' -or $Shadow){throw 'Search admission is restricted to an active Street trial.'}
+    $Gap=$true
+    $Separate=$true
+}
 if($Separate){$Curb=$true}
+if($Gap -and $Mode -ne 'Street'){throw 'Gap selection is available only for Street.'}
 if($Curb){$ThroughOnly=$true}
-if($EndSignals -and ($Mode -ne 'Street' -or $Site -notin @(1,2))){throw 'Manual phases need two already signalised junctions.'}
+if($EndSignals -and $Mode -ne 'Street'){throw 'Manual phases require a Street trial.'}
 if($ThroughOnly -and ($Mode -ne 'Street' -or $Shadow)){throw 'Use the through-lane template only on an active Street run.'}
 if($Mode -in @('Camera','View') -and $Player -eq 'Headless'){throw 'No image experiment on the Null renderer.'}
 $root=(Get-Item -LiteralPath "$PSScriptRoot\..\..").FullName
@@ -108,6 +119,7 @@ if($Mode -eq 'Camera'){
     & $python -B "$PSScriptRoot\optics\prepare.py" $Tracker
     if($LASTEXITCODE){throw 'Optics staging failed.'}
     $paths+=@("$base\optics","$PSScriptRoot\optics")
+    if($Layout -eq 'Corridor'){$tool+=@("$PSScriptRoot\..\data\fix\segments.csv")}
     $tool+=@("$PSScriptRoot\optics\prepare.py","$PSScriptRoot\optics\texture.py","$PSScriptRoot\optics\median.py","$PSScriptRoot\optics\occupied.py","$PSScriptRoot\plan\poses.csv")
 }
 $src=@(Get-ChildItem -LiteralPath $paths -Filter '*.cs' -File | Sort-Object FullName | ForEach-Object FullName)
@@ -131,8 +143,18 @@ if($Film){
 }
 if($Mode -eq 'View'){
     $data=Join-Path $PSScriptRoot 'evidence\view'
+    $files=@('roads.csv','timeline.csv','overlay.bin')
+    if($Compare){
+        $data=Join-Path $data $Compare
+        $files+='trial.txt'
+    }
     $map=Get-Content "$data\maps.json" -Raw|ConvertFrom-Json
-    foreach($leaf in @('roads.csv','timeline.csv','overlay.bin')){
+    if($Compare){
+        $known=@(Import-Csv "$PSScriptRoot\plan\streets.csv" | Where-Object { $_.screen -eq 'test' })
+        if(($map.comparison.trial+'-'+$map.comparison.control) -cne $Compare -or
+           ($map.comparison.segments -join ' ') -cne $known[$Site].segments){throw 'Wrong study road or pair.'}
+    }elseif(($map.names -join ',') -cne 'quietB,quietC' -or $map.comparison){throw 'Missing untreated reference.'}
+    foreach($leaf in $files){
         if((Get-FileHash -LiteralPath "$data\$leaf").Hash -ne $map.files.$leaf){throw 'Historical input changed.'}
         Copy-Item -LiteralPath "$data\$leaf" -Destination $folder
     }
@@ -150,10 +172,13 @@ if($Mode -in @('Street','Camera','View')){
     if($EndSignals){Set-Content "$folder\signals.txt" -Encoding ascii -Value 'one-approach-at-a-time'}
     if($Mode -eq 'Street'){Set-Content "$folder\proximity.txt" -Encoding ascii -Value 'all-assigned-every-tick'}
     if($Mode -eq 'Street'){Set-Content "$folder\eligibility.txt" -Encoding ascii -Value $Eligibility}
+    if($Gap){Set-Content "$folder\gap.txt" -Encoding ascii -Value 'empty-return'}
+    if($Drain){Set-Content "$folder\drain.txt" -Encoding ascii -Value 'no-new-approach'}
     if($Mode -eq 'Camera'){
         Set-Content "$folder\capture.txt" -Encoding ascii -Value "$CaptureRate"
         Set-Content "$folder\tracker.txt" -Encoding ascii -Value $Tracker
         Set-Content "$folder\layout.txt" -Encoding ascii -Value $Layout
+        Set-Content "$folder\range.txt" -Encoding ascii -Value $LensRange
         if($BatchRead){Set-Content "$folder\batch.txt" -Encoding ascii -Value 'gpu'}
     }
 }

@@ -10,7 +10,8 @@ def validate_phases(folder):
     end=int((folder/'survey.txt').read_text().splitlines()[1])
     chain,nodes=([int(k) for k in l.split()] for l in (folder/'street.txt').read_text().splitlines()[:2])
     check(len(nodes)==len(chain)+1 and nodes[0]!=nodes[-1],'Unexpected road chain')
-    controlled=[nodes[0],nodes[-1]]
+    ends=[nodes[0],nodes[-1]]
+    controlled=None
     arm=[chain[0],chain[-1]]
     incident=defaultdict(set)
     for r in rows(folder/'segments.csv'):
@@ -18,14 +19,22 @@ def validate_phases(folder):
     log=(folder/'survey.log').read_text(encoding='utf8')
     for suffix in ('','-end'):
         graph={int(r['node']):r for r in rows(folder/('nodes'+suffix+'.csv'))}
-        check(all(graph[i]['lights']==graph[i]['junction']=='1' for i in controlled),'Original signals missing')
-    orders=[]
-    for side,node in enumerate(controlled):
+        check(all(i in graph and graph[i]['lights'] in ('0','1') for i in ends),'Missing endpoint')
+        active={k:n for k,n in enumerate(ends) if graph[n]['lights']=='1'}
+        check(active and all(graph[n]['junction']=='1' for n in active.values()),'Original signals missing')
+        if controlled is None:controlled=active
+        else:check(controlled==active,'Changed endpoint signals')
+    for side,node in enumerate(ends):
+        if side not in controlled:
+            check(log.count(f'Unsignalised end untouched {node}\n')==1 and f'Manual signal {node} ' not in log,
+                  'Control on an unsignalised junction')
+    orders={}
+    for side,node in controlled.items():
         arms=incident[node]; link=arm[side]
         check(3<=len(arms)<=5 and link in arms,'Unexpected arms')
         order=sorted(arms-{link})
         order.insert(0 if side else len(order),link)
-        orders.append(order)
+        orders[side]=order
         check(log.count(f'Manual signal {node} arms={len(order)} at=256')==1 and
               log.count(f'Released manual signal {node}\n')==1,'Signal acquisition or release')
     stats=[Counter(),Counter()]
@@ -33,7 +42,7 @@ def validate_phases(folder):
     for raw in rows(folder/'junctions.csv'):
         r={k:int(v) for k,v in raw.items()}
         t=r['tick'];side=r['side'];s=r['arm'];node=r['node']
-        check(256<=t<=end and side in (0,1) and node==controlled[side],'Signal scope')
+        check(256<=t<=end and side in controlled and node==controlled[side],'Signal scope')
         order=orders[side];n=len(order);cycle=416*n+256
         check((t,node,s) not in seen and s in order and r['degree']==n and
               r['approach']==arm[side] and r['order']==order.index(s) and r['cycle']==cycle,'Duplicate or wrong arm')
@@ -54,9 +63,9 @@ def validate_phases(folder):
                 info['through_approach_greens']+=r['vehicles']
                 info['all_red_samples']+=int(allowed==0 and ped==0)
                 info['walk_phase_samples']+=ped
-    for side,node in enumerate(controlled):
+    for side,node in controlled.items():
         for t in range(256,end+1,8):
             check(all((t,node,s) in seen for s in orders[side]),f'Missing signal readback at {t}')
     return [dict(node=node,order=orders[side],cycle_ticks=len(orders[side])*416+256,
                 complete_cycles=(end-256)//(len(orders[side])*416+256),
-                clean_release=True,**stats[side]) for side,node in enumerate(controlled)]
+                clean_release=True,**stats[side]) for side,node in controlled.items()]

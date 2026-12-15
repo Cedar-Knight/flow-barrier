@@ -14,6 +14,8 @@ namespace TidalCity {
         private int state,entered,clearHits,withdrawals;
         private bool first,returning,finished,retry;
         private int missingUntil=-1;
+        private bool gapGate;
+        private int gapHits;
         private long scans;
         private struct Reading {
             public int allocation,pending,invalid,matches,live,parked,onPath,disputed;
@@ -164,10 +166,27 @@ namespace TidalCity {
             street.Apply(state,now);
             Note(action,now,r);
             state=now;entered=tick;clearHits=0;
+            gapHits=0;
+        }
+        // Removing a live lane type can make the native AI invalidate its
+        // occupants' paths. Postpone that operation. Upstream bookings may
+        // drain after the first withdrawal but must be gone BEFORE the return.
+        private bool CanWithdraw(bool back,Reading r){
+            if(!gapGate)return true;
+            int requested=back?entered+street.holdFor:street.requestAt;
+            if(tick==requested)Note(back?"ASK_RETURN":"ASK",state,r);
+#if CITY_CURB
+            if(back)CheckDrain(r,tick==requested);
+#endif
+            bool ok=r.live==0&&r.parked==0&&r.onPath==0&&r.invalid==0&&r.pending==0&&
+                    (!back||r.matches==0);
+            gapHits=ok?gapHits+1:0;
+            return gapHits>=2;
         }
         private void OpenStreetFiles(){
             street=Host.Current;
             if(street==null)return;
+            gapGate=File.Exists(Host.FileAt("gap.txt"));
             guard=Open("checks");
             OpenRepairs();
             footprints=Open("footprints");
@@ -240,6 +259,7 @@ namespace TidalCity {
             }
             if(state==Street.Base){
                 if(!finished&&tick>=street.requestAt){
+                    if(!CanWithdraw(false,r))return;
                     Set(Street.Withdrawn,"WITHDRAW",r);withdrawals++;
                     if(street.inject){missingUntil=tick+street.missingAt;Note("DROP",state,r);}
                 }else if(tick==128||finished&&tick==entered+128)Query(false);
@@ -247,7 +267,12 @@ namespace TidalCity {
             }
             if(state==Street.Borrowed){
                 if(tick==entered+128){Query(true);Network("-borrowed");}
-                if(tick-entered>=street.holdFor){returning=true;Set(Street.Reserved,"RETURN_WITHDRAW",r);withdrawals++;}
+                if(tick-entered>=street.holdFor&&CanWithdraw(true,r)){
+                    returning=true;Set(Street.Reserved,"RETURN_WITHDRAW",r);withdrawals++;
+#if CITY_CURB
+                    if(Admission.Enabled)Admission.End(street);
+#endif
+                }
                 return;
             }
             if(!available){Note("NO_SIGNAL",state,r);return;}

@@ -60,6 +60,7 @@ def pipe():
 
 def lens():
     s=read('MedianView').split('    internal static class Profile')[0]
+    s=one(s,'lens.farClipPlane=550;', 'lens.farClipPlane=CityEyes.LensRange;')
     start=s.index('        // Lateral rail')
     end=s.index('        private double Now()')
     s=s[:start]+'''        private Pose placement;

@@ -11,9 +11,21 @@ from audit import RUNS,EVID,audit,check,rows,write_csv,to_json,read_vehicles,dig
 from spacing import screen
 from frontage import query_audit,local_endpoints
 from phases import validate_phases
+from admission import admission
 
 VETO=('physical','parked','current','unknown','pending','reservations')
 def nonempty(r):return any(int(r[k]) for k in VETO)
+
+def withdrawal_time(checks,start,returning=False):
+    """Reconstruct the earliest pair of clear pre-withdrawal scans, independently."""
+    hits=0
+    for t,row in checks.items():
+        if t<start:continue
+        check(int(row['state'])==(3 if returning else 0),'Changed before a safe withdrawal')
+        free=all(int(row[k])==0 for k in VETO if returning or k!='reservations')
+        hits=hits+1 if free else 0
+        if hits==2:return t
+    raise ValueError('No withdrawal gap in observation period')
 
 def ordered(file,end,same=False):
     previous=0
@@ -32,6 +44,25 @@ def safety(folder,allow_cancel=False):
     check(list(checks)==list(range(32,end+1,32)),'Missing reservation scan')
     planned=list((folder/'street.txt').read_text().splitlines())
     at,hold,drop=map(int,planned[2:5])
+    settings={}
+    if (folder/'gap.txt').is_file():
+        check((folder/'gap.txt').read_text().strip()=='empty-return','Unrecognised gap policy')
+        times={k:[int(e['tick']) for e in events if e['action']==k] for k in
+               ('ASK','WITHDRAW','OPEN','ASK_RETURN','RETURN_WITHDRAW')}
+        check(times['ASK']==[at],'Initial withdrawal request clock')
+        actual=withdrawal_time(checks,at)
+        check(times['WITHDRAW']==[actual],'Unexpected pre-withdrawal gap')
+        settings=dict(scheduled=at,minimum_hold=hold,before_close_ticks=actual-at,return_wait_ticks=None)
+        at=actual
+        if times['OPEN']:
+            opening,=times['OPEN']
+            check(times['ASK_RETURN']==[opening+hold],'Return request clock')
+            close=withdrawal_time(checks,opening+hold,True)
+            check(times['RETURN_WITHDRAW']==[close],'Changed before borrowed bookings cleared')
+            settings['return_wait_ticks']=close-opening-hold
+            hold=close-opening
+        else:check(not times['ASK_RETURN'] and not times['RETURN_WITHDRAW'],'Return without opening')
+    else:check(not any(e['action'] in ('ASK','ASK_RETURN') for e in events),'Undeclared gap')
     allowed={('WITHDRAW',0,1),('RETURN_WITHDRAW',3,2),('RESTORED',1,0),
              ('INVERT_CLOSED',2,1),('INVERT_CLOSED',1,2),('OPEN',2,3),('CANCEL_SAME_DIRECTION',1,0)}
     by_tick=defaultdict(list)
@@ -66,7 +97,7 @@ def safety(folder,allow_cancel=False):
             check(sum(e['action']=='NO_SIGNAL' for e in by_tick.get(t,[]))==int(gated and not signal),'Fault acknowledgement')
         for e in by_tick.get(t,[]):
             action=e['action'];old=int(e['old']);new=int(e['new'])
-            check(old==state and ((old==new and action in ('PROTECTED_HOLD','DROP','NO_SIGNAL','CLEAR_WAIT','REARM'))
+            check(old==state and ((old==new and action in ('ASK','ASK_RETURN','PROTECTED_HOLD','DROP','NO_SIGNAL','CLEAR_WAIT','REARM'))
                   or (action,old,new) in allowed),'Illegal action '+action)
             reading=checks.get(t,protected.get(t))
             check(reading is not None and all(int(e[k])==int(reading[k]) for k in VETO),'Action mismatch '+action)
@@ -116,7 +147,7 @@ def safety(folder,allow_cancel=False):
        blocked_by_path_scans=sum(int(r['reservations'])>0 for r in protected.values()),
        scans=len(checks),unknown_scans=sum(int(r['unknown'])>0 for r in checks.values()),
        raw_disputes=sum(int(r['disputed_positions']) for r in checks.values()),
-       action_counts=dict(Counter(r['action'] for r in events)))
+       action_counts=dict(Counter(r['action'] for r in events)),**settings)
 
 def reroutes(folder):
     requests={};observed=defaultdict(list)
@@ -313,12 +344,15 @@ def examine(folder,out):
     interior=sum(r['interior'] for r in ends)
     access=query_audit(folder)
     followup_ok=(routing['requests']==routing['confirmed_all'])
+    fence=admission(folder)
+    gate_ok=not (folder/'drain.txt').exists() or bool(fence and fence['verified'])
     movement_ok=bool(verdict and expanded and overlap==0 and not interior)
     report=dict(schedule='scripted',guard=control,network=maps,vehicles=actors,repath=routing,
         endpoint_rule=access,interior_endpoint_events=interior,signal_control=validate_phases(folder),
         mechanical_sequence_and_traffic=verdict,opposing_overlap_pair_samples=overlap,
         expanded_screen=expanded,movement_screen_passed=movement_ok,upstream_followup_passed=followup_ok,
-        mechanism_verified=movement_ok and followup_ok)
+        search_gate=fence,search_gate_passed=gate_ok,
+        mechanism_verified=movement_ok and followup_ok and gate_ok)
     rows_out(out/'vehicles.csv',individual)
     rows_out(out/'samples.csv',traces)
     rows_out(out/'endpoints.csv',ends)

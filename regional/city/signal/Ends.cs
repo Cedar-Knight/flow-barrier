@@ -28,6 +28,12 @@ namespace TidalCity {
                 ushort arm=street.links[side==0?0:street.links.Length-1].id;
                 var data=net.m_nodes.m_buffer[node];
                 var mask=NetNode.Flags.Created|NetNode.Flags.Junction|NetNode.Flags.TrafficLights;
+                if((data.m_flags&NetNode.Flags.TrafficLights)==0){
+                    if((data.m_flags&NetNode.Flags.Created)==0||manager.HasSimulation(node))
+                        throw new Exception("Unverified junction "+node);
+                    Host.Log("Unsignalised end untouched "+node);
+                    continue;
+                }
                 if((data.m_flags&mask)!=mask||manager.HasSimulation(node))
                     throw new Exception("Expected an ordinary pre-existing traffic light at "+node);
                 var connections=new List<ushort>();
@@ -44,6 +50,7 @@ namespace TidalCity {
                 if(side==1)connections.Insert(0,arm);else connections.Add(arm);
                 nodes[side]=new Junction{node=node,approach=arm,arms=connections.ToArray()};
             }
+            if(nodes[0]==null&&nodes[1]==null)throw new Exception("No existing signal on this corridor");
             journal=new StreamWriter(Host.FileAt("junctions.csv"));
             journal.WriteLine("tick,node,side,approach,arm,order,degree,cycle,permitted,vehicles,pedestrians,heads,changed");
         }
@@ -51,6 +58,7 @@ namespace TidalCity {
             if(tick<Start)return;
             for(int i=0;i<2;i++){
                 var j=nodes[i];
+                if(j==null)continue;
                 if(!j.owned){
                     if(manager.HasSimulation(j.node)||!manager.SetUpManualTrafficLight(j.node))
                         throw new Exception("Could not acquire existing junction "+j.node);
@@ -101,7 +109,7 @@ namespace TidalCity {
         public void Dispose(){
             if(disposed)return;
             disposed=true;
-            foreach(var j in nodes)if(j.owned){
+            foreach(var j in nodes)if(j!=null&&j.owned){
                 try{
                     if(!manager.HasManualSimulation(j.node))throw new Exception("Manual signal missing at release");
                     manager.RemoveNodeFromSimulation(j.node,false,false);

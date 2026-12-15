@@ -63,6 +63,34 @@ class Sequence(Temp):
     def test_positive(self):
         x=prove.safety(self.f)
         self.assertEqual((x['opened'],x['restored'],x['missing_signal_ticks']),(960,1824,127))
+
+    def arm_gaps(self):
+        (self.f/'gap.txt').write_text('empty-return\n')
+        (self.f/'street.txt').write_text('101 102\n1 2 3\n224\n192\n128\n')
+        actions=list(rows(self.f/'actions.csv'))
+        for action,t,state in [('ASK',224,'0'),('ASK_RETURN',1152,'3')]:
+            actions.append(dict(actions[0],tick=str(t),action=action,old=state,new=state,
+                                reservations='1' if state=='3' else '0'))
+        write(self.f/'actions.csv',sorted(actions,key=lambda r:int(r['tick'])))
+        mutate(self.f/'checks.csv',lambda r:r['tick']=='1152',reservations=1)
+    def test_waits_for_final_booking(self):
+        self.arm_gaps()
+        result=prove.safety(self.f)
+        self.assertEqual((result['scheduled'],result['request'],result['minimum_hold'],result['hold'],
+            result['return_wait_ticks']),(224,256,192,256,64))
+    def test_no_live_withdrawal(self):
+        self.arm_gaps()
+        mutate(self.f/'checks.csv',lambda r:r['tick']=='256',current=1)
+        with self.assertRaises(ValueError):prove.safety(self.f)
+    def test_no_outstanding_booking_on_return(self):
+        self.arm_gaps()
+        mutate(self.f/'checks.csv',lambda r:r['tick']=='1184',reservations=1)
+        with self.assertRaises(ValueError):prove.safety(self.f)
+    def test_no_unscheduled_delay(self):
+        self.arm_gaps()
+        mutate(self.f/'checks.csv',lambda r:r['tick']=='1152',reservations=0)
+        mutate(self.f/'actions.csv',lambda r:r['tick']=='1152',reservations=0)
+        with self.assertRaisesRegex(ValueError,'borrowed bookings'):prove.safety(self.f)
     def test_incursion_between_scans(self):
         for field in ('physical','current','parked','unknown','pending','reservations'):
             with self.subTest(field=field):

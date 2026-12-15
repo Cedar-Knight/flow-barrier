@@ -36,7 +36,7 @@ namespace TidalCity {
             var info=Singleton<InfoManager>.instance;
             if(info.CurrentMode!=InfoManager.InfoMode.TrafficRoutes)
                 info.SetCurrentMode(InfoManager.InfoMode.TrafficRoutes,InfoManager.SubInfoMode.Paths);
-            int step=Math.Min(46,layer.steps-1);
+            int step=layer.anchor;
             if(Time.frameCount-viewStart<5||Time.frameCount%16==0)hud.Isolate();
             int i=rendered;
             bool detail;

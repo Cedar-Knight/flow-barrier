@@ -72,10 +72,11 @@ namespace TidalCity {
             stage.textColor=color;
             if(state==0){
                 stage.text=action=="CANCEL_SAME_DIRECTION"?"取消借用   ·   保持原向":
+                    action=="ASK"?"申请借道   ·   等待车隙":
                     action=="RESTORED"?"已归还   ·   恢复原向":"原向通行";
                 status.text="向右 2 车道      向左 2 车道";
             }else if(state==3){
-                stage.text="借用中   ·   反向开放";
+                stage.text=action=="ASK_RETURN"?"申请归还   ·   等待清空":"借用中   ·   反向开放";
                 status.text="向右 3 车道      向左 1 车道";
             }else{
                 string message="等待清空";

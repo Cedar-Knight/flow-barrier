@@ -16,7 +16,22 @@ def camera_rows(anchor,layout):
     poses=table('poses.csv')
     fixed=next(r for r in poses if int(r['segment'])==anchor)
     def dist(row):return math.dist(*(list(map(float,(r[k] for k in 'xz'))) for r in (row,fixed)))
-    ranked=sorted(poses,key=lambda r:(dist(r),r!=fixed,int(r['index']))) if layout in ('Near','Distinct') else [fixed]+[r for r in poses if r!=fixed]
+    if layout=='Corridor':
+        # Frozen geometry only. Prefer the two ends of the chain, followed
+        # by adjacent feeders with an eligible view and then interior sites.
+        plan=next(r for r in table('streets.csv') if int(r['segments'].split()[0])==anchor and r['screen']=='test')
+        chain=plan['segments'].split()
+        junctions=plan['nodes'].split()
+        with (CITY.parent/'data/fix/segments.csv').open(encoding='utf-8-sig',newline='') as f:
+            roads={r['segment']:{r['a'],r['b']} for r in csv.DictReader(f)}
+        if not all(roads[s]=={a,b} for s,a,b in zip(chain,junctions,junctions[1:])):
+            raise ValueError('Street changed since survey')
+        feeds=[s for n in (junctions[0],junctions[-1]) for s in sorted(roads,key=int) if n in roads[s] and s not in chain]
+        order=[chain[0],chain[-1],*feeds,*chain[1:-1]]
+        ranked=sorted([r for r in poses if r['segment'] in order],
+                      key=lambda r:(order.index(r['segment']),int(r['index'])))
+    else:
+        ranked=sorted(poses,key=lambda r:(dist(r),r!=fixed,int(r['index']))) if layout in ('Near','Distinct') else [fixed]+[r for r in poses if r!=fixed]
     if layout in ('Near','Ranked'):return ranked
     # Do not count opposed views at an identical mast as independent locations.
     # In this diagnostic, retain the first orientation and document the choice.
@@ -43,7 +58,8 @@ def configure(dest,mode,index,request,hold,drop,budgets,readers,period,rig,layou
     elif mode=='Camera':
         parts=list(map(int,budgets.split(',')))
         count=max(parts)
-        if min(parts)<1 or count>80 or n%len(parts) or n//len(parts)<256:raise ValueError('Camera blocks')
+        if min(parts)<1 or count>80 or n%len(parts) or n//len(parts)<512 or (n//len(parts))%256:
+            raise ValueError('Use equal camera blocks of at least 512 ticks and multiples of 256')
         poses=camera_rows(int(entry['segments'].split()[0]),layout)
         if len(poses)<count:raise ValueError('Not enough calibrated mounts')
         with (dest/'poses.csv').open('x',encoding='ascii',newline='') as f:
@@ -70,7 +86,7 @@ if __name__=='__main__':
     p.add_argument('readers',type=int)
     p.add_argument('period',type=int)
     p.add_argument('rig',type=int)
-    p.add_argument('layout',choices=['Near','Ranked','Distinct','Spread'])
+    p.add_argument('layout',choices=['Near','Ranked','Distinct','Spread','Corridor'])
     p.add_argument('workers',type=int)
     p.add_argument('device',choices=['auto','npu','cpu'])
     configure(**vars(p.parse_args()))

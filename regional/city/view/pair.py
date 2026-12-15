@@ -70,18 +70,64 @@ def prepare(folder,source,seg,step=128):
             int(enough.sum()),int((total==0).sum()),int(((total>0)&~enough).sum())])
     return np.stack(selected),meta,qa
 
-def make(folder,a='quietB',b='quietC',audit=None):
+def compare_street(a,b):
+    """Admit a paired native experiment only after the independent street checks."""
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'road'))
+    from windows import match
+    from prove import mapping,safety
+    for name in (a,b):check(name.isalnum(),'Run label')
+    source=EVID/'street'
+    trial,control=RUNS/b,RUNS/a
+    link=source/(b+'-'+a)
+    conditions=json.loads((link/'conditions.json').read_text())
+    check(conditions['action']==b and conditions['control']==a and conditions['scope']=='descriptive','Wrong study')
+    observed=match(trial,control)
+    check(all(conditions[k]==v for k,v in observed.items()),'Paired clocks or setup changed')
+    proof=json.loads((source/b/'verification.json').read_text())
+    check(proof['mechanism_verified'] and proof['schedule']=='scripted','Unverified mechanism')
+    verified={}
+    for name in (a,b):
+        item=json.loads((source/name/'audit.json').read_text())
+        check(item['mode']=='Street' and item['run']==name,'Wrong audit')
+        for k in ('versions.csv','actions.csv','street.txt','survey.txt','strip.csv','routes.csv','checks.csv'):
+            check(digest(RUNS/name/k)==item['files'][k],'Historical trial changed '+k)
+        verified[name]=item
+    config=safety(trial)
+    check(config==proof['guard'] or json.loads(json.dumps(config))==proof['guard'],'Guard ledger changed')
+    maps,links=mapping(trial,config)
+    check(maps==proof['network'],'Road proof changed')
+    # The centreline of each borrowed lane reverses. Validate the same physical
+    # footprint before projecting both arms onto the original control points.
+    borrowed={r['lane_id'] for r in links}
+    original={r['id']:r for r in rows(trial/'lanes.csv')}
+    for suffix,inverted in (('-borrowed',True),('-end',False)):
+        for lane in rows(trial/('lanes'+suffix+'.csv')):
+            initial=original[lane['id']]
+            order='srqp' if inverted and lane['id'] in borrowed else 'pqrs'
+            check(all(abs(float(lane[x+c])-float(initial[y+c]))<.05
+                      for x,y in zip('pqrs',order) for c in 'xyz'),'Spatial reassignment')
+    stages=[config['request'],config['opened'],config['opened']+config['hold'],config['restored']]
+    middle=(stages[1]+stages[2])//256*128
+    check(middle-5*128-256>=stages[1] and middle<stages[2],'Insufficient continuous loan window')
+    schedule=dict(middle=middle,stages=stages,segments=[int(r['segment']) for r in links],
+                  control=a,trial=b,scope='One scripted street comparison')
+    return verified,schedule
+
+def make(folder,a='quietB',b='quietC',audit=None,street=False):
     folder.mkdir(parents=True,exist_ok=True)
-    db=json.loads((audit or (EVID/'aa'/'summary.json')).read_text())
-    # The two source ledgers need to be exactly the ones in the recorded audit.
-    verified={k:v for k,v in db.items() if 'run' in v}
-    check((db['paired']['a'],db['paired']['b'])==(a,b),'Select an audited pair')
+    if street:
+        check(folder==EVID/'view'/(b+'-'+a),'Keep the untreated pair separate')
+        verified,schedule=compare_street(a,b)
+    else:
+        db=json.loads((audit or (EVID/'aa'/'summary.json')).read_text())
+        verified={k:v for k,v in db.items() if 'run' in v}
+        check((db['paired']['a'],db['paired']['b'])==(a,b),'Select an audited pair')
     data=[]
     qa={}
     for name in (a,b):
         root=RUNS/name
         info=verified[name]
-        check(info['mode']=='Base','A/A only')
+        check(info['mode']==('Street' if street else 'Base'),'Unexpected experiment')
         for k in ('nodes.csv','segments.csv','lanes.csv','cars.bin','census.csv','cost.csv'):
             check(digest(root/k)==info['files'][k],'Baseline changed: '+k)
         data.append(root)
@@ -104,6 +150,12 @@ def make(folder,a='quietB',b='quietC',audit=None):
     pixels.astype('<i2').tofile(folder/'overlay.bin')
     qa.update(shape=list(pixels.shape),names=[a,b],window=PERIOD,cadence=OBS,min_points=MIN_READINGS,gate_m=GATE_M,
         files={file:digest(folder/file) for file in ('roads.csv','timeline.csv','overlay.bin')})
+    if street:
+        qa['comparison']=schedule
+        span=' '.join(map(str,[schedule['middle'],*schedule['stages']]))
+        text=' '.join(map(str,schedule['segments']))+'\n'+span+'\n'
+        (folder/'trial.txt').write_bytes(text.encode('ascii'))
+        qa['files']['trial.txt']=digest(folder/'trial.txt')
     to_json(folder/'maps.json',qa)
     return qa
 
@@ -112,4 +164,8 @@ if __name__=='__main__':
     cli.add_argument('--out',type=Path,default=EVID/'view')
     cli.add_argument('--pair',nargs=2,default=['quietB','quietC'])
     opts=cli.parse_args()
-    print(make(opts.out,*opts.pair))
+    different=list(opts.pair)!=['quietB','quietC']
+    if different:
+        check(all(n.isalnum() for n in opts.pair),'Run labels')
+        opts.out=opts.out/(opts.pair[1]+'-'+opts.pair[0])
+    print(make(opts.out,*opts.pair,street=different))

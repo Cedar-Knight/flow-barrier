@@ -71,7 +71,7 @@ namespace TidalCity {
             total.text=(r.readings/32f).ToString("N0",Host.Inv);
             for(int i=0;i<local.Length;i++)local[i].text=layer.StudyValue(i);
             int index=layer.selected%layer.steps+1;
-            cursor.text="记录 "+(side==0?"A":"B")+"    "+index+" / "+layer.steps;
+            cursor.text=layer.Status(r)+"    "+index+" / "+layer.steps;
             progress.text="试验帧   "+r.tick.ToString("N0",Host.Inv);
             played.width=1040f*index/layer.steps;
             focus.text=detail?"返回全城":"查看试验路段";
@@ -113,10 +113,11 @@ namespace TidalCity {
             Text("交通流量",65,10,170,47,1.2f,White);
             Text("TIDAL",226,12,98,42,.89f,Accent,true);
             Patch(new Color32(143,172,189,95),15,60,316,1);
-            Text("全城基线回放",20,67,310,32,1.03f,Accent);
-            Text("两次均未启用  ·  过去 256 帧",20,97,318,27,.85f,Muted);
-            runA=Button("记录 A",17,134,153,()=>Select(0,layer.selected%layer.steps,layer.detail));
-            runB=Button("记录 B",175,134,153,()=>Select(1,layer.selected%layer.steps,layer.detail));
+            bool trial=layer.trial!=null;
+            Text(trial?"全城对照回放":"全城基线回放",20,67,310,32,1.03f,Accent);
+            Text(trial?"单路脚本试验  ·  过去 256 帧":"两次均未启用  ·  过去 256 帧",20,97,318,27,.85f,Muted);
+            runA=Button(trial?"关闭":"记录 A",17,134,153,()=>Select(0,layer.selected%layer.steps,layer.detail));
+            runB=Button(trial?"换向试验":"记录 B",175,134,153,()=>Select(1,layer.selected%layer.steps,layer.detail));
             foreach(var b in new[]{runA,runB}){
                 b.hoveredBgSprite="GenericTabHovered";
                 b.focusedBgSprite="GenericTabFocused";
@@ -164,7 +165,7 @@ namespace TidalCity {
             progress=Text("",1435,y+16,393,35,1.02f,White,true);
             Text("底图已暂停  ·  每 128 帧更新着色",1435,y+55,393,35,.89f,Muted,true);
             panel.BringToFront();
-            Select(0,Math.Min(46,layer.steps-1),false);
+            Select(0,layer.anchor,false);
         }
         internal void Isolate(){
             backdrop.Keep(view,panel,false);

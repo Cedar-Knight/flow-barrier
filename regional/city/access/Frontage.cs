@@ -114,12 +114,14 @@ namespace TidalCity {
                 api.Patch(adjacent,postfix:new HarmonyMethod(transfer));
             }
             active=list.ToArray();
+            Admission.Prepare(api,street);
             Host.Log("Through-only access enabled for "+active.Length+" private templates");
         }
         internal static void Stop(){
             active=null;
             if(api==null)return;
             try{
+                Admission.Stop(api);
                 api.Unpatch(method,filter);
                 if(adjacent!=null){
                     api.Unpatch(adjacent,transfer);

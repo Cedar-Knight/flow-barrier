@@ -35,9 +35,13 @@ namespace TidalCity {
         readonly int rate,previous;
         readonly StreamWriter polls,engine;
         static StreamWriter exposures;
+        internal static int LensRange{get;private set;}
         int next,prior=-1,block=0,inspected=-1,frames;
         bool closed;
         public CityEyes(){
+            LensRange=int.Parse(File.ReadAllText(Host.FileAt("range.txt")).Trim());
+            if(LensRange<60||LensRange>550)throw new Exception("Lens range");
+            Host.Log("Station far clip m="+LensRange);
             string[] rows=File.ReadAllLines(Host.FileAt("poses.csv"));
             string[] cfg=File.ReadAllLines(Host.FileAt("optics.txt"));
             stations=new Pose[rows.Length-1];
