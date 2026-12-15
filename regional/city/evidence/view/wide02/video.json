@@ -1,0 +1,38 @@
+{
+  "anchors": [
+    72,
+    168,
+    264,
+    360,
+    456,
+    552
+  ],
+  "capture": "f59f4bac94bee690d9241f124508b9d651c40320005fbc8df030f83aba0b86f0",
+  "decoded": 576,
+  "encoder_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "fps": 24,
+  "frames": "22a705384699b5bbfc54f10171c7b58801a40698923e2662af0887881b59bf72",
+  "full": {
+    "bar_checks": 192,
+    "clock": 32768,
+    "direction_table": "7b4e0b05214b9f50bf4136007aa4d27bda4dfc59d9f579f3bbc2b700da3f5064",
+    "display_checks": 576,
+    "max_direction_error": 0.0,
+    "min_tab_gap": 139.984,
+    "overview": "958e0017bed7b635bf65b687770b9338f61ac005981ea7b76bdeafb54fb2fcde",
+    "sources": [
+      "shadow05",
+      "long04"
+    ],
+    "weakest_category": 0.9899
+  },
+  "group": "A/B",
+  "height": 900,
+  "max_frame_mean_error": 2.3823,
+  "mean_abs_byte_error": 1.4958,
+  "raw_sha256": "5674fd5838bc256ffcf861b66c0905353c5abd96d4cee56ee14f8806c7eaf0bd",
+  "run": "wide02",
+  "seconds": 24.0,
+  "video_sha256": "7967cbb773991a4d689b8ae060e6085392eed1ce2e47e5ccfb2e1a58f7438739",
+  "width": 1600
+}

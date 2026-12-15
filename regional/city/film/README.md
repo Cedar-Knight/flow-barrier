@@ -13,6 +13,10 @@ Both cutters verify each decoded image against its source frame, check presentat
 
 The viewer uses a [ColossalFramework UI panel](https://github.com/ion-tichy/CitiesSkylinesModdingGuide/blob/master/docs/source/modding/Development/How-to-Use-ColossalFramework.UI.rst). [FFmpeg pipes](https://ffmpeg.org/ffmpeg-protocols.html#pipe) carry decoded RGB frames to [Unity's raw texture upload](https://docs.unity3d.com/560/Documentation/ScriptReference/Texture2D.LoadRawTextureData.html). The map pauses during the separate film. The diagnostic export uses [FFmpeg drawtext](https://ffmpeg.org/ffmpeg-filters.html#drawtext) with installed fonts.
 
+## Pixel coordinates
+
+The camera projects each reflector into its own viewport. The ordinary game camera reserves 10.5% of the screen for the toolbar. Converting the viewport directly to the full 1,600 × 900 frame missed all nine pairs on each of three stationary images in the first rail film. [CameraRect.ps1](CameraRect.ps1) reads the menu viewport from the installed game assembly matched to that run's build manifest. The result is [0, 0.105, 1, 0.895] in screen coordinates. This yields 9, 9 and 8 visible pairs in frames 24, 48 and 64, respectively. Those images precede the request and do not count toward either movement test. The recorded camera rectangle now accompanies every frame. Only the original railF1 film uses the [version-specific rectangle](../evidence/film/railF1/viewport.json).
+
 Run checks in the repository's vision Python environment from the repository root.
 
 ```powershell
@@ -26,4 +30,4 @@ Replace the bracketed run name with a local recorded trial. These scripts requir
 
 The first full-width rail test used the road centre as its starting position, the outer terminal screen and a 6,656-tick minimum loan. The initial hold protected the moving links but a hearse approached a building while the divider stood at its far stop during the return wait. Retain that failure. The next native recording tests a shorter 4,096-tick window with the same motion, path, curb, entrance and return criteria. With less time exposed to a new curb visit, the lane may also attract fewer drivers. The controller must wait past the minimum as long as needed for clearance. Capture 57,344 ticks. Use the existing inspection rules for every frame after return. A repeat or an original-duration comparison cannot erase a failed run.
 
-The first complete overview recording also failed. An animated library tutorial covered the category bar at image 548. Preserve the [original image](../evidence/view/wide01/blocked.png). The private player now pauses tutorials on the in-memory GuideManager while the overlay exists and restores the previous state on disposal. No tutorial preference is saved. Repeat the unchanged 576-frame check.
+The first complete overview recording also failed. An animated library tutorial covered the category bar at image 548. Preserve the [original image](../evidence/view/wide01/blocked.png). The private player now pauses tutorials on the in-memory GuideManager while the overlay exists and restores the previous state on disposal. No tutorial preference is saved. The [repeat](../evidence/view/wide02/video.json) passed all 576 frame checks, including 192 checks of the category bar. The weakest category retained 98.99% coverage. The tutorial flag was restored on closing the overlay.

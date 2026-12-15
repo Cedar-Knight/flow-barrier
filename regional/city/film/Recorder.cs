@@ -66,7 +66,7 @@ namespace TidalCity {
             frames=new StreamWriter(FileAt("live.csv"));
             string header="frame,unity,time,clock,action_t,action,state,returning,overlay,u0,v0,u1,v1,displayed,heading,read_at,bodies,units,unresolved";
 #if CITY_RAIL
-            header+=",pose,newest,zoom,joint,focus_x,focus_y,residual,stroke,guides";
+            header+=",pose,newest,zoom,joint,focus_x,focus_y,residual,stroke,guides,rect_x,rect_y,rect_w,rect_h";
             targets=new StreamWriter(FileAt("tabs.csv"));
             targets.WriteLine("frame,link,orange_x,orange_y,white_x,white_y");
 #endif

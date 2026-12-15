@@ -38,6 +38,32 @@ def verify_poses(frames,positions):
         placement(f)
     return dict(moving_frames=count,maximum_phase_error=round(worst,6),end_residual_mm=round(residual*1000,5))
 
+def camera_rect(folder,frames):
+    keys=('rect_x','rect_y','rect_w','rect_h')
+    if any(k in frames[0] for k in keys):
+        check(all(k in frames[0] for k in keys),'Missing camera rectangle')
+        value=np.array([[float(f[k]) for k in keys] for f in frames])
+        return value,dict(source='runtime',unique=np.unique(value,axis=0).tolist())
+    # This camera ran in ordinary game mode. Its first recording saved
+    # WorldToViewportPoint but not Camera.rect. Resolve it independently
+    # from the shipped assembly used in this run. Never fit to tab colours.
+    import json
+    from audit import EVID
+    check(folder.name=='railF1','Missing runtime camera rectangle')
+    cfg=EVID/'film'/folder.name/'viewport.json'
+    data=json.loads(cfg.read_text())
+    files={q['name']:q['sha256'].lower() for q in rows(folder/'versions.csv')}
+    check(data['run']==folder.name and data['field']=='CameraController.kFullScreenWithoutMenuBarRect' and
+          data['rectangle']==[0,.105,1,.895] and data['host']==files['Assembly-CSharp.dll'] and
+          data['recorder']==files['Recorder.cs'] and data['follow']==files['Follow.cs'],'Unverified menu viewport')
+    return np.tile(data['rectangle'],(len(frames),1)),dict(source=data['field'],unique=[data['rectangle']],sha256=digest(cfg))
+
+def screen_coordinates(xy,rect):
+    check(rect.shape==(len(xy),4) and np.isfinite(rect).all() and
+          (rect[:,:2]>=0).all() and (rect[:,2:]>0).all() and
+          (rect[:,:2]+rect[:,2:]<=1.000001).all(),'Invalid camera viewport')
+    return rect[:,None,None,:2]+xy*rect[:,None,None,2:]
+
 def projected(folder,frames):
     raw=np.loadtxt(folder/'tabs.csv',skiprows=1,delimiter=',')
     check(raw.shape==(len(frames)*9,6) and np.isfinite(raw).all(),'Missing tab projections')
@@ -45,7 +71,8 @@ def projected(folder,frames):
     check(np.all(raw[:,:,0]==np.arange(len(frames))[:,None]),'Wrong projection time')
     check(np.all(raw[:,:,1]==np.array([int(f['joint']) for f in frames])[:,None]+np.arange(-4,5)),
           'Reference joint mismatch')
-    return raw[:,:,2:].reshape(len(frames),9,2,2)
+    rect,_=camera_rect(folder,frames)
+    return screen_coordinates(raw[:,:,2:].reshape(len(frames),9,2,2),rect)
 
 def optical(image,xy):
     # Sample three points on each 0.8 m reflective strip. Independently check
@@ -79,6 +106,22 @@ def summary(folder,out,frames,observations,partial):
         import csv
         positions=[0]+[int(q['after']) for q in csv.DictReader(stream)]
     result=verify_poses(frames,positions)
+    _,result['viewport']=camera_rect(folder,frames)
+    if result['viewport']['source']!='runtime':
+        # Cross-check the ordinary viewport on native, uncompressed stills
+        # taken before any closure. They are never part of the motion count.
+        import cv2
+        coords=projected(folder,frames)
+        proof=[]
+        for idx in (24,48,64):
+            source=folder/f'live-{idx}.png'
+            frame=cv2.imread(str(source))
+            check(frame is not None and frame.shape==(900,1600,3) and
+                  frames[idx]['stroke']=='BASE','Missing independent static reference')
+            hits,_,_=optical(frame,coords[idx])
+            check(hits>=3,'Unexpected initial camera viewport')
+            proof.append(dict(frame=idx,matched=hits,sha256=digest(source)))
+        result['viewport']['still_checks']=proof
     if observations:
         write_csv(out/'visibility.csv',list(observations[0]),(list(x.values()) for x in observations))
     result.update(visibility=movement_test(frames,observations,partial),

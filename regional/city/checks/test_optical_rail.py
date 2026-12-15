@@ -19,6 +19,19 @@ class OpticalTransfer(unittest.TestCase):
         self.assertEqual(visible.optical(image,value[:,::-1])[0],0)
         self.assertEqual(visible.optical(image*0+140,value)[0],0)
         with self.assertRaises(ValueError):visible.optical(image,value+1)
+    def test_viewport(self):
+        pts=np.array([[[[.6,.5],[.75,.25]]]]*2)
+        box=np.array([[0,.105,1,.895],[.25,.25,.5,.5]])
+        values=visible.screen_coordinates(pts,box)
+        np.testing.assert_allclose(values[0,0],[[.6,.5525],[.75,.32875]])
+        np.testing.assert_allclose(values[1,0],[[.55,.5],[.625,.375]])
+        for bad in (box[:1],box*1.1,box*0,box*np.nan):
+            with self.assertRaises(ValueError):visible.screen_coordinates(pts,bad)
+        with self.assertRaises(ValueError):visible.camera_rect(Path('unknown'),[{}])
+        with self.assertRaises(ValueError):visible.camera_rect(Path('unknown'),[{'rect_x':.25}])
+        measured,proof=visible.camera_rect(Path('new'),[dict(rect_x='0',rect_y='.105',rect_w='1',rect_h='.895')])
+        self.assertEqual(proof['source'],'runtime')
+        np.testing.assert_allclose(measured,box[:1])
     def test_frames(self):
         samples=[dict(stroke='MOVE',returning=b) for b in (0,1) for _ in range(60)]
         coverage=[dict(returning=b,matched=3 if k<39 else 2) for b in (0,1) for k in range(60)]

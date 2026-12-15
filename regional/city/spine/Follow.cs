@@ -66,9 +66,11 @@ namespace TidalCity {
                 log.WriteLine(frame+","+j+","+left.x.ToString("F6",inv)+","+left.y.ToString("F6",inv)+","+
                     right.x.ToString("F6",inv)+","+right.y.ToString("F6",inv));
             }
+            Rect r=c.rect;
             return ","+pose.ToString("R",inv)+","+newest+","+blend.ToString("R",inv)+","+joint+","+
                 p.x.ToString("F5",inv)+","+p.y.ToString("F5",inv)+","+divider.residual.ToString("R",inv)+","+
-                reason+","+(drawn?1:0);
+                reason+","+(drawn?1:0)+","+r.x.ToString("R",inv)+","+r.y.ToString("R",inv)+","+
+                r.width.ToString("R",inv)+","+r.height.ToString("R",inv);
         }
         public void Dispose(){divider.Dispose();}
     }

@@ -1,0 +1,13 @@
+{
+    "run":  "railF1",
+    "host":  "ea319ca84d96ea004fc413762370ae32f08279ed9ee6b164be97016b05265fad",
+    "recorder":  "52674e0a8beb163e180bee28b04f622c5f9b3e29e9302b141c44209929def57d",
+    "follow":  "125cb1867f1095f66c0f85e685c8f410b68db810795426acc5199830f9da9001",
+    "field":  "CameraController.kFullScreenWithoutMenuBarRect",
+    "rectangle":  [
+                      0,
+                      0.105,
+                      1,
+                      0.895
+                  ]
+}
