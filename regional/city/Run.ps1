@@ -11,6 +11,7 @@ param(
     [switch]$Shadow,
     [switch]$Gap,
     [switch]$Drain,
+    [switch]$TurnLimit,
     [switch]$Dry,
     [switch]$Reverse,
     [ValidateSet('Strict','Moving','Verified','Civil','Stable')][string]$Eligibility='Civil',
@@ -33,7 +34,7 @@ param(
     [ValidateSet('Original','Median','Persistent')][string]$Tracker='Original',
     [switch]$BatchRead,
     [ValidateRange(1,3)][int]$Speed=3,
-    [ValidateRange(512,32768)][int]$Frames=8192,
+    [ValidateRange(512,49152)][int]$Frames=8192,
     [string]$Game='D:\steam\steamapps\common\Cities_Skylines',
     [string]$Workshop='D:\steam\steamapps\workshop\content\255710\1637663252',
     [switch]$CompileOnly
@@ -47,6 +48,7 @@ if($Capture -eq 'Rehearsal' -and $Mode -ne 'View'){throw 'Rehearsal requires Vie
 if($Dry -and $Mode -ne 'Street'){throw 'Use fixed weather only for a Street experiment.'}
 if($Reverse -and $Mode -notin @('Street','View')){throw 'Use reverse orientation on a Street or View only.'}
 if($Frames%8){throw 'Use a whole number of sample intervals.'}
+if($Frames -gt 32768 -and !$Film){throw 'Extra time is for documenting a live return, outside the paired study.'}
 if($Compare -and $Mode -ne 'View'){throw 'Historical pair requires View mode.'}
 if($Film -and ($Mode -ne 'Street' -or $Player -ne 'Graphics' -or $Speed -ne 1 -or $CaptureRate -lt 12 -or $CaptureRate -gt 60)){
     throw 'Use -Film with Street Graphics speed 1 and a capture rate from 12 to 60.'
@@ -58,6 +60,9 @@ if($Drain){
     $Separate=$true
 }
 if($Separate){$Curb=$true}
+if($TurnLimit -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Reverse -or $Site -ne 3)){
+    throw 'The side-turn test requires a forward Site 3 loan with the search gate and existing light.'
+}
 if($Gap -and $Mode -ne 'Street'){throw 'Gap selection is available only for Street.'}
 if($Curb){$ThroughOnly=$true}
 if($EndSignals -and $Mode -ne 'Street'){throw 'Manual phases require a Street trial.'}
@@ -98,6 +103,10 @@ if($Mode -in @('Street','Camera','View')){
     $paths+=@("$PSScriptRoot\road")
 }
 if($Mode -eq 'View' -or $Film){$paths+=@("$PSScriptRoot\screen")}
+if($TurnLimit){
+    $refs+='/define:CITY_TURN'
+    $paths+=@("$PSScriptRoot\turns")
+}
 if($EndSignals){
     $manager=Join-Path $Workshop 'TrafficManager.dll'
     $core=Join-Path $Workshop 'CSUtil.Commons.dll'
@@ -191,6 +200,7 @@ if($Mode -in @('Street','Camera','View')){
     if($Mode -eq 'Street'){Set-Content "$folder\eligibility.txt" -Encoding ascii -Value $Eligibility}
     if($Gap){Set-Content "$folder\gap.txt" -Encoding ascii -Value 'empty-return'}
     if($Drain){Set-Content "$folder\drain.txt" -Encoding ascii -Value 'no-new-approach'}
+    if($TurnLimit){Set-Content "$folder\turn-limit.txt" -Encoding ascii -Value 'side-v1'}
     if($Mode -eq 'Camera'){
         Set-Content "$folder\capture.txt" -Encoding ascii -Value "$CaptureRate"
         Set-Content "$folder\tracker.txt" -Encoding ascii -Value $Tracker

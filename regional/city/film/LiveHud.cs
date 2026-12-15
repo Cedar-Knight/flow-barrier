@@ -11,11 +11,14 @@ namespace TidalCity {
         private readonly Backdrop backdrop=new Backdrop();
         private readonly UIView view;
         private readonly UIPanel panel;
-        private readonly UILabel stage,status,frame;
+        private readonly UILabel stage,status,frame,counters;
         internal readonly Vector3 a,b;
         internal readonly float distance,yaw;
         internal int drawn;
+        internal int heading;
+        private int aim;
         private readonly Bezier[] border;
+        private readonly Bezier[][] guides=new Bezier[3][];
         private Color32 color;
         private bool active;
         private readonly Color32 closed=new Color32(255,178,69,255);
@@ -36,39 +39,58 @@ namespace TidalCity {
             a=first.witness[first.towardsEnd?0:16];
             b=last.witness[last.towardsEnd?16:0];
             Vector3 d=b-a;
-            distance=Mathf.Max(158f,d.magnitude*1.14f);
+            distance=Mathf.Max(158f,d.magnitude*.84f);
             yaw=Mathf.Atan2(-d.z,d.x)*Mathf.Rad2Deg+8f;
             Vector3 axis=Vector3.Cross(Vector3.up,d).normalized*1.42f;
             border=new Bezier[street.links.Length*2];
+            for(int i=0;i<guides.Length;i++)guides[i]=new Bezier[street.links.Length*2];
             int count=0;
+            int mark=0;
             foreach(var link in street.links){
                 var v=link.witness;
+                var at=v[8]+Vector3.up*.11f;
+                var forward=(v[10]-v[6]).normalized*(link.towardsEnd?1f:-1f);
+                var lateral=Vector3.Cross(Vector3.up,forward).normalized;
                 for(int side=-1;side<=1;side+=2){
                     Vector3 offset=axis*side+Vector3.up*.08f;
                     border[count++]=new Bezier{a=v[0]+offset,b=Vector3.Lerp(v[5],v[6],.333f)+offset,
                         c=Vector3.Lerp(v[10],v[11],.667f)+offset,d=v[16]+offset};
+                    var edge=lateral*side*1.04f;
+                    guides[0][mark]=Stroke(at+forward+edge,at-forward);
+                    guides[1][mark]=Stroke(at+forward+edge,at-forward-edge);
+                    guides[2][mark]=Stroke(at-forward+edge,at+forward);
+                    mark++;
                 }
             }
             view=UIView.GetAView();
             panel=view.AddUIComponent(typeof(UIPanel)) as UIPanel;
             panel.name="Tidal road test";panel.atlas=view.defaultAtlas;panel.backgroundSprite="MenuPanel2";
-            panel.size=new Vector2(350,197);panel.relativePosition=new Vector3(28,38,0);
+            panel.size=new Vector2(350,224);panel.relativePosition=new Vector3(28,38,0);
             var icon=panel.AddUIComponent<UISprite>();icon.atlas=view.defaultAtlas;
             icon.spriteName="InfoIconTrafficCongestion";icon.size=new Vector2(42,42);icon.relativePosition=new Vector3(15,10,0);
             Text("潮汐车道",66,12,175,40,1.18f,white);
             Text("时序试验",209,12,120,40,.92f,normal,true);
             stage=Text("",21,62,315,38,1.11f,white);
             status=Text("",21,103,316,31,.94f,white);
-            frame=Text("",21,142,316,32,.87f,new Color32(198,206,217,255));
+            counters=Text("等待第一次扫描",21,137,316,30,.87f,white);
+            frame=Text("",21,171,316,32,.87f,new Color32(198,206,217,255));
             active=true;
             RenderManager.RegisterRenderableManager(this);
             panel.BringToFront();
         }
+        private static Bezier Stroke(Vector3 a,Vector3 b){
+            return new Bezier{a=a,b=Vector3.Lerp(a,b,.33f),c=Vector3.Lerp(a,b,.67f),d=b};
+        }
+        internal void Scan(int t,int bodies,int units,int unresolved){
+            if(t==0)return;
+            counters.text=unresolved>0?"扫描未确认   ·   暂缓切换":"上次扫描    车身 "+bodies+"    路径单元 "+units;
+        }
         internal void Show(int t,string action,int state,bool returning){
-            if(t<64||Time.frameCount%12==0)backdrop.Keep(view,panel,true);
+            if(t<64||Time.frameCount%12==0)backdrop.Keep(view,panel,false);
             var camera=ToolsModifierControl.cameraController;
             camera.SetOverrideModeOn((a+b)*.5f,new Vector2(yaw,56),distance);
             color=state==0?normal:state==3?reversed:closed;
+            aim=state==0?-1:state==3?1:0;
             stage.textColor=color;
             if(state==0){
                 stage.text=action=="CANCEL_SAME_DIRECTION"?"取消借用   ·   保持原向":
@@ -96,6 +118,8 @@ namespace TidalCity {
             var overlay=Singleton<RenderManager>.instance.OverlayEffect;
             Color tint=color;tint.a=.9f;
             foreach(var b in border)overlay.DrawBezier(info,tint,b,.31f,.05f,.05f,-1f,1600f,false,true);
+            foreach(var b in guides[aim+1])overlay.DrawBezier(info,tint,b,.39f,.03f,.03f,-1f,1600f,false,true);
+            heading=aim;
             drawn=Time.frameCount;
         }
         public void Dispose(){

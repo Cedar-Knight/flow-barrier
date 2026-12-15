@@ -124,12 +124,13 @@ def measure(folder,spans):
                     p90_ticks=round(float(np.quantile(values,.9)),2) if values else None))
     return records,stats
 
-def analyse(action,control,out):
+def analyse(action,control,out,diagnostic=False):
     match(action,control)
     proof=json.loads((EVID/'street'/action.name/'verification.json').read_text())
-    check(proof['mechanism_verified'],'Need a passed intervention')
+    passed=proof['mechanism_verified']
+    check(passed or diagnostic,'Use --diagnostic for a failed run with a complete phase ledger')
     config=safety(action)
-    check(json.loads(json.dumps(config))==proof['guard'],'Clock change')
+    check(config['opened'] and config['restored'] and json.loads(json.dumps(config))==proof['guard'],'Incomplete or changed clock')
     spans=periods(config)
     all_cars=[];all_groups=[]
     for folder in (control,action):
@@ -144,6 +145,7 @@ def analyse(action,control,out):
     rows_out(out/'passages.csv',all_cars)
     rows_out(out/'travel.csv',all_groups)
     to_json(out/'timing.json',dict(unit='simulation tick',cadence=8,main_inset_m=24,sensitivity_insets_m=[16,32],
+        mechanism_verified=passed,diagnostic_only=not passed,
         cohort='Observed entry during window (lo, hi]. Completion by end of run. Exit counts are by exit time.',
         scope='Straight road between two internal lines. Includes all assigned lanes. Excludes approach and junction waits.',
         limits='Durations use linear interpolation of completed passages. Each endpoint is bracketed to eight ticks. Missing continuity never counts as completion.'))
@@ -151,6 +153,7 @@ def analyse(action,control,out):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('trial');p.add_argument('control')
+    p.add_argument('--diagnostic',action='store_true',help='Keep times from completed exchanges that failed another check')
     arg=p.parse_args()
     check(arg.trial.isalnum() and arg.control.isalnum(),'Labels')
-    analyse(RUNS/arg.trial,RUNS/arg.control,EVID/'street'/(arg.trial+'-'+arg.control))
+    analyse(RUNS/arg.trial,RUNS/arg.control,EVID/'street'/(arg.trial+'-'+arg.control),arg.diagnostic)

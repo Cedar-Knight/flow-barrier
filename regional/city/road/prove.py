@@ -9,6 +9,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from audit import RUNS,EVID,audit,check,rows,write_csv,to_json,read_vehicles,digest
 from spacing import screen
+from side_turn import side_turn
 from frontage import query_audit,local_endpoints
 from phases import validate_phases
 from admission import admission
@@ -348,13 +349,18 @@ def examine(folder,out):
     fence=admission(folder)
     gate_ok=not (folder/'drain.txt').exists() or bool(fence and fence['verified'])
     movement_ok=bool(verdict and expanded and overlap==0 and not interior)
+    junction=side_turn(folder,individual)
+    junction_ok=junction is None or junction['verified']
     report=dict(schedule='scripted',guard=control,network=maps,vehicles=actors,repath=routing,
         dry_condition=weather(folder),
         endpoint_rule=access,interior_endpoint_events=interior,signal_control=validate_phases(folder),
         mechanical_sequence_and_traffic=verdict,opposing_overlap_pair_samples=overlap,
         expanded_screen=expanded,movement_screen_passed=movement_ok,upstream_followup_passed=followup_ok,
         search_gate=fence,search_gate_passed=gate_ok,
-        mechanism_verified=movement_ok and followup_ok and gate_ok)
+        mechanism_verified=movement_ok and followup_ok and gate_ok and junction_ok)
+    if junction:
+        report['side_turn']=junction
+        rows_out(out/'side-turn.csv',list(rows(folder/'side-turn.csv')))
     rows_out(out/'vehicles.csv',individual)
     rows_out(out/'samples.csv',traces)
     rows_out(out/'endpoints.csv',ends)

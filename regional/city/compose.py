@@ -18,6 +18,7 @@ def expand(file,s):
         s=s.replace('Tidal read-only survey','Tidal City laboratory')
         s=change(s,'public sealed class Host','public sealed partial class Host')
         s=change(s,'now-start>1000f||','now-start>LabLimit||')
+        s=change(s,'duration>32768','duration>LabMaxTicks')
         s=change(s,'worker=new Export(duration);','StartLab();\n                    worker=new Export(duration);')
         s=change(s,'sm.SelectedSimulationSpeed=3;','sm.SelectedSimulationSpeed=LabSpeed;')
         s=change(s,'if(sm.SimulationPaused)sm.SimulationPaused=false;', 'UpdateLab(sm);')

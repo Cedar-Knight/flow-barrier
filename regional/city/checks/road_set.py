@@ -45,8 +45,11 @@ def result(folder,out):
             status='lost_followup'
         elif not verification['search_gate_passed']:
             status='admission_flag'
+        elif verification.get('side_turn',{}).get('verified') is False:
+            status='turn_flag'
         else:raise ValueError('Missing refusal code')
     x['screen_result']=status
+    x['turn_limit']=int((folder/'turn-limit.txt').is_file())
     to_json(out/'account.json',x)
     return x
 

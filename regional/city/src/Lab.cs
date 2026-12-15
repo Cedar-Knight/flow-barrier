@@ -11,8 +11,10 @@ namespace TidalCity {
         internal static volatile int Clock=-1;
 #if CITY_FILM
         private const float LabLimit=3200f;
+        private const int LabMaxTicks=49152;
 #else
         private const float LabLimit=1000f;
+        private const int LabMaxTicks=32768;
 #endif
         private bool stopped;
         partial void StartScene();

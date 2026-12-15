@@ -19,6 +19,8 @@ from audit import check,rows,RUNS,EVID,to_json,write_csv,digest
 
 def sequence(folder,frames):
     events=list(rows(folder/'actions.csv'))
+    detailed=bool(frames and 'heading' in frames[0])
+    scans={int(r['tick']):r for r in rows(folder/'checks.csv')} if detailed else {}
     drop=int((folder/'street.txt').read_text().splitlines()[4])
     j=0
     state=0; name='BASE'; at=0; after=0; ret=False; sections=[]
@@ -37,6 +39,17 @@ def sequence(folder,frames):
               (at,name,state,ret),f'Misaligned screen state {idx}')
         display='DRAIN' if name in ('DROP','NO_SIGNAL') and tick>=after else name
         check(r['displayed']==display,f'Misaligned fault caption {idx}')
+        if detailed:
+            expected=-1 if state==0 else 1 if state==3 else 0
+            check(int(r['heading'])==expected,f'Wrong lane guide on frame {idx}')
+            stamp=int(r['read_at'])
+            check(stamp==int(tick)//32*32,f'Stale road readback on frame {idx}')
+            measurement=(0,0,0)
+            if stamp>0:
+                check(stamp in scans,'Missing road readback')
+                s=scans[stamp]
+                measurement=(int(s['physical'])+int(s['parked']),int(s['reservations']),int(s['pending'])+int(s['unknown']))
+            check(tuple(int(r[k]) for k in ('bodies','units','unresolved'))==measurement,'Incorrect displayed count')
         u,v,x,y=[float(r[k]) for k in ('u0','v0','u1','v1')]
         check(.01<u<x<.99 and .1<min(v,y) and max(v,y)<.9,'Off-screen road or inverted guide')
         if idx==0 or any(r[k]!=previous[k] for k in ('displayed','state','returning')):
@@ -72,7 +85,7 @@ def decode(movie,frames,fps):
     check(cnt==len(frames) and len(tests)==len(refs),'Short or extra encoded frames')
     return tests
 
-def analyse(folder,out):
+def analyse(folder,out,partial=False):
     fps=int((folder/'film.txt').read_text(encoding='utf-8-sig').splitlines()[0])
     frames=list(rows(folder/'live.csv'))
     sections=sequence(folder,frames)
@@ -85,10 +98,12 @@ def analyse(folder,out):
     steps=np.diff(clock)
     check(np.isfinite(steps).all() and np.min(steps)>0,'Non-contiguous video time')
     span=int((folder/'survey.txt').read_text().splitlines()[1])
-    check(clock[0]<100 and span-100<=clock[-1]<=span+5,'Limited capture interval')
+    check(0<=clock[0]<100,'Invalid start')
+    if not partial:check(span-100<=clock[-1]<=span,'Limited capture interval')
+    else:check('INTERRUPTED' in native or 'finished=False' in native,'Partial label on a finished exchange')
     gallery=[]
-    control=proof.safety(folder,True)
-    if control['opened'] and control['restored']:
+    control=None if partial else proof.safety(folder,True)
+    if control and control['opened'] and control['restored']:
         actors,cars=proof.traversals(folder,list(rows(folder/'strip.csv')),control)
         for car in cars:
             if not car['linked']:continue
@@ -98,12 +113,14 @@ def analyse(folder,out):
                 first_tick=car['first'],last_tick=car['last'],first_frame=int(start),end_before=int(stop),
                 first_s=round(start/fps,3),end_s=round(stop/fps,3),metres=car['signed_m']))
     summary=dict(name=folder.name,digest=digest(movie),frame_ledger=digest(folder/'live.csv'),
+        verified_counters_and_arrows='heading' in frames[0],
         fps=fps,frames=len(frames),seconds=round(len(frames)/fps,3),
-        begin=round(clock[0],3),last=round(clock[-1],3),duration_ticks=span,
+        begin=round(clock[0],3),last=round(clock[-1],3),planned_ticks=span,partial=partial,
+        late_frames=int(np.count_nonzero(clock>span)),
         median_step=round(float(np.median(steps)),3),max_step=round(float(max(steps)),3),
         max_lead=round(float(max(lead)),3),min_lead=round(float(min(lead)),3),
         check_images=video,sections=sections,linked_lifetimes=dict(Counter(c['phase'] for c in gallery)))
-    to_json(out/'film.json',summary)
+    to_json(out/('partial.json' if partial else 'film.json'),summary)
     proof.rows_out(out/'events.csv',sections)
     proof.rows_out(out/'vehicles.csv',gallery)
     print({k:v for k,v in summary.items() if k not in ('sections','check_images','digest','frame_ledger')})
@@ -112,6 +129,7 @@ def analyse(folder,out):
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('name')
+    cli.add_argument('--partial',action='store_true',help='Inspect interrupted capture only. Cannot be used for the highlight.')
     args=cli.parse_args()
     check(args.name.isalnum(),'Run name')
-    analyse(RUNS/args.name,EVID/'film'/args.name)
+    analyse(RUNS/args.name,EVID/'film'/args.name,args.partial)

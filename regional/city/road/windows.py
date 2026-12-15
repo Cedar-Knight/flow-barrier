@@ -116,7 +116,11 @@ def movement(path,spans,active):
 
 def analyse(action,control,out):
     details=match(action,control)
-    spans=periods(safety(action))
+    control_clock=safety(action)
+    proof=json.loads((EVID/'street'/action.name/'verification.json').read_text())
+    check(control_clock['opened'] and control_clock['restored'] and json.loads(json.dumps(control_clock))==proof['guard'],
+          'Incomplete or changed phase ledger')
+    spans=periods(control_clock)
     ledger=[]
     for path,treatment in ((control,False),(action,True)):
         audited=EVID/'street'/path.name/'audit.json'
@@ -135,6 +139,7 @@ def analyse(action,control,out):
             difference_waiting=round(a['avg_near_stop']-b['avg_near_stop'],4)))
     rows_out(out/'samples.csv',ledger);rows_out(out/'differences.csv',summary)
     to_json(out/'conditions.json',dict(action=action.name,control=control.name,scope='descriptive',
+       mechanism_verified=proof['mechanism_verified'],diagnostic_only=not proof['mechanism_verified'],
        times='measurement before transition, windows (lo, hi]',units='vehicle samples, pct or percentage points',
        assumptions='Each arm is one fresh simulation. Diverging traffic is not an estimate of a causal effect.',**details))
     for r in summary:

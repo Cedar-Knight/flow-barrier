@@ -163,7 +163,13 @@ namespace TidalCity {
         private void Set(int now,string action,Reading r){
             if(state!=Street.Base&&state!=Street.Borrowed&&
                (!first||!r.Empty||clearHits<2||tick<missingUntil))throw new Exception("Transition without clearance");
+#if CITY_TURN
+            if(now==Street.Borrowed)sideTurn.Install(tick);
+#endif
             street.Apply(state,now);
+#if CITY_TURN
+            if(state==Street.Borrowed&&now==Street.Reserved)sideTurn.Withdraw(tick);
+#endif
             Note(action,now,r);
             state=now;entered=tick;clearHits=0;
             gapHits=0;
@@ -183,11 +189,17 @@ namespace TidalCity {
             gapHits=ok?gapHits+1:0;
             return gapHits>=2;
         }
+#if CITY_TURN
+        private SideTurn sideTurn;
+#endif
         private void OpenStreetFiles(){
             street=Host.Current;
             if(street==null)return;
             gapGate=File.Exists(Host.FileAt("gap.txt"));
             guard=Open("checks");
+#if CITY_TURN
+            sideTurn=new SideTurn(street);
+#endif
             OpenRepairs();
             footprints=Open("footprints");
             footprints.WriteLine("tick,state,vehicle,root,target,affected,x,y,z,fx,fz,width,height,length");
@@ -218,6 +230,9 @@ namespace TidalCity {
         }
         private void CloseStreetFiles(){
             if(guard==null)return;
+#if CITY_TURN
+            if(sideTurn!=null)sideTurn.Dispose();
+#endif
             guard.Dispose();positions.Dispose();queries.Dispose();events.Dispose();pathAudit.Dispose();
             ownership.Dispose();decode.Dispose();
             repaths.Dispose();
@@ -252,6 +267,9 @@ namespace TidalCity {
             clearHits=(available&&gated&&r.Empty)?clearHits+1:0;
             guard.WriteLine(tick+","+state+","+(returning?1:0)+","+r.live+","+r.parked+","+r.onPath+","+r.allocation+","+
                   r.matches+","+r.pending+","+r.invalid+","+r.example+","+(available?1:0)+","+clearHits+","+r.disputed);
+#if CITY_FILM
+            Host.Observations(tick,r.live+r.parked,r.matches,r.invalid+r.pending);
+#endif
             if(shadow){
                 if(tick==128)Query(false);
                 if(tick>=street.requestAt+Math.Max(128,street.missingAt)&&tick%128==0&&tick<=duration-256)Redirect();
@@ -266,6 +284,9 @@ namespace TidalCity {
                 return;
             }
             if(state==Street.Borrowed){
+#if CITY_TURN
+                sideTurn.Inspect(tick);
+#endif
                 if(tick==entered+128){Query(true);Network("-borrowed");}
                 if(tick-entered>=street.holdFor&&CanWithdraw(true,r)){
                     returning=true;Set(Street.Reserved,"RETURN_WITHDRAW",r);withdrawals++;
