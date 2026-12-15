@@ -152,6 +152,9 @@ namespace TidalCity {
             if(closed)return;
             closed=true;
             if(rate>0)Time.captureFramerate=previous;
+#if CITY_DEPTH
+            LensProof.Finish();
+#endif
             foreach(var v in lenses)if(v!=null)v.Close();
             if(batch!=null)batch.Dispose();
             pipe.Dispose();

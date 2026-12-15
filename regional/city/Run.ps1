@@ -43,6 +43,7 @@ param(
     [ValidateSet('auto','npu','cpu')][string]$Device='auto',
     [ValidateSet('Original','Median','Persistent')][string]$Tracker='Original',
     [switch]$BatchRead,
+    [switch]$DepthProbe,
     [ValidateRange(1,3)][int]$Speed=3,
     [ValidateRange(512,61440)][int]$Frames=8192,
     [string]$Game='D:\steam\steamapps\common\Cities_Skylines',
@@ -64,6 +65,10 @@ if($extended -and (!$LaneRefresh -or $Player -ne 'Headless' -or $Mode -ne 'Stree
 }
 # Use the same longer wall-time watchdog on both paced ranking runs.
 # This does not increase the permitted sample count or change the clocks.
+if($DepthProbe -and ($Mode -ne 'Camera' -or $Player -ne 'Graphics' -or $Layout -ne 'Corridor' -or
+   $Budgets -ne '5' -or $BatchRead -or $Frames -gt 8192 -or $Site -ne 3 -or $Tracker -ne 'Persistent')){
+    throw 'Separate depth sample requires five direct RGB cameras on the trial road.'
+}
 $longCamera=$Mode -eq 'Camera' -and $CaptureRate -gt 0 -and $Frames -ge 12288 -and $Frames -le 32768
 if($longCamera){$extended=$true}
 if($Compare -and $Mode -ne 'View'){throw 'Historical pair requires View mode.'}
@@ -199,9 +204,22 @@ if($Mode -eq 'View'){
     $tool+=@("$PSScriptRoot\view\pair.py")
 }
 if($Mode -eq 'Camera'){
-    & $python -B "$PSScriptRoot\optics\prepare.py" $Tracker
+    $sensorFiles=Join-Path $base 'optics'
+    if($CompileOnly){
+        $sensorFiles=Join-Path $bin 'optics'
+        & $python -B "$PSScriptRoot\optics\prepare.py" $Tracker --check
+    }else{
+        & $python -B "$PSScriptRoot\optics\prepare.py" $Tracker
+    }
     if($LASTEXITCODE){throw 'Optics staging failed.'}
-    $paths+=@("$base\optics","$PSScriptRoot\optics")
+    $paths+=@($sensorFiles,"$PSScriptRoot\optics")
+    if($DepthProbe){
+        & $python -B "$PSScriptRoot\optics\depth.py"
+        if($LASTEXITCODE){throw 'Depth checks could not be staged.'}
+        $paths+=@("$base\depth")
+        $refs+='/define:CITY_DEPTH'
+        $tool+=@("$PSScriptRoot\optics\depth.py","$PSScriptRoot\..\vision\game\Station.cs")
+    }
     if($Layout -eq 'Corridor'){$tool+=@("$PSScriptRoot\..\data\fix\segments.csv")}
     $tool+=@("$PSScriptRoot\optics\prepare.py","$PSScriptRoot\optics\texture.py","$PSScriptRoot\optics\median.py","$PSScriptRoot\optics\occupied.py","$PSScriptRoot\plan\poses.csv")
 }
@@ -305,6 +323,7 @@ if($Mode -in @('Street','Camera','View')){
         Set-Content "$folder\tracker.txt" -Encoding ascii -Value $Tracker
         Set-Content "$folder\layout.txt" -Encoding ascii -Value $Layout
         Set-Content "$folder\range.txt" -Encoding ascii -Value $LensRange
+        if($DepthProbe){Set-Content "$folder\depth.txt" -Encoding ascii -Value 'sample-1-of-6'}
         if($BatchRead){Set-Content "$folder\batch.txt" -Encoding ascii -Value 'gpu'}
     }
 }

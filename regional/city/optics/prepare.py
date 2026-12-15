@@ -87,6 +87,10 @@ def lens():
                 bool accepted=link.Offer(round,site,index,tick,offset,data);
                 CityEyes.Exposed(placement,tick,render,data,accepted);
                 if(accepted){
+#if CITY_DEPTH
+                    LensProof.Accepted(placement,lens,tick,data,rt,color,meter,(a,b)=>light(a,b));
+                    if(Now()!=tick)throw new Exception("Reference frame changed during label pass");
+#endif
                     placement.index++;
                     placement.latest=tick;''')
     return s+'}\n'
@@ -129,4 +133,9 @@ def main(tracker='Original'):
         (STAGE/(name+'.cs')).write_text(source,encoding='utf8',newline='\n')
     print('Prepared multi-site sensor from pinned model',profile['model'])
 
-if __name__=='__main__':main(*sys.argv[1:])
+if __name__=='__main__':
+    args=sys.argv[1:]
+    if args and args[-1]=='--check':
+        args.pop()
+        STAGE=STAGE.parent/'check-Camera'/'optics'
+    main(*args)
