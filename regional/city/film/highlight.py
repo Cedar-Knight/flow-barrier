@@ -97,6 +97,8 @@ def export(name,output):
     audit=json.loads((EVID/'street'/name/'audit.json').read_text())
     check(proof['mechanism_verified'] and audit['files']['actions.csv']==digest(folder/'actions.csv'),'Unverified street')
     if 'rail' in proof:
+        check(meta['rail']['clock']==digest(out/'clock.json') and
+              json.loads((out/'clock.json').read_text())['passed'],'Presentation clock check')
         check('rail' in meta and proof['rail']['verified'] and meta['rail']['ledger']==digest(folder/'rail.csv')==
               proof['rail']['files']['rail.csv'] and meta['rail']['projections']==digest(folder/'tabs.csv'),
               'Unverified divider film')

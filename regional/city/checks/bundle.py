@@ -23,6 +23,7 @@ def files():
     yield CITY/'checks/slow_labels.py'
     yield CITY/'checks/layout_ledger.py'
     yield CITY/'checks/instant_ledger.py'
+    yield CITY/'checks/film_clock.py'
     yield CITY/'optics/instant.py'
     yield CITY/'view/direction_check.py'
     yield CITY/'protocol.md'

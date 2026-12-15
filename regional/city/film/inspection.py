@@ -130,7 +130,8 @@ def export(name):
     eligible(proof,meta)
     check(meta['name']==name and meta['digest']==digest(original) and meta['frame_ledger']==digest(folder/'live.csv')
         and audit['files']['actions.csv']==digest(folder/'actions.csv') and
-        meta['rail']['ledger']==digest(folder/'rail.csv')==proof['rail']['files']['rail.csv'] and
+        meta['rail']['clock']==digest(out/'clock.json') and
+        json.loads((out/'clock.json').read_text())['passed'] and
         meta['rail']['ledger']==digest(folder/'rail.csv')==proof['rail']['files']['rail.csv'] and
         meta['rail']['projections']==digest(folder/'tabs.csv'),'Changed underlying trial')
     timeline=list(rows(folder/'live.csv'))

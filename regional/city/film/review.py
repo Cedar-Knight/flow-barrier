@@ -1,7 +1,7 @@
 """Match every frame of a silent native street recording to the control ledger.
 
-Time is the player's interpolated reference frame. Clock is the simulation
-thread and can lead the picture. Screens and decoded video are cross-checked
+Time is the displayed tick, bounded by the published simulation state on
+current rail recordings. Clock is sampled on the simulation thread. Screens and decoded video are cross-checked
 after H.264 encoding. No generated traffic or post-render sensor annotations.
 """
 from __future__ import annotations
@@ -15,6 +15,8 @@ import numpy as np
 CITY=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(CITY/'road'))
 import prove as proof
+sys.path.insert(0,str(CITY/'checks'))
+import film_clock
 from audit import check,rows,RUNS,EVID,to_json,write_csv,digest
 if __package__:
     from . import visible
@@ -98,6 +100,9 @@ def decode(movie,frames,fps,targets=None,samples=None):
 def analyse(folder,out,partial=False):
     fps=int((folder/'film.txt').read_text(encoding='utf-8-sig').splitlines()[0])
     frames=list(rows(folder/'live.csv'))
+    if (folder/'rail.txt').is_file():
+        timings=film_clock.write(folder,out,frames)
+        check(timings['passed'],'Unsynchronised presentation. See clock.json. Do not release the film.')
     sections=sequence(folder,frames)
     native=(folder/'survey.log').read_text(encoding='utf8')
     check(f'Recorded live images={len(frames)} fps={fps}' in native,'Unfinished encoder')
@@ -134,7 +139,9 @@ def analyse(folder,out,partial=False):
         median_step=round(float(np.median(steps)),3),max_step=round(float(max(steps)),3),
         max_lead=round(float(max(lead)),3),min_lead=round(float(min(lead)),3),
         check_images=video,sections=sections,linked_lifetimes=dict(Counter(c['phase'] for c in gallery)))
-    if use_rail:summary['rail']=visible.summary(folder,out,frames,tests,partial)
+    if use_rail:
+        summary['rail']=visible.summary(folder,out,frames,tests,partial)
+        summary['rail']['clock']=digest(out/'clock.json')
     to_json(out/('partial.json' if partial else 'film.json'),summary)
     proof.rows_out(out/'events.csv',sections)
     proof.rows_out(out/'vehicles.csv',gallery)

@@ -26,6 +26,12 @@ Run checks in the repository's vision Python environment from the repository roo
 
 Replace the bracketed run name with a local recorded trial. These scripts require the original ledgers and recording. The summary checker can read the retained results without loading the game.
 
+## Timing of the moving links
+
+In railF1 the renderer sometimes requested the current time before the simulation thread had published it. The drawing stopped at the latest available joint. The counter continued to the scene reference. The outbound motion alone had 43 mismatched images. Keep this test in the traffic ledger and exclude the video from the player. [Clock checks](../checks/film_clock.py) reconstruct every exposure from the movement log. The diagnostic comparison to the latest available pose cannot qualify a failed recording.
+
+For railF2 repeat the 4,096-tick minimum, identical road, clearance, lighting mode, loan direction and recording budget. Change only presentation and telemetry. Publish the clock after all guard work finishes for that tick. The panel and the joint use the earlier of the scene reference and the last completed tick. Retain both original timestamps. Reject drift of 0.001 steps or more, any display ahead of available state, or an outdated observation. The optical and vehicle tests still apply.
+
 ## Native recording after the curb trials
 
 The first full-width rail test used the road centre as its starting position, the outer terminal screen and a 6,656-tick minimum loan. The initial hold protected the moving links but a hearse approached a building while the divider stood at its far stop during the return wait. Retain that failure. The next native recording tests a shorter 4,096-tick window with the same motion, path, curb, entrance and return criteria. With less time exposed to a new curb visit, the lane may also attract fewer drivers. The controller must wait past the minimum as long as needed for clearance. Capture 57,344 ticks. Use the existing inspection rules for every frame after return. A repeat or an original-duration comparison cannot erase a failed run.

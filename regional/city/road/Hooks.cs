@@ -56,6 +56,10 @@ namespace TidalCity {
             phasesAtEnds.Step(tick);
 #endif
             StreetStep();
+#if CITY_FILM && CITY_RAIL
+            // Publish after rail state, scans and action captions are all complete.
+            Host.PublishedTick=tick;
+#endif
         }
         partial void StopSite(){
             EndConditions();

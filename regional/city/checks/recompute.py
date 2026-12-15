@@ -826,6 +826,9 @@ if __name__=='__main__':
     followup()
     viewer=playback(choice)
     rails()
+    sys.path.insert(0,str(CITY/'checks'))
+    import film_clock
+    film_clock.validate(E)
     isolation()
     cameras()
     sparse()

@@ -12,6 +12,12 @@ function Read-SceneRecord([string]$Path) {
     Get-Content -Raw -LiteralPath $Path -Encoding utf8 | ConvertFrom-Json
 }
 $source=Read-SceneRecord "$files\film.json"
+$ticks=Read-SceneRecord "$files\clock.json"
+if($ticks.passed -ne $true -or $ticks.run -cne $Name -or $ticks.frames_source -cne $source.frame_ledger -or
+   $ticks.rail -cne $source.rail.ledger -or (Get-FileHash -LiteralPath "$files\clock.json").Hash -ne $source.rail.clock -or
+   (Get-FileHash -LiteralPath "$files\clock.csv.gz").Hash -ne $ticks.ledger){
+    throw 'Video timing has not been verified.'
+}
 $cuts=Read-SceneRecord "$files\highlight.json"
 $trial=Read-SceneRecord "$street\verification.json"
 $map=Read-SceneRecord "$city\evidence\view\$Pair\maps.json"

@@ -39,6 +39,9 @@ namespace TidalCity {
         private StreamWriter frames;
 #if CITY_RAIL
         private StreamWriter targets;
+        internal static volatile int PublishedTick=-1;
+        private double referenceTime;
+        private int completed;
 #endif
         private Texture2D pixels;
 
@@ -66,7 +69,7 @@ namespace TidalCity {
             frames=new StreamWriter(FileAt("live.csv"));
             string header="frame,unity,time,clock,action_t,action,state,returning,overlay,u0,v0,u1,v1,displayed,heading,read_at,bodies,units,unresolved";
 #if CITY_RAIL
-            header+=",pose,newest,zoom,joint,focus_x,focus_y,residual,stroke,guides,rect_x,rect_y,rect_w,rect_h";
+            header+=",pose,newest,zoom,joint,focus_x,focus_y,residual,stroke,guides,rect_x,rect_y,rect_w,rect_h,reference,completed";
             targets=new StreamWriter(FileAt("tabs.csv"));
             targets.WriteLine("frame,link,orange_x,orange_y,white_x,white_y");
 #endif
@@ -84,6 +87,15 @@ namespace TidalCity {
             if(Time.captureFramerate!=filmRate)Time.captureFramerate=filmRate;
             aimed=RenderTime();
             if(aimed<0||aimed>duration)return;
+#if CITY_RAIL
+            // A Unity frame can be in advance of the simulation thread.
+            // Select the latest fully published observation no later than the
+            // scene reference. This changes presentation only, never traffic.
+            referenceTime=aimed;
+            completed=PublishedTick;
+            if(completed<0)return;
+            aimed=Math.Min(aimed,(double)completed);
+#endif
             lock(captions){
                 while(captions.Count>0&&captions.Peek().at<=aimed){
                     cue=captions.Dequeue();
@@ -120,7 +132,8 @@ namespace TidalCity {
                     string details="";
                     bool capture=images==64||images%768==320||(cue.state==3&&images%(filmRate*4)==0);
 #if CITY_RAIL
-                    details=live.follower.Inspect(images,camera,targets,live.borderDrawn);
+                    details=live.follower.Inspect(images,camera,targets,live.borderDrawn)+","+
+                        referenceTime.ToString("R",Inv)+","+completed;
                     if((live.follower.working&&images%12==0)||images==24||images==48)capture=true;
                     if(images%128==0)targets.Flush();
 #endif
