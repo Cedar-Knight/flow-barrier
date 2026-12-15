@@ -1,0 +1,20 @@
+{
+  "called_moving": 13,
+  "caught": 359,
+  "empty_overcount": 3,
+  "exact_nonempty": 169,
+  "false": 12,
+  "frames": 325,
+  "lost_moving": 6,
+  "miss": 138,
+  "moving": 25,
+  "nonempty": 247,
+  "over": 33,
+  "paired": 553,
+  "slow": 510,
+  "stopped": 508,
+  "targets": 744,
+  "unconfirmed": 137,
+  "under": 52,
+  "unpaired": 191
+}

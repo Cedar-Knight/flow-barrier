@@ -1,0 +1,21 @@
+{
+  "correct": 103,
+  "detail": {
+    "extra_road": 4,
+    "miss_visible": 7,
+    "with_proposal": 7
+  },
+  "empty_overcount": 0,
+  "exact": 322,
+  "extra": 4,
+  "frames": 325,
+  "mae": 0.009231,
+  "nonempty_exact": 77,
+  "over": 0,
+  "replay_max_error": 6.2e-06,
+  "rule": "003e18af619660d5791c8c8bdfd8806edc0d0b1ecc970032af667dd622b1b576",
+  "run": "depth01",
+  "source": "bee8ef73ec7899634d89a11a17cf089b0dcb04d42b4b9ef19b0d177991002af0",
+  "total": 103,
+  "under": 3
+}

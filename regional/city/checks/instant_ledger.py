@@ -49,7 +49,7 @@ def verify(folder):
                 check(box(previous[i])==box(c) and c['side']==previous[i]['side'],'Changed tracked box')
             else:
                 check(r['usable']=='1','Added from invalid image')
-                notes['extra_'+c['reason']]+=1
+            notes['extra_'+c['reason']]+=int(c['added'])
         matched=align(scene,[dict(c,item=i) for i,c in enumerate(calls)])
         correct=sum(1 for v in matched.values() if v=='road')
         delta=len(calls)-len(ground)

@@ -1,0 +1,20 @@
+{
+  "frame_sha256": "bfdc9ac4e5639c21cc91571d744309ef325890a3ac68e4c2bbfdd36fda8113f3",
+  "png": "d35ad2eaf5a0f1cfc97c42c2556ea34c90b796392fd9cc66273c38b38be9f413",
+  "sample": {
+    "frame": "0",
+    "ground": "8",
+    "index": "1",
+    "matches": "4",
+    "observations": "6",
+    "parked_matches": "0",
+    "parked_targets": "3",
+    "proposals": "30",
+    "run": "depth02",
+    "site": "3",
+    "stock_delta": "-2",
+    "tick": "12.892311334609985",
+    "usable": "5"
+  },
+  "source": "38ab481a540335def7cad97f75bd30d7536f3cb4d2a72a2deb4bae0ab9a2978d"
+}

@@ -1,0 +1,5 @@
+tracker,run,block,budget,windows,valid,ref_pairs,rgb_pairs,ref_pairs_all,counts_mae,stock_mae,slow_proxy_mae,agreement,active,correct_active,false_actions,reverse_calls,neutral_misses,active_all,unavailable_active,no_reading
+Original,rank02r,1,5,950,933,724,656,735,0.2304,0.0892,0.0011,820,117,50,46,3,64,120,3,17
+Median,rank02r,1,5,950,933,724,661,735,0.2299,0.0881,0.0011,819,117,50,47,3,64,120,3,17
+Persistent,rank02r,1,5,950,933,724,661,735,0.2299,0.0884,0.0014,819,117,50,47,3,64,120,3,17
+LowerThreshold,rank02r,1,5,950,933,724,666,735,0.2304,0.0891,0.0035,820,117,51,47,3,63,120,3,17

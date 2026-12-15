@@ -1,0 +1,14 @@
+run,game_s,game_cpu_s,cores_mean,peak_working_set_mb,workers,worker_cpu_s,process_renderer,workers_on,in_flight_at_exit
+chain01,296.368,730.516,2.465,4904.6,1,24.609,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+chain02,505.262,1149.828,2.276,4878.5,1,31.219,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+eye01,144.164,270.5,1.876,4965.9,1,11.812,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+pace01,253.393,506.094,1.997,4902.4,1,40.25,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+pace02,257.532,516.641,2.006,4857.2,1,43.109,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+pace03,262.164,527.469,2.012,4886.7,1,46.281,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+pace04,389.723,779.109,1.999,4929.1,1,119.359,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+pace05,456.931,915.578,2.004,5027.0,1,167.75,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+rank01,712.422,1636.672,2.297,4871.6,1,65.125,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+rank02r,1300.533,2992.484,2.301,4867.0,1,133.562,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+speed02,243.598,531.359,2.181,4824.4,1,41.703,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0
+speed03,280.835,621.469,2.213,4865.5,2,57.797,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost | npu Intel(R) AI Boost,0
+speed04,271.774,612.453,2.254,4872.5,1,49.188,NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0),npu Intel(R) AI Boost,0

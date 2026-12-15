@@ -1,0 +1,24 @@
+{
+  "correct": 581,
+  "detail": {
+    "extra_outside": 0,
+    "extra_road": 4,
+    "extra_trailer": 0,
+    "extra_unmatched": 1,
+    "miss_visible": 68,
+    "with_proposal": 33
+  },
+  "empty_overcount": 3,
+  "exact": 247,
+  "extra": 5,
+  "frames": 325,
+  "mae": 0.252308,
+  "nonempty_exact": 172,
+  "over": 34,
+  "replay_max_error": 5.7e-06,
+  "rule": "003e18af619660d5791c8c8bdfd8806edc0d0b1ecc970032af667dd622b1b576",
+  "run": "depth02",
+  "source": "ce3be347e5ce8218f842c6d78f77bf281b683507d204fa869ae9357c1c86f402",
+  "total": 730,
+  "under": 48
+}

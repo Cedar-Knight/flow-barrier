@@ -1,0 +1,42 @@
+{
+  "accepted": 472,
+  "accepted_tracks": 123,
+  "counts": {
+    "cut": 8,
+    "depth": 149,
+    "hidden": 6,
+    "occluded": 77,
+    "outside": 15,
+    "small": 127,
+    "visible": 472
+  },
+  "end": 7127759.655685,
+  "examined": 434252,
+  "files": {
+    "audit.csv": "f9cae888798513f9709445c57a51924ef6ec9a5274e96fc4d443cc13f224854b",
+    "bodies.csv.gz": "71ef8654808499339a9470c637f859034698edd6dcb40846b875e33dd6a49691",
+    "frames.csv.gz": "7aaace8daebc08b01766530b1636a6df3bc71b76fd90c2492d242ec913814439",
+    "models.csv.gz": "d583f8a94d78e81b9530c1095c6b40e32ff31ec9e553b4b10e9212bc8020385e",
+    "poses.csv.gz": "73cc8d487609879dae950ae2bfc52101ec0c04f932f64be666563c63ccc9636f",
+    "proof.csv": "75c8e27f84903776a9ae080c828f4e26f6b8b0ea87d3aab7b89abb25618be0d4"
+  },
+  "frames": 65,
+  "max_gap": 63.373842,
+  "max_pixel_error": 0.0013745,
+  "median_gap": 63.00611,
+  "objects": 854,
+  "proof_frames": 65,
+  "seconds": "reference frames only",
+  "sequence": "truth-4",
+  "sha_masks": "ce2de12f2a8ef635418710760b91a3935330af9643562c033ff2b4790c5662f7",
+  "sha_ref": "81d83b703323fdc94176238221ada8a1caa22c734c8fa121d934e214619842ca",
+  "sha_rgb": "0a26823fcdc8e4883ecf6bb30ba7273c99ce7e19815681a370cd331df5563656",
+  "source": {
+    "frames.csv": "8911ef713fcb62b98bcc2c0be4c8936ff317096e78bcef6b72bb2ca19ca5e5f1",
+    "models.csv": "af22d9c623145f39ee5daa790cc63e780312d766d6d46b531e1105f635ee3f03",
+    "poses.csv": "f7ba111a5ba3bef8dcee4326fa1a87864b104a84f805db6c54928c1841ef8efa"
+  },
+  "start": 7123726.463118,
+  "support": 0.949568,
+  "supported": 412352
+}

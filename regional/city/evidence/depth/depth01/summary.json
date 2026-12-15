@@ -1,0 +1,108 @@
+{
+  "cameras": [
+    {
+      "changed": 483559,
+      "foreground": 511718,
+      "frames": 65,
+      "join": "0bdc077b7300bda060ef195efe1c261e4f9baaa63712230d4a71bfaaab0ca462",
+      "labels": "035b9d59c1bddbf77a4530a7634659a621db33ba17862001c52a804408f4cbaa",
+      "origin": 7123712,
+      "reprojection": 0.0019546,
+      "rgb": "f177a8786a6f030f114ec94cbe508598396db8b89cafd2f00f13e7b811f9fe79",
+      "site": 0,
+      "source": {
+        "frames.csv": "e98a11401a6d773c7e4c470dee561f1623e40fb78062d4d581ba5e4720a3dc31",
+        "models.csv": "7c5ef8c6cdfb25c89055dcbbd3d9672f0a03c15ff042af976ce169cce8b1582e",
+        "poses.csv": "030160c7047fcebb7143efc4d68d1d235d5d6dc0153544a1f5298ecf4131f90e"
+      },
+      "support": 0.944972
+    },
+    {
+      "changed": 753757,
+      "foreground": 796985,
+      "frames": 65,
+      "join": "6187a72ede5c9096b00351d746dbb41474fd7685e562b975a1cc2b758a7aafd2",
+      "labels": "cd1c8fe13c58afa1281044addca3329cebca802502ebe42560787c3fb038c649",
+      "origin": 7123712,
+      "reprojection": 0.002855,
+      "rgb": "ce430f58b43a342a1f27b191cad6ed28eed7ed5d3e2a900c6f2cb12dbe7b64d6",
+      "site": 1,
+      "source": {
+        "frames.csv": "4f9b790e47276c489717028c2025f1076354a8303260a83fcf104321397a14ef",
+        "models.csv": "6833d0a9376d74d726b18fed9448c3e4b0c61b962c0ab0cc8079f66a66dae1ee",
+        "poses.csv": "51030542a054989024d716a66dcdcbf48af21fda5151ec36bcda28ce8c07ad67"
+      },
+      "support": 0.945761
+    },
+    {
+      "changed": 366909,
+      "foreground": 393532,
+      "frames": 65,
+      "join": "221014921e9a4e7fec42c579a2a886ea3a3415ffea4d02d7d8d31b27bbf13c5e",
+      "labels": "2f922dce5eaa2237887ca0f82680cc93b6125fcd2041e0be36310e08929e0dd8",
+      "origin": 7123712,
+      "reprojection": 0.0036206,
+      "rgb": "4ee471152274c2e883137fcd59025a0c538550f1f8c11a766b568166e149e951",
+      "site": 2,
+      "source": {
+        "frames.csv": "0c15ecd380d983e85b112a0522868ce28a0f146db8fe85640cc8aa2c667abe5b",
+        "models.csv": "86c130ae662f6acfd0c02cc07e7efadd4c5b36d013879aa48e18d2e884f69426",
+        "poses.csv": "f8ca747dc40ec0dce02ed778c1e988b29b0496582203b24b3b8006410c1b3854"
+      },
+      "support": 0.932349
+    },
+    {
+      "changed": 677970,
+      "foreground": 716874,
+      "frames": 65,
+      "join": "6e0e344d4f9889621a5d52e39345a9048f62e48916f9a86ffae67a9ef2691a97",
+      "labels": "15d72437aee6c6a1c29cdc93e1bbf6376f94963abd76b85e02175e4e24be50cd",
+      "origin": 7123712,
+      "reprojection": 0.0017545,
+      "rgb": "81eb9c99785855863bf9b571a2385c4b0120b1e4cb33192c790964528a41decf",
+      "site": 3,
+      "source": {
+        "frames.csv": "88485d7783ae02763bbab5d292d6585189070b4ce62981d967ff3d1eb7075ff8",
+        "models.csv": "fe6a1eebe352ef6b0c0813196edf8f58d01b2afc915fd67daf616593747c6322",
+        "poses.csv": "cee259535e0439f91a9b8f6bf8335fd1b7a74ce6c9061ecfaaa8c9f6bc1ad0d9"
+      },
+      "support": 0.945731
+    },
+    {
+      "changed": 490084,
+      "foreground": 528540,
+      "frames": 65,
+      "join": "b9a096641576df16216607e61e6b0a720b6010837985c056afc33c6e252e43a4",
+      "labels": "b2e4427629f53302eae29def8adbd6a1fc94204480fa90b9d6f2816b22ab9f2d",
+      "origin": 7123712,
+      "reprojection": 0.0027181,
+      "rgb": "62cdd02d9aff8882f5e463b47a98b1a2b295e44b869b1539530d5340d18f3eb6",
+      "site": 4,
+      "source": {
+        "frames.csv": "06034649d8ec70344893e0f260567c5db0f39409a162eda1f9978121703e3acf",
+        "models.csv": "f3c17d993ef9051749f411b331dd5870e6241c8c2accf34c16394e53d24dc534",
+        "poses.csv": "63ffda30b42809e2bcc46bc30831208de9182bf0ff36a61141cef8fb0741b443"
+      },
+      "support": 0.927241
+    }
+  ],
+  "changed_under_mask": 0.940505,
+  "exact_count": 318,
+  "features": "bee8ef73ec7899634d89a11a17cf089b0dcb04d42b4b9ef19b0d177991002af0",
+  "files": {
+    "attribution.csv": "7e23f1f30d5c5d19b9a91e2e78636a96bc34d20a2a5178f6c15048a8b39651e3",
+    "coverage.csv": "b01f0992ff9cb2ddad7a16e27e3ad5373e4be40c98204afb14be1885fed22338",
+    "examples.csv": "641b7b8cca69c04e941be7b5298570f654d3f221a9bfe30c74e144ea7028bfbd",
+    "frames.csv": "c8b4d19794db01b49c7cd2d3ec235208a7663afca80c92f5c0bbb9d89278b785",
+    "occupancy.csv": "2370554427bc865a529cf4c2222a275caa5a3bfe391263ec3fc551ed4167153b",
+    "road.csv": "11c208b9a384f92f15186cea298e5630761ff940feeb4f4660bded8c119a1ce1"
+  },
+  "frames": 325,
+  "live_replay_max_error": 6.2e-06,
+  "observations": 99,
+  "parked_targets": 2098,
+  "road": 106,
+  "run": "depth01",
+  "stock_mae": 0.021538,
+  "worker": "328cfdf6b310c39464ea2c864717fbec3889f2840c61f93db39ee499560e2319"
+}
