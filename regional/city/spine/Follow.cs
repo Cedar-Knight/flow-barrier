@@ -38,13 +38,13 @@ namespace TidalCity {
             float index=7+57*(s*s*(3-2*s));
             joint=Mathf.FloorToInt(index);
             var p=Vector3.Lerp(divider.At(joint),divider.At(joint+1),index-joint);
-            target=new Vector3(p.x,p.y+.45f,divider.site.middle.z+Alignment.MidTravel);
+            target=new Vector3(p.x,p.y+.45f,divider.site.middle.z+divider.site.sign*Alignment.MidTravel);
             inShot=blend>.001f;
         }
         internal void Aim(Vector3 midpoint,float yaw,float wide){
             var c=ToolsModifierControl.cameraController;
             var goal=Vector3.Lerp(midpoint,target,blend);
-            var angle=new Vector2(Mathf.Lerp(yaw,12f,blend),Mathf.Lerp(56f,66f,blend));
+            var angle=new Vector2(Mathf.Lerp(yaw,yaw+4f,blend),Mathf.Lerp(56f,66f,blend));
             c.SetOverrideModeOn(goal,angle,Mathf.Lerp(wide,36f,blend));
         }
         internal string Progress(bool returning){

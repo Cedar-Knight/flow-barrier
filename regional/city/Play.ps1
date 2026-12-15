@@ -27,6 +27,11 @@ if(!$Baseline){
         $settings.Overview=$true
         if($choice.breakdown){
             if($qa.breakdown.Count -ne 2){throw 'Unverified citywide chart.'}
+            if($choice.directions_sha256 -cne $qa.directions.file -or $qa.directions.cells -ne 1024 -or
+                (Get-FileHash -LiteralPath "$path\$key\directions.json").Hash -ne $choice.direction_spec -or
+                (Get-FileHash -LiteralPath "$path\$key\directions.csv").Hash -ne $choice.directions_sha256){
+                throw 'Directional comparison changed.'
+            }
             $settings.Breakdown=$true
         }
         if($choice.scene){

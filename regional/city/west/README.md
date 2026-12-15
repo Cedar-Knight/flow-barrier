@@ -9,3 +9,13 @@ Use [the installed TM:PE lane connector manager](https://github.com/CitiesSkylin
 - First attempt `inlet01` uses the conditions of `westT1` with `-WestInlet` and a hold of 11,008 ticks. The longer observation may itself change uptake. A separate reference with the same hold and no connector is desirable if use is observed. These are feasibility checks only.
 - Account for actual approaches including those without a full passage. Separate earlier reservations and new arrivals where possible. A route probe alone never passes the test.
 - The primary result requires at least one fully linked inner-lane passage, absence of wrong-way operation, an unchanged outer approach and a completed restoration. All earlier guard, follow-up and opposing-body checks still apply. Record missing or conflicting evidence even on a failed attempt.
+
+## Rotated divider follow-up
+
+Use the original medium-road lanes and two new controls consistently on the follow-ups. The lane-only refresh and two-sided parked-car census are additional checks after the earlier curb losses. Keep these changes in the longer reference too. Report this revision to the setup separately from the original `westT1`.
+
+In the eight-tick record of `westT1` over 32,768 ticks, 24 vehicle lifetimes had a slot 5 to sidewalk 1 path step on these four links. Zero had the corresponding slot 4 to sidewalk 0 step. A step indicates an intended route only. These counts motivated a separate westbound hardware test, conditional on the inlet results.
+
+- Reverse the slot order to 2739, 35006, 5620, 35778. Recheck the junction ends and all lane IDs. Keep both normal westbound lanes, restrict the new westbound lane 6 to through traffic and retain lane 4 in the donor direction. Keep the same 18 internal connection checks, turning the complete arrangement by 180 degrees. Use the 5 m [inset stroke](../spine/README.md) on the opposite carriageway.
+- Retain the same body screen and route waits in rotated coordinates. Test active and parked vehicle boxes for the entire movement envelope, including while stationary. Keep all ordinary donor curb access in this version. Review the orientation and 3D length of every link from world coordinates. The angled player camera may turn to keep new traffic running toward screen right.
+- Candidate `westRail1` lasts 49,152 ticks. Test a film version separately if useful. The inlet, divider run and paired traffic trials answer different questions. A selected case cannot replace either arm of a fixed comparison.

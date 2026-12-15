@@ -90,14 +90,17 @@ if($TurnLimit -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain 
     throw 'The side-turn test requires a forward Site 3 loan with the search gate and existing light.'
 }
 if($Inset -and !$Rail){throw 'The inset is only surveyed for Rail.'}
-if($Rail -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Reverse -or $Site -ne 3)){
-    throw 'The articulated rail requires the surveyed forward Site 3 strip, gate and light.'
+if($Rail -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $Site -ne 3)){
+    throw 'The articulated rail requires the surveyed Site 3 strip, gate and light.'
+}
+if($Rail -and $Reverse -and (!$Inset -or !$Channel -or !$WestInlet -or !$LaneRefresh -or $ArrivalGate -or $CurbFreeze)){
+    throw 'West rail requires the measured inset, inner inlet, channel and lane refresh. Leave kerb access in its original state.'
 }
 if($ArrivalGate -and (!$Channel -or !$LaneRefresh -or $CurbFreeze)){
     throw 'Arrival filtering requires Channel and LaneRefresh without CurbFreeze.'
 }
-if(($Channel -or $CurbFreeze) -and (!$Rail -or !$TurnLimit)){
-    throw 'Use the internal channel or parking test with the rail and side turn.'
+if(($Channel -or $CurbFreeze) -and (!$Rail -or (!$Reverse -and !$TurnLimit))){
+    throw 'Use the interior channel with the measured entry controls and rail.'
 }
 if($Gap -and $Mode -ne 'Street'){throw 'Gap selection is available only for Street.'}
 if($Curb){$ThroughOnly=$true}
@@ -227,7 +230,7 @@ if($Film){
 }
 if($Mode -eq 'View'){
     if($Scene){
-        Set-Content -LiteralPath "$folder\scene.txt" -Value @($encoder,$clipData.Path,$Scene,"$($clipData.Rate)","$($clipData.Frames)") -Encoding utf8
+        Set-Content -LiteralPath "$folder\scene.txt" -Value @($encoder,$clipData.Path,$Scene,"$($clipData.Rate)","$($clipData.Frames)",$clipData.Orientation) -Encoding utf8
         Set-Content -LiteralPath "$folder\scene-digest.txt" -Value $clipData.Digest -Encoding ascii
     }
     $data=Join-Path $PSScriptRoot 'evidence\view'
@@ -253,7 +256,15 @@ if($Mode -eq 'View'){
     }
     Copy-Item -LiteralPath "$data\maps.json" -Destination $folder
     if($Overview){
-        if($Breakdown){Set-Content "$folder\breakdown.txt" -Value 'display-precision-v1' -Encoding ascii}
+        if($Breakdown){
+            Set-Content "$folder\breakdown.txt" -Value 'display-precision-v1' -Encoding ascii
+            $group=Get-Content -LiteralPath "$data\directions.json" -Raw | ConvertFrom-Json
+            if(($group.names -join ' ') -cne ($map.names -join ' ') -or $group.bin_ticks -ne 128 -or
+               $group.min_samples -ne 8 -or (Get-FileHash -LiteralPath "$data\directions.csv").Hash -ne $group.file){
+                throw 'Wrong directional evidence.'
+            }
+            Copy-Item -LiteralPath "$data\directions.csv" -Destination $folder
+        }
         $totals=Get-Content "$data\overview.json" -Raw|ConvertFrom-Json
         if(($totals.names -join ' ') -cne ($map.names -join ' ')){throw 'Wrong whole-run inputs.'}
         foreach($leaf in 'maps.json','total.csv','link_counts.csv'){

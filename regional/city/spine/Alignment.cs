@@ -10,42 +10,47 @@ namespace TidalCity {
         internal const float Radius=.120f,Setback=(float)Articulation.Shift-1.50f;
         internal const float MidTravel=.5f*(float)Articulation.Shift;
         internal readonly Vector3 middle;
+        internal readonly float sign;
         private readonly Vector3[] stations=new Vector3[65];
         internal Alignment(Street street){
             ushort[] ids={35778,5620,35006,2739};
             if(street.links.Length!=ids.Length)throw new Exception("Strip changed");
+            bool west=street.links[0].slot==6;
+            if(west!=System.IO.File.Exists(Host.FileAt("reverse.txt")))throw new Exception("Rail direction");
+            if(west)Array.Reverse(ids);
+            sign=west?-1f:1f;
             int next=0;
             for(int i=0;i<ids.Length;i++){
                 var e=street.links[i];
-                if(e.id!=ids[i]||e.slot!=7||e.towardsEnd||e.witness.Length!=17)throw new Exception("Lane changed");
-                for(int j=16;j>=0;j--){
-                    var p=e.witness[j];
-                    if(j==16&&i>0){
+                if(e.id!=ids[i]||e.slot!=(west?6:7)||e.towardsEnd!=west||e.witness.Length!=17)throw new Exception("Lane changed");
+                for(int j=0;j<=16;j++){
+                    var p=e.witness[west?j:16-j];
+                    if(j==0&&i>0){
                         if(!((stations[next-1]-p).sqrMagnitude<.0001f))throw new Exception("Broken strip");
                         continue;
                     }
-                    if(!(Mathf.Abs(p.z+315.8123f)<.001f&&Mathf.Abs(p.y-286)<2))throw new Exception("Unsurveyed cross section");
+                    if(!(Mathf.Abs(p.z+320.3123f-4.5f*sign)<.001f&&Mathf.Abs(p.y-286)<2))throw new Exception("Unsurveyed cross section");
                     if(next>0){
                         var q=stations[next-1];
-                        if(!(p.x>q.x&&Mathf.Abs((p.y-q.y)/(p.x-q.x))<.02f))throw new Exception("Slope or order");
+                        if(!(sign*(p.x-q.x)>0&&Mathf.Abs((p.y-q.y)/(p.x-q.x))<.02f))throw new Exception("Slope or order");
                     }
                     stations[next++]=p;
                 }
             }
-            if(next!=65||Mathf.Abs(stations[64].x-stations[0].x-328f)>.02f)throw new Exception("Length changed");
+            if(next!=65||Mathf.Abs(sign*(stations[64].x-stations[0].x)-328f)>.02f)throw new Exception("Length changed");
             var c=(stations[64]+stations[0])*.5f;
-            middle=new Vector3(c.x,Level(c.x),c.z-Setback);
+            middle=new Vector3(c.x,Level(c.x),c.z-sign*Setback);
         }
         internal float Level(float x){
             int low=0,high=64;
-            while(high-low>1){int m=(low+high)/2;if(stations[m].x>x)high=m;else low=m;}
+            while(high-low>1){int m=(low+high)/2;if(sign*(stations[m].x-x)>0)high=m;else low=m;}
             var a=stations[low];var b=stations[high];
             return Mathf.Lerp(a.y,b.y,(x-a.x)/(b.x-a.x));
         }
         internal Vector3 Pin(int f,int j){
             var table=Articulation.Table;
-            float x=middle.x+(float)table.X[f,j];
-            return new Vector3(x,Level(x),middle.z+(float)table.Z[f,j]);
+            float x=middle.x+sign*(float)table.X[f,j];
+            return new Vector3(x,Level(x),middle.z+sign*(float)table.Z[f,j]);
         }
         // Bound the full span of all pins that could intersect the projected
         // vehicle box, including both adjoining links. Preserve the worst case.

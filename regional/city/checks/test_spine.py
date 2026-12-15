@@ -35,6 +35,33 @@ class RailProof(unittest.TestCase):
                 if action=='RETURN_WITHDRAW':back=True
         return ledger,protected,scheduled,events
 
+    def test_opposite_stroke(self):
+        # Solve the nominal flat 5 m configuration independently, then rotate.
+        base=np.linspace(-1,1,137)
+        q=np.arange(417)[:,None]/416
+        s=1-np.abs(base)
+        delay=.585*(s+s*s-s**3)
+        def curve(t):
+            x=np.maximum(0,np.minimum(1,t))
+            return 6*x**5-15*x**4+10*x**3
+        z=5*(.92*curve((q-delay)/.415)+.08*curve(q))
+        dx=np.sqrt(4-np.diff(z,axis=1)**2)
+        x=np.column_stack([np.zeros(417),dx.cumsum(axis=1)])
+        x-=x[:,68:69].copy()
+        nominal=np.stack([x-575,np.full_like(x,286),z-319.3123],axis=2)
+        mirrored=nominal*[-1,1,-1]+[-1150,0,-640.6246]
+        links=[dict(segment=j,slot=6,positive=1,ax=-411-82*i,bx=-493-82*i,az=-324.8123,bz=-324.8123)
+               for i,j in enumerate((2739,35006,5620,35778))]
+        result=rail.geometry(mirrored,links,5)
+        self.assertEqual(result['apron_m'],28)
+        with self.assertRaises(ValueError):rail.geometry(nominal,links,5)
+        with self.assertRaises(ValueError):rail.geometry(mirrored,links,4)
+        log=[dict(before=208,boxes=1,contacts=0,swept_live=0,swept_parked=0)]
+        use=(abs(x[208])<=2.1)
+        gap=7-z[208,use].max()-1-.12
+        sample=np.array([[1,12,208,0,7,1,1,gap]])
+        self.assertEqual(rail.exposure(sample,log,mirrored,shift=5)['boxes'],1)
+
     def test_stroke(self):
         result=rail.timing(*self.records())
         self.assertEqual([result['on_ticks'],result['extra_path_scans']],[832,806])

@@ -166,6 +166,9 @@ def review(folder,output,strict=True):
         check(logrow in log and 'Overview loan shortcut '+str(spec['comparison']['middle']) in log,
               'Breakdown or study shortcut not exercised')
         result['breakdown']=[split_capture(cv2.imread(str(folder/f'view-{i}.png')),z) for i in (2,5)]
+        if __package__:from .direction_check import inspect as check_direction
+        else:from direction_check import inspect as check_direction
+        result['directions']=check_direction(folder,output,EVID,spec['names'],log)
     if (folder/'scene.txt').is_file():
         check(whole and rehearsal,'Unexpected scene test')
         from scene_review import inspect as check_scene

@@ -52,7 +52,7 @@ def periods(data):
     a,t,b,r,end=data['request'],data['opened'],data['opened']+data['hold'],data['restored'],data['frames']
     return [('before',0,a),('withdraw',a,t),('loan',t,b),('return',b,r),('restored',r,end),('all',0,end)]
 
-def movement(path,spans,active):
+def assignments(path,spans,active):
     chain,nodes,*rest=read_config(path)
     chain=list(map(int,chain.split()));nodes=list(map(int,nodes.split()))
     sign={s:(a,b) for s,a,b in zip(chain,nodes,nodes[1:])}
@@ -94,6 +94,10 @@ def movement(path,spans,active):
         # The residual bookings have no simple direction during a withdrawal.
         for phase,l,r in (spans[1],spans[3]):
             labels[chosen&(local['t']>l)&(local['t']<=r)]=0
+    return vehicles,census,local,adjacent,labels
+
+def movement(path,spans,active):
+    vehicles,census,local,adjacent,labels=assignments(path,spans,active)
     def row(phase,l,r,zone,count,stand,number):
         return dict(run=path.name,phase=phase,lo=l,hi=r,zone=zone,snapshots=(r-l)//8,vehicle_samples=count,
             near_stop_samples=stand,avg_active=round(8*count/(r-l),4),avg_near_stop=round(8*stand/(r-l),4),

@@ -19,7 +19,12 @@ def resemblance(seen,original):
 
 def inspect(folder,out,log,frames):
     lines=(folder/'scene.txt').read_text(encoding='utf-8-sig').splitlines()
-    _,_,name,rate,n=lines
+    _,_,name,rate,n,orientation=lines
+    view=json.loads((folder/'maps.json').read_text())
+    segments=view['comparison']['segments']
+    shown=[int(k['segment']) for k in rows(EVID/'street'/name/'strip.csv')]
+    check(orientation in ('along','opposite') and shown==(segments if orientation=='along' else segments[::-1]) and
+          'Independent scene direction '+orientation in log,'Recorded comparison direction')
     n=int(n);rate=int(rate)
     check(name.isalnum() and 12<=rate<=60 and n>=rate*4,'Bad scene manifest')
     check('Clip replay OK count='+str(n)+' pause resume back' in log and
@@ -59,7 +64,7 @@ def inspect(folder,out,log,frames):
         check(not cap.grab() and len(samples)==5,'Extra footage')
     finally:cap.release()
     write_csv(out/'scene.csv',list(events[0]),(v.values() for v in events))
-    return dict(run=name,video_sha256=cuts['video_sha256'],frames=n,rate=rate,stills=samples,
+    return dict(run=name,orientation=orientation,video_sha256=cuts['video_sha256'],frames=n,rate=rate,stills=samples,
        game_frame=int(stamp),paused_frames=int(times[rate]-times[rate-1]),
        elapsed_s=round(float(elapsed[-1]),3),p95_s=round(float(np.percentile(np.diff(elapsed),95)),4),
        return_to_road=True)

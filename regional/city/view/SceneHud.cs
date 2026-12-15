@@ -25,11 +25,12 @@ namespace TidalCity {
             if(!File.Exists(file))return;
             if(scope==null||!layer.Overview)throw new Exception("Missing comparison for the film");
             source=File.ReadAllLines(file);
-            if(source.Length!=5)throw new Exception("Scene manifest");
+            if(source.Length!=6||(source[5]!="along"&&source[5]!="opposite"))throw new Exception("Scene manifest");
+            Host.Log("Independent scene direction "+source[5]);
             rate=int.Parse(source[3]);length=int.Parse(source[4]);
             if(rate<12||rate>60||length<rate*4)throw new Exception("Scene dimensions");
-            panel.height=772;
-            openFilm=Button("观看移栏实录   ·   同路另一次试验",17,701,310,OpenFilm);
+            panel.height=772+FilmOffset;
+            openFilm=Button("观看移栏实录   ·   同路另一次试验",17,701+FilmOffset,310,OpenFilm);
         }
         private void MakeCinema(){
             int w=Mathf.RoundToInt(view.fixedWidth),h=Mathf.RoundToInt(view.fixedHeight);
@@ -46,7 +47,8 @@ namespace TidalCity {
             cinema.Add(Patch(new Color32(49,60,67,255),-28,bar,w,84));
             cinema.Add(Patch(new Color32(121,148,159,255),-28,bar,w,2));
             cinema.Add(sceneLabel=Text("移栏实录",21,bar+9,1040,32,1.03f,Accent));
-            cinema.Add(Text("与地图为同一路段，另一次试验。片段按先后顺序节选。",21,bar+42,1060,27,.84f,Muted));
+            string note=source[5]=="opposite"?"与地图为同一道路，借道方向相反。此轮单独记录，按时间节选。":"与地图为同一路段，另一次试验。片段按先后顺序节选。";
+            cinema.Add(Text(note,21,bar+42,1060,27,.84f,Muted));
             cinema.Add(elapsed=Text("",w-865,bar+22,380,36,.98f,White,true));
             cinema.Add(holdFilm=Button("暂停",w-435,bar+22,145,ToggleFilm));
             cinema.Add(closeFilm=Button("返回交通视图",w-274,bar+22,196,CloseFilm));
@@ -67,7 +69,7 @@ namespace TidalCity {
             shown=0;finished=false;paused=false;due=0;saved=-1;
             movie.isVisible=false;
             holdFilm.text="暂停";elapsed.text="载入实录";
-            sceneLabel.text="分节护栏   ·   独立实录   "+source[2];
+            sceneLabel.text="分节护栏   ·   游戏内实录";
             reader=new SceneReader(source[0],source[1],length);
             enteredScene=Time.realtimeSinceStartup;
         }

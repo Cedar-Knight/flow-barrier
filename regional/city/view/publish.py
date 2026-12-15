@@ -41,7 +41,11 @@ def publish(rehearsal,clip,overview=None):
         if 'breakdown' in receipt:
             check(len(receipt['breakdown'])==2 and all(r['counts']==[spec['fewer'],spec['same'],spec['more']]
                   and min(r['match'])>.98 for r in receipt['breakdown']),'Breakdown player')
-            manifest['breakdown']=True
+            direction=receipt['directions']
+            check(direction['cells']==1024 and direction['faintest_ink_pixels']>=30 and
+                  direction['file']==digest(pair/'directions.csv') and direction['details']==digest(pair/'directions.json')
+                  and direction['display']==digest(path/overview/'direction-check.csv'),'Reader lost a direction cell')
+            manifest.update(breakdown=True,directions_sha256=direction['file'],direction_spec=direction['details'])
         if 'scene' in receipt:
             scene=receipt['scene']
             check(scene['run'].isalnum() and scene['run'] not in (a,b) and scene['return_to_road'] and

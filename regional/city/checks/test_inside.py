@@ -20,6 +20,18 @@ class Channel(unittest.TestCase):
     def review(self):
         return channel(self.gates,[self.source,self.edges,self.source],self.lanes,128,192)
 
+    def test_west(self):
+        desired=wanted(self.lanes,True)
+        self.assertEqual(len(desired),18)
+        self.assertIn((9519,16,6),desired)
+        self.assertIn((9519,4,14),desired)
+        self.assertNotIn((9519,6,16),desired)
+        for i in (5,7):
+            for j in (5,7):self.assertIn((9519,10+i,j),desired)
+        result=channel(self.gates,[self.source,desired,self.source],self.lanes,128,192,west=True)
+        self.assertTrue(result['verified'])
+        self.assertFalse(channel(self.gates,[self.source,self.edges,self.source],self.lanes,128,192,west=True)['verified'])
+
     def test_connectors(self):
         self.assertEqual(len(self.edges),18)
         self.assertIn((9519,15,5),self.edges)

@@ -16,9 +16,19 @@ $cuts=Read-SceneRecord "$files\highlight.json"
 $trial=Read-SceneRecord "$street\verification.json"
 $map=Read-SceneRecord "$city\evidence\view\$Pair\maps.json"
 $movie=Join-Path $Root 'output\Tidal-City-Street.mp4'
-$road=(Import-Csv -LiteralPath "$street\strip.csv").segment -join ' '
+$sections=Import-Csv -LiteralPath "$street\strip.csv"
+$road=$sections.segment -join ' '
+$back=@($map.comparison.segments)
+[Array]::Reverse($back)
+$orientation=if($road -ceq ($map.comparison.segments -join ' ')){'along'}
+    elseif($road -ceq ($back -join ' ')){'opposite'}
+    else{throw 'Different road in recording.'}
+if($orientation -eq 'opposite' -and ($trial.west_inlet.verified -ne $true -or
+    ($sections.slot -join ' ') -cne '6 6 6 6' -or $trial.internal_access.channel.verified -ne $true)){
+    throw 'Missing opposite-direction checks.'
+}
 if($Name -cin @($map.names) -or $Name -cne $cuts.run -or $Name -cne $source.name -or
-   $road -cne ($map.comparison.segments -join ' ') -or $trial.mechanism_verified -ne $true -or
+   $trial.mechanism_verified -ne $true -or
    $trial.rail.verified -ne $true -or $trial.rail.body.contacts -ne 0 -or
    $trial.vehicles.borrowed.linked -lt 1 -or $source.verified_counters_and_arrows -ne $true -or
    $source.partial -ne $false -or $source.rail.ledger -cne $trial.rail.files.'rail.csv' -or
@@ -32,4 +42,4 @@ foreach($leg in $source.rail.visibility){
 if((Get-FileHash -LiteralPath $movie -Algorithm SHA256).Hash -ne $cuts.video_sha256){
     throw 'The street recording changed.'
 }
-[PSCustomObject]@{ Path=$movie; Digest=$cuts.video_sha256; Rate=[int]$cuts.fps; Frames=[int]$cuts.decoded }
+[PSCustomObject]@{ Path=$movie; Orientation=$orientation; Digest=$cuts.video_sha256; Rate=[int]$cuts.fps; Frames=[int]$cuts.decoded }

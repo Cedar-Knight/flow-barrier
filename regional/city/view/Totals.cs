@@ -90,6 +90,7 @@ namespace TidalCity {
             scopeTitle.text=layer.all?"单路脚本试验  ·  包含封口与归还":"单路脚本试验  ·  过去 256 帧";
             clockNote.text=layer.all?"底图已暂停  ·  全程样本只统计一次":"底图已暂停  ·  每 128 帧更新着色";
             ShowDistribution();
+            DisplayDirections();
             if(!layer.all)return;
             var n=layer.Current.tick.ToString("N0",Host.Inv);
             stamp.text="全程   "+n+" 帧";

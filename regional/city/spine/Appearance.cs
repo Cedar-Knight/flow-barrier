@@ -121,7 +121,7 @@ namespace TidalCity {
                     spindles[i].position=pos;
                     if(lamps[i]!=null)lamps[i].position=pos;
                     bogies[i].position=pos+Vector3.up*(float)Articulation.Tire;
-                    float yaw=Mathf.Lerp(steer[a,i],steer[b,i],k);
+                    float yaw=Mathf.Lerp(steer[a,i],steer[b,i],k)+(site.sign<0?180f:0f);
                     float angle=Mathf.Lerp(roll[a,i],roll[b,i],k);
                     bogies[i].rotation=Quaternion.AngleAxis(yaw,Vector3.up)*Quaternion.AngleAxis(angle,Vector3.right);
                 }
@@ -130,7 +130,8 @@ namespace TidalCity {
                     var axis=joints[i+1]-joints[i];
                     if(!(Mathf.Abs(axis.magnitude-2)<.001f))throw new Exception("Visible joint separation");
                     beams[i].position=(joints[i+1]+joints[i])*.5f;
-                    beams[i].rotation=Quaternion.FromToRotation(Vector3.right,axis);
+                    var home=site.sign<0?Quaternion.AngleAxis(180f,Vector3.up):Quaternion.identity;
+                    beams[i].rotation=Quaternion.FromToRotation(Vector3.right*site.sign,axis)*home;
                     var half=beams[i].right;
                     residual=Mathf.Max(residual,(beams[i].position+half-joints[i+1]).magnitude);
                     residual=Mathf.Max(residual,(beams[i].position-half-joints[i]).magnitude);

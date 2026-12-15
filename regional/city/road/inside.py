@@ -5,17 +5,22 @@ SEG=(35778,5620,35006,2739)
 MID=(9519,7715,10595)
 NS=18
 
-def wanted(lanes):
+def wanted(lanes,west=False):
     lookup={(int(r['segment']),int(r['slot'])):int(r['id']) for r in lanes if int(r['segment']) in SEG}
     edges=set()
     for node,left,right in zip(MID,SEG,SEG[1:]):
-        edges.add((node,lookup[left,7],lookup[right,7]))
-        edges.add((node,lookup[right,5],lookup[left,5]))
-        edges.update((node,lookup[left,k],lookup[right,target]) for k in (4,6) for target in (4,6))
+        if west:
+            edges.add((node,lookup[right,6],lookup[left,6]))
+            edges.add((node,lookup[left,4],lookup[right,4]))
+            edges.update((node,lookup[right,k],lookup[left,target]) for k in (5,7) for target in (5,7))
+        else:
+            edges.add((node,lookup[left,7],lookup[right,7]))
+            edges.add((node,lookup[right,5],lookup[left,5]))
+            edges.update((node,lookup[left,k],lookup[right,target]) for k in (4,6) for target in (4,6))
     check(len(edges)==NS,'Repeated interior connector')
     return edges
 
-def channel(rows_,stages,lanes,opened,withdrawn,partial=False):
+def channel(rows_,stages,lanes,opened,withdrawn,partial=False,west=False):
     interval=range(opened+32,withdrawn+1,32)
     plan=[(0,'BASE'),(opened,'ON')]+[(t,'SAMPLE') for t in interval]+[(withdrawn,'CLEANUP' if partial else 'OFF')]
     check([(int(r['tick']),r['event']) for r in rows_]==plan,'Channel scan coverage')
@@ -26,7 +31,7 @@ def channel(rows_,stages,lanes,opened,withdrawn,partial=False):
     a,b,c=stages
     if partial:check(a and b==c,'Incomplete end-of-run channel')
     else:check(a and a==c,'Restored interior links')
-    goal=wanted(lanes)
+    goal=wanted(lanes,west)
     return dict(incomplete=partial,expected=len(goal),routed=len(b),missing=sorted(goal-b),extra=sorted(b-goal),
         reads=len(interval),before=len(a),after=len(c),registered=bool(goal==b),verified=bool(goal==b and not partial))
 
@@ -73,22 +78,24 @@ def traffic(folder,out,t0,t1,original,changed):
     path={int(r['identity']):[] for r in near}
     for r in near:path[int(r['identity'])].append(r)
     observed=[]
+    west=(folder/'reverse.txt').is_file()
+    loan_lane,outer,walk=(6,4,0) if west else (7,5,1)
     for ident,h in sorted(path.items()):
         start=cohort[ident];last=terminal[ident]
         model=fleet[int(start['model'])]
         open_trip=[v for v in h if original<int(v['t'])<=changed]
         during=[int(v['slot']) for v in open_trip]
-        donor=5 in during
-        loan=7 in during
+        donor=outer in during
+        loan=loan_lane in during
         # A lifetime can leave the four links and come back from another
         # direction. Separate that observation from a consecutive slot change
         # inside the projected span. The full physical check is independent.
         internal=[(u,v) for u,v in zip(open_trip,open_trip[1:])
-                  if int(v['t'])-int(u['t'])==8 and 7 in (int(u['slot']),int(v['slot']))
+                  if int(v['t'])-int(u['t'])==8 and loan_lane in (int(u['slot']),int(v['slot']))
                   and int(u['slot'])!=int(v['slot']) and {int(u['slot']),int(v['slot'])}<={4,5,6,7}
                   and any(-7110<=int(p['x10'])<=-4390 for p in (u,v))]
-        crossings=sum(5 in (int(u['slot']),int(v['slot'])) for u,v in internal)
-        next_park=[v for v in h if int(v['slot'])==5 and int(v['next_slot'])==1 and
+        crossings=sum(outer in (int(u['slot']),int(v['slot'])) for u,v in internal)
+        next_park=[v for v in h if int(v['slot'])==outer and int(v['next_slot'])==walk and
                    v['segment']==v['next_seg']]
         sequence=[]
         for item in h:
@@ -118,7 +125,7 @@ def audit(folder,out,control,partial=False):
             return {(int(v['node']),int(v['lane']),int(v['target'])) for v in rows(folder/('turns'+suffix+'.csv'))
                     if int(v['node']) in MID}
         records=list(rows(folder/'channel.csv'))
-        stats=channel(records,[edges(k) for k in ('','-borrowed','-end')],rows(folder/'lanes-borrowed.csv'),a,b,partial)
+        stats=channel(records,[edges(k) for k in ('','-borrowed','-end')],rows(folder/'lanes-borrowed.csv'),a,b,partial,(folder/'reverse.txt').is_file())
         result.update(channel=stats,verified=result['verified'] and stats['verified'] and not test['loan_transfers'])
         write_csv(out/'channel.csv',list(records[0]),(r.values() for r in records))
     else:check(not (folder/'channel.csv').exists(),'Missing channel settings')

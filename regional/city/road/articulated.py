@@ -25,13 +25,23 @@ def geometry(points,strip,shift=4):
     check(shift in (4,5),'Unknown geometry')
     setback=shift-1.5
     check(points.shape==(STEPS+1,N+1,3) and np.isfinite(points).all(),'Bad pin data')
+    west=int(strip[0]['slot'])==6
+    sign=-1 if west else 1
+    sections=[35778,5620,35006,2739]
+    if west:sections.reverse()
+    check([int(s['segment']) for s in strip]==sections and
+          all(int(s['slot'])==(6 if west else 7) and int(s['positive'])==int(west) for s in strip),'Unsurveyed strip')
+    if west:
+        check(shift==5,'Unsupported west profile')
+        points=points*[-1,1,-1]
     x,y,z=points.transpose(2,0,1)
-    check([int(s['segment']) for s in strip]==[35778,5620,35006,2739] and
-          all(int(s['slot'])==7 and int(s['positive'])==0 for s in strip),'Unsurveyed strip')
-    cx=(float(strip[0]['bx'])+float(strip[-1]['ax']))/2
-    cz=float(strip[0]['bz'])-setback
-    check(max(abs(float(s[k])-cz-setback) for s in strip for k in ('az','bz'))<.001,'Curved baseline')
-    check(abs(float(strip[-1]['ax'])-float(strip[0]['bx'])-328)<.02,'Unexpected apron')
+    first=sign*float(strip[0]['ax' if west else 'bx'])
+    last=sign*float(strip[-1]['bx' if west else 'ax'])
+    cx=(first+last)/2
+    cz=sign*float(strip[0]['az' if west else 'bz'])-setback
+    check(max(abs(sign*float(s[k])-cz-setback) for s in strip for k in ('az','bz'))<.001,'Curved baseline')
+    check(abs(cz+sign*320.3123-4.5+setback)<.001,'Wrong carriageway')
+    check(abs(last-first-328)<.02,'Unexpected apron')
     check(np.max(np.abs(x+x[:,::-1]-2*cx))<.0004 and np.all(np.diff(x,axis=1)>0),'Chain not centred')
     check(np.max(np.abs(x[0]-np.linspace(cx-136,cx+136,N+1)))<.0003,'Anchor spacing')
     check(np.max(np.abs(z[0]-cz))<.0003 and np.max(np.abs(z[-1]-cz-shift))<.0003,'Shift envelope')
@@ -52,7 +62,7 @@ def geometry(points,strip,shift=4):
     turn=np.max(abs(np.degrees(np.diff(np.arctan2(dz,dx),axis=1))))
     travel=np.max(np.linalg.norm(np.diff(points,axis=0),axis=2))
     check(planar<.00025 and full<.001 and turn<10 and travel<.09,'Unstable pins')
-    return dict(links=N,step_count=STEPS,span_m=272,apron_m=round((float(strip[-1]['ax'])-float(strip[0]['bx'])-272)/2,4),
+    return dict(links=N,step_count=STEPS,span_m=272,apron_m=round((last-first-272)/2,4),
         shift_m=shift,screen_radius_m=R,max_plan_error_mm=round(float(planar)*1000,4),max_xyz_error_mm=round(float(full)*1000,4),
         max_articulation_deg=round(float(turn),5),max_step_m=round(float(travel),6),
         end_lead_m=round(float(z[STEPS//2,0]-z[STEPS//2,N//2]),4))
@@ -62,6 +72,7 @@ def knots(folder,strip):
     check(raw.shape==((STEPS+1)*(N+1),5),'Missing knot rows')
     raw=raw.reshape((STEPS+1,N+1,5))
     check(np.all(raw[:,:,0]==np.arange(STEPS+1)[:,None]) and np.all(raw[:,:,1]==np.arange(N+1)),'Pins out of order')
+    check((int(strip[0]['slot'])==6)==(folder/'reverse.txt').is_file(),'Rotation flag changed')
     return geometry(raw[:,:,2:],strip,profile(folder)),raw[:,:,2:]
 
 def timing(ledger,protected,scheduled,events,partial=False):
@@ -133,10 +144,11 @@ def exposure(samples,ledger,points,episodes=None,shift=4):
     check(np.array_equal(poses[idx],phase),'Stale pin references')
     check(np.all(abs(x)<=136+R+dx+.0001) and np.all(abs(z-shift/2)<=shift/2+4+dz+.0001),'Rectangle filter')
     margin=np.where(phase==STEPS,abs(z-shift),abs(z))-dz-R
+    sign=-1 if points is not None and points[0,0,0]>points[0,-1,0] else 1
     for i in np.nonzero((phase>0)&(phase<STEPS))[0]:
         pts=points[int(phase[i])]
-        xp=pts[:,0]-points[0,N//2,0]
-        zp=pts[:,2]-points[0,0,2]
+        xp=(pts[:,0]-points[0,N//2,0])*sign
+        zp=(pts[:,2]-points[0,0,2])*sign
         a=(xp[:-1]<=(x[i]+dx[i]+R))&(xp[1:]>=(x[i]-dx[i]-R))
         check(a.any(),'Missing adjacent link')
         included=zp[np.r_[a,False]|np.r_[False,a]]
@@ -205,7 +217,7 @@ def review(folder,out,strip,end,partial=False):
     from targets import review as behaviour
     samples=np.loadtxt(folder/'envelope.csv',skiprows=1,delimiter=',')
     body=exposure(samples,ledger,pts,episodes,shift)
-    witness=behaviour(folder,out,samples,(pts[0,N//2,0],pts[0,N//2,2]))
+    witness=behaviour(folder,out,samples,(pts[0,N//2,0],pts[0,N//2,2]),-1 if (folder/'reverse.txt').exists() else 1)
     if witness is not None:body['behaviour']=witness
     if episodes:
         labels={int(v['id']):v['name'] for v in rows(folder/'fleet.csv')}

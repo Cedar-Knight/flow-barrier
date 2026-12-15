@@ -175,7 +175,7 @@ namespace TidalCity {
             earlier=Button("<",17,515,67,()=>Increment(-1));
             later=Button(">",90,515,67,()=>Increment(1));
             focus=Button("Corridor",163,515,165,()=>Select(layer.Side,layer.selected%layer.steps,!layer.detail));
-            if(interactive){CreateTransport();ModeButton();SceneButton();}
+            if(interactive){CreateTransport();ModeButton();PrepareDirections();SceneButton();}
             // Historical playback has its own clock. Cover unrelated balances
             // and the paused scene's live clock with an in-game transport bar.
             int y=(int)view.fixedHeight-154;

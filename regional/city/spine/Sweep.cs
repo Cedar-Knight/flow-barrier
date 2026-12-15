@@ -60,6 +60,9 @@ namespace TidalCity {
             var fwd=(rot*Vector3.forward)*(.5f*size.z);
             var up=(rot*Vector3.up)*size.y;
             var c=position-railMap.middle;
+            // Local X follows the new traffic direction. Rotate both axes
+            // together on the westbound configuration, maintaining handedness.
+            c.x*=railMap.sign;c.z*=railMap.sign;
             float dx=Mathf.Abs(right.x)+Mathf.Abs(fwd.x)+Mathf.Abs(up.x);
             float dz=Mathf.Abs(right.z)+Mathf.Abs(fwd.z)+Mathf.Abs(up.z);
             float dy=Mathf.Abs(right.y)+Mathf.Abs(fwd.y)+Mathf.Abs(up.y);
