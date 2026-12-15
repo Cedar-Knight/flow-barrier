@@ -21,6 +21,7 @@ def files():
     yield CITY/'checks/camera_replay.py'
     yield CITY/'checks/depth_ledger.py'
     yield CITY/'checks/slow_labels.py'
+    yield CITY/'checks/layout_ledger.py'
     yield CITY/'checks/instant_ledger.py'
     yield CITY/'optics/instant.py'
     yield CITY/'view/direction_check.py'

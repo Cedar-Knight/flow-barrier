@@ -1,0 +1,6 @@
+city,scenario,nodes,segments,lanes,chains,shape,candidate,long_enough,trial
+fix,Fix the Traffic,1135,1222,3198,35,17,13,1,1
+crew,Clean Up Crew,908,954,2568,6,5,5,1,0
+dam,By The Dam,1074,1126,3117,5,2,2,0,0
+ferry,Ferry Empire,430,457,1279,7,4,3,0,0
+garden,City of Gardens,803,850,2310,14,9,9,0,0

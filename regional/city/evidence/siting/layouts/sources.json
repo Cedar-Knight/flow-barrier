@@ -1,0 +1,39 @@
+{
+  "digests": {
+    "chains.csv": "9e73026b84e17447c11d90483be49120befd473ff0b9b88f0aceb90f0f9334a0",
+    "cities.csv": "08093bac1709f9fc43cd0f89c1a83ed19833dea0d9768efafef5fbb01383e4e2"
+  },
+  "inputs": {
+    "crew": {
+      "lanes.csv": "eb35c517e15e8627218106586ea08810c3c9833d33178a6cf7990518d47cf256",
+      "nodes.csv": "675bb9bdbe1fc31aeabd037fd12ed0af7c089903169209fc47b0979bc1b22e29",
+      "segments.csv": "71933fa1b517aec2e50021c891241869e2c20af1028d2784dd8978fcbd583416",
+      "turns.csv": "b64e164a5a927a0872e7cb907af5d09263009f72bde531b789a7d576c2aa8637"
+    },
+    "dam": {
+      "lanes.csv": "9d36c7ab46b8a23080b0a632af8f656ab38dbf94d82ea508caaff1c6d410ea93",
+      "nodes.csv": "2c8b94fd356346430b92143a1f26b9872df67e14ae992445a0fc25802fc64a54",
+      "segments.csv": "0de4783c7fd07334040f4aafc0608cf24a27e6f7788743644ab162ec51589ffd",
+      "turns.csv": "2057315e08869879e5a0ae988c70f684e78ace7e6ee645a9041a91ce4c5cb773"
+    },
+    "ferry": {
+      "lanes.csv": "50c7ed990d720bd914dec4d5eba0b256be9d01f2aea1232d92f0d9a10fca9e1c",
+      "nodes.csv": "7ea126e6ecc1f76639d43dd75c2c80bc43a0ede8e1e8bca3e61eadfbe939c827",
+      "segments.csv": "a21eaf0d4adba31d2c3c58a276afb9ab22315adf299f7e2b6e96307c8c723aff",
+      "turns.csv": "0b0da7601e2fb67ece9c2d732aec3833fac8f0b86a122156a8d6d59277e4098d"
+    },
+    "fix": {
+      "lanes.csv": "04cfe9bd64c47bc404a9b8b21395750c7dbf68ae1b6231904e4237f661ff1fda",
+      "nodes.csv": "bb8c2002eb8c14b3123e67e31da7284ff442dbc04a911cd0a1a69721c5d13a8a",
+      "segments.csv": "c28f0f750df689cfcd1727b15f7267966f0f5448ce4bd4408782ce946b4dd61a",
+      "turns.csv": "f34ab55f8b4bdd8f0baba194f077231e2ee2ad09daa06017cac49c13544f674f"
+    },
+    "garden": {
+      "lanes.csv": "5f6b26fe45817ed8b057418eabe0b19163a7f5eb01a5fbf495d37f0bcc8894f4",
+      "nodes.csv": "dd598cfee9023e5d5f914c81e302b97c67fadc768abac0f9ba35c6fadbc6c0ad",
+      "segments.csv": "4f043934bb44d834ce02bc4bee447f6fd8b156f3132a82ea8f508fb2a55eba59",
+      "turns.csv": "c2953a69f875930555a48c658086760518ed05a9c6049e0931cf41a8da0acf11"
+    }
+  },
+  "interpretation": "Geometry only. No traffic, clearance or actuation test."
+}

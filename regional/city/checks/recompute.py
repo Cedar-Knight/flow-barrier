@@ -473,6 +473,8 @@ def cameras():
     verify(path)
     from depth_ledger import verify as audit_depth
     from slow_labels import audit as check_slow
+    from layout_ledger import verify as check_layouts
+    check_layouts(E/'siting/layouts')
     from instant_ledger import verify as instant_check
     for proof in sorted((E/'depth').glob('*/summary.json')):
         audit_depth(proof.parent)
