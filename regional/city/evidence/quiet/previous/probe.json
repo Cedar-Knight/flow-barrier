@@ -1,0 +1,49 @@
+{
+  "desktop": {
+    "checks": 925,
+    "cpu_seconds": 302.203,
+    "elapsed_s": 175.498,
+    "first_ms": 53,
+    "foreground_samples": 0,
+    "interactive_window_samples": 0,
+    "lab_visible_max": 3,
+    "max_gap_ms": 546,
+    "working_set_peak_mb": 4867.2
+  },
+  "mute": {
+    "checks": 732,
+    "first_mute_ms": 838,
+    "initial_mutes": [
+      "0"
+    ],
+    "longest_check_gap_ms": 540,
+    "notification_monitor": {
+      "listeners": 2,
+      "wakeups": 2
+    },
+    "pre_mix_max": 0.594696,
+    "pre_mix_nonzero": 568,
+    "process_exit_confirmed_before_restore": true,
+    "reapplications": 0,
+    "restored": 1,
+    "sessions": 1
+  },
+  "observations": 147130,
+  "pid": 28912,
+  "player": "Graphics",
+  "profile": "Probe",
+  "run": "guardProbe1",
+  "samples": 65,
+  "save_metadata": "unchanged",
+  "ticks": 512,
+  "verified_files": {
+    "TidalQuiet.exe": "3253cfa4d9c95f3962953e2b3964dbd88b6a7fb3c9c7f38344cd4ca37a9f53da",
+    "cars.bin": "836842fa4a32a1d3942fa862b0398eeeabb7009df978b8428d93d2065e4c3cd1",
+    "isolation.csv": "cf571c4b5f78aebbf231782da4290d5029ade04b50572ff7a5bbc200787033ec",
+    "notices.csv": "3236fa507d0d3dff08d3799072b4588aed5dd51693d4508e16b58427a7686f98",
+    "player.log": "7b914420c0622175cc0e6f743b9e85a6699f505c8dd13db90727ec8ea5ed4477",
+    "sound.csv": "e372cf28f4c404379095965c629362b6bf3911c9b32565db75f32bad9fe54f2c",
+    "survey.log": "d032c8bfcf498f0bc1bc9e49baf467b1dc18e397ca4dc38778105c2dd69f8b81",
+    "versions.csv": "748ca0d644b9eb1eba130648dd2a9ad973505020a33e3fa3bdac77162e43a6c4"
+  }
+}

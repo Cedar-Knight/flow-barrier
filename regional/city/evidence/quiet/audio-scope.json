@@ -1,8 +1,8 @@
 [
     {
         "variant":  "Rehearsal",
-        "methods":  149,
-        "references":  1300,
+        "methods":  187,
+        "references":  1772,
         "setters":  [
                         "System.Void AudioManager::set_MuteAll(System.Boolean)",
                         "System.Void AudioManager::set_MuteRadio(System.Boolean)",
@@ -12,8 +12,8 @@
     },
     {
         "variant":  "Watch",
-        "methods":  146,
-        "references":  1267,
+        "methods":  184,
+        "references":  1730,
         "setters":  [
 
                     ]

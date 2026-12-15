@@ -29,7 +29,7 @@ def isolation(folder):
                 foreground_samples=0,interactive_window_samples=0,lab_visible_max=max(int(row['lab_visible']) for row in iso),
                 cpu_seconds=round(float(iso[-1]['cpu_ms'])/1000,3),working_set_peak_mb=max(float(row['working_mb']) for row in iso))
 
-def sound(folder):
+def session_history(folder):
     pid=next(rows(folder/'isolation.csv'))['pid']
     audio=list(rows(folder/'sound.csv'))
     check(audio and audio[-1]['action']=='end' and all(x['pid']==pid for x in audio),'Audio monitor identity')
@@ -51,9 +51,6 @@ def sound(folder):
         check(all(int(r['ms'])>=int(audio[exits[0]]['ms']) for r in end.values()),'Restore time')
     for k,v in active.items():
         check(end[k]['muted']==v['original_muted'] and v['session_level']==end[k]['session_level'],'Session restore')
-    q,=rows(folder/'quiet-end.txt')
-    check(q['paused']=='1' and q['volume']=='0' and q['failed']=='0' and int(q['checks'])>0,'In-player sound')
-    if 'mixer_checks' in q:check(int(q['mixer_checks'])>0,'No mixer check')
     gaps=[int(w['ms'])-int(v['ms']) for v,w in zip(owned,owned[1:])]
     check(min(gaps)>=0 and max(gaps)<4000,'Audio confirmation gap')
     listener={}
@@ -67,7 +64,14 @@ def sound(folder):
                 initial_mutes=[v['original_muted'] for v in active.values()],
                 first_mute_ms=int(owned[0]['ms']) if owned else None,
                 pre_mix_max=max((float(v['peak']) for v in owned),default=None),
-                pre_mix_nonzero=sum(float(v['peak'])>0 for v in owned),unity=q)
+                pre_mix_nonzero=sum(float(v['peak'])>0 for v in owned))
+
+def sound(folder):
+    data=session_history(folder)
+    q,=rows(folder/'quiet-end.txt')
+    check(q['paused']=='1' and q['volume']=='0' and q['failed']=='0' and int(q['checks'])>0,'In-player sound')
+    if 'mixer_checks' in q:check(int(q['mixer_checks'])>0,'No mixer check')
+    return dict(**data,unity=q)
 
 def audit(folder,require_clean=True):
     info=folder/'survey.log'

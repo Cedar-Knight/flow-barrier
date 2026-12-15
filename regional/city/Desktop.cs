@@ -82,6 +82,14 @@ internal static class CityDesktop {
         IntPtr here=GetThreadDesktop(GetCurrentThreadId());
         if(args.Length==2&&args[0]=="check")return Name(here)==args[1]?0:4;
         if(args.Length!=2||!File.Exists(Path.Combine(args[0],"Cities.exe")))return 2;
+#if TIDAL_DEV_TRIAL
+        if(args[1]!="Dev"&&args[1]!="Plan")return 6;
+        string root,command;
+        long limit;
+        string mode="Graphics";
+        DevTrial.Resolve(out root,out command,out limit);
+        if(args[1]=="Plan"){Console.WriteLine(limit+" "+command);return 0;}
+#endif
         string key="TidalCity_"+Guid.NewGuid().ToString("N");
         // Create-window, enumerate and read access on this process' own object.
         IntPtr lab=CreateDesktopW(key,IntPtr.Zero,IntPtr.Zero,0,0x43,IntPtr.Zero);
@@ -95,6 +103,9 @@ internal static class CityDesktop {
             if(!ok || Count(here,test.pid,false)>0 || Count(lab,test.pid,false)>0)throw new InvalidOperationException("Desktop check failed");
             Console.WriteLine("Verified a separate Windows desktop without switching the input desktop.");
             GameAudio.Test();
+#if TIDAL_DEV_TRIAL
+            if(Process.GetProcessesByName("Cities").Length!=0)return 5;
+#else
             if(args[1]=="Test")return 0;
             string root=Environment.GetEnvironmentVariable("TIDAL_CITY");
             if(root==null||!File.Exists(Path.Combine(root,"lab.txt"))||!File.Exists(Path.Combine(root,"survey.txt"))||
@@ -107,6 +118,7 @@ internal static class CityDesktop {
                 Path.Combine(root,"player.log")+"\" -- -noaudio "+flags;
             long limit=File.Exists(Path.Combine(root,"film.txt"))?4520000:
                 File.Exists(Path.Combine(root,"extended.txt"))?1900000:1120000;
+#endif
             using(var log=new StreamWriter(new FileStream(Path.Combine(root,"isolation.csv"),FileMode.CreateNew,FileAccess.Write,FileShare.Read))){
                 log.WriteLine("ms,pid,lab_windows,lab_visible,interactive_windows,foreground,cpu_ms,working_mb");
                 var pi=Launch(key,Path.Combine(args[0],"Cities.exe"),command);
@@ -116,31 +128,45 @@ internal static class CityDesktop {
                     var audio=new GameAudio(pi.pid,root);
                     using(audio)
                     using(var proc=Process.GetProcessById((int)pi.pid)){
-                        while(WaitForSingleObject(pi.process,0)==258){
-                            audio.Await(time.ElapsedMilliseconds<18000?40:200);
-                            if(WaitForSingleObject(pi.process,0)!=258)break;
-                            audio.Poll();
-                            uint owner;
-                            GetWindowThreadProcessId(GetForegroundWindow(),out owner);
-                            int local=Count(here,pi.pid,false);
-                            int privateWindows=Count(lab,pi.pid,false);
-                            int shown=Count(lab,pi.pid,true);
-                            bool focus=owner==pi.pid;
-                            if(local>0||focus||audio.Failed)failed=true;
-                            var ms=time.ElapsedMilliseconds;
-                            try {
-                                proc.Refresh();
-                                log.WriteLine("{0},{1},{2},{3},{4},{5},{6:F1},{7:F1}",ms,pi.pid,privateWindows,shown,local,focus?1:0,
-                                    proc.TotalProcessorTime.TotalMilliseconds,proc.WorkingSet64/1048576d);
-                            }catch(InvalidOperationException){if(proc.HasExited)break;throw;}
-                            if(ms-flush>=1000){log.Flush();flush=ms;}
-                            if(!stop&&(failed||ms>limit)){
-                                File.WriteAllText(Path.Combine(root,"stop.txt"),"stop"); stop=true;
+                        bool warned=false;
+                        try {
+                            while(WaitForSingleObject(pi.process,0)==258){
+                                audio.Await(time.ElapsedMilliseconds<18000?40:200);
+                                if(WaitForSingleObject(pi.process,0)!=258)break;
+                                audio.Poll();
+                                uint owner;
+                                GetWindowThreadProcessId(GetForegroundWindow(),out owner);
+                                int local=Count(here,pi.pid,false);
+                                int privateWindows=Count(lab,pi.pid,false);
+                                int shown=Count(lab,pi.pid,true);
+                                bool focus=owner==pi.pid;
+                                if(local>0||focus||audio.Failed)failed=true;
+                                var ms=time.ElapsedMilliseconds;
+                                try {
+                                    proc.Refresh();
+                                    log.WriteLine("{0},{1},{2},{3},{4},{5},{6:F1},{7:F1}",ms,pi.pid,privateWindows,shown,local,focus?1:0,
+                                        proc.TotalProcessorTime.TotalMilliseconds,proc.WorkingSet64/1048576d);
+                                }catch(InvalidOperationException){if(proc.HasExited)break;throw;}
+                                if(ms-flush>=1000){log.Flush();flush=ms;}
+                                if(!stop&&(failed||ms>limit)){
+                                    File.WriteAllText(Path.Combine(root,"stop.txt"),"stop"); stop=true;
+                                }
+                                if(!warned&&ms>limit+160000){
+                                    warned=failed=true;
+                                    Console.Error.WriteLine("Review the dedicated session. Keeping this PID muted until exit.");
+                                }
                             }
-                            if(ms>limit+160000)throw new TimeoutException("Check the dedicated session");
+                            if(WaitForSingleObject(pi.process,0)!=0)throw new Win32Exception();
+                        } finally {
+                            // A log or window-monitor exception must never unmute
+                            // a running experiment. Keep servicing new sessions.
+                            if(WaitForSingleObject(pi.process,0)==258){
+                                try{File.WriteAllText(Path.Combine(root,"stop.txt"),"stop");}
+                                catch(Exception e){Console.Error.WriteLine("Stop request failed "+e.GetType().Name);}
+                                while(WaitForSingleObject(pi.process,100)==258)audio.Poll();
+                            }
+                            audio.ProcessEnded();
                         }
-                        if(WaitForSingleObject(pi.process,0)!=0)throw new Win32Exception();
-                        audio.ProcessEnded();
                     }
                     if(audio.Failed)failed=true;
                     if(!GetExitCodeProcess(pi.process,out exit))throw new Win32Exception();
