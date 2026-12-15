@@ -6,7 +6,10 @@ import json
 import os
 import subprocess
 import cv2
-from review import RUNS,EVID,check,rows,write_csv,to_json,digest
+if __package__:
+    from .review import RUNS,EVID,check,rows,write_csv,to_json,digest
+else:
+    from review import RUNS,EVID,check,rows,write_csv,to_json,digest
 ROOT=EVID.parents[2]
 FFMPEG=ROOT/'build/demo/encoder/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe'
 
@@ -74,6 +77,7 @@ def confirm(raw,cut,fps,source):
             ok,x=a.read();cursor+=1
             done,y=b.read()
             check(ok and done and x.shape==y.shape==(900,1600,3),'Missing or altered frame size')
+            check(abs(b.get(cv2.CAP_PROP_POS_MSEC)-len(errors)*1000/fps)<.2,'Nonuniform output clock')
             error=cv2.norm(x,y,cv2.NORM_L1)/x.size
             check(error<6,'Selected frame correspondence')
             errors.append(error)
@@ -107,8 +111,8 @@ def export(name,output):
     temp=output.with_suffix('.checking.mp4')
     check(not temp.exists(),'Outstanding film intermediate')
     output.parent.mkdir(parents=True,exist_ok=True)
-    args=[str(FFMPEG),'-n','-v','error','-i',str(movie),'-vf',f"select='{expr}',setpts=N/({fps}*TB)",
-        '-an','-c:v','libx264','-threads','4','-pix_fmt','yuv420p','-crf','16','-movflags','+faststart',str(temp)]
+    args=[str(FFMPEG),'-n','-v','error','-i',str(movie),'-vf',f"select='{expr}',settb=expr=1/{fps},setpts=N",
+        '-an','-frames:v',str(len(source)),'-fps_mode','cfr','-r',str(fps),'-c:v','libx264','-threads','4','-pix_fmt','yuv420p','-crf','16','-movflags','+faststart',str(temp)]
     try:
         subprocess.run(args,check=True,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         worst,mean=confirm(movie,temp,fps,source)
