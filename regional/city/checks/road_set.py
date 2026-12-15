@@ -94,6 +94,7 @@ def result(folder,out):
     x['west_inlet']=int((folder/'west-inlet.txt').is_file())
     x['rail']=int((folder/'rail.txt').is_file())
     x['rail_profile']=(folder/'rail.txt').read_text().strip() if x['rail'] else ''
+    x['end_guard']=int((folder/'end-guard.txt').is_file())
     x['arrival_gate']=int((folder/'arrivals.txt').is_file())
     x['film']=int((folder/'film.txt').is_file())
     x['channel']=int((folder/'channel.txt').is_file())

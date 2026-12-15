@@ -57,7 +57,7 @@ def verify(pair,source,screen,names):
     result.update(file=spec['file'],display=digest(screen/'direction-check.csv'),details=digest(pair/'directions.json'))
     return result
 
-def inspect(folder,out,base,names,log):
+def inspect(folder,out,base,names,log,indices=range(6)):
     import cv2
     import numpy as np
     import shutil
@@ -67,7 +67,8 @@ def inspect(folder,out,base,names,log):
     check(answer['file']==digest(folder/'directions.csv') and
           'Directional summary '+' '.join(answer['labels']) in log,'Wrong active direction panel')
     min_pixels=[]
-    for i in range(6):
+    check(len(indices)==6 and len(set(indices))==6,'Need six comparison views')
+    for i in indices:
         pic=cv2.imread(str(folder/f'view-{i}.png'))
         check(pic is not None and pic.shape==(900,1600,3),'Directional screenshot size')
         # Interior samples in the four numerical cells of the lower panel.

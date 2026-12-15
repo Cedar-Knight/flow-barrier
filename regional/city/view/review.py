@@ -89,13 +89,14 @@ def review(folder,output,strict=True):
     log=(folder/'survey.log').read_text(encoding='utf8')
     check('Replay controls OK clicks=6' in log,'Buttons not exercised')
     rehearsal=(folder/'capture.txt').read_text().strip()=='Rehearsal'
-    if rehearsal:check('play pause jump lock exit' in log and 'Transport OK stages=' in log,'Missing play and seek test')
-    if rehearsal and arms==3:check('Change map OK lock seek focus' in log,'Missing change layer test')
+    navigation=rehearsal or (clip and (folder/'overview.json').exists())
+    if navigation:check('play pause jump lock exit' in log and 'Transport OK stages=' in log,'Missing play and seek test')
+    if navigation and arms==3:check('Change map OK lock seek focus' in log,'Missing change layer test')
     shown=records
     whole=(folder/'overview.json').exists()
     if whole:
         path=EVID/'view'/'-'.join(reversed(spec['names']))
-        check(rehearsal and arms==3 and 'Overview controls OK clock lock start modes' in log,'Whole-run controls')
+        check(navigation and arms==3 and 'Overview controls OK clock lock start modes' in log,'Whole-run controls')
         if __package__:from .whole_check import inspect
         else:from whole_check import inspect
         shown,anchor=inspect(folder,path,records)
@@ -103,7 +104,7 @@ def review(folder,output,strict=True):
     for n,r in enumerate(frames):
         side,t=int(r['run']),int(r['tick'])
         q=shown[side,t]
-        target=anchor-128*max(0,5-n%span//12) if clip else anchor
+        target=anchor-128*max(0,5-n%span//12) if clip and not whole else anchor
         check(t==target,'Unexpected timeline step')
         check(int(r['image'])==n and r['mode']=='TrafficRoutes' and int(r['drawn'])>0,'No overlay')
         check(side==n//span%arms and int(r['zoom'])==n//(span*arms),'Shot sequence')
@@ -143,7 +144,7 @@ def review(folder,output,strict=True):
     result=dict(run=folder.name,scenario='Fix the Traffic',group='A/B' if 'comparison' in spec else 'A/A',
         sources=spec['names'],anchor=anchor,study=study,links=count,
         renders=len(frames),initial_clicks=6,clicks=int(frames[-1]['clicks']),paired_intervals=len(records)//arms,
-        rehearsed_transport=rehearsal,
+        rehearsed_transport=navigation,
         matched_checks=len(stable),max_position_m=max(x[4] for x in stable),max_aim_delta=max(x[5] for x in stable),
         max_outside=max(x[6] for x in stable),stills=stills)
     if arms==3:
@@ -158,17 +159,18 @@ def review(folder,output,strict=True):
     write_csv(output/'pairs.csv','zoom i tick stable delta_m forward_delta outside',matches)
     write_csv(output/'images.csv',list(frames[0]),(r.values() for r in frames))
     if (folder/'breakdown.txt').is_file():
-        check(whole and rehearsal,'Unexpected breakdown player')
+        check(whole and navigation,'Unexpected breakdown player')
         if __package__:from .whole_check import split_capture
         else:from whole_check import split_capture
         z=result['totals']
         logrow='Overview split %d %d %d excluded %d'%(z['fewer'],z['same'],z['more'],count-z['observed'])
         check(logrow in log and 'Overview loan shortcut '+str(spec['comparison']['middle']) in log,
               'Breakdown or study shortcut not exercised')
-        result['breakdown']=[split_capture(cv2.imread(str(folder/f'view-{i}.png')),z) for i in (2,5)]
+        still_ids=[i*span+(72 if clip else 0) for i in range(6)]
+        result['breakdown']=[split_capture(cv2.imread(str(folder/f'view-{still_ids[i]}.png')),z) for i in (2,5)]
         if __package__:from .direction_check import inspect as check_direction
         else:from direction_check import inspect as check_direction
-        result['directions']=check_direction(folder,output,EVID,spec['names'],log)
+        result['directions']=check_direction(folder,output,EVID,spec['names'],log,still_ids)
     if (folder/'scene.txt').is_file():
         check(whole and rehearsal,'Unexpected scene test')
         from scene_review import inspect as check_scene

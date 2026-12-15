@@ -35,7 +35,8 @@ namespace TidalCity {
                 cam.m_unlimitedCamera=true;
                 cam.DisableFocusEffects();
                 cam.m_freeCamera=false;
-                layer=new RoadLayer();hud=new RoadHud(layer,manual||rehearse);
+                layer=new RoadLayer();
+                hud=new RoadHud(layer,manual||rehearse||(clip&&layer.Overview));
                 if(manual&&layer.Overview){layer.all=true;hud.Select(2,layer.anchor,false);}
                 layer.enabled=true;
                 viewStart=Time.frameCount;
@@ -73,7 +74,9 @@ namespace TidalCity {
                 k=Mathf.SmoothStep(0f,1f,Mathf.Clamp01((i-switchAt+.4f*Fps)/(1.1f*Fps)));
                 // Identical forward play for both runs, then hold the same
                 // evaluation window so that the two views can be compared.
-                step=Math.Max(0,step-5+Math.Min(5,(i%(4*Fps))/(Fps/2)));
+                // Full-run recordings retain the same 32,768-tick interval
+                // across every arm, including the camera movement.
+                if(!layer.Overview)step=Math.Max(0,step-5+Math.Min(5,(i%(4*Fps))/(Fps/2)));
             }else{
                 detail=i>=layer.Sides;
                 side=i%layer.Sides;k=detail?1f:0f;
@@ -81,7 +84,7 @@ namespace TidalCity {
             if(!manual&&hud.clicks==0){
                 if(Time.frameCount<=viewStart+3)return false;
                 hud.Exercise();
-                if(rehearse){hud.CheckTransport();hud.TestOverview();}
+                if(rehearse||(clip&&layer.Overview)){hud.CheckTransport();hud.TestOverview();}
             }
             if(!manual)hud.Navigate(side,step,detail);
             Vector3 wide=new Vector3(-580,300,-1330);

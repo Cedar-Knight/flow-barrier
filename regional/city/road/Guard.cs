@@ -28,6 +28,10 @@ namespace TidalCity {
         }
         private void Reservations(ref Reading r){
             interesting.Clear();
+#if CITY_END_GUARD
+            bool screen=ScreenTerminals();
+            int arrivals=0;
+#endif
             var manager=Singleton<PathManager>.instance;
             manager.WaitForAllPaths();
             var paths=manager.m_pathUnits.m_buffer;
@@ -42,6 +46,15 @@ namespace TidalCity {
                     if(diagRows++<50)pathAudit.WriteLine(tick+","+id+","+(int)flags+","+count+","+paths[id].m_referenceCount+","+paths[id].m_nextPathUnit+",0,0");
                     r.invalid++;continue;
                 }
+#if CITY_END_GUARD
+                if(screen&&paths[id].m_nextPathUnit==0){
+                    var last=paths[id].GetPosition(count-1);
+                    if(IsTerminal(last)){
+                        arrivals++;
+                        terminalLog.WriteLine(tick+","+id+","+(count-1)+","+count+",0,"+last.m_segment+","+last.m_lane+","+last.m_offset);
+                    }
+                }
+#endif
                 // Includes the entire retained unit, even if some positions are behind
                 // a car. This deliberately delays release rather than guessing progress.
                 for(int k=0;k<count;k++){
@@ -64,6 +77,9 @@ namespace TidalCity {
                     r.matches++;r.example=id;break;
                 }
             }
+#if CITY_END_GUARD
+            RememberTerminals(screen,arrivals,ref r);
+#endif
             if(tick%256==0||tick==32||tick==street.requestAt)TraceOwners();
         }
         private static bool Clip(float a,float b,float limit,ref float t0,ref float t1){
@@ -256,6 +272,9 @@ namespace TidalCity {
 #endif
 #if CITY_RAIL
             BeginRail();
+#if CITY_END_GUARD
+            OpenTerminals();
+#endif
 #endif
 #if CITY_TURN
             sideTurn=new SideTurn(street);
@@ -307,6 +326,10 @@ namespace TidalCity {
             if(inlet!=null)inlet.Dispose();
 #endif
 #if CITY_RAIL
+#if CITY_END_GUARD
+            if(intent!=null)intent.Dispose();
+            if(terminalLog!=null)terminalLog.Dispose();
+#endif
             if(railLog!=null)railLog.Dispose();
             if(exposure!=null)exposure.Dispose();
             if(nearDivider!=null)nearDivider.Dispose();

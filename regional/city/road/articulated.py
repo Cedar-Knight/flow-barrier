@@ -6,6 +6,7 @@ wheel loads or continuous-time collision protection.
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
+import terminals
 from audit import check,rows,write_csv,to_json,digest
 
 STEPS=416
@@ -191,6 +192,7 @@ def cancelled(folder,out,strip,end):
     for t,r in enumerate(ledger,1):
         check(t==r['tick'] and r['state']==int(begin<t<=stop) and not r['returning'] and
               r['after']==r['before']==0 and min(r.values())>=0,'Cancelled after movement')
+    terminals.review(folder,out,ledger)
     geom,points=knots(folder,strip)
     body=exposure(np.loadtxt(folder/'envelope.csv',skiprows=1,delimiter=','),ledger,points,shift=shift)
     result=dict(cancelled=stop,closed_ticks=stop-begin,checked_ticks=end,geometry=geom,body=body,
@@ -211,6 +213,7 @@ def review(folder,out,strip,end,partial=False):
     check(len(ledger)==end and tuple(ledger[0])==LABELS,'Rail schema or duration')
     def keyed(name):
         return {int(r['tick']):r for r in rows(folder/(name+'.csv'))}
+    terminals.review(folder,out,ledger)
     timing_result=timing(ledger,keyed('protection'),keyed('checks'),events,partial)
     geom,pts=knots(folder,strip)
     episodes=[]

@@ -19,6 +19,7 @@ param(
     [switch]$Channel,
     [switch]$CurbFreeze,
     [switch]$ArrivalGate,
+    [switch]$EndGuard,
     [switch]$Dry,
     [switch]$Reverse,
     [ValidateSet('Strict','Moving','Verified','Civil','Stable')][string]$Eligibility='Civil',
@@ -72,7 +73,8 @@ if($DepthProbe -and ($Mode -ne 'Camera' -or $Player -ne 'Graphics' -or $Layout -
 $longCamera=$Mode -eq 'Camera' -and $CaptureRate -gt 0 -and $Frames -ge 12288 -and $Frames -le 32768
 if($longCamera){$extended=$true}
 if($Compare -and $Mode -ne 'View'){throw 'Historical pair requires View mode.'}
-if($Overview -and (!$Compare -or $Capture -notin @('Watch','Rehearsal'))){throw 'Use the interactive comparison player for the full interval.'}
+if($Overview -and (!$Compare -or $Capture -notin @('Watch','Rehearsal','Clip'))){throw 'Use the comparison player for the full interval.'}
+if($Overview -and $Capture -eq 'Clip' -and (!$Breakdown -or $Scene)){throw 'Record the overview with the distribution and directional panel. Street films have a separate source.'}
 if($Breakdown -and !$Overview){throw 'Full-interval categories require the full map.'}
 if($Scene -and (!$Overview -or $Mode -ne 'View' -or $Site -ne 3)){throw 'Use verified footage with the whole-run comparison.'}
 if($Film -and ($Mode -ne 'Street' -or $Player -ne 'Graphics' -or $Speed -ne 1 -or $CaptureRate -lt 12 -or $CaptureRate -gt 60)){
@@ -101,6 +103,7 @@ if($Rail -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $
 if($Rail -and $Reverse -and (!$Inset -or !$Channel -or !$WestInlet -or !$LaneRefresh -or $ArrivalGate -or $CurbFreeze)){
     throw 'West rail requires the measured inset, inner inlet, channel and lane refresh. Leave kerb access in its original state.'
 }
+if($EndGuard -and (!$ArrivalGate -or !$Inset -or $Reverse)){throw 'EndGuard requires the five-metre eastbound test with ArrivalGate.'}
 if($ArrivalGate -and (!$Channel -or !$LaneRefresh -or $CurbFreeze)){
     throw 'Arrival filtering requires Channel and LaneRefresh without CurbFreeze.'
 }
@@ -167,6 +170,7 @@ if($TurnLimit){
 if($Channel -or $CurbFreeze){
     $paths+=@("$PSScriptRoot\channel")
     if($Channel){$refs+='/define:CITY_CHANNEL'}
+    if($EndGuard){$refs+='/define:CITY_END_GUARD'}
     if($ArrivalGate){$refs+='/define:CITY_ARRIVAL'}
     if($CurbFreeze){$refs+='/define:CITY_CURB_FREEZE'}
 }
@@ -316,6 +320,7 @@ if($Mode -in @('Street','Camera','View')){
         Set-Content "$folder\rail.txt" -Encoding ascii -Value $profile
     }
     if($Channel){Set-Content "$folder\channel.txt" -Encoding ascii -Value 'inside-v1'}
+    if($EndGuard){Set-Content "$folder\end-guard.txt" -Encoding ascii -Value 'terminal-v1'}
     if($ArrivalGate){Set-Content "$folder\arrivals.txt" -Encoding ascii -Value 'walk-in-v1'}
     if($CurbFreeze){Set-Content "$folder\curb-freeze.txt" -Encoding ascii -Value 'new-offers-v1'}
     if($Mode -eq 'Camera'){
