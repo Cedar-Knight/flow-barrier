@@ -1,0 +1,71 @@
+{
+  "audit": {
+    "cars.bin": "214917a468a38775ded47e46e6b939eacbee337c18fbc46970ad8475c25b4ea1",
+    "cost.csv": "4e30d7da28d49aaadeb9713f7bcd910773e297e5e20b2eb26407fa40040a67ba",
+    "exposures.csv": "d608f553e1e4c21fd1240d232713c66a014aa7d33f22e2950f142cde11e8b9f5",
+    "fresh.csv": "f9c51cc686400f039897322bdbeea2e5c61c002eb96e90c46c095cf1e0597c03",
+    "optical.csv": "2498fafbfff1adfcb69e2ed509a877cd3b473bd6a99ecc037cf0708b3f2e26d7",
+    "versions.csv": "60073040f1d18b73dfe268b8b870dacccdfd4ba23546f0471208a96e7c34207c"
+  },
+  "begin_exclusive": 12288,
+  "budgets": "0c9e11228aedb9c7d20bd214ffb33f6b10d261d9f398f56947bfa5e351dd4252",
+  "counts": {
+    "-1": 0,
+    "0": 94,
+    "1": 0
+  },
+  "end": 24576,
+  "frozen": "f4726b31d8efaf69493b715d9c17e9b1450b3f15d95bccdffcd72bdfa09ce0d8",
+  "opportunities": 94,
+  "reference": "bbfb7764059b9015d5b10ae8483bab13c9ab2ad3d5db0837edd65c104bd0b4fc",
+  "rgb": "1e87400ea3f8ef657746e6a7adf2726864fbd059d5ac3730ae47480174a1d6ac",
+  "run": "rank02r",
+  "scores": "e7c5cddb976b926f6734563de61746e25b4624f57506576ad45ad4d0dfda9463",
+  "selected": {
+    "0": [
+      1,
+      3,
+      4
+    ],
+    "1": [
+      3
+    ],
+    "2": [
+      3,
+      4
+    ],
+    "3": [
+      1,
+      3,
+      4
+    ],
+    "4": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "5": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "settings": {
+    "../../vision/window.py": "a08e221d2a88ae393f2613727c86803339bf18b665eb3f73422e80ec4f75d7b2",
+    "advise.py": "afb6ff28821c1d176aeb935bd720729372fabbad0b0bacbe502b2bc51eea50fc",
+    "device.txt": "6d1dbb9c582de44ad1dbc0d24eca4d831d8172bef0593680ecd24f6d0ce9def5",
+    "lens.txt": "0ac5531e6a43e6e096ad70f4c4e80acbdb95e44669cacfccecbe1a8f131a21d4",
+    "plan.md": "373a63f809f4e797fba7ca51012c6be2053b1051b20349356d9c80bcbccd9b1c",
+    "poses.csv": "5e4d5b514dd40a4718303673817a57887473ca4848b6948e6886e888322922f1",
+    "range.txt": "6b896801af6aa8c74c0b3d991a06c63edf5daa80c587b00873692cecd9e531f2",
+    "score.py": "46852059874bd173042c7617b0b9252f05b5599531342f8ee2e589c3a657fba5",
+    "sparse.py": "42424bf4331ddcfed4b7a86861830b9faa2530daad508284c7832a475b93ed8b",
+    "worker.json": "328cfdf6b310c39464ea2c864717fbec3889f2840c61f93db39ee499560e2319",
+    "workers.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "trained_on": "rank01",
+  "votes": "cbabb6ff3ca25958479e421640bf873ab353d879767aa4fd69dcab1a34102d0b"
+}

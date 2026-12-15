@@ -1,0 +1,35 @@
+{
+  "frozen": "f4726b31d8efaf69493b715d9c17e9b1450b3f15d95bccdffcd72bdfa09ce0d8",
+  "primary": "07962d78c369e5e79a041ca1fd1398551d9fe99d7411a85e05d63d02d7af322d",
+  "results": {
+    "active": 3,
+    "agreement": 88,
+    "agreement_pct": 93.617,
+    "away": 3,
+    "balanced_pct": 64.4689,
+    "classes": 2,
+    "correct_active": 1,
+    "correct_neutral": 87,
+    "exact": "176/273",
+    "false_action": 4,
+    "missing": 0,
+    "neutral": 91,
+    "neutral_miss": 2,
+    "no_reading_active": 0,
+    "no_reading_neutral": 0,
+    "reverse": 0,
+    "towards_signal": 0,
+    "windows": 94
+  },
+  "run": "rank02r",
+  "same_active": 1,
+  "scope": "Exploratory same early period as fitting, new reload. Scores are separate from the late holdout.",
+  "scores": "6bdd429790e9d5565ab7b4c2f815fafa43c4115a431df037eea07695ee2e1990",
+  "selected": [
+    1,
+    3,
+    4
+  ],
+  "unchanged_reference": 88,
+  "votes": "f23d1120db00c1658d607313de28aead21788a1c0e7d5ee340336320b6266b8a"
+}

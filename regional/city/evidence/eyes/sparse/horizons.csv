@@ -1,0 +1,15 @@
+run,views,persistence,windows,neutral,missing,active,calls,correct_active,reverse,false_action,precision_pct,all_correct,episodes,observed_max_ticks,detected,max_remaining,covers_long04,covers_dryT1,covers_westT1
+rank01,selected,1,94,89,0,5,10,4,0,6,40.0,87,5,128,4,0,0,0,0
+rank01,selected,2,94,89,0,5,3,0,0,3,0.0,86,5,128,0,,0,0,0
+rank01,ends,1,94,89,0,5,18,1,0,17,5.556,73,5,128,1,0,0,0,0
+rank01,ends,2,94,89,0,5,4,1,0,3,25.0,87,5,128,1,0,0,0,0
+rank01,all,1,94,89,0,5,2,0,0,2,0.0,87,5,128,0,,0,0,0
+rank01,all,2,94,89,0,5,0,0,0,0,,89,5,128,0,,0,0,0
+rank01,neutral,1,94,89,0,5,0,0,0,0,,89,5,128,0,,0,0,0
+rank02r,selected,1,94,94,5,0,2,0,0,2,0.0,87,0,0,0,,0,0,0
+rank02r,selected,2,94,94,5,0,0,0,0,0,,89,0,0,0,,0,0,0
+rank02r,ends,1,94,94,5,0,8,0,0,8,0.0,81,0,0,0,,0,0,0
+rank02r,ends,2,94,94,5,0,0,0,0,0,,89,0,0,0,,0,0,0
+rank02r,all,1,94,94,12,0,0,0,0,0,,82,0,0,0,,0,0,0
+rank02r,all,2,94,94,12,0,0,0,0,0,,82,0,0,0,,0,0,0
+rank02r,neutral,1,94,94,0,0,0,0,0,0,,94,0,0,0,,0,0,0

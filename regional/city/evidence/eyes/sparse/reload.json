@@ -1,0 +1,30 @@
+{
+  "failed": "rank02",
+  "original_log": "7fa4084121de13a5cf947730936f686ac9da7763d7797fe165746eb33c31004d",
+  "procedure": "Independent complete replacement after static game milestone. No partial-window score.",
+  "same_files": [
+    "survey.txt",
+    "lab.txt",
+    "lens.txt",
+    "tracker.txt",
+    "poses.csv",
+    "optics.txt",
+    "device.txt",
+    "layout.txt",
+    "capture.txt",
+    "workers.txt",
+    "worker.json"
+  ],
+  "scored": "rank02r",
+  "scored_ticks": 12288,
+  "stop": [
+    "2026-12-15T18:58:33 Progress check tick=20498 paused=False forced=True speed=0 modal=UnlockingPanel",
+    "2026-12-15T18:58:45 Progress check tick=20498 paused=False forced=True speed=0 modal=UnlockingPanel",
+    "2026-12-15T18:58:57 Progress check tick=20498 paused=False forced=True speed=0 modal=UnlockingPanel",
+    "2026-12-15T18:59:10 Progress check tick=20498 paused=False forced=True speed=0 modal=UnlockingPanel",
+    "2026-12-15T18:59:22 Progress check tick=20498 paused=False forced=True speed=0 modal=UnlockingPanel",
+    "2026-12-15T18:59:34 Progress check tick=20498 paused=False forced=True speed=0 modal=UnlockingPanel",
+    "2026-12-15T18:59:34 ERROR System.Exception: No simulation progress for 70 seconds",
+    "2026-12-15T18:59:34 Exit dedicated survey"
+  ]
+}
