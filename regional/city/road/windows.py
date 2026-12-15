@@ -13,6 +13,7 @@ import json
 import numpy as np
 from prove import rows,rows_out,check,digest,safety,read_vehicles,RUNS,EVID,to_json
 from phases import validate_phases
+from conditions import pairing
 
 def read_config(path):
     return (path/'street.txt').read_text().splitlines()
@@ -27,7 +28,7 @@ def calendar(action,baseline):
 
 def match(action,control):
     check((control/'shadow.txt').is_file() and not (action/'shadow.txt').exists(),'No eligibility-only control')
-    for name in ('lab.txt','street.txt','eligibility.txt','signals.txt','gap.txt','survey.txt'):
+    for name in ('lab.txt','street.txt','eligibility.txt','signals.txt','gap.txt','survey.txt','weather.txt','reverse.txt'):
         def cfg(p):return (p/name).read_text().strip() if (p/name).exists() else None
         check(cfg(action)==cfg(control),'Condition mismatch '+name)
     check((action/'lanes.csv').read_bytes()==(control/'lanes.csv').read_bytes(),'Initial lane difference')
@@ -43,7 +44,9 @@ def match(action,control):
         check(item in versions[0] and item not in changed,'Engine or scenario changed')
     if (action/'signals.txt').is_file():
         check('Ends.cs' not in changed and 'TrafficManager.dll' not in changed,'Signal implementation changed')
-    return dict(versions_different=changed,**calendar(action,control))
+    if (action/'weather.txt').exists():
+        check('Weather.cs' not in changed and 'Weather.cs' in versions[0],'Weather implementation changed')
+    return dict(versions_different=changed,**calendar(action,control),**pairing(action,control))
 
 def periods(data):
     a,t,b,r,end=data['request'],data['opened'],data['opened']+data['hold'],data['restored'],data['frames']

@@ -12,6 +12,7 @@ from spacing import screen
 from frontage import query_audit,local_endpoints
 from phases import validate_phases
 from admission import admission
+from conditions import weather
 
 VETO=('physical','parked','current','unknown','pending','reservations')
 def nonempty(r):return any(int(r[k]) for k in VETO)
@@ -348,6 +349,7 @@ def examine(folder,out):
     gate_ok=not (folder/'drain.txt').exists() or bool(fence and fence['verified'])
     movement_ok=bool(verdict and expanded and overlap==0 and not interior)
     report=dict(schedule='scripted',guard=control,network=maps,vehicles=actors,repath=routing,
+        dry_condition=weather(folder),
         endpoint_rule=access,interior_endpoint_events=interior,signal_control=validate_phases(folder),
         mechanical_sequence_and_traffic=verdict,opposing_overlap_pair_samples=overlap,
         expanded_screen=expanded,movement_screen_passed=movement_ok,upstream_followup_passed=followup_ok,

@@ -67,6 +67,8 @@ def review(folder,output,strict=True):
     check(len(frames)==span*4 and len({r['background_frame'] for r in frames})==1,'Replay length or moving background')
     log=(folder/'survey.log').read_text(encoding='utf8')
     check('Replay controls OK clicks=6' in log,'Buttons not exercised')
+    rehearsal=(folder/'capture.txt').read_text().strip()=='Rehearsal'
+    if rehearsal:check('play pause jump lock exit' in log and 'Transport OK stages=' in log,'Missing play and seek test')
     for n,r in enumerate(frames):
         side,t=int(r['run']),int(r['tick'])
         q=records[side,t]
@@ -107,6 +109,7 @@ def review(folder,output,strict=True):
     result=dict(run=folder.name,scenario='Fix the Traffic',group='A/B' if 'comparison' in spec else 'A/A',
         sources=spec['names'],anchor=anchor,study=study,links=count,
         renders=len(frames),initial_clicks=6,clicks=int(frames[-1]['clicks']),paired_intervals=len(records)//2,
+        rehearsed_transport=rehearsal,
         matched_checks=len(stable),max_position_m=max(x[4] for x in stable),max_aim_delta=max(x[5] for x in stable),
         max_outside=max(x[6] for x in stable),stills=stills)
     write_csv(output/'pairs.csv','zoom i tick stable delta_m forward_delta outside',matches)

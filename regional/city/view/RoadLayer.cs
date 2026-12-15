@@ -139,7 +139,7 @@ namespace TidalCity {
         }
         internal string Status(Summary record){
             if(trial==null)return record.run==0?"记录 A":"记录 B";
-            if(record.run==0)return "关闭  2 + 2";
+            if(record.run==0)return "未借道  2 + 2";
             if(record.tick<=trial[1])return "原向  2 + 2";
             if(record.tick<=trial[2])return "封闭排空";
             if(record.tick<=trial[3])return "已借道  3 + 1";

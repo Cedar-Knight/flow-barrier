@@ -5,7 +5,7 @@ using ColossalFramework.UI;
 using UnityEngine;
 namespace TidalCity {
     // Match the running game, including the player's atlas and font.
-    internal sealed class RoadHud {
+    internal sealed partial class RoadHud {
         private readonly RoadLayer layer;
         private readonly UIView view;
         private readonly UIPanel panel;
@@ -75,6 +75,7 @@ namespace TidalCity {
             progress.text="试验帧   "+r.tick.ToString("N0",Host.Inv);
             played.width=1040f*index/layer.steps;
             focus.text=detail?"返回全城":"查看试验路段";
+            if(transport!=null)RefreshTransport();
         }
         // Exercise the actual in-game event handlers. The capture director
         // selects its next shot through the same controls as manual playback.
@@ -93,7 +94,7 @@ namespace TidalCity {
             if(clicks!=6)throw new Exception("Replay control coverage "+clicks);
             Host.Log("Replay controls OK clicks="+clicks);
         }
-        internal RoadHud(RoadLayer layer){
+        internal RoadHud(RoadLayer layer,bool interactive){
             this.layer=layer;
             view=UIView.GetAView();
             if(view==null||view.defaultAtlas==null)throw new Exception("No game UI");
@@ -105,7 +106,7 @@ namespace TidalCity {
             panel.name="Tidal historical traffic";
             panel.atlas=view.defaultAtlas;
             panel.backgroundSprite="MenuPanel2";
-            panel.size=new Vector2(Width,572);
+            panel.size=new Vector2(Width,interactive?661:572);
             panel.relativePosition=new Vector3(28,38,0);
             panel.isInteractive=true;
             var icon=Put<UISprite>(17,12,42,42);
@@ -116,7 +117,7 @@ namespace TidalCity {
             bool trial=layer.trial!=null;
             Text(trial?"全城对照回放":"全城基线回放",20,67,310,32,1.03f,Accent);
             Text(trial?"单路脚本试验  ·  过去 256 帧":"两次均未启用  ·  过去 256 帧",20,97,318,27,.85f,Muted);
-            runA=Button(trial?"关闭":"记录 A",17,134,153,()=>Select(0,layer.selected%layer.steps,layer.detail));
+            runA=Button(trial?"未借道":"记录 A",17,134,153,()=>Select(0,layer.selected%layer.steps,layer.detail));
             runB=Button(trial?"换向试验":"记录 B",175,134,153,()=>Select(1,layer.selected%layer.steps,layer.detail));
             foreach(var b in new[]{runA,runB}){
                 b.hoveredBgSprite="GenericTabHovered";
@@ -151,6 +152,7 @@ namespace TidalCity {
             earlier=Button("<",17,515,67,()=>Select(layer.Current.run,layer.selected%layer.steps-1,layer.detail));
             later=Button(">",90,515,67,()=>Select(layer.Current.run,layer.selected%layer.steps+1,layer.detail));
             focus=Button("Corridor",163,515,165,()=>Select(layer.Current.run,layer.selected%layer.steps,!layer.detail));
+            if(interactive)CreateTransport();
             // Historical playback has its own clock. Cover unrelated balances
             // and the paused scene's live clock with an in-game transport bar.
             int y=(int)view.fixedHeight-154;

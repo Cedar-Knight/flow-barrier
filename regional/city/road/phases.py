@@ -33,7 +33,7 @@ def validate_phases(folder):
         arms=incident[node]; link=arm[side]
         check(3<=len(arms)<=5 and link in arms,'Unexpected arms')
         order=sorted(arms-{link})
-        order.insert(0 if side else len(order),link)
+        order.insert(0 if bool(side)!=(folder/'reverse.txt').is_file() else len(order),link)
         orders[side]=order
         check(log.count(f'Manual signal {node} arms={len(order)} at=256')==1 and
               log.count(f'Released manual signal {node}\n')==1,'Signal acquisition or release')

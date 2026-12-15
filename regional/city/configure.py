@@ -12,6 +12,13 @@ BUILD=CITY.parents[1]/'build/regional'
 def table(file):
     with (CITY/'plan'/file).open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
 
+def orientation(entry,reverse):
+    if not reverse:return entry
+    x=entry.copy()
+    for key in ('segments','nodes'):
+        x[key]=' '.join(reversed(x[key].split()))
+    return x
+
 def camera_rows(anchor,layout):
     poses=table('poses.csv')
     fixed=next(r for r in poses if int(r['segment'])==anchor)
@@ -49,7 +56,10 @@ def put(path,*records):
 def configure(dest,mode,index,request,hold,drop,budgets,readers,period,rig,layout,workers,device):
     n=int((dest/'survey.txt').read_text().splitlines()[1])
     rows=[v for v in table('streets.csv') if v['screen']=='test']
-    entry=rows[index]
+    reverse=(dest/'reverse.txt').is_file()
+    if reverse and (mode not in ('Street','View') or (dest/'reverse.txt').read_text().strip()!='reverse-chain'):
+        raise ValueError('Unexpected road direction')
+    entry=orientation(rows[index],reverse)
     if mode=='View':
         put(dest/'focus.txt',entry['segments'],entry['nodes'],entry['length'])
     elif mode=='Street':

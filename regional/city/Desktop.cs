@@ -105,6 +105,7 @@ internal static class CityDesktop {
             // End the game's own switches before adding the Unity player switches.
             string command="-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile \""+
                 Path.Combine(root,"player.log")+"\" -- -noaudio "+flags;
+            long limit=File.Exists(Path.Combine(root,"film.txt"))?3320000:1120000;
             using(var log=new StreamWriter(new FileStream(Path.Combine(root,"isolation.csv"),FileMode.CreateNew,FileAccess.Write,FileShare.Read))){
                 log.WriteLine("ms,pid,lab_windows,lab_visible,interactive_windows,foreground,cpu_ms,working_mb");
                 var pi=Launch(key,Path.Combine(args[0],"Cities.exe"),command);
@@ -132,10 +133,10 @@ internal static class CityDesktop {
                                     proc.TotalProcessorTime.TotalMilliseconds,proc.WorkingSet64/1048576d);
                             }catch(InvalidOperationException){if(proc.HasExited)break;throw;}
                             if(ms-flush>=1000){log.Flush();flush=ms;}
-                            if(!stop&&(failed||ms>1120000)){
+                            if(!stop&&(failed||ms>limit)){
                                 File.WriteAllText(Path.Combine(root,"stop.txt"),"stop"); stop=true;
                             }
-                            if(ms>1280000)throw new TimeoutException("Check the dedicated session");
+                            if(ms>limit+160000)throw new TimeoutException("Check the dedicated session");
                         }
                         if(WaitForSingleObject(pi.process,0)!=0)throw new Win32Exception();
                         audio.ProcessEnded();

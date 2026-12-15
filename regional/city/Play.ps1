@@ -1,0 +1,32 @@
+# User-launched read-only city playback. Background tasks use Run.ps1.
+[CmdletBinding()]
+param([switch]$Baseline,[switch]$Check)
+$ErrorActionPreference='Stop'
+$evidence=Join-Path $PSScriptRoot 'evidence'
+$path=Join-Path $evidence 'view'
+$settings=@{}
+if(!$Baseline){
+    $choice=Get-Content -LiteralPath "$path\current.json" -Raw|ConvertFrom-Json
+    $key=$choice.trial+'-'+$choice.control
+    if($key -cnotmatch '^[a-zA-Z0-9]+-[a-zA-Z0-9]+$' -or $choice.rehearsal -cnotmatch '^[a-zA-Z0-9]+$'){throw 'Bad replay selection.'}
+    $proof=Get-Content -LiteralPath "$evidence\street\$($choice.trial)\verification.json" -Raw|ConvertFrom-Json
+    $test=Get-Content -LiteralPath "$path\$($choice.rehearsal)\view.json" -Raw|ConvertFrom-Json
+    if($proof.mechanism_verified -ne $true -or $test.rehearsed_transport -ne $true -or
+       ($test.sources -join ' ') -cne ($choice.control+' '+$choice.trial) -or $test.max_outside -ne 0){
+        throw 'Unverified road or viewer.'
+    }
+    $settings.Compare=$key
+    $path=Join-Path $path $key
+}
+$map=Get-Content -LiteralPath "$path\maps.json" -Raw|ConvertFrom-Json
+$files=@('roads.csv','timeline.csv','overlay.bin')
+if(!$Baseline){
+    $files+='trial.txt'
+    if(($map.names -join ' ') -cne ($test.sources -join ' ') -or $map.comparison.middle -ne $test.anchor -or
+       (Get-FileHash -LiteralPath "$path\maps.json").Hash -ne $choice.maps_sha256){throw 'Replay timeline changed.'}
+}
+foreach($file in $files){
+    if((Get-FileHash -LiteralPath "$path\$file").Hash -ne $map.files.$file){throw "Replay data changed at $file"}
+}
+$label='replay-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmssfff')
+& "$PSScriptRoot\Run.ps1" -Name $label -Mode View -Player Graphics -Site 3 -Frames 512 -Capture Watch -CompileOnly:$Check @settings

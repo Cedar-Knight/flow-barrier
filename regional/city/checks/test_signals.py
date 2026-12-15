@@ -40,6 +40,15 @@ class Heads(Temp):
                 one,=validate_phases(self.f)
                 self.assertEqual((one['node'],one['complete_cycles'],one['walk_phase_samples']),(10+side*10,1,20))
                 self.assertEqual(one['through_approach_greens'],40)
+    def test_same_physical_schedule_when_reversed(self):
+        self.make(0)
+        (self.f/'street.txt').write_text('102 101\n20 15 10\n')
+        (self.f/'reverse.txt').write_text('reverse-chain\n')
+        mutate(self.journal,lambda r:True,side=1)
+        row,=validate_phases(self.f)
+        self.assertEqual((row['node'],row['through_approach_greens']),(10,40))
+        (self.f/'reverse.txt').unlink()
+        with self.assertRaises(ValueError):validate_phases(self.f)
     def test_oncoming_green(self):
         self.make(1)
         mutate(self.journal,lambda r:r['tick']=='352' and r['arm']=='105',vehicles=1)

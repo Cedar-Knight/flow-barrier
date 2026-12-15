@@ -49,9 +49,12 @@ def prepare(folder,source,seg,step=128):
     index[seg]=np.arange(len(seg))
     census={int(r['tick']):r for r in rows(folder/'census.csv')}
     ticks=list(range(PERIOD,max(census)+1,step))
+    # A strided field in a multi-million-row vehicle array must not be
+    # copied on every window. Find every boundary in one search.
+    bounds=np.searchsorted(np.ascontiguousarray(cars['t']),
+                           np.column_stack((np.asarray(ticks)-PERIOD,ticks)),side='right')
     selected,meta=[],[]
-    for t in ticks:
-        x,y=np.searchsorted(cars['t'],(t-PERIOD,t),side='right')
+    for t,(x,y) in zip(ticks,bounds,strict=True):
         batch=cars[x:y]
         matched=batch[use[x:y]]
         where=index[matched['segment']]

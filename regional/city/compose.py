@@ -17,6 +17,7 @@ def expand(file,s):
         s=s.replace('Read-only road survey','City laboratory').replace('local survey launcher','dedicated city launcher')
         s=s.replace('Tidal read-only survey','Tidal City laboratory')
         s=change(s,'public sealed class Host','public sealed partial class Host')
+        s=change(s,'now-start>1000f||','now-start>LabLimit||')
         s=change(s,'worker=new Export(duration);','StartLab();\n                    worker=new Export(duration);')
         s=change(s,'sm.SelectedSimulationSpeed=3;','sm.SelectedSimulationSpeed=LabSpeed;')
         s=change(s,'if(sm.SimulationPaused)sm.SimulationPaused=false;', 'UpdateLab(sm);')
@@ -25,7 +26,7 @@ def expand(file,s):
         s=change(s,'OnApplicationQuit(){if(worker!=null)worker.Stop();}', 'OnApplicationQuit(){if(worker!=null)worker.Stop();StopLab();}')
     elif file=="Export":
         s=change(s,'Finished=true;', 'Finished=true;\n                CloseLab();')
-        s=change(s,'if(++tick<0)return;', '''if(++tick<0)return;
+        s=change(s,'if(++tick<0)return;', '''if(++tick<0){PrimeConditions();return;}
                     if(!Measure(now))return;''')
         s=change(s,'}catch(Exception e){Host.Log("ERROR "+e);Stop();}', '''}catch(Exception e){Host.Log("ERROR "+e);Stop();}
                 finally{RecordCost();}''')

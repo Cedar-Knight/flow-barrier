@@ -58,6 +58,7 @@ namespace TidalCity {
             StreetStep();
         }
         partial void StopSite(){
+            EndConditions();
 #if CITY_PHASES
             if(phasesAtEnds!=null)phasesAtEnds.Dispose();
 #endif

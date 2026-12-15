@@ -39,6 +39,15 @@ class GateTest(unittest.TestCase):
     def test_loan_in_parallel_route(self):
         self.probes[2]['slot']=7
         self.assertFalse(self.verdict()['verified'])
+    def test_initial_offset_and_lane_end(self):
+        self.probes.insert(1,self.probes[1].copy())
+        self.assertTrue(self.verdict()['verified'])
+    def test_do_not_collapse_reentry(self):
+        self.probes.insert(3,self.probes[1].copy())
+        self.assertFalse(self.verdict()['verified'])
+    def test_do_not_collapse_changed_slots(self):
+        self.probes.insert(2,dict(self.probes[1],slot=3))
+        self.assertFalse(self.verdict()['verified'])
     def test_no_return(self):
         self.assertFalse(self.verdict(False)['verified'])
     def test_missing_tick(self):

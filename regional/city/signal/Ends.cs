@@ -44,10 +44,10 @@ namespace TidalCity {
                     connections.Add(s);
                 }
                 if(!connections.Contains(arm)||connections.Count<3||connections.Count>5)throw new Exception("Unexpected junction");
-                // Stable ordering by arm id. Phase the downstream end first.
+                // Keep the same physical calendar if the loan direction flips.
                 connections.Remove(arm);
                 connections.Sort();
-                if(side==1)connections.Insert(0,arm);else connections.Add(arm);
+                if((side==1)!=File.Exists(Host.FileAt("reverse.txt")))connections.Insert(0,arm);else connections.Add(arm);
                 nodes[side]=new Junction{node=node,approach=arm,arms=connections.ToArray()};
             }
             if(nodes[0]==null&&nodes[1]==null)throw new Exception("No existing signal on this corridor");

@@ -1,5 +1,6 @@
 """Test the narrow search gate, separately from the direction and occupancy checks."""
 from collections import defaultdict
+from itertools import groupby
 from audit import rows,check
 
 def evaluate(strip,probes,frames,checks,start,end,returned):
@@ -25,7 +26,11 @@ def evaluate(strip,probes,frames,checks,start,end,returned):
         if mode:
             negative=head['failed']=='1' and int(head['denials'])>0
         else:
-            positive=head['ready']=='1' and [s for s,_ in points]==corridor and not set(points).intersection(keys)
+            # The pathfinder can report the starting offset and the end of
+            # that lane. Collapse only consecutive equal lane positions, as
+            # in the ordinary three route probes. Never hide a return visit.
+            legs=[pair for pair,_ in groupby(points)]
+            positive=head['ready']=='1' and [s for s,_ in legs]==corridor and not set(points).intersection(keys)
     seen=defaultdict(list)
     for r in frames:seen[int(r['tick'])].append(r)
     check(list(seen)==list(range(start,end+1,32)) and end>=start,'Missing admission sample')

@@ -99,7 +99,7 @@ namespace TidalCity {
                          cue.at+","+cue.action+","+cue.state+","+(cue.returning?1:0)+","+live.drawn+","+
                          a.x.ToString("F4",Inv)+","+a.y.ToString("F4",Inv)+","+b.x.ToString("F4",Inv)+","+b.y.ToString("F4",Inv)+","+displayed);
                     if(images%128==0)frames.Flush();
-                    if(images==64||images%768==320){
+                    if(images==64||images%768==320||(cue.state==3&&images%(filmRate*4)==0)){
                         File.WriteAllBytes(FileAt("live-"+images+".png"),pixels.EncodeToPNG());
                     }
                     recordedTime=aimed;images++;

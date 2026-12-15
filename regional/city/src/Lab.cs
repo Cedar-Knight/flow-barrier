@@ -9,7 +9,23 @@ namespace TidalCity {
         internal static string Mode;
         internal static int LabSpeed;
         internal static volatile int Clock=-1;
+#if CITY_FILM
+        private const float LabLimit=3200f;
+#else
+        private const float LabLimit=1000f;
+#endif
         private bool stopped;
+        partial void StartScene();
+        partial void TickScene(SimulationManager sm);
+        partial void CloseScene();
+#if CITY_WATCH
+        // Built only for the user-opened read-only viewer. Leave the mixer,
+        // listener and the Windows audio session completely untouched.
+        internal static void ConfirmAudio(string phase){
+            if(File.ReadAllLines(FileAt("lab.txt"))[0]!="View"||File.ReadAllText(FileAt("capture.txt")).Trim()!="Watch")
+                throw new Exception("Player is restricted to a user-opened replay");
+        }
+#else
         private int audioFrames,audioResets,audioBad,mixerFrames;
         private void Awake(){Quiet();}
         private void LateUpdate(){Quiet();}
@@ -35,9 +51,6 @@ namespace TidalCity {
             audioFrames++;
             if(!AudioListener.pause||AudioListener.volume!=0f)audioBad++;
         }
-        partial void StartScene();
-        partial void TickScene(SimulationManager sm);
-        partial void CloseScene();
         internal static void ConfirmAudio(string phase){
             var path=FileAt("audio-ok.txt");
             var written=File.GetLastWriteTimeUtc(path);
@@ -48,6 +61,7 @@ namespace TidalCity {
             }
             Log("Session mute confirmed "+phase+" age_ms="+(int)(age*1000));
         }
+#endif
         private void StartLab(){
             ConfirmAudio("start");
             var opts=File.ReadAllLines(FileAt("lab.txt"));
@@ -102,7 +116,9 @@ namespace TidalCity {
             }
             if(now-settling<.45f&&now-start<990f)return false;
 #if CITY_VIEW
+#if !CITY_WATCH
             if(now-start>990f)throw new Exception("Replay timeout");
+#endif
             if(!Playback())return false;
 #endif
             Singleton<PathManager>.instance.WaitForAllPaths();
@@ -110,9 +126,11 @@ namespace TidalCity {
         }
         private void StopLab(){
             if(stopped)return; stopped=true;
+#if !CITY_WATCH
             Quiet();
             File.WriteAllText(FileAt("quiet-end.txt"),"checks,resets,failed,paused,volume,mixer_checks\n"+audioFrames+","+audioResets+","+
                 audioBad+","+(AudioListener.pause?1:0)+","+AudioListener.volume.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+","+mixerFrames+"\n");
+#endif
             CloseScene();
         }
     }
@@ -122,6 +140,8 @@ namespace TidalCity {
         private int calls;
         private StreamWriter timing;
         partial void SetupSite();
+        partial void PrimeConditions();
+        partial void SetConditions();
         partial void SampleSite();
         partial void StopSite();
         private bool Measure(uint now){
@@ -133,6 +153,7 @@ namespace TidalCity {
                 SetupSite();
             }
             Host.Clock=tick;
+            SetConditions();
             if(tick%256==0||tick==duration){
                 var sm=Singleton<SimulationManager>.instance;
                 var w=Singleton<WeatherManager>.instance;

@@ -9,6 +9,7 @@ from spacing import screen
 from frontage import query_audit
 from phases import validate_phases
 from admission import admission
+from conditions import weather
 
 def policy(folder):
     if not ((folder/'repath.txt').exists() or (folder/'shadow.txt').exists()):return 'none'
@@ -75,6 +76,7 @@ def account(folder,output):
         planned=planned,scanned_to=observed,completed=int(complete),original_at_end=int(original),
         end_state=int(control[-1]['new']) if control else int(checks[-1]['state']),
         drain=int((folder/'drain.txt').is_file()),
+        dry=int((folder/'weather.txt').is_file()),reverse=int((folder/'reverse.txt').is_file()),
         request=int(params[2]),drop=int(params[4]),opened=events.get('OPEN'),restored=events.get('RESTORED'),
         cancelled=events.get('CANCEL_SAME_DIRECTION'),first_hold=next((int(e['tick']) for e in control if e['action']=='PROTECTED_HOLD'),None),
         no_signal_checks=sum(r['action']=='NO_SIGNAL' for r in control),checks=len(checks),
@@ -107,6 +109,8 @@ def account(folder,output):
     access=query_audit(folder)
     if access is not None:to_json(output/'access.json',access)
     if complete:
+        matched=weather(folder)
+        if matched:to_json(output/'conditions.json',matched)
         gate=admission(folder)
         if gate:
             to_json(output/'drain.json',gate)

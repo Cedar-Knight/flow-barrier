@@ -8,7 +8,8 @@ namespace TidalCity {
         private RoadLayer layer;
         private RoadHud hud;
         private int viewStart,rendered;
-        private bool recorded,clip;
+        private bool recorded,clip,manual,rehearse;
+        private float zoomTime,zoomLevel;
         private string fault;
         private Texture2D framePixels;
         private StreamWriter frameInfo;
@@ -22,16 +23,27 @@ namespace TidalCity {
             var cam=ToolsModifierControl.cameraController;
             if(layer==null){
                 ConfirmAudio("baseline playback");
-                clip=File.ReadAllText(FileAt("capture.txt")).Trim()=="Clip";
+                string mode=File.ReadAllText(FileAt("capture.txt")).Trim();
+                clip=mode=="Clip";
+                rehearse=mode=="Rehearsal";
+                manual=mode=="Watch";
+#if CITY_WATCH
+                if(!manual)throw new Exception("The public player only accepts historical playback");
+#else
+                if(manual)throw new Exception("Background runs cannot open a player");
+#endif
                 cam.m_unlimitedCamera=true;
                 cam.DisableFocusEffects();
                 cam.m_freeCamera=false;
-                layer=new RoadLayer();hud=new RoadHud(layer);
+                layer=new RoadLayer();hud=new RoadHud(layer,manual||rehearse);
                 layer.enabled=true;
+                viewStart=Time.frameCount;
+                zoomTime=Time.realtimeSinceStartup;
+                if(!manual){
                 frameInfo=new StreamWriter(FileAt("images.csv"));
                 frameInfo.WriteLine("image,unity,background_frame,source_frame,tick,run,zoom,observed,drawn,mode,x,y,z,rx,ry,rz,fx,fy,fz,width,height,points,outside,x0,x1,y0,y1,clicks,overlay_frame");
-                viewStart=Time.frameCount;
                 StartCoroutine(Collect());
+                }
             }
             var info=Singleton<InfoManager>.instance;
             if(info.CurrentMode!=InfoManager.InfoMode.TrafficRoutes)
@@ -42,7 +54,14 @@ namespace TidalCity {
             bool detail;
             float k;
             int side;
-            if(clip){
+            if(manual){
+                if(hud.leaveRequested){Log("Player exit requested");return true;}
+                float now=Time.realtimeSinceStartup;
+                hud.Advance(now);
+                zoomLevel=Mathf.MoveTowards(zoomLevel,layer.detail?1f:0f,Mathf.Clamp(now-zoomTime,0,.15f)/.72f);
+                zoomTime=now;k=Mathf.SmoothStep(0f,1f,zoomLevel);
+                side=layer.Current.run;step=layer.selected%layer.steps;detail=layer.detail;
+            }else if(clip){
                 side=(i/(4*Fps))%2;
                 detail=i>=8*Fps;
                 k=Mathf.SmoothStep(0f,1f,Mathf.Clamp01((i-7.6f*Fps)/(1.1f*Fps)));
@@ -53,11 +72,12 @@ namespace TidalCity {
                 detail=i>=2;
                 side=i%2;k=detail?1f:0f;
             }
-            if(hud.clicks==0){
+            if(!manual&&hud.clicks==0){
                 if(Time.frameCount<=viewStart+3)return false;
                 hud.Exercise();
+                if(rehearse)hud.CheckTransport();
             }
-            hud.Navigate(side,step,detail);
+            if(!manual)hud.Navigate(side,step,detail);
             Vector3 wide=new Vector3(-580,300,-1330);
             Vector3 axis=layer.right-layer.left;
             float yaw=Mathf.Atan2(-axis.z,axis.x)*Mathf.Rad2Deg;

@@ -11,12 +11,14 @@ param(
     [switch]$Shadow,
     [switch]$Gap,
     [switch]$Drain,
+    [switch]$Dry,
+    [switch]$Reverse,
     [ValidateSet('Strict','Moving','Verified','Civil','Stable')][string]$Eligibility='Civil',
     [ValidatePattern('^[0-9,]+$')][string]$Budgets='5',
     [ValidateRange(1,8)][int]$Readers=2,
     [ValidateRange(3,16)][int]$Period=8,
     [ValidateRange(0,240)][int]$CaptureRate=0,
-    [ValidateSet('Stills','Clip')][string]$Capture='Stills',
+    [ValidateSet('Stills','Clip','Rehearsal','Watch')][string]$Capture='Stills',
     [ValidatePattern('^[A-Za-z0-9]+-[A-Za-z0-9]+$')][string]$Compare,
     [switch]$Film,
     [switch]$ThroughOnly,
@@ -37,6 +39,13 @@ param(
     [switch]$CompileOnly
 )
 $ErrorActionPreference='Stop'
+$watch=$Capture -eq 'Watch'
+if($watch -and ($Mode -ne 'View' -or $Player -ne 'Graphics' -or $Frames -ne 512 -or $Name -notlike 'replay-*')){
+    throw 'Watch is reserved for the user-opened, read-only replay.'
+}
+if($Capture -eq 'Rehearsal' -and $Mode -ne 'View'){throw 'Rehearsal requires View.'}
+if($Dry -and $Mode -ne 'Street'){throw 'Use fixed weather only for a Street experiment.'}
+if($Reverse -and $Mode -notin @('Street','View')){throw 'Use reverse orientation on a Street or View only.'}
 if($Frames%8){throw 'Use a whole number of sample intervals.'}
 if($Compare -and $Mode -ne 'View'){throw 'Historical pair requires View mode.'}
 if($Film -and ($Mode -ne 'Street' -or $Player -ne 'Graphics' -or $Speed -ne 1 -or $CaptureRate -lt 12 -or $CaptureRate -gt 60)){
@@ -112,6 +121,7 @@ if($Film){
 }
 if($Mode -eq 'View'){
     $refs+='/define:CITY_VIEW'
+    if($watch){$refs+='/define:CITY_WATCH'}
     $paths+=@("$PSScriptRoot\view")
     $tool+=@("$PSScriptRoot\view\pair.py")
 }
@@ -151,8 +161,13 @@ if($Mode -eq 'View'){
     $map=Get-Content "$data\maps.json" -Raw|ConvertFrom-Json
     if($Compare){
         $known=@(Import-Csv "$PSScriptRoot\plan\streets.csv" | Where-Object { $_.screen -eq 'test' })
+        $listed=$known[$Site].segments
+        $back=$listed.Split(' ')
+        [array]::Reverse($back)
+        if(($map.comparison.segments -join ' ') -ceq ($back -join ' ')){$Reverse=$true}
+        if($Reverse){$listed=$back -join ' '}
         if(($map.comparison.trial+'-'+$map.comparison.control) -cne $Compare -or
-           ($map.comparison.segments -join ' ') -cne $known[$Site].segments){throw 'Wrong study road or pair.'}
+           ($map.comparison.segments -join ' ') -cne $listed){throw 'Wrong study road or pair.'}
     }elseif(($map.names -join ',') -cne 'quietB,quietC' -or $map.comparison){throw 'Missing untreated reference.'}
     foreach($leaf in $files){
         if((Get-FileHash -LiteralPath "$data\$leaf").Hash -ne $map.files.$leaf){throw 'Historical input changed.'}
@@ -162,6 +177,8 @@ if($Mode -eq 'View'){
     Set-Content "$folder\capture.txt" -Value $Capture -Encoding ascii
 }
 if($Mode -in @('Street','Camera','View')){
+    if($Dry){Set-Content "$folder\weather.txt" -Encoding ascii -Value 'dry-v1'}
+    if($Reverse){Set-Content "$folder\reverse.txt" -Encoding ascii -Value 'reverse-chain'}
     & $python -B "$PSScriptRoot\configure.py" $folder $Mode $Site $Request $Hold $Drop $Budgets $Readers $Period $Rig $Layout $Workers $Device
     if($LASTEXITCODE){throw 'Session input error.'}
     if($Repath -and $Mode -eq 'Street'){Set-Content "$folder\repath.txt" -Encoding ascii -Value 'upstream'}
@@ -200,8 +217,16 @@ try{
     }
     $env:SteamAppId=$env:SteamGameId='255710'
     Write-Output "City Lab $Name $Mode $Player frames=$Frames"
-    & $launcher $Game $Player
-    $status=$LASTEXITCODE
+    if($watch){
+        # Explicit user playback only. No mute service or listener override.
+        $session=Start-Process -FilePath (Join-Path $Game 'Cities.exe') -WorkingDirectory $Game -PassThru -WindowStyle Normal -ArgumentList @(
+            '-screen-fullscreen','0','-screen-width','1600','-screen-height','900','-logFile',('"'+$folder+'\player.log"'))
+        $session.WaitForExit()
+        $status=$session.ExitCode
+    }else{
+        & $launcher $Game $Player
+        $status=$LASTEXITCODE
+    }
     if((@(Get-CitySaveState) -join '|') -cne ($original -join '|')){throw 'Player save metadata changed. Review.'}
     Set-Content -LiteralPath "$folder\save-check.txt" -Encoding ascii -Value 'unchanged'
     if($status){throw "Player exit $status in $folder"}
