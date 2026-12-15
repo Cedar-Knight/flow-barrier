@@ -1,0 +1,11 @@
+{
+  "accepted": false,
+  "frames": 576,
+  "image": "15bc060ca79dee855f35e119422b784edd89f3faa327a565486be48c02475a7d",
+  "raw": "f9475d601ab13f9163cdad2e988875f8e1cdb4b9978a3a1d4cf069c447021d47",
+  "rejected": [
+    548
+  ],
+  "review": "A library tutorial and its highlight overlap the bottom bar. No video published.",
+  "run": "wide01"
+}

@@ -21,3 +21,9 @@ Run checks in the repository's vision Python environment from the repository roo
 ```
 
 Replace the bracketed run name with a local recorded trial. These scripts require the original ledgers and recording. The summary checker can read the retained results without loading the game.
+
+## Native recording after the curb trials
+
+The first full-width rail test used the road centre as its starting position, the outer terminal screen and a 6,656-tick minimum loan. The initial hold protected the moving links but a hearse approached a building while the divider stood at its far stop during the return wait. Retain that failure. The next native recording tests a shorter 4,096-tick window with the same motion, path, curb, entrance and return criteria. With less time exposed to a new curb visit, the lane may also attract fewer drivers. The controller must wait past the minimum as long as needed for clearance. Capture 57,344 ticks. Use the existing inspection rules for every frame after return. A repeat or an original-duration comparison cannot erase a failed run.
+
+The first complete overview recording also failed. An animated library tutorial covered the category bar at image 548. Preserve the [original image](../evidence/view/wide01/blocked.png). The private player now pauses tutorials on the in-memory GuideManager while the overlay exists and restores the previous state on disposal. No tutorial preference is saved. Repeat the unchanged 576-frame check.
