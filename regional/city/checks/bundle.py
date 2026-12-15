@@ -20,8 +20,13 @@ def files():
     yield CITY/'checks/recompute.py'
     yield CITY/'checks/camera_replay.py'
     yield CITY/'checks/depth_ledger.py'
+    yield CITY/'checks/slow_labels.py'
+    yield CITY/'checks/instant_ledger.py'
+    yield CITY/'optics/instant.py'
     yield CITY/'view/direction_check.py'
     yield CITY/'protocol.md'
+    yield CITY/'plan/followup.md'
+    yield CITY/'plan/streets.csv'
     yield CITY/'optics/plan.md'
     yield CITY/'optics/depth.md'
     for item in sorted(E.rglob('*')):

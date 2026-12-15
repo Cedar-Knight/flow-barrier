@@ -285,12 +285,59 @@ def whole(pair,player,windows):
     check(categories==[int(report[k]) for k in ('valid','fewer','same','more')],'Incorrect road-change count')
     print('Whole-run layer    %d supported    %d lower    %d tied    %d higher'%tuple(categories))
 
+def approach_veto(folder):
+    meta=read(folder/'terminals.json')
+    record=read(folder/'account.json')
+    check(record['end_guard'] and record['arrival_gate'],'Missing guard')
+    mask=table(folder/'curb-screen.csv')
+    paths=table(folder/'curb-ends.csv') if (folder/'curb-ends.csv').exists() else []
+    seen=set()
+    for row in paths:
+        v={k:int(n) for k,n in row.items()}
+        key=v['tick'],v['unit']
+        check(key not in seen and key[1]>0 and v['slot']==5 and v['segment'] in (35778,5620,35006,2739)
+              and v['index']+1==v['count'] and 0<v['count']<=12 and v['next']==0 and 0<=v['offset']<=255,
+              'Terminal evidence')
+        seen.add(key)
+    n=Counter(k for k,_ in seen)
+    motion={int(r['tick']):r for r in table(folder/'motion.csv') if r['due']=='1'}
+    ticks=sorted(set(range(32,record['planned']+1,32))|set(motion))
+    check(len(mask)==meta['scans'] and len(paths)==meta['terminal_reads'] and
+          [int(v['tick']) for v in mask]==ticks,'Curb sample clock')
+    expected=[0,0];blocked=[0,0];stopped=[]
+    actions=table(folder/'actions.csv')
+    transitions=[v for v in actions if v['old']!=v['new']]
+    phase=back=step=0
+    for v in mask:
+        t=int(v['tick'])
+        while transitions and int(transitions[0]['tick'])<t:
+            a=transitions.pop(0)
+            check(int(a['old'])==phase,'Curb phase order')
+            phase=int(a['new'])
+            if a['action']=='RETURN_WITHDRAW':back=1
+        active=phase==1+back and step!=(0 if back else 416)
+        count=n.pop(t,0)
+        check(tuple(int(v[k]) for k in ('state','returning','step','screen','terminals','blocked'))==
+              (phase,back,step,int(active),count,int(count>0)) and (not count or active) and
+              0<=int(v['path_pending'])<=int(v['units'])-count,'Approach phase')
+        expected[back]+=int(active)
+        blocked[back]+=int(count>0)
+        if t in motion:
+            sample=motion[t]
+            check(int(sample['pending'])==count+int(v['path_pending']) and sample['units']==v['units'] and
+                  (not count or sample['after']==sample['before']),'Terminal veto ignored')
+            step=int(sample['after'])
+            if count:stopped.append(t)
+    check(not n and (expected,blocked,stopped)==(meta['screened'],meta['blocked'],meta['stopped_when_due']),
+          'Approach readback')
+    print(f"Terminal checks   {folder.name}   {sum(blocked)} blocks / {sum(expected)} applicable reads")
+
 def rail_motion(folder):
     proof=read(folder/'verification.json')
     rail=read(folder/'rail.json')
     check(rail==proof['rail'],'Rail audit mismatch')
     geometry=rail['geometry']
-    check(geometry['shift_m'] in (4,5) and [geometry[k] for k in ('links','step_count','span_m')]==[136,416,272],'Rail geometry')
+    check(geometry['shift_m'] in (4,5,6) and [geometry[k] for k in ('links','step_count','span_m')]==[136,416,272],'Rail geometry')
     movement=rail['movement']
     body=rail['body']
     last=before=hits=held=unknown=extra=0
@@ -383,7 +430,9 @@ def parking(folder):
 def rails():
     folders=[p.parent for p in sorted((E/'street').glob('*/rail.json')) if (p.parent/'verification.json').exists()]
     check(folders,'Missing rail evidence')
-    for p in folders:rail_motion(p)
+    for p in folders:
+        rail_motion(p)
+        if read(p/'account.json').get('end_guard'):approach_veto(p)
     for file in sorted((E/'street').glob('*/parking.json')):parking(file.parent)
 
 def isolation():
@@ -423,8 +472,19 @@ def cameras():
     path=E/'eyes'
     verify(path)
     from depth_ledger import verify as audit_depth
+    from slow_labels import audit as check_slow
+    from instant_ledger import verify as instant_check
     for proof in sorted((E/'depth').glob('*/summary.json')):
         audit_depth(proof.parent)
+        check_slow(proof.parent)
+        instant_check(proof.parent)
+        errors=[r for r in table(proof.parent/'frames.csv') if int(r['stock_delta'])!=0]
+        if errors:
+            sample=sorted(errors,key=lambda x:(-int(x['ground']),int(x['site']),int(x['index'])))[0]
+            picture=read(proof.parent/'mismatch.json')
+            source,=[r for r in read(proof)['cameras'] if r['site']==int(sample['site'])]
+            check(sample==picture['sample'] and source['rgb']==picture['source'] and
+                  sha(proof.parent/'mismatch.png')==picture['png'],'Wrong image example')
     timing=table(path/'blocks.csv')
     score=table(path/'accuracy.csv')
     for group in table(path/'envelope.csv'):
@@ -603,6 +663,67 @@ def verify_spells():
     print('Untreated road screen   70 directions   longest repeated excess with receiver',
           max(int(r['one_with_receiver_both']) for r in result),'ticks')
 
+def followup():
+    folder=E/'siting/controls'
+    meta=read(folder/'audit.json')
+    check(sha(CITY/'plan/streets.csv')==meta['chains'] and sha(CITY/'plan/followup.md')==meta['definition'],'Changed screen')
+    check(set(meta['files'])=={'durations.csv','roads.csv','periods.csv','histories.csv'} and
+          all(sha(folder/key)==val for key,val in meta['files'].items()),'Control evidence')
+    trial=table(E/'street/study.csv')
+    runs=[v['control'] for v in trial]
+    times={v['run']:int(v['start_to_open']) for v in table(E/'street/exchange_times.csv') if v['run'] in {x['trial'] for x in trial}}
+    levels=sorted(t+768 for t in times.values())
+    check(len(times)==len(runs)==3 and times==meta['times'] and levels==meta['levels'] and
+          meta['period']==256 and meta['bins']==128,'Opening scale')
+    def spans(bits):
+        prior=False;series=[]
+        for i,b in enumerate(list(bits)+[False]):
+            if b and not prior:start=i*256
+            elif not b and prior:series.append((start,i*256))
+            prior=b
+        return series
+    histories={};observed={};labels={};bits={};periods=[]
+    for row in table(folder/'histories.csv'):
+        histories.setdefault((row['run'],row['site'],row['direction']),[]).append(row)
+    check(len(histories)==210,'Control road coverage')
+    for info in table(folder/'roads.csv'):
+        k=info['run'],info['site'],info['direction']
+        labels[k]=[info[x] for x in ('origin','destination','screen','legs')]
+        readings=histories.pop(k)
+        check([int(v['end']) for v in readings]==list(range(256,32769,256)),'Observation clock')
+        mask=[]
+        for v in readings:
+            for numer,denom in (('near','cars'),('opposed_near','opposed'),('onward_near','onward')):
+                check(0<=int(v[numer])<=int(v[denom]),'Invalid excess')
+            delta=int(v['near'])-int(v['opposed_near'])
+            n=int(v['onward'])
+            spare=100*int(v['onward_near'])<=35*n
+            check(32*float(v['margin'])==delta and v['receiver']==(str(int(spare)) if n>=8 else ''),'Receiving check')
+            mask.append(delta>=32 and n>=8 and spare)
+        bits[k]=mask
+        intervals=spans(mask)
+        observed[k]=max([b-a for a,b in intervals],default=0)
+        check(observed[k]==int(info['one_with_receiver']),'Longest excess')
+        periods.extend([(*k,a,b,b-a,int(a==0),int(b==32768)) for a,b in intervals])
+    audit=[tuple(row[k] for k in ('run','site','direction'))+tuple(int(row[k]) for k in
+           ('start_exclusive','end','ticks','left_censored','right_censored')) for row in table(folder/'periods.csv')]
+    check(sorted(periods)==sorted(audit) and not histories,'Spell boundaries')
+    summary=table(folder/'durations.csv')
+    for v in summary:
+        keys=[(r,v['site'],v['direction']) for r in runs]
+        maxima=[observed.pop(k) for k in keys]
+        aligned=spans(all(row) for row in zip(*(bits[k] for k in keys)))
+        check(all(labels[k]==[v[name] for name in ('origin','destination','screen','legs')] for k in keys) and
+              maxima==[int(v[k]) for k in runs] and int(v['common_scale'])==min(maxima) and
+              int(v['synchronous'])==max([b-a for a,b in aligned],default=0) and
+              [int(v[k]) for k in ('min_wait','median_wait','max_wait')]==[int(min(maxima)>=x) for x in levels],
+              'Control duration or time scale')
+    check(len(summary)==70 and not observed,'Incomplete control table')
+    def peak(x):
+        return max(int(v['common_scale']) for v in x)
+    print('Repeated demand   all / screened / trial',peak(summary),peak(v for v in summary if v['screen']=='test'),
+          peak(v for v in summary if v['site']=='3'),'ticks   shortest planning horizon',levels[0])
+
 def inspect_rejection(clip):
     options=(E/'film').glob('*/inspection.json')
     h=sha(clip)
@@ -638,6 +759,35 @@ def inspect_rejection(clip):
           'Incident marking mismatch')
     print(f"Rejected film   {len(hits)} episodes   {len(flags)} marked frames   excluded from playback evidence")
 
+def full_recording(view,player,movie):
+    checksum=sha(movie)
+    item,=[p for p in view.glob('*/video.json') if read(p)['video_sha256']==checksum]
+    clip=read(item)
+    info=read(item.parent/'view.json')
+    reference=read(view/player['overview']/'view.json')
+    seq=table(item.parent/'images.csv')
+    verify=clip['full']
+    total=reference['totals']
+    check(clip['run']==info['run']==item.parent.name and info['rehearsed_transport'] and
+          info['anchor']==verify['clock']==32768 and info['totals']==total and
+          verify['sources']==info['sources']==[player['control'],player['trial']] and
+          verify['overview']==info['overview']==reference['overview'] and
+          verify['direction_table']==reference['directions']['file']==info['directions']['file'],
+          'Whole-recording alignment')
+    check(clip['capture']==sha(item.parent/'view.json') and clip['frames']==sha(item.parent/'images.csv')
+          and info['whole_map']==reference['whole_map'] and info['matched_checks']==64 and
+          info['max_position_m']<=.03 and info['max_aim_delta']<=.0002 and info['max_outside']==0,
+          'Camera coverage')
+    check(len(seq)==info['renders']==clip['decoded']==verify['display_checks']==576 and verify['bar_checks']==192 and
+          verify['min_tab_gap']>30 and verify['max_direction_error']<4 and clip['max_frame_mean_error']<8 and
+          clip['fps']==24 and clip['seconds']==24 and clip['anchors']==list(range(72,576,96)),'Full clip quality')
+    check(len({r['background_frame'] for r in seq})==1 and
+          all(int(r['tick'])==verify['clock'] and int(r['source_frame'])==total['frame'] and
+              int(r['image'])==i and int(r['run'])==i//96%3 and int(r['zoom'])==i//288 and
+              r['unity']==r['overlay_frame'] and (not i or int(seq[i-1]['unity'])<int(r['unity']))
+              for i,r in enumerate(seq)),'Full clip timeline')
+    print('Full comparison   576 decoded frames   64 matched views   32,768-tick interval')
+
 def media(player):
     view=E/'view'
     for name,label in (('clip01','AA'),(player['clip'],'AB')):
@@ -646,6 +796,8 @@ def media(player):
     for index,suffix in ((2,'Overview'),(5,'Corridor')):
         ref,=[r for r in screen['stills'] if r['name']==f'view-{index}.png']
         check(sha(OUT/f'Tidal-City-{suffix}.png')==ref['sha'],'Full-run picture '+suffix)
+    full=OUT/'Tidal-City-Review.mp4'
+    if full.exists():full_recording(view,player,full)
     choices=list((E/'film').glob('*/highlight.json'))
     film=OUT/'Tidal-City-Street.mp4'
     if film.exists():
@@ -669,6 +821,7 @@ if __name__=='__main__':
     release()
     clearance()
     verify_spells()
+    followup()
     viewer=playback(choice)
     rails()
     isolation()
