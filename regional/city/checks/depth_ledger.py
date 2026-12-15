@@ -99,6 +99,14 @@ def verify(folder):
     check(folder.name==root['run'] and root['live_replay_max_error']<.01 and
           [r['site'] for r in root['cameras']]==list(range(5)),'Camera set')
     frames=list(rows(folder/'frames.csv'))
+    examples=list(rows(folder/'examples.csv'))
+    check(len(examples)==10 and {(int(x['slot']),int(x['frame'])) for x in examples}==
+          {(site,i) for site in range(5) for i in (1,19)},'Depth frame coverage')
+    for x in examples:
+        check(x['run']==folder.name and x['block']=='1' and any(r['site']==x['slot'] and r['index']==x['frame']
+              and r['tick']==x['time'] for r in frames),'Image clock')
+        if x['frame']=='19':
+            check(digest(folder/('lens-'+x['slot']+'.png'))==x['png'],'Image changed')
     persons=list(rows(folder/'road.csv'))
     readings=list(rows(folder/'occupancy.csv'))
     def index(data):

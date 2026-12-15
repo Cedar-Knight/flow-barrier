@@ -10,7 +10,7 @@ import sys
 import tempfile
 import numpy as np
 from metrics import EVID,RUNS,check,rows,save,to_json,digest,analyse
-from examples import validate
+from examples import validate,run as original_frames
 from depth_match import match,aggregate
 
 def estimates(folder,stage):
@@ -151,6 +151,7 @@ def process(name,stage):
         groups,notes=aggregate(truth,outputs,frames)
         for leaf,data in [('frames.csv',frames),('road.csv',truth),('occupancy.csv',outputs),
                           ('coverage.csv',groups),('attribution.csv',notes)]:save(work,leaf,data)
+        original_frames(name,True,work)
         support=sum(v['changed'] for v in cameras)/sum(v['foreground'] for v in cameras)
         proof=dict(run=name,live_replay_max_error=error,frames=len(frames),road=len(truth),observations=len(outputs),
                    exact_count=sum(r['stock_delta']==0 for r in frames),

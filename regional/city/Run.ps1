@@ -68,8 +68,8 @@ if($extended -and (!$LaneRefresh -or $Player -ne 'Headless' -or $Mode -ne 'Stree
 # Use the same longer wall-time watchdog on both paced ranking runs.
 # This does not increase the permitted sample count or change the clocks.
 if($DepthProbe -and ($Mode -ne 'Camera' -or $Player -ne 'Graphics' -or $Layout -ne 'Corridor' -or
-   $Budgets -ne '5' -or $BatchRead -or $Frames -gt 8192 -or $Site -ne 3 -or $Tracker -ne 'Persistent')){
-    throw 'Separate depth sample requires five direct RGB cameras on the trial road.'
+   $Budgets -ne '5' -or $BatchRead -or $Frames -gt 8192 -or $Site -notin @(0,3) -or $Tracker -ne 'Persistent')){
+    throw 'Depth checks require five direct RGB cameras on Site 3 or the Site 0 busy-road check.'
 }
 $longCamera=$Mode -eq 'Camera' -and $CaptureRate -gt 0 -and $Frames -ge 12288 -and $Frames -le 32768
 if($longCamera){$extended=$true}

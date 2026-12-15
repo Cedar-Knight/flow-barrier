@@ -13,11 +13,13 @@ def validate(raw,entry):
           abs(float(witness.std())-float(entry['sd']))<=.0051,'Statistics do not match the exposure')
     return flat.reshape(360,640,3)[::-1]
 
-def run(name,write=False):
+def run(name,write=False,review=None):
     check(name.isalnum(),'Bad identifier')
     folder=RUNS/name
     poses=list(rows(folder/'poses.csv'))
-    destination=EVID/'eyes'/name
+    depth=review is not None
+    if depth:check((folder/'depth.txt').read_text().strip()=='sample-1-of-6','Missing depth marker')
+    destination=review if depth else EVID/'eyes'/name
     destination.mkdir(exist_ok=True,parents=True)
     records=[]
     expected=set()
@@ -34,7 +36,7 @@ def run(name,write=False):
         item=dict(run=name,block=block,slot=site,segment=pose['segment'],frame=index,time=entry['t'],unity=entry['unity'],
                   mean=entry['mean'],sd=entry['sd'],scene_detail=int(scene_ok(rgb)),source=digest(path),png='')
         if write and index==19:
-            check(name in ('rank01','rank02r') and block==1 and site<5,'Limit lossless exports to the corridor')
+            check((depth or name in ('rank01','rank02r')) and block==1 and site<5,'Limit lossless exports to the corridor')
             image=destination/f'lens-{site}.png'
             check(cv2.imwrite(str(image),rgb[:,:,::-1]),'Write failed')
             check(cv2.imread(str(image))[::-1,:,::-1].tobytes()==raw,'RGB round trip')
