@@ -1,0 +1,13 @@
+{
+  "axis": "line between outer node centres",
+  "buffer_m": 52,
+  "end_margin_m": 8,
+  "event_proxy": "first or last lifetime sample, or adjacent opposite slots on one segment",
+  "file": "9d7d9c29631889428c0dacdbedb47947c58ba254219a4083b482e752477810c0",
+  "linked_by_query": 2727,
+  "lookup": "FindPathPosition",
+  "missing_access": 2655,
+  "records": 2982,
+  "run": "long01",
+  "using_road_query": true
+}

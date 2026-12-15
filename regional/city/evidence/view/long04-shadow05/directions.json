@@ -1,0 +1,49 @@
+{
+  "bin_ticks": 128,
+  "file": "7b4e0b05214b9f50bf4136007aa4d27bda4dfc59d9f579f3bbc2b700da3f5064",
+  "min_samples": 8,
+  "names": [
+    "shadow05",
+    "long04"
+  ],
+  "note": "Assignment by phase and slot. Near-stop is engine speed below 0.10. For each direction display at least 8 samples.",
+  "rows": 512,
+  "samples": "789d6443994966405081502904471ea6b02f5c895a845ffaa33617f49bdfde86",
+  "source": {
+    "long04": {
+      "cars.bin": "2c7fe5ee3530028ee3c0a3716e7d99f776ab5d773bdc0a0127bbbadf08e67770",
+      "census.csv": "c5fac0a0630075132741e82fd60267976b921278d4d9669d3622874205fd2599",
+      "lanes-borrowed.csv": "c3c20fadbf129b3b9e45f7de3b74fa79c57b281a3aad18f5c066e4e60f190ad9",
+      "lanes.csv": "e4c849e91374062f4395be30463dd21931e3e0f6d924d4ad2a7d2d6f0820d6c7",
+      "segments.csv": "def27e26222b70bc2d6076dc3467f941a987e48750277aecd1c8ff017dfbedca",
+      "street.txt": "78d5356c47ea480d5c04f12462d93ab9c416ceed5e4c7df9ee6cc9b70040ab08",
+      "strip.csv": "bd4bf6e2e67a0efd7f85e1f4ca206f0de3ccc6a8f94c4c01e2f6034f4edb587f"
+    },
+    "shadow05": {
+      "cars.bin": "e500413547d7173d66dd7c64d20c3ecc52190e95e0d02371052c123ba1455e5a",
+      "census.csv": "43b7f2a952cf2092160767703efdcda7ccfe605dc41b89a64699db101426c709",
+      "lanes.csv": "e4c849e91374062f4395be30463dd21931e3e0f6d924d4ad2a7d2d6f0820d6c7",
+      "segments.csv": "c8f6099f549e17d87ad838e184ef1ee91c7af3445b549f8dfd31d6796269f97b",
+      "street.txt": "78d5356c47ea480d5c04f12462d93ab9c416ceed5e4c7df9ee6cc9b70040ab08",
+      "strip.csv": "bd4bf6e2e67a0efd7f85e1f4ca206f0de3ccc6a8f94c4c01e2f6034f4edb587f"
+    }
+  },
+  "totals": [
+    [
+      15275,
+      55,
+      12750,
+      4560,
+      0,
+      0
+    ],
+    [
+      13058,
+      70,
+      17962,
+      7536,
+      0,
+      0
+    ]
+  ]
+}

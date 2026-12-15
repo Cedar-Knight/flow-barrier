@@ -1,0 +1,22 @@
+{
+  "anchors": [
+    72,
+    168,
+    264,
+    360,
+    456,
+    552
+  ],
+  "decoded": 576,
+  "encoder_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "fps": 24,
+  "group": "A/B",
+  "height": 900,
+  "max_frame_mean_error": 2.2851,
+  "mean_abs_byte_error": 1.4643,
+  "raw_sha256": "6f913c92446ba51f1698186e70a3fd9c9d1ef4e85f1269ec2416733b0936d51f",
+  "run": "ab01",
+  "seconds": 24.0,
+  "video_sha256": "e12e40987557379b54ff853cfd13555f2489ef5a6486ba37c2fadb11c9a01818",
+  "width": 1600
+}

@@ -1,0 +1,57 @@
+{
+  "cadence": 8,
+  "comparison": {
+    "control": "shadow05",
+    "middle": 22912,
+    "scope": "One scripted street comparison",
+    "segments": [
+      35778,
+      5620,
+      35006,
+      2739
+    ],
+    "stages": [
+      4608,
+      17344,
+      28640,
+      29248
+    ],
+    "trial": "long04"
+  },
+  "files": {
+    "overlay.bin": "1d8bc28ffc2507f4c931e30c41b7d98e5654d66cf3060587ff5b87906dd7ab1c",
+    "roads.csv": "d57084fb743193d1cd1eaa856bf0b5c7531e77f8570d0cb30698f6f4d7756e5e",
+    "timeline.csv": "8ff83a7810f26035330d1b64ebd796b8aac6abc8c6628e576068a39c7c45cba6",
+    "trial.txt": "b75c2af6ff695fa6bc0a4a5c407b313cfa099e361223e4d887959240e2409607"
+  },
+  "gate_m": 4.0,
+  "long04": {
+    "no_slot": 56346,
+    "outside_4m": 1014364,
+    "raw": 9217537,
+    "residual_m_p50": 0.045,
+    "residual_m_p95": 8.797,
+    "slot_matched": 9161191,
+    "within_4m": 8146827
+  },
+  "min_points": 8,
+  "names": [
+    "shadow05",
+    "long04"
+  ],
+  "shadow05": {
+    "no_slot": 54918,
+    "outside_4m": 1006252,
+    "raw": 9486076,
+    "residual_m_p50": 0.043,
+    "residual_m_p95": 8.494,
+    "slot_matched": 9431158,
+    "within_4m": 8424906
+  },
+  "shape": [
+    2,
+    255,
+    1222
+  ],
+  "window": 256
+}

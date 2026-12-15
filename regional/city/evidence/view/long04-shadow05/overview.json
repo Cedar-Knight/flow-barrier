@@ -1,0 +1,26 @@
+{
+  "city": "All reported car samples",
+  "fewer": 317,
+  "files": {
+    "link_counts.csv": "b08058c8d30fbe018ff8e4bb42d9f7267e30885b335a62a1921092e8a7d6e958",
+    "maps.json": "3d732db42d8e637d3c8962783cdc03150fc3fd548908402c65887bf33a4cb79a",
+    "total.csv": "42911c0280f7206a698fcc867b352971dc6d6387b983a7c78eafffc6428005fd"
+  },
+  "layer": "Assigned segments within 4 m of surveyed lane",
+  "more": 324,
+  "names": [
+    "shadow05",
+    "long04"
+  ],
+  "period": 8,
+  "range": "0 < tick <= 32768",
+  "same": 552,
+  "study": "Assigned segments",
+  "threshold": {
+    "block_ticks": 256,
+    "blocks": 4,
+    "identities": 4,
+    "samples": 128
+  },
+  "valid": 1193
+}

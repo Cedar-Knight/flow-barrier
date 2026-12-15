@@ -1,0 +1,156 @@
+{
+  "anchor": 32768,
+  "change_cells": 311610,
+  "changes_sha256": "f6cc00fd9b9ca8e652cb692f3f38f3459ab97b1521fdd586a9beffeabc3739ba",
+  "clicks": 39,
+  "group": "A/B",
+  "initial_clicks": 6,
+  "links": 1222,
+  "matched_checks": 2,
+  "max_aim_delta": 3e-08,
+  "max_outside": 0,
+  "max_position_m": 0.000171,
+  "overview": "958e0017bed7b635bf65b687770b9338f61ac005981ea7b76bdeafb54fb2fcde",
+  "paired_intervals": 255,
+  "rehearsed_transport": true,
+  "renders": 6,
+  "run": "whole01",
+  "scenario": "Fix the Traffic",
+  "sources": [
+    "shadow05",
+    "long04"
+  ],
+  "stills": [
+    {
+      "frame": 7156480,
+      "name": "view-0.png",
+      "observed": 1198,
+      "points": 9483843,
+      "sha": "8a149bf970cb24c9d82f3e87085f4befd3fa8cdb4f139e14d94e403f1927935d",
+      "side": 0,
+      "standing": 1520431,
+      "study": [
+        394,
+        8,
+        7,
+        11
+      ],
+      "tick": 32768,
+      "zoom": 0
+    },
+    {
+      "frame": 7156480,
+      "name": "view-1.png",
+      "observed": 1195,
+      "points": 9215295,
+      "sha": "99fb59d5efc3d8b726b779ee88a818c2faa458ce44197b8c92605c4554c57ece",
+      "side": 1,
+      "standing": 1544963,
+      "study": [
+        512,
+        7,
+        5,
+        4
+      ],
+      "tick": 32768,
+      "zoom": 0
+    },
+    {
+      "city_pp": 0.7334,
+      "fewer": 317,
+      "frame": 7156480,
+      "more": 324,
+      "name": "view-2.png",
+      "observed": 1193,
+      "road_pp": 8.05222,
+      "same": 552,
+      "sha": "28918a0429bdc18128e6a87b1fae6ec7fb7cfbc0f8c32637e68bb654bf55c6d4",
+      "side": 2,
+      "study": [
+        118,
+        -1,
+        -2,
+        -7
+      ],
+      "tick": 32768,
+      "zoom": 0
+    },
+    {
+      "frame": 7156480,
+      "name": "view-3.png",
+      "observed": 1198,
+      "points": 9483843,
+      "sha": "5c497443661938871d41755e067cce211b1443168f5941e3b061a738e36228de",
+      "side": 0,
+      "standing": 1520431,
+      "study": [
+        394,
+        8,
+        7,
+        11
+      ],
+      "tick": 32768,
+      "zoom": 1
+    },
+    {
+      "frame": 7156480,
+      "name": "view-4.png",
+      "observed": 1195,
+      "points": 9215295,
+      "sha": "62d4dc3c069520caa3179060a19ffda89652e944d3986b2c8ec6b0a7c1aa47ae",
+      "side": 1,
+      "standing": 1544963,
+      "study": [
+        512,
+        7,
+        5,
+        4
+      ],
+      "tick": 32768,
+      "zoom": 1
+    },
+    {
+      "city_pp": 0.7334,
+      "fewer": 317,
+      "frame": 7156480,
+      "more": 324,
+      "name": "view-5.png",
+      "observed": 1193,
+      "road_pp": 8.05222,
+      "same": 552,
+      "sha": "4b3ead22ac57d297eb08866cc06ef03d5bdfd5a0b5fc4a8f708ec237227dd2bc",
+      "side": 2,
+      "study": [
+        118,
+        -1,
+        -2,
+        -7
+      ],
+      "tick": 32768,
+      "zoom": 1
+    }
+  ],
+  "study": [
+    35778,
+    5620,
+    35006,
+    2739
+  ],
+  "totals": {
+    "city_pp": 0.7334,
+    "fewer": 317,
+    "frame": 7156480,
+    "more": 324,
+    "observed": 1193,
+    "road_pp": 8.05222,
+    "same": 552,
+    "study": [
+      118,
+      -1,
+      -2,
+      -7
+    ]
+  },
+  "unit": "Study road values are in tenths of a percent or tenths of a percentage point on the change layer.",
+  "whole_map": "4da2d3d7e8544b65a57d85de9c5600e646fe349dd415d0e094509fe740d7840b"
+}

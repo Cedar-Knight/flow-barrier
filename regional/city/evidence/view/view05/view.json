@@ -1,4 +1,5 @@
 {
+  "anchor": 6144,
   "clicks": 10,
   "group": "A/A",
   "initial_clicks": 6,
@@ -11,6 +12,10 @@
   "renders": 4,
   "run": "view05",
   "scenario": "Fix the Traffic",
+  "sources": [
+    "quietB",
+    "quietC"
+  ],
   "stills": [
     {
       "frame": 7129856,

@@ -1,0 +1,5 @@
+site,segments,length,entries,near_buildings,direct_cached,queried_matches,near_emergency,review,aa_lifetimes,aa_emergency,aa_access_proxy
+0,33685 10430,154.6,16758 29658 12489,27,0,16,0,review,194,0,19
+1,23746 34988,171.0,3330 28693 14181,15,0,13,0,review,165,6,27
+2,5586 26249,128.4,32284 21721 12489,22,0,11,3,exclude,115,22,35
+3,35778 5620 35006 2739,328.0,17368 9519 7715 10595 24701,28,5,27,0,review,174,8,65
