@@ -16,6 +16,7 @@ param(
     [switch]$LaneRefresh,
     [switch]$Rail,
     [switch]$Inset,
+    [switch]$Centre,
     [switch]$Channel,
     [switch]$CurbFreeze,
     [switch]$ArrivalGate,
@@ -103,7 +104,8 @@ if($Rail -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $
 if($Rail -and $Reverse -and (!$Inset -or !$Channel -or !$WestInlet -or !$LaneRefresh -or $ArrivalGate -or $CurbFreeze)){
     throw 'West rail requires the measured inset, inner inlet, channel and lane refresh. Leave kerb access in its original state.'
 }
-if($EndGuard -and (!$ArrivalGate -or !$Inset -or $Reverse)){throw 'EndGuard requires the five-metre eastbound test with ArrivalGate.'}
+if($Centre -and (!$Rail -or $Inset -or $Reverse -or !$EndGuard)){throw 'The road-centre profile requires the eastbound rail with EndGuard. Select one initial position.'}
+if($EndGuard -and (!$ArrivalGate -or (!$Inset -and !$Centre) -or $Reverse)){throw 'EndGuard requires the five or six metre eastbound test with ArrivalGate.'}
 if($ArrivalGate -and (!$Channel -or !$LaneRefresh -or $CurbFreeze)){
     throw 'Arrival filtering requires Channel and LaneRefresh without CurbFreeze.'
 }
@@ -152,7 +154,7 @@ if($Mode -in @('Street','Camera','View')){
 }
 if($Mode -eq 'View' -or $Film){$paths+=@("$PSScriptRoot\screen")}
 if($Rail){
-    $metres=if($Inset){5}else{4}
+    $metres=if($Centre){6}elseif($Inset){5}else{4}
     & $python -B "$PSScriptRoot\spine\build.py" $metres
     if($LASTEXITCODE){throw 'Rail preparation failed.'}
     $refs+='/define:CITY_RAIL'
@@ -316,7 +318,7 @@ if($Mode -in @('Street','Camera','View')){
     if($LaneRefresh){Set-Content "$folder\refresh.txt" -Encoding ascii -Value 'lanes-v1'}
     if($WestInlet){Set-Content "$folder\west-inlet.txt" -Encoding ascii -Value 'inner-v1'}
     if($Rail){
-        $profile=if($Inset){'inset-v2'}else{'surveyed-v1'}
+        $profile=if($Centre){'centre-v3'}elseif($Inset){'inset-v2'}else{'surveyed-v1'}
         Set-Content "$folder\rail.txt" -Encoding ascii -Value $profile
     }
     if($Channel){Set-Content "$folder\channel.txt" -Encoding ascii -Value 'inside-v1'}

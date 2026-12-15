@@ -35,16 +35,16 @@ def replay(ledger,checks,ends):
 def review(folder,out,ledger):
     marker=folder/'end-guard.txt'
     if not marker.exists():
-        check(not (folder/'intent.csv').exists() and not (folder/'terminals.csv').exists(),'Unmarked terminal screen')
+        check(not (folder/'curb-screen.csv').exists() and not (folder/'curb-ends.csv').exists(),'Unmarked terminal screen')
         return
     check(marker.read_text().strip()=='terminal-v1' and (folder/'arrivals.txt').exists() and
-          not (folder/'reverse.txt').exists() and (folder/'rail.txt').read_text().strip()=='inset-v2','Wrong screen profile')
+          not (folder/'reverse.txt').exists() and (folder/'rail.txt').read_text().strip() in ('inset-v2','centre-v3'),'Wrong screen profile')
     def load(name):
         return [{k:int(v) for k,v in x.items()} for x in rows(folder/name)]
-    a,b=load('intent.csv'),load('terminals.csv')
+    a,b=load('curb-screen.csv'),load('curb-ends.csv')
     result=replay(ledger,a,b)
-    result['raw']={k:digest(folder/k) for k in ('intent.csv','terminals.csv','rail.csv')}
+    result['raw']={k:digest(folder/k) for k in ('curb-screen.csv','curb-ends.csv','rail.csv')}
     to_json(out/'terminals.json',result)
     if b:
-        write_csv(out/'terminals.csv',list(b[0]),(list(v.values()) for v in b))
-    write_csv(out/'intent.csv',list(a[0]),(list(v.values()) for v in a))
+        write_csv(out/'curb-ends.csv',list(b[0]),(list(v.values()) for v in b))
+    write_csv(out/'curb-screen.csv',list(a[0]),(list(v.values()) for v in a))

@@ -13,6 +13,18 @@ class CurbScreen(unittest.TestCase):
                     dict(tick=2,state=2,returning=1,step=416,units=50,path_pending=2,screen=1,terminals=1,blocked=1)]
         self.ends=[dict(tick=t,unit=311,index=4,count=5,next=0,segment=2739,slot=5,offset=74) for t in (1,2)]
 
+    def test_log_keys_independent_of_survey_files(self):
+        import re
+        root=Path(__file__).resolve().parents[2]
+        names={}
+        # Earlier exports already reserve terminals.csv for a vehicle lifetime.
+        for module in ('probe','city','vision/game','show/src'):
+            for file in (root/module).rglob('*.cs'):
+                for key in re.findall(r'\bOpen\("([\w-]+)"\)',file.read_text(encoding='utf8')):
+                    self.assertNotIn(key,names,(key,file,names.get(key)))
+                    names[key]=file
+        self.assertTrue({'terminals','curb-ends','curb-screen'}<=names.keys())
+
     def test_both_directions(self):
         q=replay(self.logs,self.scans,self.ends)
         self.assertEqual(q['blocked'],[1,1])

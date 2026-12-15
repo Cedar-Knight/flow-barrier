@@ -18,12 +18,13 @@ LABELS=('tick','state','returning','armed','entered','before','after','due','sca
 
 def profile(folder):
     marker=(folder/'rail.txt').read_text().strip()
-    options={'surveyed-v1':4,'inset-v2':5}
+    options={'surveyed-v1':4,'inset-v2':5,'centre-v3':6}
     check(marker in options,'Unknown stroke')
+    if marker=='centre-v3':check((folder/'end-guard.txt').is_file(),'Missing approach guard')
     return options[marker]
 
 def geometry(points,strip,shift=4):
-    check(shift in (4,5),'Unknown geometry')
+    check(shift in (4,5,6),'Unknown geometry')
     setback=shift-1.5
     check(points.shape==(STEPS+1,N+1,3) and np.isfinite(points).all(),'Bad pin data')
     west=int(strip[0]['slot'])==6
@@ -133,7 +134,7 @@ def timing(ledger,protected,scheduled,events,partial=False):
         on_ticks=sum(len(v) for v in changes),missing_signal_motion=0)
 
 def exposure(samples,ledger,points,episodes=None,shift=4):
-    check(shift in (4,5),'Unknown exposure')
+    check(shift in (4,5,6),'Unknown exposure')
     check(samples.ndim==2 and samples.shape[1]==8 and len(samples)>0 and np.isfinite(samples).all(),'Body projections')
     tick,key,phase,x,z,dx,dz,gap=samples.T
     idx=tick.astype(np.int64)-1

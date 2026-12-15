@@ -8,7 +8,7 @@ SOURCE=ROOT/'regional/show/src'
 STAGE=ROOT/'build/regional/city/spine'
 
 def configure(src, shift=4):
-    if shift not in (4,5):raise ValueError('Unsurveyed stroke')
+    if shift not in (4,5,6):raise ValueError('Unsurveyed stroke')
     # Stop if a future demo solver no longer matches the reviewed configuration.
     for old,new in (('Count=68, Steps=416','Count=136, Steps=416'),
                     ('Shift=5.0,Tire=.323',f'Shift={shift}.0,Tire=.09'),

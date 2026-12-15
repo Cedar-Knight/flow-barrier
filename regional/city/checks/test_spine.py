@@ -35,6 +35,21 @@ class RailProof(unittest.TestCase):
                 if action=='RETURN_WITHDRAW':back=True
         return ledger,protected,scheduled,events
 
+    def test_centre_stroke(self):
+        q=np.arange(417)[:,None]/416
+        s=1-np.abs(np.linspace(-1,1,137))
+        def curve(t):
+            x=np.clip(t,0,1)
+            return 6*x**5-15*x**4+10*x**3
+        z=6*(.92*curve((q-.585*(s+s*s-s**3))/.415)+.08*curve(q))
+        x=np.column_stack([np.zeros(417),np.sqrt(4-np.diff(z,axis=1)**2).cumsum(axis=1)])
+        x-=x[:,68:69].copy()
+        chain=np.stack([x-575,np.full_like(x,286),z-320.3123],axis=2)
+        links=[dict(segment=j,slot=7,positive=0,ax=-657+82*i,bx=-739+82*i,az=-315.8123,bz=-315.8123)
+               for i,j in enumerate((35778,5620,35006,2739))]
+        self.assertEqual(rail.geometry(chain,links,6)['shift_m'],6)
+        with self.assertRaises(ValueError):rail.geometry(chain,links,5)
+
     def test_opposite_stroke(self):
         # Solve the nominal flat 5 m configuration independently, then rotate.
         base=np.linspace(-1,1,137)
@@ -92,7 +107,10 @@ class RailProof(unittest.TestCase):
     def test_profile_marks(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            for item,width in [('inset-v2',5),('surveyed-v1',4),('v3',None)]:
+            (Path(d)/'rail.txt').write_text('centre-v3')
+            with self.assertRaises(ValueError):rail.profile(Path(d))
+            (Path(d)/'end-guard.txt').write_text('terminal-v1')
+            for item,width in [('centre-v3',6),('inset-v2',5),('surveyed-v1',4),('v3',None)]:
                 (Path(d)/'rail.txt').write_text(item)
                 if width:self.assertEqual(rail.profile(Path(d)),width)
                 else:

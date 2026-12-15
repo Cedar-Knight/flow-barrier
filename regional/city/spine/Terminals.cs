@@ -10,9 +10,9 @@ namespace TidalCity {
                 throw new Exception("Missing terminal screen profile");
             foreach(var l in street.links)
                 if(l.slot!=7||l.all[5]==0)throw new Exception("Unsuitable frontage");
-            intent=Open("intent");
+            intent=Open("curb-screen");
             intent.WriteLine("tick,state,returning,step,units,path_pending,screen,terminals,blocked");
-            terminalLog=Open("terminals");
+            terminalLog=Open("curb-ends");
             terminalLog.WriteLine("tick,unit,index,count,next,segment,slot,offset");
         }
         // Preliminary clearance only. A terminal in the neighbouring lane
