@@ -93,6 +93,9 @@ def result(folder,out):
     x['turn_limit']=int((folder/'turn-limit.txt').is_file())
     x['west_inlet']=int((folder/'west-inlet.txt').is_file())
     x['rail']=int((folder/'rail.txt').is_file())
+    x['rail_profile']=(folder/'rail.txt').read_text().strip() if x['rail'] else ''
+    x['arrival_gate']=int((folder/'arrivals.txt').is_file())
+    x['film']=int((folder/'film.txt').is_file())
     x['channel']=int((folder/'channel.txt').is_file())
     x['curb_freeze']=int((folder/'curb-freeze.txt').is_file())
     to_json(out/'account.json',x)

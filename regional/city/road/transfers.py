@@ -1,6 +1,6 @@
 """Audit mid-corridor lane changes independently of full passage qualification.
 
-Restricted to the four-link forward test. A transfer is a consecutive pair
+Use either orientation of the four links. A transfer is a consecutive pair
 of eight-tick lane assignments through a junction inside the divider span.
 It is not evidence of a collision.
 """
@@ -10,7 +10,8 @@ import numpy as np
 from prove import rows,rows_out,read_vehicles,check,digest,EVID,RUNS
 from inside import SEG
 
-def detect(data,start,stop):
+def detect(data,start,stop,loan=7):
+    check(loan in (6,7),'Unsuitable inner slot')
     mask=(data['t']>start)&(data['t']<=stop)&np.isin(data['segment'],SEG)
     z=data[mask]
     # Sort on lifetime and observation time. Vehicle slots may be reused.
@@ -18,7 +19,7 @@ def detect(data,start,stop):
     left=z[:-1];right=z[1:]
     def interior(r):return (r['x10']>=-7110)&(r['x10']<=-4390)
     valid=(left['identity']==right['identity'])&((right['t']-left['t'])==8)&(left['slot']!=right['slot'])
-    pair=valid&((left['slot']==7)|(right['slot']==7))&(interior(left)|interior(right))
+    pair=valid&((left['slot']==loan)|(right['slot']==loan))&(interior(left)|interior(right))
     pair&=np.isin(left['slot'],[4,5,6,7])&np.isin(right['slot'],[4,5,6,7])
     return zip(left[pair],right[pair])
 
@@ -26,7 +27,12 @@ def account(name):
     p=EVID/'street'/name
     run=RUNS/name
     info=json.loads((p/'account.json').read_text())
-    check(info['site']=='35778 5620 35006 2739' and info['completed'] and info['opened'],'Wrong road or phase')
+    west=(run/'reverse.txt').is_file()
+    loan,donor=(6,4) if west else (7,5)
+    order=tuple(map(int,info['site'].split()))
+    check(order==(SEG[::-1] if west else SEG) and info['completed'] and info['opened'],'Wrong road or phase')
+    check(bool(info.get('reverse',False))==west and
+          all(int(r['slot'])==loan for r in rows(run/'strip.csv')),'Loan orientation')
     until=next((int(r['tick']) for r in rows(run/'actions.csv') if r['action']=='RETURN_WITHDRAW'),info['planned'])
     check('return_withdrawn' not in info or (info['return_withdrawn'] or info['planned'])==until,'End of loan')
     audit=json.loads((p/'audit.json').read_text())
@@ -36,7 +42,7 @@ def account(name):
     lives={int(r['identity']):models[int(r['model'])] for r in rows(run/'life.csv') if r['kind']=='enter'}
     observed=read_vehicles(run)
     details=[]
-    for prior,later in detect(observed,int(info['opened']),int(until)):
+    for prior,later in detect(observed,int(info['opened']),int(until),loan):
         ident=int(prior['identity'])
         check(ident>0 and prior['vehicle']==later['vehicle'],'Invalid lifetime')
         details.append(dict(run=name,identity=ident,model=lives[ident],vehicle=int(prior['vehicle']),t=prior['t'],end=later['t'],
@@ -50,10 +56,10 @@ def account(name):
             check(result['internal_access']['traffic']['loan_transfers']==len(details),'Transfer checks disagree')
     users=[r for r in rows(p/'vehicles.csv') if r['phase']=='borrowed']
     drivers={r['identity'] for r in details}
-    summary=dict(run=name,turn_limit=int((run/'turn-limit.txt').exists()),channel=info.get('channel',0),result=info['screen_result'],
+    summary=dict(run=name,loan_slot=loan,reverse=int(west),turn_limit=int((run/'turn-limit.txt').exists()),channel=info.get('channel',0),result=info['screen_result'],
         opened=info['opened'],last=until,touched=len(users),linked=info['linked'],
-        transfers=len(details),lifetimes=len(drivers),into_loan=sum(r['slot_b']==7 for r in details),
-        from_loan=sum(r['slot_a']==7 for r in details),involving_opposite=sum(5 in (r['slot_a'],r['slot_b']) for r in details))
+        transfers=len(details),lifetimes=len(drivers),into_loan=sum(r['slot_b']==loan for r in details),
+        from_loan=sum(r['slot_a']==loan for r in details),involving_opposite=sum(donor in (r['slot_a'],r['slot_b']) for r in details))
     return summary,details
 
 def build(labels):

@@ -94,7 +94,9 @@ def analyse(folder, verify=True):
     meta['readback']=batch_audit(folder,sample,survey)
     meta.update(workers=int((folder/'workers.txt').read_text()),devices=re.findall(r'Optical worker device (.*)',survey),
         worker_cpu_ms=[float(v) for v in re.findall(r'Worker CPU ms=([0-9.]+)',survey)],
-        model_manifest=digest(folder/'worker.json'),blocked_at_end=len(received-done),capture_rate=rate)
+        model_manifest=digest(folder/'worker.json'),blocked_at_end=len(received-done),capture_rate=rate,
+        proposals_sha256=digest(folder/'features.bin') if (folder/'features.bin').is_file() else None,
+        returned_including_warmup=len(done))
     blocks=[]
     sites=[]
     for block,budget in enumerate(counts,1):
@@ -127,15 +129,19 @@ def analyse(folder, verify=True):
             check(len(set(int(x['tick'])//8 for x in queried))==len(queried),'Double polling')
             usable,warmup,stale,gaps,early=0,0,0,0,0
             lag=[]
+            codes=['m']*expected
             for r in queried:
+                slot=(int(r['tick'])-warm)//8
                 i=int(r['index'])
                 if i<0:
                     check(not int(r['usable']),'Phantom observation')
+                    codes[slot]='n'
                     warmup+=1
                     continue
                 found=lookup_frames[i]
                 good,delay=check_poll(r,found)
                 lag.append(delay)
+                codes[slot]='v' if good else 'e' if delay<0 else 's' if delay>28 else 'i'
                 if good:
                     usable+=1
                     polling[int(r['tick'])//8]+=1
@@ -152,6 +158,7 @@ def analyse(folder, verify=True):
             errors.append((usable,missed,warmup,early,stale,gaps,passed,accepted))
             sites.append(dict(**parameters,site=site,segment=int(poses[site]['segment']),offered=len(emitted),accepted=accepted,
                 replies=len(answers),qualified_rgb=passed,boxes=sum(int(x['boxes']) for x in answers),
+                warm_replies=len(frames)-len(answers),polls=''.join(codes),
                 age_p50=metric(lag),age_p95=metric(lag,95),gap_p95=metric(spacing,95),
                 expected=expected,usable=usable,missed=missed,no_result=warmup,ahead=early,stale=stale,insufficient=gaps,
                 availability_pct=pct(usable,expected),sampling_pct=pct(passed,(t1-warm)/interval)))

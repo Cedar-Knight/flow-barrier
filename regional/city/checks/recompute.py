@@ -8,6 +8,8 @@ import csv
 import json
 import hashlib
 import math
+from fractions import Fraction
+from itertools import combinations
 from pathlib import Path
 from statistics import median,fmean
 from collections import Counter
@@ -107,6 +109,86 @@ def results():
         print(f"{a} -> {b}    {case['result']}    city {float(case['city_pp']):+.3f} pp    road {float(case['corridor_pp']):+.3f} pp    {n} passage records including sensitivity checks")
     return selected
 
+def clearance():
+    folder=E/'street'
+    data=table(folder/'wait_checks.csv')
+    causes=table(folder/'wait_causes.csv')
+    runs={r['run']:r for r in table(folder/'exchange_times.csv') if r['open'] and
+          (folder/r['run']/'verification.json').is_file()}
+    check({x['run'] for x in data}=={x['run'] for x in causes}==runs.keys() and len(runs)==len(causes),'Opening scan roster')
+    for row in causes:
+        name=row['run']
+        source=runs[name]
+        begin,finish=int(source['withdraw']),int(source['open'])
+        polls=[p for p in data if p['run']==name]
+        check([int(r['tick']) for r in polls]==list(range(begin+32,finish+1,32)) and
+              (begin,finish,finish-begin,len(polls))==tuple(int(row[k]) for k in ('withdraw','opening','delta','scans')),
+              'Opening clock')
+        owners={int(t['tick']):t for t in table(folder/name/'holders.csv')}
+        classes=Counter()
+        reserved=[]
+        census=[]
+        for s in polls:
+            tick=int(s['tick'])
+            path=int(s['reservations'])
+            body=any(int(s[k]) for k in ('physical','current','parked'))
+            if path:reserved.append(tick)
+            kind=('signal' if s['available']=='0' else 'unresolved' if int(s['pending'])+int(s['unknown']) else
+                  ('path_and_body' if path else 'body_only') if body else 'path_only' if path else 'clear_at_poll')
+            check(kind==s['kind'],'Unmatched veto class')
+            classes[kind]+=1
+            if tick%256==0:
+                holder=owners[tick]
+                check(int(holder['path_units'])==path and s['vehicles']==holder['vehicle_slots'] and
+                      s['services']==holder['service_lifetimes'],'Owner census mismatch')
+                if path:census.append(int(s['services'])>0)
+            else:check(s['vehicles']==s['services']=='','Between-census data')
+        for k in ('path_only','path_and_body','body_only','unresolved','signal','clear_at_poll'):
+            check(classes[k]==int(row[k]),'Veto class count')
+        near(100*classes['path_only']/len(polls),row['path_only_pct'],.000051)
+        check(row['last_route']==(str(max(reserved)) if reserved else '') and
+              (sum(census),len(census))==(int(row['with_service']),int(row['owner_polls_with_routes'])),'Reservation timeline')
+    print(f"Opening scans   {len(data):,} samples in {len(causes)} runs")
+
+def release():
+    street=E/'street'
+    cycles=table(street/'green_cycles.csv')
+    observations=table(street/'exit_positions.csv')
+    totals=table(street/'exit_queue.csv')
+    expected={x[arm] for x in table(street/'study.csv') for arm in ('trial','control')}
+    check({v['run'] for v in cycles}==expected and len(totals)==2*len(expected),'Study runs')
+    outcomes=Counter()
+    for row in observations:
+        complete=int(row['observed'])==41 and row['last_tick']==row['t_close']
+        a,b=float(row['final_m']),float(row['final_offset'])
+        expected_result='unknown' if not complete else 'beyond' if a<0 or abs(b)>9 else 'upstream' if a>=60 else (
+             'still' if int(row['final_speed_100'])<10 else 'moving_inside')
+        check(expected_result==row['outcome'] and 0<=float(row['first_m'])<60,'Final position')
+        outcomes[expected_result]+=1
+    index=set()
+    for c in cycles:
+        key=c['run'],c['t_open']
+        check(key not in index and int(c['t_close'])-int(c['t_open'])==320,'Green interval')
+        index.add(key)
+        group=[r for r in observations if (r['run'],r['t_open'])==key]
+        check(len(group)==int(c['before'])==len({r['identity'] for r in group}),'Waiting population')
+        for result in ('beyond','upstream','unknown','moving_inside','still'):
+            check(int(c[result])==sum(r['outcome']==result for r in group),'Follow-up class')
+    check(len(observations)==sum(int(r['before']) for r in cycles),'Window accounting')
+    for name in expected:
+        selected=[r for r in cycles if r['run']==name]
+        poses=[int(r['t_open']) for r in selected]
+        check(poses==list(range(1184,32768-320+1,1504)),'Complete green interval count')
+        for mode in ('all','loan'):
+            result,=[r for r in totals if r['run']==name and r['phase']==mode]
+            subset=[r for r in selected if mode=='all' or r['phase']==mode]
+            check(len(subset)==int(result['cycles']) and
+                  sum(int(r['before'])>0 and not int(r['end']) for r in subset)==int(result['cleared']) and
+                  sum(int(r['before']) for r in subset)==int(result['near_before']),'Light phase totals')
+            red,green=int(result['red_near']),int(result['green_near'])
+            if red+green:near(100*red/(red+green),result['red_fraction_pct'],.00051)
+    print(f"West exit   {len(cycles)} greens   {outcomes['beyond']} of {len(observations)} waiting observations outside at green end")
+
 def playback(selected):
     path=E/'view'
     player=read(path/'current.json')
@@ -145,6 +227,15 @@ def playback(selected):
     print(f"Signed changes   {steps} intervals x {n} road segments    {n*steps:,} cells")
     if 'overview' in player:
         whole(pair,player,hashlib.sha256(packed.tobytes()).hexdigest())
+        if player.get('breakdown'):
+            sys.path.insert(0,str(CITY/'view'))
+            from direction_check import verify
+            screen=path/player['overview']
+            stats=verify(pair,E/'street'/pair.name,screen,[player['control'],player['trial']])
+            seen=read(screen/'view.json')['directions']
+            check(all(seen[k]==v for k,v in stats.items()) and stats['file']==player['directions_sha256'] and
+                  stats['details']==player['direction_spec'],'Directions not bound to selected view')
+            print('Directional cells   ',stats['cells'],'    full-run values   ','  '.join(stats['labels']))
     return player
 
 def whole(pair,player,windows):
@@ -245,10 +336,55 @@ def rail_motion(folder):
           (not proof['mechanism_verified'] or rail['verified']),'Rail acceptance')
     print(f"{folder.name}   {sum(counts)} steps    {hits} vehicle-tick overlaps    accepted {proof['mechanism_verified']}")
 
+def parking(folder):
+    status=read(folder/'parking.json')
+    actions={int(v['tick']):v for v in table(folder/'actions.csv') if v['old']!=v['new']}
+    old={}
+    closed=set()
+    for r in table(folder/'parked_slots.csv'):
+        delay=int(r['offset'])
+        t=int(r['tick'])-delay
+        key=t,delay
+        check(t in actions and delay in (0,1,32) and key not in closed,'Parking clock')
+        check(r['state']==actions[t]['new' if delay else 'old'],'Parking timing')
+        slots=old.setdefault(key,{})
+        if int(r['id'])==0:
+            check(len(slots)==int(r['count']),'Incomplete parked census')
+            closed.add(key)
+            continue
+        identity=tuple(int(r[k]) for k in ('id','model','owner'))
+        check(identity[0]>0 and not any(x[0]==identity[0] for x in slots),'Repeated parked slot')
+        slots[identity]=tuple(float(r[k]) for k in 'xyz')
+    check(closed=={(t,d) for t in actions for d in (0,1,32)},'Parking snapshots')
+    lost=added=moved=before=0
+    changed=table(folder/'parked_changes.csv')
+    check(len(changed)==len(actions)*2,'Parking table coverage')
+    for t in actions:
+        original=old[t,0]
+        before+=len(original)
+        for delay in (1,32):
+            current=old[t,delay]
+            matched=original.keys() & current.keys()
+            shifts=[math.dist(original[k],current[k]) for k in matched]
+            delta=[len(original),len(current),len(matched),len(original)-len(matched),len(current)-len(matched),sum(x>.1 for x in shifts)]
+            rec,=[r for r in changed if int(r['tick'])==t and int(r['offset'])==delay]
+            check(rec['event']==actions[t]['action'] and
+                [int(rec[k]) for k in ('initial','current','retained','lost','new','moved_10cm')]==delta,'Parking reconciliation')
+            near(max(shifts,default=0),rec['max_shift_m'])
+            if delay==1:
+                lost+=delta[3]
+                added+=delta[4]
+                moved+=delta[5]
+    check(status==dict(changes=len(actions),baseline_observations=before,lost_next_tick=lost,
+        added_next_tick=added,moved_next_tick=moved,verified=bool(before and len(actions)==6 and not(lost or moved))),
+        'Parking outcome')
+    print(f"{folder.name}   {before} parked observations   lost {lost}   shifted {moved} at next tick")
+
 def rails():
     folders=[p.parent for p in sorted((E/'street').glob('*/rail.json')) if (p.parent/'verification.json').exists()]
     check(folders,'Missing rail evidence')
     for p in folders:rail_motion(p)
+    for file in sorted((E/'street').glob('*/parking.json')):parking(file.parent)
 
 def isolation():
     path=E/'quiet'
@@ -262,7 +398,10 @@ def isolation():
     print(f"Background launches   {len(log)}    game session restores   {meta['restored']}")
 
 def cameras():
+    sys.path.insert(0,str(CITY/'checks'))
+    from camera_replay import verify
     path=E/'eyes'
+    verify(path)
     timing=table(path/'blocks.csv')
     score=table(path/'accuracy.csv')
     for group in table(path/'envelope.csv'):
@@ -281,6 +420,31 @@ def cameras():
             check(sum(int(r[k]) for r in quality)==int(group[k]),'Observation quality')
     print(f"Camera timing   {len(timing)} blocks")
 
+def replay_pressures(records,opportunities,views):
+    index={}
+    for r in records:
+        key=int(r['end']),int(r['site'])
+        check(key not in index,'Duplicate pressure')
+        if r.get('available','1')=='1':
+            pair=(float(r['pressure_f']),float(r['pressure_b']))
+            check(all(0<=v and math.isfinite(v) for v in pair),'Invalid pressure')
+            index[key]=pair
+        else:
+            check(r['available']=='0' and not (r['pressure_f'] or r['pressure_b']),'Stale pressure')
+            index[key]=None
+    check(set(index)=={(t,k) for t in opportunities for k in views},'Timing and station count')
+    def simulate(indices):
+        for t in opportunities:
+            items=[index[t,i] for i in indices]
+            if None in items:
+                yield None
+                continue
+            x,y=[math.fsum(r)/len(items) for r in zip(*items)]
+            if max(x,y)<3 or abs(x-y)<2 or abs(x-y)<.22*max(.001,x+y):
+                yield 0
+            else:yield 1 if x>y else -1
+    return simulate
+
 def sparse():
     folder=E/'eyes/sparse'
     training=read(folder/'frozen.json')
@@ -296,14 +460,27 @@ def sparse():
         scores=evidence('scores')
         budgets=evidence('budgets')
         check(len(scores)==31 and len(windows)==94 and len(budgets)==5,'Site count')
+        times=list(range(data['begin_exclusive']+384,data['end']+1,128))
+        check([int(v['end']) for v in windows]==times,'Advisory timeline')
+        actual=replay_pressures(evidence('reference'),times,(0,1,3,4))
+        simulated=replay_pressures(evidence('rgb'),times,range(5))
         truth=[int(v['ref']) for v in windows]
+        check(truth==list(actual((0,1,3,4))),'Reference votes')
+        order={}
         for row in scores:
+            group=tuple(map(int,row['slots'].split()))
+            check(len(group)==int(row['budget']) and group not in order,'Invalid site set')
             key='slots_'+row['slots'].replace(' ','')
             rgb=[int(w[key]) if w[key] else None for w in windows]
             check(row['selected']==str(int(row['slots'].split()==list(map(str,data['selected']['0'])))),'Choice')
             joint=Counter(zip(truth,rgb))
-            avg=fmean(joint[k,k]/n for k,n in Counter(truth).items())
+            check(rgb==list(simulated(group)),'Image votes')
+            support=Counter(truth)
+            avg=sum(Fraction(joint[k,k],n) for k,n in support.items())/len(support)
             near(avg*100,row['balanced_pct'],.000051)
+            order[group]=(-avg,int(row['reverse']),int(row['false_action']),len(group),group)
+            check(str(avg)==row['exact'] and int(row['correct_active'])==joint[1,1]+joint[-1,-1] and
+                int(row['active'])==support[1]+support[-1],'Active vote counts')
             check(joint[-1,1]+joint[1,-1]==int(row['reverse']) and
                   joint[0,1]+joint[0,-1]==int(row['false_action']) and
                   sum(x==y for x,y in zip(truth,rgb))==int(row['agreement']) and
@@ -311,14 +488,141 @@ def sparse():
         for row in budgets:
             eligible=[x for x in scores if x['budget']==row['budget']]
             near(fmean(float(x['balanced_pct']) for x in eligible),row['random_balanced_pct'],.000051)
-        evidence('rgb');evidence('reference')
+        check(set(order)=={s for n in range(1,6) for s in combinations(range(5),n)},'Missing configurations')
+        if data is training:
+            selected={str(k):list(min((s for s in order if not k or len(s)==k),key=order.get)) for k in range(6)}
+            check(selected==training['selected'],'Ranking or tie rule changed')
         item,=[v for v in scores if v['selected']=='1']
-        print(f"{data['run']}   slots {item['slots']}   {item['agreement']} of {len(windows)} correct    balanced {item['balanced_pct']}%")
+        print(f"{data['run']}   slots {item['slots']}   {item['agreement']} of {len(windows)} correct   active {item['active']}   false {item['false_action']}   missing {item['missing']}")
+    verify_repeat(folder,training,test)
+    verify_horizons(folder,training,test)
+
+def verify_repeat(folder,train,test):
+    report=read(folder/'early_repeat.json')
+    retry=read(folder/'reload.json')
+    check(retry['scored']==report['run']==test['run'] and report['selected']==test['selected']['0'] and
+          report['frozen']==test['frozen'] and report['primary']==sha(folder/'holdout.json') and
+          retry['failed'] not in (train['run'],test['run']) and retry['scored_ticks']==12288,'Reload mismatch')
+    for side in ('votes','scores'):
+        check(report[side]==sha(folder/('early_repeat_'+side+'.csv')),'Changed early repeat')
+    early=table(folder/'early_repeat_votes.csv')
+    old=table(folder/(train['run']+'_votes.csv'))
+    scores=table(folder/'early_repeat_scores.csv')
+    check(len(scores)==31 and len(early)==len(old)==94 and all(
+       a['end']==b['end'] and a['first_ref']==b['ref'] for a,b in zip(early,old)),'Early window coverage')
+    record,=[r for r in scores if r['selected']=='1']
+    key='slots_'+''.join(str(k) for k in report['selected'])
+    actual=[int(r['ref']) for r in early]
+    observed=[int(r[key]) if r[key] else None for r in early]
+    for metric,value in dict(active=94-actual.count(0),missing=observed.count(None),
+            correct_active=sum(x==y and x!=0 for x,y in zip(actual,observed)),
+            agreement=sum(x==y for x,y in zip(actual,observed)),
+            false_action=sum(x==0 and y in (-1,1) for x,y in zip(actual,observed))).items():
+        check(value==report['results'][metric]==int(record[metric]),'Early repeat '+metric)
+    print(f"Early period in new load   {record['correct_active']} of {record['active']} active   {record['false_action']} false")
+
+def verify_horizons(folder,train,test):
+    results=table(folder/'horizons.csv')
+    check(len(results)==14,'Duration comparison')
+    for trial in (train,test):
+        name=trial['run']
+        choices=table(folder/(name+'_votes.csv'))
+        actual=[int(q['ref']) for q in choices]
+        events=[]
+        for i,value in enumerate(actual):
+            if value and (i==0 or value!=actual[i-1]):events.append([])
+            if value:events[-1].append(i)
+        for policy,key in [('neutral',None),('ends','slots_01'),('all','slots_01234'),
+                           ('selected','slots_'+''.join(map(str,trial['selected']['0'])))]:
+            raw=[(int(x[key]) if x[key] else None) if key else 0 for x in choices]
+            for k in ([1,2] if key else [1]):
+                row,=[r for r in results if r['run']==name and r['views']==policy and int(r['persistence'])==k]
+                calls=raw if k==1 else [None if x is None else x if i and raw[i-1]==x else 0 for i,x in enumerate(raw)]
+                measured=dict(active=sum(x!=0 for x in actual),calls=sum(x in (-1,1) for x in calls),
+                    missing=calls.count(None),correct_active=sum(a==b and a!=0 for a,b in zip(actual,calls)),
+                    reverse=sum(a==-b for a,b in zip(actual,calls) if a and b),
+                    false_action=sum(not a and b in (-1,1) for a,b in zip(actual,calls)),
+                    all_correct=sum(a==b for a,b in zip(actual,calls)),episodes=len(events),
+                    observed_max_ticks=max([0]+[len(s)*128 for s in events]))
+                check(all(int(row[tag])==n for tag,n in measured.items()),'Duration accounting')
+
+def verify_spells():
+    folder=E/'siting'
+    values=table(folder/'wait_bins.csv')
+    records=table(folder/'spells.csv')
+    result=table(folder/'persistence.csv')
+    check(len(result)==70 and len(records)==140 and len(values)==4480,'Road census size')
+    def longest(bits):
+        maximum=run=0
+        for x in bits:
+            run=run+256 if x else 0
+            maximum=max(run,maximum)
+        return maximum
+    groups={};lengths={}
+    for r in values:groups.setdefault((r['run'],r['site'],r['direction']),[]).append(r)
+    for s in records:
+        key=s['run'],s['site'],s['direction']
+        a=groups.pop(key)
+        check([int(v['end']) for v in a]==list(range(256,8193,256)),'Road bin clock')
+        delta=[int(v['near'])-int(v['opposed_near']) for v in a]
+        enough=[int(v['onward'])>=8 and 100*int(v['onward_near'])<=35*int(v['onward']) for v in a]
+        check(all(32*float(v['margin'])==n and
+             v['receiver']==(str(int(good)) if int(v['onward'])>=8 else '') for v,n,good in zip(a,delta,enough)),'Downstream gate')
+        measured=dict(positive=longest(x>0 for x in delta),one=longest(x>=32 for x in delta),
+                      two=longest(x>=64 for x in delta),one_with_receiver=longest(
+                          q and x>=32 for x,q in zip(delta,enough)))
+        check(all(int(s[k])==v for k,v in measured.items()),'Wait duration')
+        lengths[key]=measured
+    for r in result:
+        v=[lengths.pop((name,r['site'],r['direction'])) for name in ('quietB','quietC')]
+        check(all(int(r[k+'_both'])==min(a[k] for a in v) for k in v[0]),'Wait repeat')
+    check(not lengths and not groups,'Unpaired site')
+    print('Untreated road screen   70 directions   longest repeated excess with receiver',
+          max(int(r['one_with_receiver_both']) for r in result),'ticks')
+
+def inspect_rejection(clip):
+    options=(E/'film').glob('*/inspection.json')
+    h=sha(clip)
+    receipt,=[p for p in options if read(p)['video_sha256']==h]
+    m=read(receipt)
+    folder=receipt.parent
+    street=E/'street'/folder.name
+    proof=read(street/'verification.json')
+    raw=read(folder/'film.json')
+    require_index=folder/'inspection_frames.csv'
+    check(m['purpose']=='rejected-static-envelope-v1' and m['run']==folder.name and
+          sha(require_index)==m['index'] and sha(street/'verification.json')==m['proof'] and
+          raw['digest']==m['source_sha256'] and not raw['partial'] and not proof['mechanism_verified'],
+          'Rejected film provenance')
+    check(proof['rail']['movement']['on_ticks']==832 and proof['rail']['body']['contact_while_advancing']==0 and
+          proof['vehicles']['borrowed']['linked']>0,'Invalid separate inspection')
+    hits=table(street/'rail_contacts.csv')
+    source=table(require_index)
+    check(len(source)==m['decoded'] and len(hits)==m['episodes'] and len(hits)>0 and
+          sum(int(r['samples']) for r in hits)==proof['rail']['body']['contacts'] and
+          all(int(r['advancing'])==0 for r in hits),'Incomplete diagnostic index')
+    check(all(i==int(r['frame']) and 0<=int(r['source_frame'])<raw['frames'] for i,r in enumerate(source)) and
+          all((float(a['tick'])<float(b['tick']) and int(a['source_frame'])<int(b['source_frame']))
+          for a,b in zip(source,source[1:])),'Diagnostic film order')
+    flags={i for i,r in enumerate(source) if int(r['flag'])==1}
+    want=set()
+    for event in hits:
+        begin,end=int(event['begin']),int(event['end'])
+        show={i for i,x in enumerate(source) if begin<=float(x['tick'])<end+1}
+        check(end-begin+1==int(event['samples']) and show,'Missing static event')
+        want.update(show)
+    check(all(r['flag'] in ('0','1') for r in source) and flags==want and len(flags)==m['frames_with_flag'],
+          'Incident marking mismatch')
+    print(f"Rejected film   {len(hits)} episodes   {len(flags)} marked frames   excluded from playback evidence")
 
 def media(player):
     view=E/'view'
     for name,label in (('clip01','AA'),(player['clip'],'AB')):
         check(sha(OUT/f'Tidal-City-{label}.mp4')==read(view/name/'video.json')['video_sha256'],'Replay video '+label)
+    screen=read(view/player['overview']/'view.json')
+    for index,suffix in ((2,'Overview'),(5,'Corridor')):
+        ref,=[r for r in screen['stills'] if r['name']==f'view-{index}.png']
+        check(sha(OUT/f'Tidal-City-{suffix}.png')==ref['sha'],'Full-run picture '+suffix)
     choices=list((E/'film').glob('*/highlight.json'))
     film=OUT/'Tidal-City-Street.mp4'
     if film.exists():
@@ -330,6 +634,8 @@ def media(player):
         check(len(source)==receipt['decoded'] and all(int(p['frame'])==i for i,p in enumerate(source)) and
               all(float(a['tick'])<float(b['tick']) for a,b in zip(source,source[1:])),'Clip sequence')
         print(f"Street video   {len(source)} chronological source frames")
+    diagnostic=OUT/'Tidal-City-Inspection.mp4'
+    if diagnostic.exists():inspect_rejection(diagnostic)
     print("A/A and A/B video checksums match")
 
 if __name__=='__main__':
@@ -337,6 +643,9 @@ if __name__=='__main__':
     cli.add_argument('--media',action='store_true',help='Also check the locally encoded clips')
     options=cli.parse_args()
     choice=results()
+    release()
+    clearance()
+    verify_spells()
     viewer=playback(choice)
     rails()
     isolation()
