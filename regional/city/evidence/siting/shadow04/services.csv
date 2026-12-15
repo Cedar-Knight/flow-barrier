@@ -1,0 +1,4 @@
+site,building,ai,station_m,lateral_m,cached_access,queried_road,near,road_match
+2,10196,FireStationAI,72.0,-32.0,0,,1,0
+2,10905,PoliceStationAI,32.0,-32.0,0,,1,0
+2,47400,HospitalAI,116.0,-32.0,0,,1,0

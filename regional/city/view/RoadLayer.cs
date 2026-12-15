@@ -27,7 +27,7 @@ namespace TidalCity {
         internal readonly int[] focus;
         internal readonly Vector3 left,right;
         internal readonly float length;
-        internal readonly string focusName;
+        internal readonly int[] focusSegments;
         private readonly List<Vector3> district=new List<Vector3>();
         internal readonly Color selectedColor=new Color32(63,196,239,255);
         internal readonly Color clear,busy,blocked,unknown;
@@ -69,7 +69,7 @@ namespace TidalCity {
             var links=Array.ConvertAll(inputFocus[0].Split(' '),int.Parse);
             var nodes=Array.ConvertAll(inputFocus[1].Split(' '),ushort.Parse);
             length=F(inputFocus[2]);
-            focusName=string.Join("  ·  ",inputFocus[0].Split(' '));
+            focusSegments=links;
             if(nodes.Length!=links.Length+1||links.Length<2||length<=0||district.Count==0)
                 throw new Exception("Invalid study road");
             left=net.m_nodes.m_buffer[nodes[0]].m_position;
@@ -126,10 +126,9 @@ namespace TidalCity {
             RenderManager.RegisterRenderableManager(this);
         }
         private static Color Opaque(Color c){c.a=1;return c;}
-        internal string StudyValues(){
-            return string.Join("   /   ",Array.ConvertAll(focus,delegate(int i){
-                int n=map[selected][i];return n<0?"—":(n*.1f).ToString("F1",Host.Inv)+"%";
-            }));
+        internal string StudyValue(int index){
+            int n=map[selected][focus[index]];
+            return n<0?"—":(n*.1f).ToString("F1",Host.Inv)+"%";
         }
         internal string Extent(Camera camera){
             float x0=1,y0=1,x1=0,y1=0;

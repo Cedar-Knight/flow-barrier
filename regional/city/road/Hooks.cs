@@ -40,11 +40,28 @@ namespace TidalCity {
         partial void EndReplay();
     }
     internal sealed partial class Export {
+#if CITY_PHASES
+        private Ends phasesAtEnds;
+#endif
         partial void SetupSite(){
             Host.FirstGameFrame=(int)Singleton<SimulationManager>.instance.m_currentFrameIndex;
             OpenStreetFiles();
+            SurveyBuildings();
+#if CITY_PHASES
+            phasesAtEnds=new Ends(street);
+#endif
         }
-        partial void SampleSite(){StreetStep();}
-        partial void StopSite(){CloseStreetFiles();}
+        partial void SampleSite(){
+#if CITY_PHASES
+            phasesAtEnds.Step(tick);
+#endif
+            StreetStep();
+        }
+        partial void StopSite(){
+#if CITY_PHASES
+            if(phasesAtEnds!=null)phasesAtEnds.Dispose();
+#endif
+            CloseStreetFiles();
+        }
     }
 }

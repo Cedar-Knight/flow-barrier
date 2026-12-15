@@ -7,7 +7,7 @@ using UnityEngine;
 namespace TidalCity {
     internal sealed partial class Export {
         private StreamWriter repaths;
-        private bool repath,shadow,moving,verifyTarget;
+        private bool repath,shadow,moving,verifyTarget,stable;
         private struct Approach {
             public int tick;
             public uint id,path,target;
@@ -29,7 +29,8 @@ namespace TidalCity {
             repath=File.Exists(Host.FileAt("repath.txt"));
             shadow=File.Exists(Host.FileAt("shadow.txt"));
             var setting=File.ReadAllText(Host.FileAt("eligibility.txt")).Trim();
-            verifyTarget=setting=="Verified";
+            stable=setting=="Stable";
+            verifyTarget=setting=="Verified"||setting=="Civil"||stable;
             moving=setting=="Moving"||verifyTarget;
             int n=Singleton<VehicleManager>.instance.m_vehicles.m_buffer.Length;
             lastObserved=new uint[n];heldSince=new int[n];
@@ -83,6 +84,7 @@ namespace TidalCity {
             int sent=0;
             for(ushort i=1;i<cars.Length&&sent<64;i++){
                 var v=cars[i];
+                if(stable&&(v.m_flags&(Vehicle.Flags.Congestion|Vehicle.Flags.Stopped|Vehicle.Flags.Arriving))!=0)continue;
                 if(generation[i]==0||tick-heldSince[i]<256||called.Contains(generation[i])||v.m_leadingVehicle!=0||v.m_cargoParent!=0||
                    v.m_path==0||v.m_pathPositionIndex==255||v.m_transportLine!=0||v.Info==null||
                    v.m_blockCounter!=0||(moving?v.GetLastFrameData().m_velocity.sqrMagnitude<.01f:(v.m_flags&Vehicle.Flags.Congestion)!=0)||
@@ -90,6 +92,15 @@ namespace TidalCity {
                    (v.m_flags&(Vehicle.Flags.Spawned|Vehicle.Flags.Created|Vehicle.Flags.Deleted|Vehicle.Flags.WaitingPath|
                                 Vehicle.Flags.Parking|Vehicle.Flags.WaitingTarget))!=(Vehicle.Flags.Spawned|Vehicle.Flags.Created))continue;
                 if(!UsesStrip(v.m_path,(v.m_pathPositionIndex>>1)+1))continue;
+                // No special-service vehicle is asked to reroute. This also
+                // excludes their trips back to the depot with the siren off.
+                if(v.Info.m_class==null||(v.m_flags&(Vehicle.Flags.Emergency1|Vehicle.Flags.Emergency2))!=0)continue;
+                switch(v.Info.m_class.m_service){
+                    case ItemClass.Service.HealthCare:
+                    case ItemClass.Service.PoliceDepartment:
+                    case ItemClass.Service.FireDepartment:
+                    case ItemClass.Service.Disaster:continue;
+                }
                 float d=float.MaxValue;
                 foreach(var e in street.links)foreach(var pt in e.witness)
                     d=Math.Min(d,Vector3.Distance(pt,v.GetLastFramePosition()));

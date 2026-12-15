@@ -16,6 +16,8 @@ def initial(folder):
     r=(folder/'street.txt').read_text().splitlines()
     start,hold,drop=map(int,r[2:])
     eligible=((start+max(128,drop)+127)//128)*128
+    # The first observation only seeds the two-sample target test.
+    if policy(folder) in ('Verified','Civil','Stable'):eligible+=128
     observed=defaultdict(list)
     for row in rows(folder/'reroutes.csv'):
         if int(row['requested'])==eligible:
@@ -38,18 +40,22 @@ def initial(folder):
     check(entries,'No candidate at the first common check')
     return (r[0],r[1],eligible,policy(folder)),entries
 
-def report(a,b,output):
+def report(a,b,output,allow_blocked=False):
     check(not (a/'shadow.txt').exists() and (b/'shadow.txt').exists(),'Place action before control')
     join,left=initial(a);same,right=initial(b)
     check(join==same,'Non-comparable screen, position or time')
+    check((a/'signals.txt').exists()==(b/'signals.txt').exists(),'Different signal plans')
     check((a/'lanes.csv').read_bytes()==(b/'lanes.csv').read_bytes(),'Lane mismatch')
     # NetSegment.Flags also carries the runtime traffic/crossing state
     # (both endpoints). Preserve and report differences in those four bits.
-    difference=[]
+    difference=[];blocked=[]
     for x,y in zip(rows(a/'segments.csv'),rows(b/'segments.csv'),strict=True):
         p,q=int(x.pop('flags')),int(y.pop('flags'))
-        check(x==y and (p^q)&~(4096|8192|16384|32768)==0,'Topology mismatch')
-        if p!=q:difference.append(dict(segment=int(x['segment']),action=p,shadow=q))
+        check(x==y and (p^q)&~(4096|8192|16384|32768|2097152)==0,'Topology mismatch')
+        row=dict(segment=int(x['segment']),action=p,shadow=q)
+        if (p^q)&2097152:blocked.append(row)
+        if (p^q)&61440:difference.append(row)
+    check(not blocked or allow_blocked,'Blocked state differs, use --allow-blocked for descriptive matching')
     shared=set(left)&set(right)
     check(shared,'No common bookings')
     items=[]
@@ -61,6 +67,7 @@ def report(a,b,output):
         items.append(item)
     outcomes=Counter((left[k]['outcome'],right[k]['outcome']) for k in shared)
     stats=dict(action=a.name,shadow=b.name,planned_tick=join[2],common_segments=join[0],screen=join[-1],signal_differences=difference,
+        blocked_differences=blocked,descriptive_only=True,
         candidates_action=len(left),candidates_shadow=len(right),matched=len(shared),
         outcomes=[dict(action=u,shadow=v,count=n) for (u,v),n in sorted(outcomes.items())])
     rows_out(output/'initial.csv',items)
@@ -72,6 +79,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('action');parser.add_argument('control')
     parser.add_argument('--out',type=Path,default=EVID/'street')
+    parser.add_argument('--allow-blocked',action='store_true')
     opt=parser.parse_args()
     for name in (opt.action,opt.control):check(name.replace('-','').replace('_','').isalnum(),'Run label')
-    report(RUNS/opt.action,RUNS/opt.control,opt.out/(opt.action+'-'+opt.control))
+    report(RUNS/opt.action,RUNS/opt.control,opt.out/(opt.action+'-'+opt.control),opt.allow_blocked)

@@ -9,7 +9,7 @@ param(
     [ValidateRange(-1,32768)][int]$Drop=-1,
     [switch]$Repath,
     [switch]$Shadow,
-    [ValidateSet('Strict','Moving','Verified')][string]$Eligibility='Verified',
+    [ValidateSet('Strict','Moving','Verified','Civil','Stable')][string]$Eligibility='Civil',
     [ValidatePattern('^[0-9,]+$')][string]$Budgets='5',
     [ValidateRange(1,8)][int]$Readers=2,
     [ValidateRange(3,16)][int]$Period=8,
@@ -18,6 +18,8 @@ param(
     [switch]$Film,
     [switch]$ThroughOnly,
     [switch]$Curb,
+    [switch]$Separate,
+    [switch]$EndSignals,
     [ValidateRange(85,3000)][int]$Rig=350,
     [ValidateRange(1,5)][int]$Workers=1,
     [ValidateSet('Near','Ranked','Distinct','Spread')][string]$Layout='Distinct',
@@ -36,7 +38,9 @@ if($Film -and ($Mode -ne 'Street' -or $Player -ne 'Graphics' -or $Speed -ne 1 -o
     throw 'Use -Film with Street Graphics speed 1 and a capture rate from 12 to 60.'
 }
 if(($Repath -or $Shadow) -and ($Mode -ne 'Street' -or ($Repath -and $Shadow))){throw 'Choose a single Street routing mode.'}
+if($Separate){$Curb=$true}
 if($Curb){$ThroughOnly=$true}
+if($EndSignals -and ($Mode -ne 'Street' -or $Site -notin @(1,2))){throw 'Manual phases need two already signalised junctions.'}
 if($ThroughOnly -and ($Mode -ne 'Street' -or $Shadow)){throw 'Use the through-lane template only on an active Street run.'}
 if($Mode -in @('Camera','View') -and $Player -eq 'Headless'){throw 'No image experiment on the Null renderer.'}
 $root=(Get-Item -LiteralPath "$PSScriptRoot\..\..").FullName
@@ -74,6 +78,13 @@ if($Mode -in @('Street','Camera','View')){
     $paths+=@("$PSScriptRoot\road")
 }
 if($Mode -eq 'View' -or $Film){$paths+=@("$PSScriptRoot\screen")}
+if($EndSignals){
+    $manager=Join-Path $Workshop 'TrafficManager.dll'
+    $core=Join-Path $Workshop 'CSUtil.Commons.dll'
+    $refs+=@('/define:CITY_PHASES',"/reference:$manager","/reference:$core")
+    $tool+=@($manager,$core)
+    $paths+=@("$PSScriptRoot\signal")
+}
 if($Curb){
     $harmony=Join-Path (Split-Path -Parent $Workshop) '2040656402\CitiesHarmony.Harmony.dll'
     $provider=Join-Path $Workshop 'CitiesHarmony.API.dll'
@@ -135,6 +146,8 @@ if($Mode -in @('Street','Camera','View')){
     if($Shadow){Set-Content "$folder\shadow.txt" -Encoding ascii -Value 'observe'}
     if($ThroughOnly){Set-Content "$folder\through.txt" -Encoding ascii -Value 'connect-false'}
     if($Curb){Set-Content "$folder\curb.txt" -Encoding ascii -Value 'require-through-connectivity'}
+    if($Separate){Set-Content "$folder\separate.txt" -Encoding ascii -Value 'exclude-sidewalk-transfer'}
+    if($EndSignals){Set-Content "$folder\signals.txt" -Encoding ascii -Value 'one-approach-at-a-time'}
     if($Mode -eq 'Street'){Set-Content "$folder\proximity.txt" -Encoding ascii -Value 'all-assigned-every-tick'}
     if($Mode -eq 'Street'){Set-Content "$folder\eligibility.txt" -Encoding ascii -Value $Eligibility}
     if($Mode -eq 'Camera'){

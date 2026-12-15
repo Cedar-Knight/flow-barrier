@@ -9,7 +9,8 @@ namespace TidalCity {
         private readonly RoadLayer layer;
         private readonly UIView view;
         private readonly UIPanel panel;
-        private readonly UILabel stamp,stops,observed,total,local,cursor,progress;
+        private readonly UILabel stamp,stops,observed,total,cursor,progress;
+        private readonly UILabel[] local;
         private readonly UISprite played;
         private readonly UIButton runA,runB,focus,earlier,later;
         internal int clicks;
@@ -68,7 +69,7 @@ namespace TidalCity {
             stops.text=(r.Share*100).ToString("F1",Host.Inv)+"%";
             observed.text=r.observed.ToString("N0",Host.Inv)+" / "+layer.count.ToString("N0",Host.Inv);
             total.text=(r.readings/32f).ToString("N0",Host.Inv);
-            local.text=layer.StudyValues();
+            for(int i=0;i<local.Length;i++)local[i].text=layer.StudyValue(i);
             int index=layer.selected%layer.steps+1;
             cursor.text="记录 "+(side==0?"A":"B")+"    "+index+" / "+layer.steps;
             progress.text="试验帧   "+r.tick.ToString("N0",Host.Inv);
@@ -124,7 +125,7 @@ namespace TidalCity {
             stamp=Text("",21,181,307,31,.96f,White);
             Text("平均在途车辆",21,216,218,28,.88f,Muted);
             total=Text("",239,215,86,29,.96f,White,true);
-            Text("近乎静止车辆占比",21,248,196,28,.93f,White);
+            Text("近乎静止样本占比",21,248,196,28,.93f,White);
             stops=Text("",213,245,112,34,1.13f,Accent,true);
             Text("样本充足路段",21,281,165,27,.88f,Muted);
             observed=Text("",174,281,150,27,.88f,White,true);
@@ -136,10 +137,16 @@ namespace TidalCity {
             Text("观测不足",55,367,274,30,.86f,Muted);
             Patch(new Color32(143,172,189,95),15,402,316,1);
             Patch(layer.selectedColor,22,422,24,13);
-            Text("试验路段",55,411,165,32,.92f,White);
+            Text("试验路段  ·  静止占比",55,411,202,32,.90f,White);
             Text(layer.length.ToString("F0",Host.Inv)+" m",205,411,118,32,.93f,Accent,true);
-            Text(layer.focusName,22,442,304,27,layer.focus.Length>2?.75f:.88f,Muted);
-            local=Text("",22,467,304,30,layer.focus.Length>2?.78f:.96f,White);
+            local=new UILabel[layer.focus.Length];
+            bool compact=local.Length>2;
+            for(int i=0;i<local.Length;i++){
+                int left=compact?22+i/2*159:22;
+                int line=443+27*(i%2);
+                Text("路段 "+layer.focusSegments[i],left,line,compact?86:175,27,compact?.74f:.86f,Muted);
+                local[i]=Text("",left+(compact?83:177),line,compact?60:124,28,compact?.75f:.93f,White,true);
+            }
             earlier=Button("<",17,515,67,()=>Select(layer.Current.run,layer.selected%layer.steps-1,layer.detail));
             later=Button(">",90,515,67,()=>Select(layer.Current.run,layer.selected%layer.steps+1,layer.detail));
             focus=Button("Corridor",163,515,165,()=>Select(layer.Current.run,layer.selected%layer.steps,!layer.detail));

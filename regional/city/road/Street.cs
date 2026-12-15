@@ -168,6 +168,7 @@ namespace TidalCity {
 #if CITY_CURB
             Frontage.probe=true;
             try{
+            Frontage.CheckEdges(this,state,tick);
 #endif
             var net=Singleton<NetManager>.instance;
             string path=Host.FileAt("access.csv");

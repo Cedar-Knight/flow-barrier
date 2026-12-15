@@ -9,6 +9,8 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from audit import RUNS,EVID,audit,check,rows,write_csv,to_json,read_vehicles,digest
 from spacing import screen
+from frontage import query_audit,local_endpoints
+from phases import validate_phases
 
 VETO=('physical','parked','current','unknown','pending','reservations')
 def nonempty(r):return any(int(r[k]) for k in VETO)
@@ -119,6 +121,7 @@ def safety(folder,allow_cancel=False):
 def reroutes(folder):
     requests={};observed=defaultdict(list)
     policy=(folder/'eligibility.txt').read_text().strip() if (folder/'eligibility.txt').is_file() else 'legacy'
+    special={r['id'] for r in rows(folder/'fleet.csv') if r['name'] in ('Ambulance','Fire Truck','Police Car','Hearse')}
     seen=set()
     for r in rows(folder/'reroutes.csv'):
         key=(r['requested'],r['identity'])
@@ -127,8 +130,12 @@ def reroutes(folder):
             if policy!='legacy':
                 check(r['identity'] not in seen and float(r['distance'])>=150 and int(r['tracked_age'])>=256 and r['block']=='0','Duplicate or unqualified repath')
                 seen.add(r['identity'])
-            if policy=='Verified':
+            if policy in ('Verified','Civil','Stable'):
                 check(int(r['ai_target'])!=0 and r['ai_target']==r['current_ai_target'] and float(r['advance'])>=8,'Unverified AI target or progress')
+                if policy in ('Civil','Stable'):
+                    check(r['model'] not in special and int(r['flags'])&192==0,'Emergency or service vehicle')
+                if policy=='Stable':
+                    check(int(r['flags'])&(67108864|512|2048)==0,'Congested, stopped or arriving before repath')
             requests[key]=r
         else:
             check(key in requests and r['action']=='CHECK','Missing request')
@@ -199,7 +206,7 @@ def rows_out(path,records):
     if records:
         write_csv(path,list(records[0]),([r[k] for k in records[0]] for r in records))
 
-def traversals(folder,strip,control,trace=None):
+def traversals(folder,strip,control,trace=None,ends=None):
     # The usual city observer and physical guard are different callbacks.
     # Join only at common eight-tick snapshots and require both to identify
     # the same car on the physical lane. Project coordinates independently.
@@ -216,6 +223,7 @@ def traversals(folder,strip,control,trace=None):
         coords[seg]=(prefix,a,(b-a)/np.linalg.norm(b-a),float(s['length']),slot,int(s['lane_id']))
         prefix+=float(s['length'])
     chosen={(int(r['t']),int(r['vehicle'])):r for r in cars[keep]}
+    if ends is not None:ends.extend(local_endpoints(folder,control,chosen,coords))
     paths=defaultdict(list)
     for p in rows(folder/'witness.csv'):
         t=int(p['tick']);v=int(p['vehicle'])
@@ -288,8 +296,8 @@ def examine(folder,out):
     game=audit(folder)
     control=safety(folder)
     maps,strip=mapping(folder,control)
-    traces=[]
-    actors,individual=traversals(folder,strip,control,traces)
+    traces=[];ends=[]
+    actors,individual=traversals(folder,strip,control,traces,ends)
     routing,followups=reroutes(folder)
     verdict=all(v['route_verified'] and v['entry_lanes'] and v['exit_lanes'] and v['connected'] for v in maps)
     verdict=bool(verdict and actors['borrowed']['linked']>0 and actors['borrowed']['opposed']==0
@@ -302,11 +310,18 @@ def examine(folder,out):
         to_json(out/'proximity.json',spacing)
         to_json(out/'coverage.json',scope)
         rows_out(out/'contacts.csv',contacts)
+    interior=sum(r['interior'] for r in ends)
+    access=query_audit(folder)
+    followup_ok=(routing['requests']==routing['confirmed_all'])
+    movement_ok=bool(verdict and expanded and overlap==0 and not interior)
     report=dict(schedule='scripted',guard=control,network=maps,vehicles=actors,repath=routing,
+        endpoint_rule=access,interior_endpoint_events=interior,signal_control=validate_phases(folder),
         mechanical_sequence_and_traffic=verdict,opposing_overlap_pair_samples=overlap,
-        expanded_screen=expanded,mechanism_verified=bool(verdict and expanded and overlap==0))
+        expanded_screen=expanded,movement_screen_passed=movement_ok,upstream_followup_passed=followup_ok,
+        mechanism_verified=movement_ok and followup_ok)
     rows_out(out/'vehicles.csv',individual)
     rows_out(out/'samples.csv',traces)
+    rows_out(out/'endpoints.csv',ends)
     rows_out(out/'routing.csv',followups)
     for f in ('actions','strip','routes'):
         rows_out(out/(f+'.csv'),list(rows(folder/(f+'.csv'))))

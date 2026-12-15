@@ -22,6 +22,8 @@ namespace TidalCity {
             lock(captions)captions.Enqueue(new Cue{at=at,action=action,state=state,returning=returning});
         }
         private Cue cue;
+        private int signalReturn;
+        private string displayed;
         private LiveHud live;
         private int originalRate,filmRate,images,w,h,prepared;
         private double recordedTime=-1,aimed;
@@ -53,7 +55,7 @@ namespace TidalCity {
             if(!encoder.Start())throw new Exception("No video encoder");
             feed=encoder.StandardInput.BaseStream;
             frames=new StreamWriter(FileAt("live.csv"));
-            frames.WriteLine("frame,unity,time,clock,action_t,action,state,returning,overlay,u0,v0,u1,v1");
+            frames.WriteLine("frame,unity,time,clock,action_t,action,state,returning,overlay,u0,v0,u1,v1,displayed");
             pixels=new Texture2D(w,h,TextureFormat.RGB24,false);
             StartCoroutine(RecordLive());
         }
@@ -68,9 +70,14 @@ namespace TidalCity {
             aimed=RenderTime();
             if(aimed<0)return;
             lock(captions){
-                while(captions.Count>0&&captions.Peek().at<=aimed)cue=captions.Dequeue();
+                while(captions.Count>0&&captions.Peek().at<=aimed){
+                    cue=captions.Dequeue();
+                    if(cue.action=="DROP")signalReturn=cue.at+Current.missingAt;
+                }
             }
-            live.Show((int)aimed,cue.action,cue.state,cue.returning);
+            displayed=cue.action;
+            if((displayed=="DROP"||displayed=="NO_SIGNAL")&&aimed>=signalReturn)displayed="DRAIN";
+            live.Show((int)aimed,displayed,cue.state,cue.returning);
             prepared=Time.frameCount;
         }
         private IEnumerator RecordLive(){
@@ -90,7 +97,7 @@ namespace TidalCity {
                     feed.Write(rgb,0,rgb.Length);
                     frames.WriteLine(images+","+Time.frameCount+","+aimed.ToString("R",Inv)+","+Clock+","+
                          cue.at+","+cue.action+","+cue.state+","+(cue.returning?1:0)+","+live.drawn+","+
-                         a.x.ToString("F4",Inv)+","+a.y.ToString("F4",Inv)+","+b.x.ToString("F4",Inv)+","+b.y.ToString("F4",Inv));
+                         a.x.ToString("F4",Inv)+","+a.y.ToString("F4",Inv)+","+b.x.ToString("F4",Inv)+","+b.y.ToString("F4",Inv)+","+displayed);
                     if(images%128==0)frames.Flush();
                     if(images==64||images%768==320){
                         File.WriteAllBytes(FileAt("live-"+images+".png"),pixels.EncodeToPNG());

@@ -44,6 +44,7 @@ def analyse(rows):
     byphase=defaultdict(lambda:dict(occupied_ticks=0,proximate_pairs=0,opposing_pairs=0,
                 overlap_pairs=0,opposing_overlap_pairs=0,near_20cm_pairs=0,min_axis_m=None,min_opposing_axis_m=None))
     worst={};last=0
+    spans=defaultdict(lambda:[0,None,None])
     for (t,state),items in groupby(rows,key=lambda r:(int(r['tick']),int(r['state']))):
         if t<=last or not 0<=state<=3:raise ValueError('Unordered or duplicate body group')
         last=t
@@ -70,11 +71,39 @@ def analyse(rows):
                 for name in ('min_axis_m','min_opposing_axis_m') if opposing else ('min_axis_m',):
                     if stats[name] is None or d<stats[name]:stats[name]=d
                 key=state,min(a.root,b.root),max(a.root,b.root),opposing
+                if d<0:
+                    series=spans[key]
+                    series[0]+=1
+                    if series[1] is None:series[1]=t
+                    series[2]=t
                 if key not in worst or d<worst[key]['gap_m']:
                     worst[key]=dict(tick=t,state=state,ego=a.vehicle,ego_root=a.root,other=b.vehicle,other_root=b.root,
                        opposing=int(opposing),gap_m=d,center_m=round(math.hypot(a.x-b.x,a.z-b.z),4),
                        x=a.x,z=a.z,other_x=b.x,other_z=b.z,dot=round(a.fx*b.fx+a.fz*b.fz,4))
+    for key,r in worst.items():
+        count,start,end=spans.get(key,(0,None,None))
+        r.update(overlap_pair_samples=count,first_overlap=start,last_overlap=end)
     return dict(byphase),sorted(worst.values(),key=lambda x:x['gap_m'])
+
+def locate(items,strip):
+    """Position the midpoint of the worst envelope approach on the chain chord.
+
+    Negative or >100% stations are outside the two surveyed endpoints. Both
+    extremes are deliberately kept in the evidence, including the junctions.
+    """
+    def point(r,p):
+        return (float(r[p+'x']),float(r[p+'z']))
+    a=point(strip[0],'a' if int(strip[0]['positive']) else 'b')
+    b=point(strip[-1],'b' if int(strip[-1]['positive']) else 'a')
+    dx=b[0]-a[0];dz=b[1]-a[1];length=math.hypot(dx,dz)
+    if not length>1:raise ValueError('Insufficient chord')
+    for v in items:
+        x=(v['x']+v['other_x'])*.5-a[0]
+        z=(v['z']+v['other_z'])*.5-a[1]
+        m=(x*dx+z*dz)/length
+        zone='before' if m<0 else 'after' if m>length else 'on'
+        v.update(at_chord_m=round(m,3),lateral_m=round((x*dz-z*dx)/length,3),
+                 chain_chord_m=round(length,3),zone_at_min=zone)
 
 def screen(folder):
     expanded=(folder/'proximity.txt').exists()
@@ -94,9 +123,12 @@ def screen(folder):
                 found.add((int(r['tick']),int(r['state']),int(r['vehicle'])))
             yield r
     byphase,items=analyse(read())
+    locate(items,list(records('strip.csv')))
     if expected!=found:raise ValueError('Incomplete independent occupancy join '+str((len(expected-found),len(found-expected))))
     for state,value in byphase.items():
         selected=[r for r in items if r['state']==state]
+        if sum(r['overlap_pair_samples'] for r in selected)!=value['overlap_pairs']:
+            raise ValueError('Pair total mismatch')
         value['overlap_root_pairs']=len({tuple(sorted((r['ego_root'],r['other_root']))) for r in selected if r['gap_m']<0})
         value['opposing_overlap_root_pairs']=sum(r['gap_m']<0 and r['opposing'] for r in selected)
     return byphase,items,dict(scope='all_assigned' if expanded else 'assigned_intersecting_open_phases',

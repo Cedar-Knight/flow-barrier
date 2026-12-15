@@ -1,0 +1,9 @@
+run,site,segments,lifetimes,emergency,began_on_link,ended_on_link,slot_direction_changed,any_access_proxy
+quietB,0,33685 10430,99,0,6,4,0,10
+quietB,1,23746 34988,81,3,8,5,0,13
+quietB,2,5586 26249,56,11,15,4,5,19
+quietB,3,35778 5620 35006 2739,83,3,22,10,0,32
+quietC,0,33685 10430,95,0,6,4,0,9
+quietC,1,23746 34988,84,3,9,5,0,14
+quietC,2,5586 26249,59,11,14,2,4,16
+quietC,3,35778 5620 35006 2739,91,5,24,9,0,33

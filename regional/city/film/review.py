@@ -1,0 +1,117 @@
+"""Match every frame of a silent native street recording to the control ledger.
+
+Time is the player's interpolated reference frame. Clock is the simulation
+thread and can lead the picture. Screens and decoded video are cross-checked
+after H.264 encoding. No generated traffic or post-render sensor annotations.
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter
+import csv
+from pathlib import Path
+import sys
+import cv2
+import numpy as np
+CITY=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(CITY/'road'))
+import prove as proof
+from audit import check,rows,RUNS,EVID,to_json,write_csv,digest
+
+def sequence(folder,frames):
+    events=list(rows(folder/'actions.csv'))
+    drop=int((folder/'street.txt').read_text().splitlines()[4])
+    j=0
+    state=0; name='BASE'; at=0; after=0; ret=False; sections=[]
+    previous=None
+    for idx,r in enumerate(frames):
+        tick=float(r['time'])
+        check(int(r['frame'])==idx and tick>=0 and int(r['unity'])==int(r['overlay']),'Stale or missing overlay')
+        if previous:
+            check(int(previous['unity'])<int(r['unity']) and float(previous['time'])<tick,'Frame order')
+        while j<len(events) and int(events[j]['tick'])<=tick:
+            v=events[j];j+=1
+            name=v['action'];at=int(v['tick']);state=int(v['new'])
+            if name=='DROP':after=at+drop
+            if name=='RETURN_WITHDRAW':ret=True
+        check((int(r['action_t']),r['action'],int(r['state']),bool(int(r['returning'])))==
+              (at,name,state,ret),f'Misaligned screen state {idx}')
+        display='DRAIN' if name in ('DROP','NO_SIGNAL') and tick>=after else name
+        check(r['displayed']==display,f'Misaligned fault caption {idx}')
+        u,v,x,y=[float(r[k]) for k in ('u0','v0','u1','v1')]
+        check(.01<u<x<.99 and .1<min(v,y) and max(v,y)<.9,'Off-screen road or inverted guide')
+        if idx==0 or any(r[k]!=previous[k] for k in ('displayed','state','returning')):
+            sections.append(dict(frame=idx,tick=round(tick,3),event=display,returning=int(ret),state=state))
+        previous=r
+    check(frames and j==len(events),'Video cuts off the last action')
+    return sections
+
+def decode(movie,frames,fps):
+    cap=cv2.VideoCapture(str(movie))
+    check(cap.isOpened() and abs(cap.get(cv2.CAP_PROP_FPS)-fps)<.005,'Video clock')
+    cnt=0
+    refs={int(path.stem.split('-')[-1]):path for path in movie.parent.glob('live-*.png')}
+    check(len(refs)>=2,'Missing native stills')
+    tests=[]
+    try:
+        while True:
+            ok,pix=cap.read()
+            if not ok:break
+            check(cnt<len(frames) and pix.shape==(900,1600,3),'Unexpected frame')
+            # Test every frame at low spatial resolution, and all uncompressed
+            # stills pixel by pixel. The HUD is intentionally in the picture.
+            check(pix[::12,::12,1].std()>8,'Blank or unrendered scene')
+            if cnt in refs:
+                raw=cv2.imread(str(refs[cnt]))
+                check(raw is not None and raw.shape==pix.shape,'Missing lossless sample')
+                mae=float(np.mean(cv2.absdiff(raw,pix)))
+                check(mae<8,'Frame correspondence or orientation error')
+                tests.append(dict(frame=cnt,name=refs[cnt].name,mae=round(mae,3),digest=digest(refs[cnt])))
+            cnt+=1
+    finally:
+        cap.release()
+    check(cnt==len(frames) and len(tests)==len(refs),'Short or extra encoded frames')
+    return tests
+
+def analyse(folder,out):
+    fps=int((folder/'film.txt').read_text(encoding='utf-8-sig').splitlines()[0])
+    frames=list(rows(folder/'live.csv'))
+    sections=sequence(folder,frames)
+    native=(folder/'survey.log').read_text(encoding='utf8')
+    check(f'Recorded live images={len(frames)} fps={fps}' in native,'Unfinished encoder')
+    movie=folder/'street.mp4'
+    video=decode(movie,frames,fps)
+    clock=np.array([float(r['time']) for r in frames])
+    lead=np.array([int(r['clock']) for r in frames])-clock
+    steps=np.diff(clock)
+    check(np.isfinite(steps).all() and np.min(steps)>0,'Non-contiguous video time')
+    span=int((folder/'survey.txt').read_text().splitlines()[1])
+    check(clock[0]<100 and span-100<=clock[-1]<=span+5,'Limited capture interval')
+    gallery=[]
+    control=proof.safety(folder,True)
+    if control['opened'] and control['restored']:
+        actors,cars=proof.traversals(folder,list(rows(folder/'strip.csv')),control)
+        for car in cars:
+            if not car['linked']:continue
+            start,stop=clock.searchsorted([car['first'],car['last']],side='left')
+            if stop<=start:continue
+            gallery.append(dict(phase=car['phase'],identity=car['identity'],vehicle=car['vehicle'],
+                first_tick=car['first'],last_tick=car['last'],first_frame=int(start),end_before=int(stop),
+                first_s=round(start/fps,3),end_s=round(stop/fps,3),metres=car['signed_m']))
+    summary=dict(name=folder.name,digest=digest(movie),frame_ledger=digest(folder/'live.csv'),
+        fps=fps,frames=len(frames),seconds=round(len(frames)/fps,3),
+        begin=round(clock[0],3),last=round(clock[-1],3),duration_ticks=span,
+        median_step=round(float(np.median(steps)),3),max_step=round(float(max(steps)),3),
+        max_lead=round(float(max(lead)),3),min_lead=round(float(min(lead)),3),
+        check_images=video,sections=sections,linked_lifetimes=dict(Counter(c['phase'] for c in gallery)))
+    to_json(out/'film.json',summary)
+    proof.rows_out(out/'events.csv',sections)
+    proof.rows_out(out/'vehicles.csv',gallery)
+    print({k:v for k,v in summary.items() if k not in ('sections','check_images','digest','frame_ledger')})
+    return summary
+
+if __name__=='__main__':
+    cli=argparse.ArgumentParser()
+    cli.add_argument('name')
+    args=cli.parse_args()
+    check(args.name.isalnum(),'Run name')
+    analyse(RUNS/args.name,EVID/'film'/args.name)

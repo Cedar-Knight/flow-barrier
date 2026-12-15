@@ -6,13 +6,15 @@ from collections import Counter,defaultdict
 from prove import traversals,rows_out,check,rows,safety
 from audit import audit,digest,RUNS,EVID,to_json,sound,isolation,inspect_log
 from spacing import screen
+from frontage import query_audit
+from phases import validate_phases
 
 def policy(folder):
     if not ((folder/'repath.txt').exists() or (folder/'shadow.txt').exists()):return 'none'
     setting=folder/'eligibility.txt'
     if setting.is_file():
         name=setting.read_text().strip()
-        check(name in ('Strict','Moving','Verified'),'Eligibility setting')
+        check(name in ('Strict','Moving','Verified','Civil','Stable'),'Eligibility setting')
         return name
     # Before the policy became configurable it was fixed at compilation.
     source=next(r['sha256'].upper() for r in rows(folder/'versions.csv') if r['name']=='Repath.cs')
@@ -40,6 +42,8 @@ def account(folder,output):
     route=folder/'reroutes.csv'
     terminals={int(x['identity']):x for x in rows(folder/'terminals.csv')}
     actors=defaultdict(list)
+    fleet=folder/'fleet.csv'
+    special={r['id'] for r in rows(fleet) if r['name'] in ('Ambulance','Fire Truck','Police Car','Hearse')} if fleet.exists() else set()
     if route.is_file():
         for x in rows(route):actors[int(x['identity']),int(x['requested'])].append(x)
     status=[]
@@ -54,6 +58,7 @@ def account(folder,output):
         code='retained' if still else (ends or {}).get('status','lost') if missing else 'censored'
         dist='' if not ends or int(ends['distance10'])<0 or still else int(ends['distance10'])/10
         record=dict(requested=t,identity=ident,vehicle=item['vehicle'],initial_path=item['original'],
+            service=int(item['model'] in special or bool(int(item['flags'])&192)),
             initial_target=item['target'],initial_distance=item['distance'],full=int(full),track=code,
             terminal_if_lost_m=dist,failed_samples=sum(x['same']=='1' and x['failed']=='1' for x in follow),
             od_changes=sum(x['same']=='1' and (x['new_target']!=item['target'] or x['new_source']!=item['source'] or
@@ -61,8 +66,11 @@ def account(folder,output):
             path_ready_at_256=int(still and follow[-1]['ready']=='1'),
             booked_at_256=int(still and follow[-1]['still_uses']=='1'))
         status.append(record)
-    result=dict(run=folder.name,mode='eligibility_only' if shadow else 'repath' if (folder/'repath.txt').exists() else 'natural_drain',
-        eligibility=policy(folder),
+    baseline='signal_control' if (folder/'signals.txt').is_file() else 'eligibility_only'
+    service=sum(r['service'] for r in status)
+    if policy(folder) in ('Stable','Civil'):check(not service,'Service vehicle on the reroute list')
+    result=dict(run=folder.name,mode=baseline if shadow else 'repath' if (folder/'repath.txt').exists() else 'natural_drain',
+        eligibility=policy(folder),service_vehicles=service if fleet.exists() else None,
         planned=planned,scanned_to=observed,completed=int(complete),original_at_end=int(original),
         request=int(params[2]),drop=int(params[4]),opened=events.get('OPEN'),restored=events.get('RESTORED'),
         cancelled=events.get('CANCEL_SAME_DIRECTION'),first_hold=next((int(e['tick']) for e in control if e['action']=='PROTECTED_HOLD'),None),
@@ -73,8 +81,9 @@ def account(folder,output):
         failed=sum(q['failed_samples']>0 for q in status),changed_target=sum(q['od_changes']>0 for q in status))
     if 'OPEN' in events:
         data=dict(request=int(params[2]),opened=events['OPEN'],hold=int(params[3]),restored=events.get('RESTORED',planned+1))
-        traces=[]
-        usage,witness=traversals(folder,list(rows(folder/'strip.csv')),data,traces)
+        traces=[];ends=[]
+        usage,witness=traversals(folder,list(rows(folder/'strip.csv')),data,traces,ends)
+        rows_out(output/'endpoints.csv',ends)
         rows_out(output/'vehicles.csv',witness)
         rows_out(output/'samples.csv',traces)
         result.update(borrowed_moving=usage['borrowed']['moving'],borrowed_through=usage['borrowed']['through'],
@@ -83,7 +92,16 @@ def account(folder,output):
     rows_out(output/'followup.csv',status)
     rows_out(output/'actions.csv',control)
     rows_out(output/'strip.csv',list(rows(folder/'strip.csv')))
-    result.update(proximity='unavailable',opposing_contact_ticks=None,opposing_contact_pairs=None)
+    result.update(site=' '.join(params[0].split()),hold=int(params[3]),
+                  through=int((folder/'through.txt').exists()),curb=int((folder/'curb.txt').exists()),
+                  separate=int((folder/'separate.txt').exists()),
+                  signals=int((folder/'signals.txt').exists()),local_events=sum(q['interior'] for q in ends) if 'OPEN' in events else None,
+                  proximity='unavailable',opposing_contact_ticks=None,opposing_contact_pairs=None)
+    access=query_audit(folder)
+    if access is not None:to_json(output/'access.json',access)
+    if complete:
+        phases=validate_phases(folder)
+        if phases is not None:to_json(output/'junctions.json',phases)
     if (folder/'footprints.csv').exists():
         spacing,contacts,coverage=screen(folder)
         result.update(proximity=coverage['scope'],opposing_contact_ticks=spacing.get(3,{}).get('opposing_overlap_pairs',0),

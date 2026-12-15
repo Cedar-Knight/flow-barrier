@@ -23,6 +23,8 @@ dist/
 /output/Tidal-Highlights.mp4
 /output/Tidal-Mounts.mp4
 /output/Tidal-Watch.zip
+/output/Tidal-City*.mp4
+/output/Tidal-City*.zip
 /output/.tidal-*/
 
 !/regional/show/evidence/**/session.log

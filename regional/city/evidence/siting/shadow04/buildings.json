@@ -1,0 +1,11 @@
+{
+  "axis": "line between outer node centres",
+  "buffer_m": 52,
+  "end_margin_m": 8,
+  "event_proxy": "first or last lifetime sample, or adjacent opposite slots on one segment",
+  "file": "e4c474f67ccaa3e18e8f99c3aabda150abca0c6bf1cefd5494bc5fb842b23676",
+  "missing_access": 2643,
+  "records": 2972,
+  "run": "shadow04",
+  "using_road_query": false
+}
