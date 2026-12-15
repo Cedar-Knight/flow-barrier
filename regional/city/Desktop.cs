@@ -137,6 +137,8 @@ internal static class CityDesktop {
                             }
                             if(ms>1280000)throw new TimeoutException("Check the dedicated session");
                         }
+                        if(WaitForSingleObject(pi.process,0)!=0)throw new Win32Exception();
+                        audio.ProcessEnded();
                     }
                     if(audio.Failed)failed=true;
                     if(!GetExitCodeProcess(pi.process,out exit))throw new Win32Exception();

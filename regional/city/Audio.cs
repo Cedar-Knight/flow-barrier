@@ -171,26 +171,16 @@ internal sealed class GameAudio : IDisposable {
     public void Poll(){
         if(complete)return;
         if(watch.ElapsedMilliseconds<next)return;
-        if(File.Exists(Path.Combine(dir,"quiet-end.txt"))){
-            // Keep the per-process mute throughout teardown. The Unity in-process
-            // listener stays paused as the audio objects are being destroyed.
-            string player=Path.Combine(dir,"player.log");
-            if(File.Exists(player)){
-                try{
-                    using(var f=new FileStream(player,FileMode.Open,FileAccess.Read,FileShare.ReadWrite)){
-                        f.Seek(Math.Max(0,f.Length-16384),SeekOrigin.Begin);
-                        using(var reader=new StreamReader(f)){
-                            if(reader.ReadToEnd().Contains("Simulation terminated")){Restore();return;}
-                        }
-                    }
-                }catch(IOException){}
-            }
-        }
+        // Scene shutdown precedes process exit. Keep watching the WASAPI
+        // sessions during unload, including a device/session recreation.
         try{Scan();}catch(Exception e){
             log.WriteLine(watch.ElapsedMilliseconds+","+pid+",error,-1,-1,-1,-1,"+e.HResult);
             Failed=true;
         }
         next=watch.ElapsedMilliseconds+(watch.ElapsedMilliseconds<18000&&sessions.Count==0?35:180);
+    }
+    public void ProcessEnded(){
+        if(!complete)log.WriteLine(watch.ElapsedMilliseconds+","+pid+",process_exit,-1,-1,-1,-1,-1");
     }
     void Restore(){
         if(complete)return;

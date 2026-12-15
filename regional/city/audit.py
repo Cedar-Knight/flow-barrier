@@ -44,6 +44,11 @@ def sound(folder):
           len(end)==sum(x['action']=='restore' for x in audio),'Repeated audio lease')
     check(all(r['muted']=='1' for r in owned) and not any('error' in r['action'] for r in audio),'Game session not muted')
     check(active.keys()==end.keys() and len(active)==int(audio[-1]['session']),'Open mixer lease')
+    exits=[i for i,r in enumerate(audio) if r['action']=='process_exit']
+    if exits:
+        check(len(exits)==1 and all(r['action'] in ('restore','end') for r in audio[exits[0]+1:]) and
+              not any(r['action']=='restore' for r in audio[:exits[0]]),'Restore before process exit')
+        check(all(int(r['ms'])>=int(audio[exits[0]]['ms']) for r in end.values()),'Restore time')
     for k,v in active.items():
         check(end[k]['muted']==v['original_muted'] and v['session_level']==end[k]['session_level'],'Session restore')
     q,=rows(folder/'quiet-end.txt')
@@ -57,7 +62,8 @@ def sound(folder):
         listener={k:int(notices[k]) for k in ('listeners','wakeups')}
         check(listener['listeners']>0 and listener['wakeups']>=0,'Missing notification monitor')
     return dict(checks=len(owned),sessions=len(active),restored=len(end),longest_check_gap_ms=max(gaps),
-                notification_monitor=listener,reapplications=sum(r['action']=='reapply' for r in owned),
+                notification_monitor=listener,process_exit_confirmed_before_restore=bool(exits),
+                reapplications=sum(r['action']=='reapply' for r in owned),
                 initial_mutes=[v['original_muted'] for v in active.values()],
                 first_mute_ms=int(owned[0]['ms']) if owned else None,
                 pre_mix_max=max((float(v['peak']) for v in owned),default=None),
