@@ -1,0 +1,50 @@
+using System;
+using System.IO;
+using System.Globalization;
+using ColossalFramework;
+namespace TidalCity {
+    public sealed partial class Host {
+        internal static readonly CultureInfo Inv=CultureInfo.InvariantCulture;
+        internal static volatile int FirstGameFrame;
+#if CITY_RGB
+        private CityEyes eyes;
+#endif
+        partial void StartScene(){
+#if CITY_RGB
+            if(Mode=="Camera")eyes=new CityEyes();
+#endif
+            PrepareStreet();
+#if CITY_CURB
+            if(!CitiesHarmony.API.HarmonyHelper.IsHarmonyInstalled)throw new Exception("Local CitiesHarmony is not ready");
+            Frontage.Start(Current);
+#endif
+            PrepareReplay();
+        }
+        partial void TickScene(SimulationManager sm){
+#if CITY_RGB
+            if(eyes!=null)eyes.Frame();
+#endif
+            DrawReplay();
+        }
+        partial void CloseScene(){
+#if CITY_CURB
+            Frontage.Stop();
+#endif
+#if CITY_RGB
+            if(eyes!=null)eyes.Dispose();
+#endif
+            EndReplay();
+        }
+        partial void PrepareReplay();
+        partial void DrawReplay();
+        partial void EndReplay();
+    }
+    internal sealed partial class Export {
+        partial void SetupSite(){
+            Host.FirstGameFrame=(int)Singleton<SimulationManager>.instance.m_currentFrameIndex;
+            OpenStreetFiles();
+        }
+        partial void SampleSite(){StreetStep();}
+        partial void StopSite(){CloseStreetFiles();}
+    }
+}

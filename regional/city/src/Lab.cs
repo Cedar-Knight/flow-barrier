@@ -20,6 +20,10 @@ namespace TidalCity {
                 // Runtime-only mute flags. Do not touch saved user volume settings.
                 mixer.MuteAll=true;
                 mixer.MuteRadio=true;
+                // This dedicated, muted process never consumes the audio mix.
+                // Keep the legacy game's per-render sound callback parked,
+                // including when a camera is rotated away from the main view.
+                if(Mode!=null&&mixer.enabled)mixer.enabled=false;
                 mixerFrames++;
                 if(!mixer.MuteAll||!mixer.MuteRadio)audioBad++;
             }
@@ -34,7 +38,18 @@ namespace TidalCity {
         partial void StartScene();
         partial void TickScene(SimulationManager sm);
         partial void CloseScene();
+        internal static void ConfirmAudio(string phase){
+            var path=FileAt("audio-ok.txt");
+            var written=File.GetLastWriteTimeUtc(path);
+            var age=(DateTime.UtcNow-written).TotalSeconds;
+            using(var p=Process.GetCurrentProcess()){
+                if(!File.Exists(path)||age<0||age>4||File.ReadAllText(path)!=p.Id.ToString())
+                    throw new Exception("Unconfirmed game audio at "+phase);
+            }
+            Log("Session mute confirmed "+phase+" age_ms="+(int)(age*1000));
+        }
         private void StartLab(){
+            ConfirmAudio("start");
             var opts=File.ReadAllLines(FileAt("lab.txt"));
             Mode=opts[0]; LabSpeed=int.Parse(opts[1]);
             if(city!="Fix the Traffic"||LabSpeed<1||LabSpeed>3)throw new Exception("Invalid city or speed");
@@ -42,10 +57,57 @@ namespace TidalCity {
             StartScene();
         }
         private void UpdateLab(SimulationManager sm){
+            Progress(sm);
             if(sm.SimulationPaused)sm.SimulationPaused=false;
             TickScene(sm);
         }
-        private bool FinishLab(){return true;}
+        private uint progressFrame;
+        private float progressTime,notice;
+        private bool milestoneHandled;
+        private void Progress(SimulationManager sm){
+            float now=Time.realtimeSinceStartup;
+            if(sm.m_currentFrameIndex!=progressFrame){
+                progressTime=now;progressFrame=sm.m_currentFrameIndex;notice=0;milestoneHandled=false;
+            }else if(!milestoneHandled&&now-progressTime>=1.5f&&sm.ForcedSimulationPaused&&
+                     Clock>=0&&sm.m_metaData.m_CityName==Name&&Mode=="Street"&&
+                     ColossalFramework.UI.UIView.GetModalComponent()!=null&&
+                     ColossalFramework.UI.UIView.GetModalComponent().name=="UnlockingPanel"){
+                // Only the game's own milestone notice in this disposable
+                // scene. Never pop an arbitrary modal or clear forced pause.
+                var modal=ColossalFramework.UI.UIView.GetModalComponent();
+                var milestone=modal.GetComponent<UnlockingPanel>();
+                milestoneHandled=true;
+                if(milestone!=null&&milestone.isVisible){
+                    Log("Milestone notice tick="+Clock+" population="+milestone.population+" closing");
+                    milestone.Hide();
+                }else Log("Milestone notice unrecognised tick="+Clock);
+            }else if(now-progressTime>=12&&now-notice>=12){
+                notice=now;
+                var modal=ColossalFramework.UI.UIView.GetModalComponent();
+                Log("Progress check tick="+Clock+" paused="+sm.SimulationPaused+" forced="+sm.ForcedSimulationPaused+
+                    " speed="+sm.FinalSimulationSpeed+" modal="+(modal==null?"none":modal.name));
+                if(now-progressTime>=70)throw new Exception("No simulation progress for 70 seconds");
+            }
+        }
+        private float settling;
+        private uint stoppedAt;
+        private bool FinishLab(){
+            var sm=Singleton<SimulationManager>.instance;
+            if(!sm.SimulationPaused)sm.SimulationPaused=true;
+            // Let simulation callbacks and path workers drain before the game's
+            // own teardown unloads TM:PE. Keep all teardown diagnostics.
+            float now=Time.realtimeSinceStartup;
+            if(settling==0||stoppedAt!=sm.m_currentFrameIndex){
+                stoppedAt=sm.m_currentFrameIndex;settling=now;
+            }
+            if(now-settling<.45f&&now-start<990f)return false;
+#if CITY_VIEW
+            if(now-start>990f)throw new Exception("Replay timeout");
+            if(!Playback())return false;
+#endif
+            Singleton<PathManager>.instance.WaitForAllPaths();
+            return true;
+        }
         private void StopLab(){
             if(stopped)return; stopped=true;
             Quiet();

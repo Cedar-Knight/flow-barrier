@@ -1,0 +1,38 @@
+{
+  "cadence": 8,
+  "files": {
+    "overlay.bin": "02a0e62fa118fb8820f24ab96cdd942c51075cb698a2a922719f70db243ccf01",
+    "roads.csv": "d57084fb743193d1cd1eaa856bf0b5c7531e77f8570d0cb30698f6f4d7756e5e",
+    "timeline.csv": "d094d03b967d015755c71bdaa430bd05db3391fd682316aff340561a2308d789"
+  },
+  "gate_m": 4.0,
+  "min_points": 8,
+  "names": [
+    "quietB",
+    "quietC"
+  ],
+  "quietB": {
+    "no_slot": 17650,
+    "outside_4m": 276689,
+    "raw": 2356372,
+    "residual_m_p50": 0.048,
+    "residual_m_p95": 9.287,
+    "slot_matched": 2338722,
+    "within_4m": 2062033
+  },
+  "quietC": {
+    "no_slot": 17474,
+    "outside_4m": 269603,
+    "raw": 2350777,
+    "residual_m_p50": 0.047,
+    "residual_m_p95": 9.172,
+    "slot_matched": 2333303,
+    "within_4m": 2063700
+  },
+  "shape": [
+    2,
+    63,
+    1222
+  ],
+  "window": 256
+}

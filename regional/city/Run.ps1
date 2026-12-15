@@ -1,8 +1,29 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z0-9_-]{1,40}$')][string]$Name,
-    [ValidateSet('Base','Clock')][string]$Mode='Base',
-    [ValidateSet('Graphics','Headless','Batch')][string]$Player='Graphics',
+    [ValidateSet('Base','Clock','Street','Camera','View')][string]$Mode='Base',
+    [ValidateSet('Graphics','Headless','Batch')][string]$Player='Headless',
+    [ValidateRange(0,3)][int]$Site=0,
+    [ValidateRange(128,16384)][int]$Request=1024,
+    [ValidateRange(128,24576)][int]$Hold=4608,
+    [ValidateRange(-1,32768)][int]$Drop=-1,
+    [switch]$Repath,
+    [switch]$Shadow,
+    [ValidateSet('Strict','Moving','Verified')][string]$Eligibility='Verified',
+    [ValidatePattern('^[0-9,]+$')][string]$Budgets='5',
+    [ValidateRange(1,8)][int]$Readers=2,
+    [ValidateRange(3,16)][int]$Period=8,
+    [ValidateRange(0,240)][int]$CaptureRate=0,
+    [ValidateSet('Stills','Clip')][string]$Capture='Stills',
+    [switch]$Film,
+    [switch]$ThroughOnly,
+    [switch]$Curb,
+    [ValidateRange(85,3000)][int]$Rig=350,
+    [ValidateRange(1,5)][int]$Workers=1,
+    [ValidateSet('Near','Ranked','Distinct','Spread')][string]$Layout='Distinct',
+    [ValidateSet('auto','npu','cpu')][string]$Device='auto',
+    [ValidateSet('Original','Median','Persistent')][string]$Tracker='Original',
+    [switch]$BatchRead,
     [ValidateRange(1,3)][int]$Speed=3,
     [ValidateRange(512,32768)][int]$Frames=8192,
     [string]$Game='D:\steam\steamapps\common\Cities_Skylines',
@@ -11,9 +32,17 @@ param(
 )
 $ErrorActionPreference='Stop'
 if($Frames%8){throw 'Use a whole number of sample intervals.'}
+if($Film -and ($Mode -ne 'Street' -or $Player -ne 'Graphics' -or $Speed -ne 1 -or $CaptureRate -lt 12 -or $CaptureRate -gt 60)){
+    throw 'Use -Film with Street Graphics speed 1 and a capture rate from 12 to 60.'
+}
+if(($Repath -or $Shadow) -and ($Mode -ne 'Street' -or ($Repath -and $Shadow))){throw 'Choose a single Street routing mode.'}
+if($Curb){$ThroughOnly=$true}
+if($ThroughOnly -and ($Mode -ne 'Street' -or $Shadow)){throw 'Use the through-lane template only on an active Street run.'}
+if($Mode -in @('Camera','View') -and $Player -eq 'Headless'){throw 'No image experiment on the Null renderer.'}
 $root=(Get-Item -LiteralPath "$PSScriptRoot\..\..").FullName
 $base=Join-Path $root 'build\regional\city'
-$bin=Join-Path $base 'bin'
+$bin=Join-Path $base ('bin-'+$Mode)
+if($CompileOnly){$bin=Join-Path $base ('check-'+$Mode)}
 $folder=Join-Path "$base\runs" $Name
 $python=Join-Path $root '.venv-tidal-vision\Scripts\python.exe'
 $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
@@ -39,7 +68,39 @@ $tool=@((Join-Path $PSScriptRoot 'Desktop.cs'),(Join-Path $PSScriptRoot 'Audio.c
 if($LASTEXITCODE){throw 'Isolation build failed.'}
 $refs='mscorlib','System','System.Core','ICities','UnityEngine','ColossalManaged','Assembly-CSharp','Assembly-CSharp-firstpass' |
     ForEach-Object {"/reference:$managed\$_.dll"}
-$src=@(Get-ChildItem -LiteralPath "$base\generated","$PSScriptRoot\src" -Filter '*.cs' -File | Sort-Object FullName | ForEach-Object FullName)
+$paths=@("$base\generated","$PSScriptRoot\src")
+if($Mode -in @('Street','Camera','View')){
+    $tool+=@("$PSScriptRoot\configure.py","$PSScriptRoot\plan\streets.csv")
+    $paths+=@("$PSScriptRoot\road")
+}
+if($Mode -eq 'View' -or $Film){$paths+=@("$PSScriptRoot\screen")}
+if($Curb){
+    $harmony=Join-Path (Split-Path -Parent $Workshop) '2040656402\CitiesHarmony.Harmony.dll'
+    $provider=Join-Path $Workshop 'CitiesHarmony.API.dll'
+    $refs+=@('/define:CITY_CURB',"/reference:$harmony","/reference:$provider")
+    $tool+=@($harmony,$provider)
+    $paths+=@("$PSScriptRoot\access")
+}
+if($Film){
+    $refs+='/define:CITY_FILM'
+    $paths+=@("$PSScriptRoot\film")
+    $encoder=Join-Path $root 'build\demo\encoder\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v7.1.exe'
+    if(!(Test-Path -LiteralPath $encoder -PathType Leaf)){throw 'Demo encoder not found.'}
+    $tool+=@($encoder)
+}
+if($Mode -eq 'View'){
+    $refs+='/define:CITY_VIEW'
+    $paths+=@("$PSScriptRoot\view")
+    $tool+=@("$PSScriptRoot\view\pair.py")
+}
+if($Mode -eq 'Camera'){
+    & $python -B "$PSScriptRoot\optics\prepare.py" $Tracker
+    if($LASTEXITCODE){throw 'Optics staging failed.'}
+    $paths+=@("$base\optics","$PSScriptRoot\optics")
+    $tool+=@("$PSScriptRoot\optics\prepare.py","$PSScriptRoot\optics\texture.py","$PSScriptRoot\optics\median.py","$PSScriptRoot\optics\occupied.py","$PSScriptRoot\plan\poses.csv")
+}
+$src=@(Get-ChildItem -LiteralPath $paths -Filter '*.cs' -File | Sort-Object FullName | ForEach-Object FullName)
+if($Mode -eq 'Camera'){$refs+='/define:CITY_RGB'}
 & $compiler /nologo /target:library /noconfig /nostdlib /optimize+ /codepage:65001 "/out:$dll" $refs "/reference:$api" $src
 if($LASTEXITCODE){throw 'Lab build failed.'}
 if($CompileOnly){Write-Output 'City lab built.';return}
@@ -54,16 +115,51 @@ $original=@(Get-CitySaveState)
 New-Item -ItemType Directory -Path $folder | Out-Null
 Set-Content -LiteralPath "$folder\survey.txt" -Value @('Fix the Traffic',"$Frames") -Encoding ascii
 Set-Content -LiteralPath "$folder\lab.txt" -Value @($Mode,"$Speed",$Player) -Encoding ascii
+if($Film){
+    Set-Content -LiteralPath "$folder\film.txt" -Value @("$CaptureRate",$encoder) -Encoding utf8
+}
+if($Mode -eq 'View'){
+    $data=Join-Path $PSScriptRoot 'evidence\view'
+    $map=Get-Content "$data\maps.json" -Raw|ConvertFrom-Json
+    foreach($leaf in @('roads.csv','timeline.csv','overlay.bin')){
+        if((Get-FileHash -LiteralPath "$data\$leaf").Hash -ne $map.files.$leaf){throw 'Historical input changed.'}
+        Copy-Item -LiteralPath "$data\$leaf" -Destination $folder
+    }
+    Copy-Item -LiteralPath "$data\maps.json" -Destination $folder
+    Set-Content "$folder\capture.txt" -Value $Capture -Encoding ascii
+}
+if($Mode -in @('Street','Camera','View')){
+    & $python -B "$PSScriptRoot\configure.py" $folder $Mode $Site $Request $Hold $Drop $Budgets $Readers $Period $Rig $Layout $Workers $Device
+    if($LASTEXITCODE){throw 'Session input error.'}
+    if($Repath -and $Mode -eq 'Street'){Set-Content "$folder\repath.txt" -Encoding ascii -Value 'upstream'}
+    if($Shadow){Set-Content "$folder\shadow.txt" -Encoding ascii -Value 'observe'}
+    if($ThroughOnly){Set-Content "$folder\through.txt" -Encoding ascii -Value 'connect-false'}
+    if($Curb){Set-Content "$folder\curb.txt" -Encoding ascii -Value 'require-through-connectivity'}
+    if($Mode -eq 'Street'){Set-Content "$folder\proximity.txt" -Encoding ascii -Value 'all-assigned-every-tick'}
+    if($Mode -eq 'Street'){Set-Content "$folder\eligibility.txt" -Encoding ascii -Value $Eligibility}
+    if($Mode -eq 'Camera'){
+        Set-Content "$folder\capture.txt" -Encoding ascii -Value "$CaptureRate"
+        Set-Content "$folder\tracker.txt" -Encoding ascii -Value $Tracker
+        Set-Content "$folder\layout.txt" -Encoding ascii -Value $Layout
+        if($BatchRead){Set-Content "$folder\batch.txt" -Encoding ascii -Value 'gpu'}
+    }
+}
 (@($dll,$launcher,$scenario,$api,"$managed\Assembly-CSharp.dll","$managed\UnityEngine.dll",$PSCommandPath,"$PSScriptRoot\compose.py")+$tool+$src) | ForEach-Object {
     [pscustomobject]@{name=(Split-Path -Leaf $_);sha256=(Get-FileHash -LiteralPath $_).Hash}
 } | Export-Csv -LiteralPath "$folder\versions.csv" -Encoding ascii
 $hash=(Get-FileHash -LiteralPath $dll).Hash
 $prior=@($env:TIDAL_CITY,$env:SteamAppId,$env:SteamGameId)
+$lensPrior=@($env:TIDAL_OPTICAL_HOST,$env:TIDAL_OPTICAL_SCRIPT,$env:TIDAL_OPTICAL_ONNX)
 New-Item -ItemType Directory -Path $mod | Out-Null
 try{
     Copy-Item -LiteralPath $dll -Destination $copy
     if((Get-FileHash -LiteralPath $copy).Hash -ne $hash){throw 'Installation mismatch.'}
     $env:TIDAL_CITY=$folder
+    if($Mode -eq 'Camera'){
+        $env:TIDAL_OPTICAL_HOST=Join-Path $root 'build\regional\sight\sealed\engine\python.exe'
+        $env:TIDAL_OPTICAL_SCRIPT=Join-Path $base 'optics\camera\worker.py'
+        $env:TIDAL_OPTICAL_ONNX=Join-Path $base 'optics\camera\lens.onnx'
+    }
     $env:SteamAppId=$env:SteamGameId='255710'
     Write-Output "City Lab $Name $Mode $Player frames=$Frames"
     & $launcher $Game $Player
@@ -78,6 +174,7 @@ try{
     Write-Output "Complete $folder"
 }finally{
     $env:TIDAL_CITY,$env:SteamAppId,$env:SteamGameId=$prior
+    $env:TIDAL_OPTICAL_HOST,$env:TIDAL_OPTICAL_SCRIPT,$env:TIDAL_OPTICAL_ONNX=$lensPrior
     if(!(Get-Process -Name Cities -ErrorAction SilentlyContinue)){
         $item=Get-Item -LiteralPath $mod
         $contents=@(Get-ChildItem -LiteralPath $mod -Force)

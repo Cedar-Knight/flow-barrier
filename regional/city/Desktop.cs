@@ -68,6 +68,7 @@ internal static class CityDesktop {
         CloseHandle(pi.thread);
         return pi;
     }
+    [MTAThread]
     static int Main(string[] args){
         try{return Run(args);}
         catch(Exception e){
@@ -113,7 +114,9 @@ internal static class CityDesktop {
                     var audio=new GameAudio(pi.pid,root);
                     using(audio)
                     using(var proc=Process.GetProcessById((int)pi.pid)){
-                        while(WaitForSingleObject(pi.process,time.ElapsedMilliseconds<18000?40u:200u)==258){
+                        while(WaitForSingleObject(pi.process,0)==258){
+                            audio.Await(time.ElapsedMilliseconds<18000?40:200);
+                            if(WaitForSingleObject(pi.process,0)!=258)break;
                             audio.Poll();
                             uint owner;
                             GetWindowThreadProcessId(GetForegroundWindow(),out owner);

@@ -1,0 +1,170 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using ColossalFramework.UI;
+using UnityEngine;
+namespace TidalCity {
+    // Match the running game, including the player's atlas and font.
+    internal sealed class RoadHud {
+        private readonly RoadLayer layer;
+        private readonly UIView view;
+        private readonly UIPanel panel;
+        private readonly UILabel stamp,stops,observed,total,local,cursor,progress;
+        private readonly UISprite played;
+        private readonly UIButton runA,runB,focus,earlier,later;
+        internal int clicks;
+        private readonly Backdrop backdrop=new Backdrop();
+        private const int Width=346;
+        private Color32 Accent=new Color32(149,224,235,255);
+        private Color32 Muted=new Color32(201,211,219,255);
+        private Color32 White=new Color32(245,248,251,255);
+        private T Put<T>(int x,int y,int width,int height) where T:UIComponent{
+            var v=panel.AddUIComponent(typeof(T)) as T;
+            v.autoSize=false;
+            v.size=new Vector2(width,height);
+            v.relativePosition=new Vector3(x,y,0);
+            v.playAudioEvents=false;
+            return v;
+        }
+        private UILabel Text(string value,int x,int y,int w,int h,float zoom,Color32 color,bool right=false){
+            var text=Put<UILabel>(x,y,w,h);
+            text.font=view.defaultFont;
+            text.autoSize=false;
+            text.wordWrap=false;
+            text.textScale=zoom;
+            text.textColor=color;
+            text.textAlignment=right?UIHorizontalAlignment.Right:UIHorizontalAlignment.Left;
+            text.verticalAlignment=UIVerticalAlignment.Middle;
+            text.useOutline=false;text.text=value;
+            return text;
+        }
+        private UIButton Button(string value,int x,int y,int w,Action action){
+            var b=Put<UIButton>(x,y,w,38);
+            b.font=view.defaultFont;
+            b.atlas=view.defaultAtlas;
+            b.textScale=.93f;b.text=value;b.textColor=White;
+            b.normalBgSprite="ButtonMenu";
+            b.hoveredBgSprite="ButtonMenuHovered";
+            b.pressedBgSprite="ButtonMenuPressed";
+            b.focusedBgSprite="ButtonMenuFocused";
+            b.textPadding=new RectOffset(0,0,5,0);
+            b.eventClicked+=delegate(UIComponent c,UIMouseEventParameter e){action();clicks++;};
+            return b;
+        }
+        private UISprite Patch(Color32 c,int x,int y,int w,int h){
+            var square=Put<UISprite>(x,y,w,h);
+            square.atlas=view.defaultAtlas;square.spriteName="WhiteRect";
+            square.color=c;square.isInteractive=false;
+            return square;
+        }
+        internal void Select(int side,int step,bool detail){
+            layer.selected=side*layer.steps+Mathf.Clamp(step,0,layer.steps-1);
+            layer.detail=detail;
+            var r=layer.Current;
+            runA.normalBgSprite=side==0?"GenericTabFocused":"GenericTab";
+            runB.normalBgSprite=side==1?"GenericTabFocused":"GenericTab";
+            runA.textColor=side==0?White:Muted;runB.textColor=side==1?White:Muted;
+            stamp.text="模拟帧  "+r.frame.ToString("N0",Host.Inv);
+            stops.text=(r.Share*100).ToString("F1",Host.Inv)+"%";
+            observed.text=r.observed.ToString("N0",Host.Inv)+" / "+layer.count.ToString("N0",Host.Inv);
+            total.text=(r.readings/32f).ToString("N0",Host.Inv);
+            local.text=layer.StudyValues();
+            int index=layer.selected%layer.steps+1;
+            cursor.text="记录 "+(side==0?"A":"B")+"    "+index+" / "+layer.steps;
+            progress.text="试验帧   "+r.tick.ToString("N0",Host.Inv);
+            played.width=1040f*index/layer.steps;
+            focus.text=detail?"返回全城":"查看试验路段";
+        }
+        // Exercise the actual in-game event handlers. The capture director
+        // selects its next shot through the same controls as manual playback.
+        internal void Navigate(int side,int step,bool detail){
+            if(layer.Current.run!=side)(side==0?runA:runB).SimulateClick();
+            if(layer.detail!=detail)focus.SimulateClick();
+            int delta=step-layer.selected%layer.steps;
+            for(int n=0;n<Math.Abs(delta);n++)(delta<0?earlier:later).SimulateClick();
+            if(layer.selected!=side*layer.steps+step||layer.detail!=detail)throw new Exception("Replay input not applied");
+        }
+        internal void Exercise(){
+            int i=layer.selected%layer.steps;
+            Navigate(0,Math.Max(0,i-1),false);
+            Navigate(1,i,true);
+            Navigate(0,i,false);
+            if(clicks!=6)throw new Exception("Replay control coverage "+clicks);
+            Host.Log("Replay controls OK clicks="+clicks);
+        }
+        internal RoadHud(RoadLayer layer){
+            this.layer=layer;
+            view=UIView.GetAView();
+            if(view==null||view.defaultAtlas==null)throw new Exception("No game UI");
+            using(var file=new StreamWriter(Host.FileAt("atlas.txt"))){
+                foreach(var s in view.defaultAtlas.sprites)file.WriteLine(s.name);
+            }
+            Host.Log("View "+view.fixedWidth+"x"+view.fixedHeight+" screen "+Screen.width+"x"+Screen.height);
+            panel=view.AddUIComponent(typeof(UIPanel)) as UIPanel;
+            panel.name="Tidal historical traffic";
+            panel.atlas=view.defaultAtlas;
+            panel.backgroundSprite="MenuPanel2";
+            panel.size=new Vector2(Width,572);
+            panel.relativePosition=new Vector3(28,38,0);
+            panel.isInteractive=true;
+            var icon=Put<UISprite>(17,12,42,42);
+            icon.atlas=view.defaultAtlas;icon.spriteName="InfoIconTrafficCongestion";
+            Text("交通流量",65,10,170,47,1.2f,White);
+            Text("TIDAL",226,12,98,42,.89f,Accent,true);
+            Patch(new Color32(143,172,189,95),15,60,316,1);
+            Text("全城基线回放",20,67,310,32,1.03f,Accent);
+            Text("两次均未启用  ·  过去 256 帧",20,97,318,27,.85f,Muted);
+            runA=Button("记录 A",17,134,153,()=>Select(0,layer.selected%layer.steps,layer.detail));
+            runB=Button("记录 B",175,134,153,()=>Select(1,layer.selected%layer.steps,layer.detail));
+            foreach(var b in new[]{runA,runB}){
+                b.hoveredBgSprite="GenericTabHovered";
+                b.focusedBgSprite="GenericTabFocused";
+                b.pressedBgSprite="GenericTabPressed";
+            }
+            stamp=Text("",21,181,307,31,.96f,White);
+            Text("平均在途车辆",21,216,218,28,.88f,Muted);
+            total=Text("",239,215,86,29,.96f,White,true);
+            Text("近乎静止车辆占比",21,248,196,28,.93f,White);
+            stops=Text("",213,245,112,34,1.13f,Accent,true);
+            Text("样本充足路段",21,281,165,27,.88f,Muted);
+            observed=Text("",174,281,150,27,.88f,White,true);
+            for(int j=0;j<60;j++)Patch(layer.Shade(j*500/59),22+j*5,324,6,13);
+            Text("0%",21,341,85,25,.84f,Muted);
+            Text("25%",149,341,75,25,.84f,Muted);
+            Text("50% +",224,341,99,25,.84f,Muted,true);
+            Patch(layer.unknown,22,375,24,13);
+            Text("观测不足",55,367,274,30,.86f,Muted);
+            Patch(new Color32(143,172,189,95),15,402,316,1);
+            Patch(layer.selectedColor,22,422,24,13);
+            Text("试验路段",55,411,165,32,.92f,White);
+            Text(layer.length.ToString("F0",Host.Inv)+" m",205,411,118,32,.93f,Accent,true);
+            Text(layer.focusName,22,442,304,27,layer.focus.Length>2?.75f:.88f,Muted);
+            local=Text("",22,467,304,30,layer.focus.Length>2?.78f:.96f,White);
+            earlier=Button("<",17,515,67,()=>Select(layer.Current.run,layer.selected%layer.steps-1,layer.detail));
+            later=Button(">",90,515,67,()=>Select(layer.Current.run,layer.selected%layer.steps+1,layer.detail));
+            focus=Button("Corridor",163,515,165,()=>Select(layer.Current.run,layer.selected%layer.steps,!layer.detail));
+            // Historical playback has its own clock. Cover unrelated balances
+            // and the paused scene's live clock with an in-game transport bar.
+            int y=(int)view.fixedHeight-154;
+            panel.clipChildren=false;
+            Patch(new Color32(32,41,47,255),-28,y,(int)view.fixedWidth,118);
+            Patch(new Color32(96,111,119,255),-28,y,(int)view.fixedWidth,2);
+            Text("历史交通",25,y+16,272,35,1.07f,White);
+            cursor=Text("",25,y+55,302,35,.93f,Accent);
+            Patch(new Color32(14,21,25,255),368,y+44,1050,22);
+            played=Patch(new Color32(71,193,223,255),373,y+49,15,12);
+            for(int k=0;k<=8;k++)Patch(new Color32(184,204,208,180),373+k*130,y+67,1,8);
+            progress=Text("",1435,y+16,393,35,1.02f,White,true);
+            Text("底图已暂停  ·  每 128 帧更新着色",1435,y+55,393,35,.89f,Muted,true);
+            panel.BringToFront();
+            Select(0,Math.Min(46,layer.steps-1),false);
+        }
+        internal void Isolate(){
+            backdrop.Keep(view,panel,false);
+        }
+        internal void Dispose(){
+            backdrop.Dispose();
+            if(panel!=null)UnityEngine.Object.Destroy(panel.gameObject);
+        }
+    }
+}

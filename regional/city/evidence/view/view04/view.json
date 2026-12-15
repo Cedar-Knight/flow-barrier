@@ -1,0 +1,80 @@
+{
+  "clicks": 10,
+  "group": "A/A",
+  "initial_clicks": 6,
+  "links": 1222,
+  "matched_checks": 2,
+  "max_aim_delta": 1.9e-07,
+  "max_outside": 58,
+  "max_position_m": 0.001374,
+  "paired_intervals": 63,
+  "renders": 4,
+  "run": "view04",
+  "scenario": "Fix the Traffic",
+  "stills": [
+    {
+      "frame": 7129856,
+      "name": "view-0.png",
+      "observed": 861,
+      "points": 74840,
+      "sha": "1603a5f4e47da8e05079de28351d5de795931a8689d18f074231024aad69e10a",
+      "side": 0,
+      "standing": 13012,
+      "study": [
+        260,
+        0
+      ],
+      "tick": 6144,
+      "zoom": 0
+    },
+    {
+      "frame": 7129856,
+      "name": "view-1.png",
+      "observed": 889,
+      "points": 74822,
+      "sha": "ed9e310f45fd4aafc39af3822af3ab0d45bb60a6ce0f6c15bef354bbeecb2e3a",
+      "side": 1,
+      "standing": 11042,
+      "study": [
+        0,
+        0
+      ],
+      "tick": 6144,
+      "zoom": 0
+    },
+    {
+      "frame": 7129856,
+      "name": "view-2.png",
+      "observed": 861,
+      "points": 74840,
+      "sha": "3c3ee17967655d94a9d4672d99cdffec563f8c3bef7000f37698380b55d75983",
+      "side": 0,
+      "standing": 13012,
+      "study": [
+        260,
+        0
+      ],
+      "tick": 6144,
+      "zoom": 1
+    },
+    {
+      "frame": 7129856,
+      "name": "view-3.png",
+      "observed": 889,
+      "points": 74822,
+      "sha": "f6d79bd13d9cf0e481b0a8cd92d8312f317ce4d1d13d8957e936cde677548f90",
+      "side": 1,
+      "standing": 11042,
+      "study": [
+        0,
+        0
+      ],
+      "tick": 6144,
+      "zoom": 1
+    }
+  ],
+  "study": [
+    23746,
+    34988
+  ]
+}

@@ -24,7 +24,7 @@ def isolation(folder):
     check(all(row['interactive_windows']==row['foreground']=='0' for row in iso),'Observed on interactive desktop')
     check((folder/'save-check.txt').read_text().strip()=='unchanged','Save metadata')
     d=np.fromiter((int(row['ms']) for row in iso),np.int64)
-    check(d[0]<5000 and np.all(np.diff(d)>0),'Invalid desktop clock')
+    check(d[0]<5000 and np.all(np.diff(d)>=0) and d[-1]>d[0],'Invalid desktop clock')
     return dict(checks=len(iso),elapsed_s=d[-1].item()/1000,first_ms=int(d[0]),max_gap_ms=int(max(np.diff(d))),
                 foreground_samples=0,interactive_window_samples=0,lab_visible_max=max(int(row['lab_visible']) for row in iso),
                 cpu_seconds=round(float(iso[-1]['cpu_ms'])/1000,3),working_set_peak_mb=max(float(row['working_mb']) for row in iso))
@@ -33,9 +33,15 @@ def sound(folder):
     pid=next(rows(folder/'isolation.csv'))['pid']
     audio=list(rows(folder/'sound.csv'))
     check(audio and audio[-1]['action']=='end' and all(x['pid']==pid for x in audio),'Audio monitor identity')
-    owned=[r for r in audio if r['action'] in ('attach','sample')]
+    owned=[r for r in audio if r['action'] in ('attach','sample','reapply')]
     active={x['session']:x for x in owned if x['action']=='attach'}
     end={x['session']:x for x in audio if x['action']=='restore'}
+    check(len(active)==sum(r['action']=='attach' for r in owned) and
+          len(end)==sum(r['action']=='restore' for r in audio),'Duplicate audio event')
+    check(active and len(owned)>1,'No verified game audio lease')
+    check(all(x['session'] in active for x in owned),'Unknown audio session')
+    check(len(active)==sum(x['action']=='attach' for x in owned) and
+          len(end)==sum(x['action']=='restore' for x in audio),'Repeated audio lease')
     check(all(r['muted']=='1' for r in owned) and not any('error' in r['action'] for r in audio),'Game session not muted')
     check(active.keys()==end.keys() and len(active)==int(audio[-1]['session']),'Open mixer lease')
     for k,v in active.items():
@@ -43,7 +49,15 @@ def sound(folder):
     q,=rows(folder/'quiet-end.txt')
     check(q['paused']=='1' and q['volume']=='0' and q['failed']=='0' and int(q['checks'])>0,'In-player sound')
     if 'mixer_checks' in q:check(int(q['mixer_checks'])>0,'No mixer check')
-    return dict(checks=len(owned),sessions=len(active),restored=len(end),
+    gaps=[int(w['ms'])-int(v['ms']) for v,w in zip(owned,owned[1:])]
+    check(min(gaps)>=0 and max(gaps)<4000,'Audio confirmation gap')
+    listener={}
+    if (folder/'notices.csv').is_file():
+        notices,=rows(folder/'notices.csv')
+        listener={k:int(notices[k]) for k in ('listeners','wakeups')}
+        check(listener['listeners']>0 and listener['wakeups']>=0,'Missing notification monitor')
+    return dict(checks=len(owned),sessions=len(active),restored=len(end),longest_check_gap_ms=max(gaps),
+                notification_monitor=listener,reapplications=sum(r['action']=='reapply' for r in owned),
                 initial_mutes=[v['original_muted'] for v in active.values()],
                 first_mute_ms=int(owned[0]['ms']) if owned else None,
                 pre_mix_max=max((float(v['peak']) for v in owned),default=None),
@@ -101,10 +115,10 @@ def audit(folder,require_clean=True):
 def compare(a,b,folder):
     check(a['mode']==b['mode']=='Base' and a['player']==b['player'] and a['pace']==b['pace'],'Non-comparable baseline pair')
     check(a['segments_signature']==b['segments_signature'] and a['lanes_signature']==b['lanes_signature'],'Road or lane IDs changed')
-    va,vb=({r['name']:r['sha256'] for r in rows(RUNS[x['run']]/'versions.csv')} for x in (a,b))
+    va,vb=({r['name']:r['sha256'] for r in rows(RUNS/x['run']/'versions.csv')} for x in (a,b))
     for key in va:
         if not key.endswith('.exe') and key!='TidalCity.dll':check(va[key]==vb[key],'Source or scenario change: '+key)
-    pa,pb=(RUNS[x['run']] for x in (a,b))
+    pa,pb=(RUNS/x['run'] for x in (a,b))
     ca,cb=(list(rows(x/'cost.csv')) for x in (pa,pb))
     check(len(ca)==len(cb),'Run duration')
     clocks=('tick','game_frame','day_frame','night')
