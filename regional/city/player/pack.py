@@ -77,6 +77,10 @@ def inputs(choice,baseline):
         for file in ('total.csv','link_counts.csv','overview.json','directions.csv'):
             data[file]=(source/file).read_bytes()
         data['breakdown.txt']=(fixture/'breakdown.txt').read_bytes()
+        if 'intervention' in choice:
+            data['intervention.txt']=(fixture/'intervention.txt').read_bytes()
+            need([int(x) for x in data['intervention.txt'].decode('ascii').split()]==choice['intervention'] and
+                 choice['action_source']==digest(CITY/'evidence/street'/group[1]/'actions.csv'),'Intervention clock')
         for file,value in data.items():
             need(value==(fixture/file).read_bytes(),'Differs from staged comparison '+file)
     for file,lines in {'survey.txt':['Fix the Traffic','512'],'lab.txt':['View','3','Graphics'],
@@ -95,11 +99,11 @@ def scene_assets(choice):
     need(aligned['run']==name and aligned['return_to_road'] and
          proof['video_sha256']==choice['scene_sha256']==digest(movie),'Unverified video')
     rows=(BUILD/'runs'/choice['overview']/'scene.txt').read_text(encoding='utf-8-sig').splitlines()
-    need(len(rows)==6 and Path(rows[0]).resolve()==FF.resolve() and Path(rows[1]).resolve()==movie.resolve() and
+    need(len(rows)==7 and Path(rows[0]).resolve()==FF.resolve() and Path(rows[1]).resolve()==movie.resolve() and
          rows[2]==name and int(rows[3])==proof['fps'] and int(rows[4])==proof['decoded'] and
-         rows[5] in ('along','opposite'),'Scene staging')
+         rows[5] in ('along','opposite') and [int(k) for k in rows[6].split(',')]==aligned['chapters'],'Scene staging')
     return {movie.name:movie.read_bytes()},dict(name=name,digest=digest(movie),decoder=str(FF),
-        decoder_hash=digest(FF),rate=proof['fps'],frames=proof['decoded'],orientation=rows[5])
+        decoder_hash=digest(FF),rate=proof['fps'],frames=proof['decoded'],orientation=rows[5],chapters=rows[6])
 
 def dependencies():
     files=['Cities.exe','Files/Scenarios/Fix the Traffic.crp']
@@ -154,8 +158,13 @@ def package():
         for file,data in items.items():payload[tag+'/'+file]=data
     idx=(json.dumps(manifest,indent=2,sort_keys=True)+'\n').encode()
     text='独立的移栏录制没有通过全部验收，没有作为成功演示装入回放。'
-    if scene:text='点 **观看移栏实录** 可播放同路另一次试验。它与全城对照分开统计，返回后地图停留在原先时刻。需要本机已验证的视频解码器。'
-    guide=(HERE/'README.md').read_text(encoding='utf8').replace('__SCENE__',text)
+    if scene:
+        marks='  /  '.join(f'{v} {int(t)/scene["rate"]:.2f} 秒' for v,t in
+                          zip(['护栏横移','车辆驶入','护栏归位'],scene['chapters'].split(',')))
+        note='临时限制了沿街出入。已做路灯平面避让，中央带未改造。' if scene['name']=='railF4' else '原位与 6 根路灯重合。中央带比内侧车道高 30 厘米，未验证车轮爬升。'
+        text=('点 **观看移栏实录** 看同路另一次试验。底部可以直接跳转，也可以暂停、继续、重播。'
+              '返回交通视图后地图保持原来的时刻。需要本机已验证的视频解码器。\n\n'+marks+'。'+note)
+    guide=(HERE/'README.md').read_text(encoding='utf8').replace('回放包有通过验收的独立移栏片段时，会提供“观看移栏实录”按钮。该片段与全城统计来自两次不同的试验。',text)
     payload.update({'manifest.json':idx,'Player.ps1':script(idx),'README.txt':guide.replace('**','').encode('utf-8-sig'),
                     'Play.cmd':launcher(['-Open']),'Baseline.cmd':launcher(['-Open -Baseline']),
                     'Check.cmd':launcher(['-Check','-Check -Baseline'])})

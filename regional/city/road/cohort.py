@@ -6,7 +6,7 @@ CITY=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(CITY),str(CITY/'checks')]
 from audit import EVID,RUNS,check,digest,rows,write_csv,to_json
 from records import DTYPE
-from access_ledger import describe
+from access_ledger import describe,recovery
 
 
 def build(run):
@@ -46,6 +46,12 @@ def build(run):
     write_csv(history,DTYPE.names,note)
     checks=(f/'checks.csv').read_bytes()
     (h/'opening_checks.csv.gz').write_bytes(gzip.compress(checks,compresslevel=6,mtime=0))
+    if a['cancelled']:
+        after=cars[cars['t']>a['cancelled']]
+        selected=after[(after['slot']==7)&np.isin(after['segment'],[35778,5620,35006,2739])]
+        samples=h/'after_cancel.csv'
+        write_csv(samples,DTYPE.names,selected.tolist())
+        to_json(h/'recovered.json',dict(origin=inputs['cars.bin'],samples=digest(samples),screen=recovery(h)))
     result=describe(h)
     to_json(h/'cohort.json',dict(source=inputs,first=digest(leaf),paths=digest(history),summary=result))
     print(run,result,flush=True)

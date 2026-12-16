@@ -1,0 +1,7 @@
+trial,arm,kind,entries,direct,no_direct,unresolved,edge_after_open,new_and_direct,entered_on_loan_slot
+long04,shadow05,apply_trial_graph_to_control,40,40,0,0,40,30,
+long04,long04,observed,42,41,0,1,41,31,4
+dryT1,dryC1,apply_trial_graph_to_control,35,35,0,0,34,23,
+dryT1,dryT1,observed,31,29,2,0,28,14,4
+westT1,westC1,apply_trial_graph_to_control,23,2,21,0,2,0,
+westT1,westT1,observed,19,2,17,0,2,1,0

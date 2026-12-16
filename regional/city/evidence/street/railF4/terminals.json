@@ -1,0 +1,18 @@
+{
+  "blocked": [
+    1348,
+    0
+  ],
+  "raw": {
+    "curb-ends.csv": "2e142fb186716c2eade02583dbb98ff6353ae9099d84618fed4bbfb01d5bb23c",
+    "curb-screen.csv": "6aac15eba635971f30ca50e6b39873021a4b22d925f3f2ff27758c34b85d4f8d",
+    "rail.csv": "0841574c93baf2a9833e41d70b66e207279e43ab92828a0b61f8a7f65eb0d0e8"
+  },
+  "scans": 1792,
+  "screened": [
+    1481,
+    0
+  ],
+  "stopped_when_due": [],
+  "terminal_reads": 1594
+}

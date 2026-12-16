@@ -72,8 +72,47 @@ def verify_incident(folder):
     print('Rail rejection',len(overlap),'ticks,',matched,'matching samples. Same vehicle entered the loan later.')
 
 
+def verify_turnback(folder):
+    blocked=read(folder/'cancelled_rail.json')['body']
+    v=read(folder/'end_turn.json')
+    audit=read(folder/'audit.json')['files']
+    check(v['source']=={k:audit[k] for k in ('cars.bin','near-divider.csv','fleet.csv','life.csv')} and
+          v['samples']==sha256((folder/'end_turn.csv').read_bytes()).hexdigest() and
+          v['contacts']==sha256((folder/'near_contacts.csv').read_bytes()).hexdigest(),'End turn sources')
+    only,=table(folder/'rail_contacts.csv')
+    check((only['model'],only['identity'],only['id'])==('Police Car','4506','10377') and
+          blocked['contacts']==int(only['samples'])==16 and blocked['closest_tick']==24170 and
+          blocked['behaviour']['raw']==audit['near-divider.csv'] and
+          int(only['advancing'])==0 and int(only['pose'])==0,'Stationary overlap episode')
+    hits=table(folder/'near_contacts.csv')
+    check([int(r['tick']) for r in hits]==list(range(24170,24186)) and
+          all(r['step']=='0' and r['id']=='10377' and r['identity']=='4506' and r['model']=='0'
+              and r['path']=='9998' and float(r['gap'])<=0 for r in hits),'Proximity readings')
+    history=table(folder/'end_turn.csv')
+    check([int(r['t']) for r in history]==list(range(24080,24257,8)) and
+          all(r['identity']=='4506' and r['vehicle']=='10377' for r in history),
+          'End turn trace')
+    for r in history:
+        t=int(r['t'])
+        if t==24136:
+            # The pending path exposes a different segment before the new route is ready.
+            previous=history[6]
+            check((r['waiting'],r['path'],r['segment'],r['slot'])==('1','9998','1415','7')
+                  and all(r[q]==previous[q] for q in ('x10','z10','offset')),'Pending path sample')
+            continue
+        check(r['segment']=='2739' and r['waiting']=='0','Resolved segment')
+        if t<=24128:check(r['slot']=='4' and r['path']=='5409','Prior path')
+        if 24144<=t<=24200:check((r['slot'],r['path'],r['next_slot'],r['next_seg'])==('4','9998','5','2739'),
+                                   'Changed route')
+        if t>=24208:check(r['slot']=='5' and r['path']=='9998','Next lane')
+        if t in (24176,24184):
+            check(max(abs(int(r[q+'10'])/10-float(hits[t-24170][q])) for q in ('x','z'))<.0501,'Position mismatch')
+    print('End turn       16 ticks at rest. Police Car, lane 4 to 5 on segment 2739.')
+
+
 def verify(base):
     verify_incident(base/'street/railF3')
+    verify_turnback(base/'street/railF4')
 
 
 if __name__=='__main__':verify(Path(__file__).resolve().parents[1]/'evidence')

@@ -1,0 +1,110 @@
+{
+  "complete": true,
+  "desktop": {
+    "checks": 1428,
+    "cpu_seconds": 565.625,
+    "elapsed_s": 272.338,
+    "first_ms": 55,
+    "foreground_samples": 0,
+    "interactive_window_samples": 0,
+    "lab_visible_max": 0,
+    "max_gap_ms": 430,
+    "working_set_peak_mb": 4483.0
+  },
+  "diagnostics": {
+    "after_quit_request": {
+      "audio_null": 0,
+      "component": 0,
+      "exceptions": 0,
+      "localization": 0,
+      "road_path_errors": 0,
+      "simulation_errors": 0,
+      "tmpe_thread": 0,
+      "unknown_prefabs": 0
+    },
+    "before_shutdown": {
+      "audio_null": 0,
+      "component": 0,
+      "exceptions": 0,
+      "localization": 10,
+      "road_path_errors": 0,
+      "simulation_errors": 0,
+      "tmpe_thread": 0,
+      "unknown_prefabs": 133
+    },
+    "shutdown": {
+      "audio_null": 0,
+      "component": 0,
+      "exceptions": 0,
+      "localization": 0,
+      "road_path_errors": 0,
+      "simulation_errors": 0,
+      "tmpe_thread": 0,
+      "unknown_prefabs": 0
+    }
+  },
+  "files": {
+    "TMPE.log": "b546b4f691fb4744bd2d8839837304e6dc3a08c4980857c2fda735f131583bb5",
+    "actions.csv": "0be3c7ced70b6afb862c4a2479c2e9d05d2678f18c0ff583feafea78f19e8764",
+    "audio-ok.txt": "7204d29f97755e8002b1e3cd992f3cf14696ed2f4669cd1b366b8c8134b36f11",
+    "cars.bin": "0fb11ea6fdad31fe1ca2f7b6cd1ebf6f0baba5b48885e44dc79e6093f6a443a2",
+    "census.csv": "9bad17fd789a686ec203226b8e0686c18ef0c0b0ad9df7dbb6b06d560523146a",
+    "checks.csv": "c22c857f2280b265225029e0a990554beb029f5919af574dc041202552b9f94b",
+    "cost.csv": "0bd833b244b214c0f0a93e2fe9ebbafc1ee51860e7b833ff1b684fe33259b98c",
+    "decode.csv": "93cef5bfcdf332ea3b7a5e139566636f1cd2ca84a2176bc16fec00d7304866dd",
+    "fleet.csv": "e55c136d0f8adff444d126575d4fdb8770b880c46ddaa8592207fad29e08b227",
+    "isolation.csv": "87ad1d1e42f066fdc196ca673b1811e8420b2f5351bb497b9a40a715888d46af",
+    "lab.txt": "816dc21cdba792ed87942ec1e67b6070fbb421f826d3e93e08d0ffb26c6c92ea",
+    "lanes-end.csv": "637c26511e3fac42b0628c3e02dcdd82bc56022fe6125e9da0b0a7b1be4c42b1",
+    "lanes.csv": "e4c849e91374062f4395be30463dd21931e3e0f6d924d4ad2a7d2d6f0820d6c7",
+    "life.csv": "338400ff2ab6441c7bb57c68b84401aa63008555d5070009a341a5286bbd868b",
+    "nodes-end.csv": "a9cf116f2554f782e020b2e44706e70c82bf0737f8323a4c0555083dd3059cb4",
+    "nodes.csv": "a9cf116f2554f782e020b2e44706e70c82bf0737f8323a4c0555083dd3059cb4",
+    "owners.csv": "3f1f5af20e7d3d3d9c9c6116602b9859d3e2df8bea3630ea87da913c154fdc51",
+    "player.log": "381f6ec61f35ae9d59e1570b9ead5906d1ef0e02c59b976f620c50948fc774f0",
+    "quiet-end.txt": "a25eb655542d4784c1f9b5e7fb8c99b79e56d12a982a012704f096b212f33c4a",
+    "repath.txt": "2f884fff40b667a339895a9d12b7071e41c82fb50c303449c2b0a4b594a20433",
+    "reroutes.csv": "4262e118d3121341a03c3e17fe1d36af08db7d910745a00b67d4ab0843e401a9",
+    "reservations.csv": "4a6a95a681fc0e80fb018f7899fa5784a28f34af195c53db202ea733212cff5d",
+    "routes.csv": "edef6ae6608b3eee2d06b8d29f20375ce723ebe39827f5419cbeabd6515c6bde",
+    "save-check.txt": "4459a0b100ff243487a6d4794f0c28bec7e230824df0efd89d9eb311a2d175bd",
+    "segments-end.csv": "439dc485176d2003c7c088c1e19961039fa99ab357dbef65fe4dbb5666ae2438",
+    "segments.csv": "94c2c9c6a659442c5f6c6425bbcb8dbf144ac43a357fa634b7158e57b3093869",
+    "signals.csv": "5f2af9606115139be7fb42cb609c2f6784cbb96609a4ebfabb72499a14d9ca63",
+    "sound.csv": "51e5fa7c484001e010afeb5f114d510b8bcfc8300a3561c97149b28ac0cd4a7e",
+    "street.txt": "112bc7be97e07502199962b52c771aee8b95523c4ce8ae8dc38ba607ee983f24",
+    "strip.csv": "cf9c6a07371f0cdff51e0732db2d658a8383664fc12f03dac153cd4a761b21fd",
+    "survey.log": "a535ee35ae9fa40a1b358422b2519d34e22f77f54da29f6ce987e6729e089da0",
+    "survey.txt": "408ab73ed7448675449e960067e4f2136cf7bd57ebd639cbf3cbba9e282a839d",
+    "terminals.csv": "ab1d34c23a2150f8b600dc476aa7b6b5f19a4c41f423617b909df248891818f8",
+    "turns-end.csv": "17f2f483971c938778e8aa03eec0668af8118a8efb471b66dd3ffcd9bf22e136",
+    "turns.csv": "ade0cbfe7875c2176ce9276b299f97515b0659a68a023cea9c8b34031ae8b92c",
+    "versions.csv": "4b110df2bfb3e31b6a5df8fe61021fa7317f53837164d87887616948854a50fb",
+    "witness.csv": "696af45f73902fcc4ab305f8c2e703915bc42ee8a8e33d16638c052f6b35a5d7"
+  },
+  "restored": false,
+  "run": "street03",
+  "sound": {
+    "checks": 1155,
+    "first_mute_ms": 241,
+    "initial_mutes": [
+      "0"
+    ],
+    "longest_check_gap_ms": 382,
+    "notification_monitor": {},
+    "pre_mix_max": 0.08731079,
+    "pre_mix_nonzero": 20,
+    "process_exit_confirmed_before_restore": false,
+    "reapplications": 0,
+    "restored": 1,
+    "sessions": 1,
+    "unity": {
+      "checks": "11406",
+      "failed": "0",
+      "mixer_checks": "11405",
+      "paused": "1",
+      "resets": "3",
+      "volume": "0"
+    }
+  }
+}

@@ -169,6 +169,48 @@ def terminal_summary(folder):
                 unique_over_250m=sum(v[2]>250 for _,v in unique),farthest=longest)
 
 
+def recovery(folder):
+    s=read(folder/'account.json')
+    info=read(folder/'audit.json')['files']
+    route=table(folder/'routes.csv')
+    a=s['cancelled']
+    stamps=sorted({int(r['tick']) for r in route})
+    check(stamps==[128,a+128] and all(r['ready']=='1' and r['state']=='0' and int(r['unit'])>0 for r in route),
+          'Missing route before or after refusal')
+    anchors={int(r['segment']):r for r in table(folder/'strip.csv')}
+    prior=None
+    for t in stamps:
+        group=[r for r in route if int(r['tick'])==t]
+        path=[tuple(int(r[k]) for k in ('from','to','segment','slot','lane','offset')) for r in group]
+        check([v[2] for v in path]==[2739,2739,35006,5620,35778] and
+              all(v[3]==7 and v[4]==int(anchors[v[2]]['lane_id']) and v[:2]==(2739,35778) for v in path)
+              and len({q['unit'] for q in group})==1 and (prior is None or prior==path),'Restored route differs')
+        prior=path
+    check(sha256((folder/'routes.csv').read_bytes().replace(b'\n',b'\r\n')).hexdigest()==info['routes.csv'],
+          'Route evidence changed')
+    active=defaultdict(list)
+    for q in table(folder/'after_cancel.csv'):
+        seg=int(q['segment'])
+        check(a<int(q['t'])<=s['planned'] and seg in anchors and q['slot']=='7','Invalid recovery sample')
+        active[int(q['identity'])].append(q)
+    step={}
+    for n,observed in active.items():
+        best=0
+        prev=None
+        for r in observed:
+            x,z,t=int(r['x10'])/10,int(r['z10'])/10,int(r['t'])
+            g=anchors[int(r['segment'])]
+            placed=(float(g['bx'])<=x<=float(g['ax']) and abs(float(g['bz'])-z)<=1.5)
+            if not placed:prev=None
+            elif prev is None or t-prev[0]!=8 or x>prev[1]+.1 or prev[1]-x>15:
+                prev=(t,x,x)
+            else:
+                best=max(best,prev[2]-x)
+                prev=(t,x,prev[2])
+        if best>=20:step[str(n)]=round(best,2)
+    return dict(route_tick=stamps[-1],sampled=len(active),westbound_20m=step)
+
+
 def verify(base):
     for path in sorted((base/'street').glob('*/cohort.json')):
         folder=path.parent
@@ -179,6 +221,10 @@ def verify(base):
               sha256((folder/'linked_paths.csv').read_bytes()).hexdigest()==receipt['paths'] and
               describe(folder)==receipt['summary'],'Changed cohort')
         x=receipt['summary']
+        if read(folder/'account.json')['cancelled']:
+            log=read(folder/'recovered.json')
+            check(recovery(folder)==log['screen'] and sha256((folder/'after_cancel.csv').read_bytes()).hexdigest()==log['samples']
+                  and log['origin']==audit['files']['cars.bin'],'Recovery sample')
         if read(folder/'account.json')['end_guard']:
             proof=read(folder/'terminal_matches.json')
             check(proof['source']=={k:audit['files'][k] for k in

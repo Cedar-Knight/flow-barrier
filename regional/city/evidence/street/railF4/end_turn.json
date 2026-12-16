@@ -1,0 +1,10 @@
+{
+  "contacts": "69c77cde5cafea34fa5ff973bc0c066ee25f9fbcb5647359fca1e56456c81749",
+  "samples": "db33ccdfdb7c8b11f8f636c7ba6db98cd6a87ff884cc164d858e278dd82ee342",
+  "source": {
+    "cars.bin": "3871d21ffa8c70b89f19da23fb9e49dfb91ca5e68857a3a5768a6f33ed14183e",
+    "fleet.csv": "702ec666e8f50a296c36b2d7bd146022ddd3717d5b82664c8c4c55794ffd5159",
+    "life.csv": "570d049cac9c2009124796031bd2d351ccc0fb1a35532fb926df81d26990587f",
+    "near-divider.csv": "e1a9d06631d77344b5ecf21516e8c89859bd1396f3321edc94611b45cf92cd56"
+  }
+}

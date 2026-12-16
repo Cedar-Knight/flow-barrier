@@ -1,0 +1,105 @@
+shot,frame,segment,name,x,y,z,decal,shader
+0,6841,35778,50 Speed Limit,-736.3986,286.5384,-331.812317,0,Custom/Props/Prop/Default
+0,6841,35778,Traffic Light Pedestrian European,-738.9864,286.542847,-331.812317,0,Custom/Props/Prop/TrafficLight
+0,6841,35778,Electricity Box,-664.174133,286.056915,-332.062378,0,Custom/Props/Prop/Default
+0,6841,35778,Info Terminal,-727.4513,286.494,-332.062317,0,Custom/Props/Prop/Default
+0,6841,35778,Traffic Light European 02,-738.9864,286.542847,-308.812317,0,Custom/Props/Prop/TrafficLight
+0,6841,35778,Electricity Box,-704.282959,286.3304,-308.562317,0,Custom/Props/Prop/Default
+0,6841,35778,Road Arrow FR,-731.276733,286.216064,-312.812317,1,Custom/Props/Decal/Blend
+0,6841,35778,Manhole,-680.1457,285.8556,-324.812347,1,Custom/Props/Decal/Solid
+0,6841,35778,Road Arrow F,-731.276733,286.216064,-315.812317,1,Custom/Props/Decal/Blend
+0,6841,35778,50 Speed Limit,-736.3986,286.5384,-323.2123,0,Custom/Props/Prop/Default
+0,6841,35778,Avenue Light,-677.8078,286.139832,-320.312347,0,Custom/Props/Prop/Default
+0,6841,35778,Avenue Light,-725.5562,286.482117,-320.312317,0,Custom/Props/Prop/Default
+0,6841,35778,Traffic Light European 02 Mirror,-738.9864,286.542847,-317.412323,0,Custom/Props/Prop/TrafficLight
+0,6841,35778,Traffic Light Pedestrian European,-738.9864,286.542847,-323.2123,0,Custom/Props/Prop/TrafficLight
+1,6911,5620,Electricity Box,-579.285034,285.795929,-332.062347,0,Custom/Props/Prop/Default
+1,6911,5620,Electricity Box,-642.688232,285.977661,-308.562347,0,Custom/Props/Prop/Default
+1,6911,5620,Manhole,-628.6944,285.6363,-315.812347,1,Custom/Props/Decal/Solid
+1,6911,5620,Avenue Light,-591.2341,285.8287,-320.312347,0,Custom/Props/Prop/Default
+1,6911,5620,Avenue Light,-634.788757,285.954224,-320.312347,0,Custom/Props/Prop/Default
+2,6981,35006,Fire Hydrant,-525.8433,285.660431,-332.062378,0,Custom/Props/Prop/Default
+2,6981,35006,Parking Meter,-559.3265,285.743866,-308.562347,0,Custom/Props/Prop/Default
+2,6981,35006,Avenue Light,-510.274658,285.6222,-320.312347,0,Custom/Props/Prop/Default
+2,6981,35006,Avenue Light,-551.7597,285.724731,-320.312347,0,Custom/Props/Prop/Default
+3,7051,2739,Parking Meter,-416.923553,285.3488,-332.062347,0,Custom/Props/Prop/Default
+3,7051,2739,Fire Hydrant,-472.56842,285.522583,-332.062347,0,Custom/Props/Prop/Default
+3,7051,2739,Parking Meter,-449.115143,285.445465,-308.562347,0,Custom/Props/Prop/Default
+3,7051,2739,Info Terminal,-479.137634,285.5428,-308.562347,0,Custom/Props/Prop/Default
+3,7051,2739,Road Arrow F,-418.268524,285.051727,-327.812378,1,Custom/Props/Decal/Blend
+3,7051,2739,Manhole,-463.918732,285.194672,-312.812347,1,Custom/Props/Decal/Solid
+3,7051,2739,Road Arrow F,-418.268524,285.051727,-324.812378,1,Custom/Props/Decal/Blend
+3,7051,2739,Avenue Light,-426.716644,285.373962,-320.312317,0,Custom/Props/Prop/Default
+3,7051,2739,Avenue Light,-470.870148,285.517181,-320.312347,0,Custom/Props/Prop/Default
+4,7121,33685,No Right Turn Sign,-696.1926,285.754669,-653.836731,0,Custom/Props/Prop/Default
+4,7121,33685,Info Terminal,-662.223755,285.678741,-622.366455,0,Custom/Props/Prop/Default
+4,7121,33685,50 Speed Limit,-680.920837,285.75473,-671.0359,0,Custom/Props/Prop/Default
+4,7121,33685,Electricity Box,-676.1234,285.748047,-666.997,0,Custom/Props/Prop/Default
+4,7121,33685,Road Arrow L,-689.6432,285.449249,-653.2756,1,Custom/Props/Decal/Blend
+4,7121,33685,Road Arrow L,-687.642944,285.449249,-655.5115,1,Custom/Props/Decal/Blend
+4,7121,33685,Manhole,-642.385132,285.3575,-626.167358,1,Custom/Props/Decal/Solid
+4,7121,33685,50 Speed Limit,-686.6062,285.754669,-664.582336,0,Custom/Props/Prop/Default
+4,7121,33685,Avenue Light,-677.4054,285.7347,-652.250854,0,Custom/Props/Prop/Default
+4,7121,33685,Avenue Light,-640.3535,285.645752,-618.1511,0,Custom/Props/Prop/Default
+5,7191,10430,Traffic Light Pedestrian European,-589.87085,285.5009,-553.964844,0,Custom/Props/Prop/TrafficLight
+5,7191,10430,Traffic Light European 02,-565.817749,285.5009,-562.663147,0,Custom/Props/Prop/TrafficLight
+5,7191,10430,Electricity Box,-605.872437,285.594757,-601.8026,0,Custom/Props/Prop/Default
+5,7191,10430,Road Arrow R,-574.879,285.207275,-565.894165,1,Custom/Props/Decal/Blend
+5,7191,10430,Manhole,-612.7489,285.2809,-585.8666,1,Custom/Props/Decal/Solid
+5,7191,10430,Road Arrow L,-577.9613,285.207428,-564.7048,1,Custom/Props/Decal/Blend
+5,7191,10430,Avenue Light,-584.8788,285.512848,-565.150452,0,Custom/Props/Prop/Default
+5,7191,10430,Avenue Light,-610.92395,285.58548,-590.3574,0,Custom/Props/Prop/Default
+5,7191,10430,Traffic Light European 02 Mirror,-574.8036,285.5009,-559.402039,0,Custom/Props/Prop/TrafficLight
+5,7191,10430,Traffic Light Pedestrian European,-580.886841,285.5009,-557.2254,0,Custom/Props/Prop/TrafficLight
+6,7261,35778,50 Speed Limit,-736.3986,286.5384,-331.812317,0,Custom/Props/Prop/Default
+6,7261,35778,Traffic Light Pedestrian European,-738.9864,286.542847,-331.812317,0,Custom/Props/Prop/TrafficLight
+6,7261,35778,Electricity Box,-664.174133,286.056915,-332.062378,0,Custom/Props/Prop/Default
+6,7261,35778,Info Terminal,-727.4513,286.494,-332.062317,0,Custom/Props/Prop/Default
+6,7261,35778,Traffic Light European 02,-738.9864,286.542847,-308.812317,0,Custom/Props/Prop/TrafficLight
+6,7261,35778,Electricity Box,-704.282959,286.3304,-308.562317,0,Custom/Props/Prop/Default
+6,7261,35778,Road Arrow FR,-731.276733,286.216064,-312.812317,1,Custom/Props/Decal/Blend
+6,7261,35778,Manhole,-680.1457,285.8556,-324.812347,1,Custom/Props/Decal/Solid
+6,7261,35778,Road Arrow F,-731.276733,286.216064,-315.812317,1,Custom/Props/Decal/Blend
+6,7261,35778,50 Speed Limit,-736.3986,286.5384,-323.2123,0,Custom/Props/Prop/Default
+6,7261,35778,Avenue Light,-677.8078,286.139832,-320.312347,0,Custom/Props/Prop/Default
+6,7261,35778,Avenue Light,-725.5562,286.482117,-320.312317,0,Custom/Props/Prop/Default
+6,7261,35778,Traffic Light European 02 Mirror,-738.9864,286.542847,-317.412323,0,Custom/Props/Prop/TrafficLight
+6,7261,35778,Traffic Light Pedestrian European,-738.9864,286.542847,-323.2123,0,Custom/Props/Prop/TrafficLight
+7,7331,5620,Electricity Box,-579.285034,285.795929,-332.062347,0,Custom/Props/Prop/Default
+7,7331,5620,Electricity Box,-642.688232,285.977661,-308.562347,0,Custom/Props/Prop/Default
+7,7331,5620,Manhole,-628.6944,285.6363,-315.812347,1,Custom/Props/Decal/Solid
+7,7331,5620,Avenue Light,-591.2341,285.8287,-320.312347,0,Custom/Props/Prop/Default
+7,7331,5620,Avenue Light,-634.788757,285.954224,-320.312347,0,Custom/Props/Prop/Default
+8,7401,35006,Fire Hydrant,-525.8433,285.660431,-332.062378,0,Custom/Props/Prop/Default
+8,7401,35006,Parking Meter,-559.3265,285.743866,-308.562347,0,Custom/Props/Prop/Default
+8,7401,35006,Avenue Light,-510.274658,285.6222,-320.312347,0,Custom/Props/Prop/Default
+8,7401,35006,Avenue Light,-551.7597,285.724731,-320.312347,0,Custom/Props/Prop/Default
+9,7471,2739,Parking Meter,-416.923553,285.3488,-332.062347,0,Custom/Props/Prop/Default
+9,7471,2739,Fire Hydrant,-472.56842,285.522583,-332.062347,0,Custom/Props/Prop/Default
+9,7471,2739,Parking Meter,-449.115143,285.445465,-308.562347,0,Custom/Props/Prop/Default
+9,7471,2739,Info Terminal,-479.137634,285.5428,-308.562347,0,Custom/Props/Prop/Default
+9,7471,2739,Road Arrow F,-418.268524,285.051727,-327.812378,1,Custom/Props/Decal/Blend
+9,7471,2739,Manhole,-463.918732,285.194672,-312.812347,1,Custom/Props/Decal/Solid
+9,7471,2739,Road Arrow F,-418.268524,285.051727,-324.812378,1,Custom/Props/Decal/Blend
+9,7471,2739,Avenue Light,-426.716644,285.373962,-320.312317,0,Custom/Props/Prop/Default
+9,7471,2739,Avenue Light,-470.870148,285.517181,-320.312347,0,Custom/Props/Prop/Default
+10,7541,33685,No Right Turn Sign,-696.1926,285.754669,-653.836731,0,Custom/Props/Prop/Default
+10,7541,33685,Info Terminal,-662.223755,285.678741,-622.366455,0,Custom/Props/Prop/Default
+10,7541,33685,50 Speed Limit,-680.920837,285.75473,-671.0359,0,Custom/Props/Prop/Default
+10,7541,33685,Electricity Box,-676.1234,285.748047,-666.997,0,Custom/Props/Prop/Default
+10,7541,33685,Road Arrow L,-689.6432,285.449249,-653.2756,1,Custom/Props/Decal/Blend
+10,7541,33685,Road Arrow L,-687.642944,285.449249,-655.5115,1,Custom/Props/Decal/Blend
+10,7541,33685,Manhole,-642.385132,285.3575,-626.167358,1,Custom/Props/Decal/Solid
+10,7541,33685,50 Speed Limit,-686.6062,285.754669,-664.582336,0,Custom/Props/Prop/Default
+10,7541,33685,Avenue Light,-677.4054,285.7347,-652.250854,0,Custom/Props/Prop/Default
+10,7541,33685,Avenue Light,-640.3535,285.645752,-618.1511,0,Custom/Props/Prop/Default
+11,7611,10430,Traffic Light Pedestrian European,-589.87085,285.5009,-553.964844,0,Custom/Props/Prop/TrafficLight
+11,7611,10430,Traffic Light European 02,-565.817749,285.5009,-562.663147,0,Custom/Props/Prop/TrafficLight
+11,7611,10430,Electricity Box,-605.872437,285.594757,-601.8026,0,Custom/Props/Prop/Default
+11,7611,10430,Road Arrow R,-574.879,285.207275,-565.894165,1,Custom/Props/Decal/Blend
+11,7611,10430,Manhole,-612.7489,285.2809,-585.8666,1,Custom/Props/Decal/Solid
+11,7611,10430,Road Arrow L,-577.9613,285.207428,-564.7048,1,Custom/Props/Decal/Blend
+11,7611,10430,Avenue Light,-584.8788,285.512848,-565.150452,0,Custom/Props/Prop/Default
+11,7611,10430,Avenue Light,-610.92395,285.58548,-590.3574,0,Custom/Props/Prop/Default
+11,7611,10430,Traffic Light European 02 Mirror,-574.8036,285.5009,-559.402039,0,Custom/Props/Prop/TrafficLight
+11,7611,10430,Traffic Light Pedestrian European,-580.886841,285.5009,-557.2254,0,Custom/Props/Prop/TrafficLight

@@ -1,0 +1,352 @@
+{
+  "dry_condition": {
+    "first_nonzero_before_clamp": -1024,
+    "initial_frame": 7122688,
+    "initial_sha256": "dc88b6ee7a7b7284a76fc3adb09285df586197fea89ec01983f9622df2936db7",
+    "initial_vehicles": 3087,
+    "max_before_clamp": {
+      "cloud": 0.0,
+      "fog": 0.0,
+      "rain": 0.0,
+      "wet": 0.972359061
+    },
+    "nonzero_targets": 2,
+    "observed_nonzero_after_clamp": 0,
+    "physical_nonzero_before_clamp": 1,
+    "prewarm_ticks": 1024,
+    "profile": "dry-v1",
+    "samples": 33793,
+    "weather_corrections": 3
+  },
+  "endpoint_rule": {
+    "enforce_lookup": true,
+    "probes": [
+      {
+        "allow": 1,
+        "matched": 24,
+        "probes": 132,
+        "require": 0,
+        "returned": 132,
+        "state": 0,
+        "tick": 128
+      },
+      {
+        "allow": 1,
+        "matched": 24,
+        "probes": 132,
+        "require": 1,
+        "returned": 132,
+        "state": 0,
+        "tick": 128
+      },
+      {
+        "allow": 0,
+        "matched": 0,
+        "probes": 132,
+        "require": 0,
+        "returned": 132,
+        "state": 3,
+        "tick": 6304
+      },
+      {
+        "allow": 0,
+        "matched": 0,
+        "probes": 132,
+        "require": 1,
+        "returned": 132,
+        "state": 3,
+        "tick": 6304
+      },
+      {
+        "allow": 1,
+        "matched": 24,
+        "probes": 132,
+        "require": 0,
+        "returned": 132,
+        "state": 0,
+        "tick": 23744
+      },
+      {
+        "allow": 1,
+        "matched": 24,
+        "probes": 132,
+        "require": 1,
+        "returned": 132,
+        "state": 0,
+        "tick": 23744
+      }
+    ],
+    "runtime": {
+      "lookups": 292,
+      "probe": 264,
+      "required": 292
+    },
+    "through_template": true,
+    "transfers": {
+      "checks": 48,
+      "denials": {
+        "from": 4001,
+        "probes": 4,
+        "to": 0
+      },
+      "unaffected": 44
+    }
+  },
+  "expanded_screen": true,
+  "guard": {
+    "action_counts": {
+      "ASK": 1,
+      "ASK_RETURN": 1,
+      "CLEAR_WAIT": 2,
+      "DROP": 1,
+      "INVERT_CLOSED": 2,
+      "NO_SIGNAL": 11,
+      "OPEN": 1,
+      "PROTECTED_HOLD": 2,
+      "REARM": 2,
+      "RESTORED": 1,
+      "RETURN_WITHDRAW": 1,
+      "WITHDRAW": 1
+    },
+    "before_close_ticks": 896,
+    "blocked_by_body": 209,
+    "blocked_by_path_scans": 59,
+    "cancelled": null,
+    "drop": 384,
+    "dwell": [
+      [
+        5632,
+        6048,
+        416
+      ],
+      [
+        6048,
+        6176,
+        128
+      ],
+      [
+        23072,
+        23488,
+        416
+      ],
+      [
+        23488,
+        23616,
+        128
+      ]
+    ],
+    "frames": 32768,
+    "hold": 16832,
+    "immediate_holds": 2,
+    "minimum_hold": 11008,
+    "missing_signal_ticks": 383,
+    "opened": 6176,
+    "protection_ticks": 3840,
+    "raw_disputes": 265800,
+    "request": 2944,
+    "restored": 23616,
+    "return_wait_ticks": 5824,
+    "scans": 1024,
+    "scheduled": 2048,
+    "unknown_scans": 0
+  },
+  "interior_endpoint_events": 0,
+  "mechanical_sequence_and_traffic": false,
+  "mechanism_verified": false,
+  "movement_screen_passed": false,
+  "network": [
+    {
+      "connected": true,
+      "entry_lanes": [
+        45197,
+        53007
+      ],
+      "exit_lanes": [
+        25061,
+        155095
+      ],
+      "ids": [
+        209497,
+        82282,
+        102038,
+        65336
+      ],
+      "net_lanes": 3198,
+      "net_transitions": 9946,
+      "phase": "original",
+      "query_t": 128,
+      "route": [
+        209497,
+        82282,
+        102038,
+        65336
+      ],
+      "route_verified": true
+    },
+    {
+      "connected": true,
+      "entry_lanes": [
+        43794
+      ],
+      "exit_lanes": [
+        20697,
+        78764
+      ],
+      "ids": [
+        65336,
+        102038,
+        82282,
+        209497
+      ],
+      "net_lanes": 3198,
+      "net_transitions": 9941,
+      "phase": "borrowed",
+      "query_t": 6304,
+      "route": [
+        65336,
+        102038,
+        82282,
+        209497
+      ],
+      "route_verified": true
+    },
+    {
+      "connected": true,
+      "entry_lanes": [
+        45197,
+        53007
+      ],
+      "exit_lanes": [
+        25061,
+        155095
+      ],
+      "ids": [
+        209497,
+        82282,
+        102038,
+        65336
+      ],
+      "net_lanes": 3198,
+      "net_transitions": 9946,
+      "phase": "end",
+      "query_t": 23744,
+      "route": [
+        209497,
+        82282,
+        102038,
+        65336
+      ],
+      "route_verified": true
+    }
+  ],
+  "opposing_overlap_pair_samples": 71,
+  "parked_retention": {
+    "added_next_tick": 0,
+    "baseline_observations": 279,
+    "changes": 6,
+    "lost_next_tick": 0,
+    "moved_next_tick": 0,
+    "verified": true
+  },
+  "repath": {
+    "changed_od": 0,
+    "confirmed_all": 0,
+    "failed": 0,
+    "no_longer_tracked": 0,
+    "replanned_first": 0,
+    "requests": 0
+  },
+  "schedule": "scripted",
+  "search_gate": {
+    "added_or_changed_positions": 1,
+    "cleared": true,
+    "last_bookings": 0,
+    "later_search_edges_rejected": 8156,
+    "negative_route": true,
+    "parallel_route": true,
+    "probe_rejections": 10,
+    "requested": 17184,
+    "scans": 183,
+    "start_bookings": 7,
+    "until": 23008,
+    "verified": false
+  },
+  "search_gate_passed": false,
+  "signal_control": [
+    {
+      "all_red_samples": 1044,
+      "changes": 260,
+      "clean_release": true,
+      "complete_cycles": 21,
+      "cycle_ticks": 1504,
+      "no_pedestrian_head": 0,
+      "node": 17368,
+      "order": [
+        16012,
+        16519,
+        35778
+      ],
+      "records": 12195,
+      "through_approach_greens": 841,
+      "vehicle_green_arm_samples": 2601,
+      "walk_phase_samples": 420
+    }
+  ],
+  "upstream_followup_passed": true,
+  "vehicles": {
+    "borrowed": {
+      "connected": 0,
+      "linked": 0,
+      "moving": 15,
+      "opposed": 0,
+      "through": 0,
+      "touched": 15
+    },
+    "original": {
+      "connected": 4,
+      "linked": 4,
+      "moving": 10,
+      "opposed": 0,
+      "through": 5,
+      "touched": 10
+    },
+    "restored": {
+      "connected": 15,
+      "linked": 15,
+      "moving": 21,
+      "opposed": 0,
+      "through": 15,
+      "touched": 21
+    }
+  },
+  "west_inlet": {
+    "drain_reads": 182,
+    "end": 23008,
+    "entries_during": [
+      43794,
+      99575
+    ],
+    "inner_during": [
+      65336
+    ],
+    "linked_inner": 0,
+    "ordinary": [
+      25061,
+      102673,
+      155095,
+      208320
+    ],
+    "other_or_unknown": 14,
+    "outer_during": [
+      25061,
+      102673,
+      155095,
+      208320
+    ],
+    "reads": 344,
+    "snapshot_passed": true,
+    "start": 6176,
+    "stop": 17184,
+    "verified": false
+  }
+}

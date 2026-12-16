@@ -1,0 +1,85 @@
+{
+  "after_warmup": {
+    "control": {
+      "population": 31136,
+      "stationary": 225,
+      "tracked": 2205,
+      "vehicles": 2230
+    },
+    "difference": {
+      "population": 35,
+      "stationary": -7,
+      "tracked": 12,
+      "vehicles": 15
+    },
+    "trial": {
+      "population": 31171,
+      "stationary": 218,
+      "tracked": 2217,
+      "vehicles": 2245
+    }
+  },
+  "checkpoints": 129,
+  "loaded_fleet": {
+    "all_vehicle_fields_identical": true,
+    "common_slots": 3087,
+    "same_model_and_od": 3087,
+    "same_model_od_position_and_velocity": 3087,
+    "slot_union": 3087
+  },
+  "max_calendar_delta_sec": 1925.0,
+  "versions_different": [
+    "Admission.cs",
+    "CitiesHarmony.API.dll",
+    "CitiesHarmony.Harmony.dll",
+    "Desktop.exe",
+    "Drain.cs",
+    "Frontage.cs",
+    "TidalCity.dll"
+  ],
+  "weather": {
+    "cloud": 0.0,
+    "fog": 0.0,
+    "rain": 0.0
+  },
+  "weather_audit": {
+    "control": {
+      "first_nonzero_before_clamp": -1024,
+      "initial_frame": 7122688,
+      "initial_sha256": "dc88b6ee7a7b7284a76fc3adb09285df586197fea89ec01983f9622df2936db7",
+      "initial_vehicles": 3087,
+      "max_before_clamp": {
+        "cloud": 0.0,
+        "fog": 0.0,
+        "rain": 0.0,
+        "wet": 0.972359061
+      },
+      "nonzero_targets": 0,
+      "observed_nonzero_after_clamp": 0,
+      "physical_nonzero_before_clamp": 1,
+      "prewarm_ticks": 1024,
+      "profile": "dry-v1",
+      "samples": 33793,
+      "weather_corrections": 1
+    },
+    "trial": {
+      "first_nonzero_before_clamp": -1024,
+      "initial_frame": 7122688,
+      "initial_sha256": "dc88b6ee7a7b7284a76fc3adb09285df586197fea89ec01983f9622df2936db7",
+      "initial_vehicles": 3087,
+      "max_before_clamp": {
+        "cloud": 0.0,
+        "fog": 0.0,
+        "rain": 0.0,
+        "wet": 0.972359061
+      },
+      "nonzero_targets": 0,
+      "observed_nonzero_after_clamp": 0,
+      "physical_nonzero_before_clamp": 1,
+      "prewarm_ticks": 1024,
+      "profile": "dry-v1",
+      "samples": 33793,
+      "weather_corrections": 1
+    }
+  }
+}

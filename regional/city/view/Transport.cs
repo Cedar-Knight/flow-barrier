@@ -18,8 +18,9 @@ namespace TidalCity {
             if(layer.trial!=null){
                 // First stable sample inside each phase. Times in the table
                 // represent the just-completed 256-tick window.
-                for(int i=1;i<=4;i++){
-                    int step=(layer.trial[i]+127)/128;
+                int[] points=layer.intervention??layer.trial;
+                for(int i=layer.intervention==null?1:0;i<points.Length;i++){
+                    int step=(points[i]+127)/128;
                     if(step<layer.steps&&!marks.Contains(step))marks.Add(step);
                 }
             }
@@ -36,7 +37,7 @@ namespace TidalCity {
             var a=layer.times[i];var b=layer.times[layer.steps+i];
             if(a.frame!=b.frame||a.tick!=b.tick)throw new Exception("Frame pairing lost");
             float change=(b.Share-a.Share)*100;
-            difference.text=(layer.trial==null?"B − A":"试验 − 未借道")+"   "+
+            difference.text=(layer.trial==null?"B − A":"全城近停差")+"   "+
                 change.ToString("+0.0;-0.0;0.0",Host.Inv)+" 个百分点";
             transport.text=playing?"暂停":i==layer.steps-1?"重播":"播放";
             jump.text=i==layer.steps-1?"回到起点":"下一阶段";

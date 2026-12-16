@@ -32,6 +32,11 @@ if(!$Baseline){
                 (Get-FileHash -LiteralPath "$path\$key\directions.csv").Hash -ne $choice.directions_sha256){
                 throw 'Directional comparison changed.'
             }
+            if($choice.intervention -and (($choice.intervention -join ' ') -cne ($qa.intervention -join ' ') -or
+               $choice.action_source -cne $qa.action_source -or
+               (Get-FileHash -LiteralPath "$evidence\street\$($choice.trial)\actions.csv").Hash -ne $choice.action_source)){
+                throw 'Admission clock changed.'
+            }
             $settings.Breakdown=$true
         }
         if($choice.scene){

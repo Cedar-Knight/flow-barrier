@@ -1,0 +1,24 @@
+{
+  "enforce_lookup": false,
+  "probes": [
+    {
+      "allow": 1,
+      "matched": 12,
+      "probes": 66,
+      "require": 0,
+      "returned": 66,
+      "state": 0,
+      "tick": 128
+    },
+    {
+      "allow": 1,
+      "matched": 12,
+      "probes": 66,
+      "require": 1,
+      "returned": 66,
+      "state": 0,
+      "tick": 128
+    }
+  ],
+  "through_template": false
+}

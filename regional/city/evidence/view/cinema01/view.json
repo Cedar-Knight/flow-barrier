@@ -1,0 +1,294 @@
+{
+  "action_source": "a21355a1265f08d44bd674447a8d5c01de270a02ca3f8d63c3d04cd945202758",
+  "anchor": 32768,
+  "breakdown": [
+    {
+      "counts": [
+        317,
+        552,
+        324
+      ],
+      "edges": [
+        334,
+        564,
+        966,
+        1201
+      ],
+      "match": [
+        1.0,
+        0.9899,
+        1.0
+      ]
+    },
+    {
+      "counts": [
+        317,
+        552,
+        324
+      ],
+      "edges": [
+        334,
+        564,
+        966,
+        1201
+      ],
+      "match": [
+        1.0,
+        0.9899,
+        1.0
+      ]
+    }
+  ],
+  "change_cells": 311610,
+  "changes_sha256": "f6cc00fd9b9ca8e652cb692f3f38f3459ab97b1521fdd586a9beffeabc3739ba",
+  "clicks": 41,
+  "directions": {
+    "cells": 1024,
+    "details": "48d8dc6607a1d2d5fa03369f58e9ff4e822ff2399159c0e1bc4d5efafbe0d6c5",
+    "display": "e39731b43bebf231aab0379e45050b2372129de5c8a374bc0b143476297a1406",
+    "faintest_ink_pixels": 136,
+    "file": "7b4e0b05214b9f50bf4136007aa4d27bda4dfc59d9f579f3bbc2b700da3f5064",
+    "labels": [
+      "0.36%",
+      "0.54%",
+      "35.76%",
+      "41.96%"
+    ],
+    "missing": 71
+  },
+  "group": "A/B",
+  "initial_clicks": 6,
+  "intervention": [
+    2048,
+    4608,
+    17344,
+    24000,
+    28640,
+    29248
+  ],
+  "links": 1222,
+  "matched_checks": 2,
+  "max_aim_delta": 3e-08,
+  "max_outside": 0,
+  "max_position_m": 0.000171,
+  "overview": "958e0017bed7b635bf65b687770b9338f61ac005981ea7b76bdeafb54fb2fcde",
+  "paired_intervals": 255,
+  "rehearsed_transport": true,
+  "renders": 6,
+  "run": "cinema01",
+  "scenario": "Fix the Traffic",
+  "scene": {
+    "chapters": [
+      280,
+      521,
+      930
+    ],
+    "elapsed_s": 76.606,
+    "first_after_seek": [
+      {
+        "correlation": 0.99953,
+        "index": 280,
+        "inverted_mae": 26.997,
+        "mae": 0.402,
+        "sha256": "04ff57d42a5f697c790639dd0a11feebbb848877d1c3d8d968cf0037f7da5754"
+      },
+      {
+        "correlation": 0.99903,
+        "index": 521,
+        "inverted_mae": 28.576,
+        "mae": 0.559,
+        "sha256": "67f91d3d5ba140d7d2c914053f3968048cbd29b200a87c6650bfe712e3ea925c"
+      },
+      {
+        "correlation": 0.99948,
+        "index": 930,
+        "inverted_mae": 31.226,
+        "mae": 0.445,
+        "sha256": "6492ea3315ae66b70a0428eb082f9f712c438e525a660a082392cf0b93934c04"
+      }
+    ],
+    "frames": 1195,
+    "game_frame": 7124227,
+    "orientation": "along",
+    "p95_s": 0.0943,
+    "paused_frames": 13,
+    "rate": 20,
+    "return_to_road": true,
+    "run": "railF2",
+    "stills": [
+      {
+        "correlation": 0.99945,
+        "index": 5,
+        "inverted_mae": 46.859,
+        "mae": 0.473,
+        "sha256": "cb8f6ce2ef0dd099b65e9564d69b971d6ccf73c1bb8e0804611faa84025b8694"
+      },
+      {
+        "correlation": 0.99953,
+        "index": 298,
+        "inverted_mae": 27.55,
+        "mae": 0.421,
+        "sha256": "2b1b06fd88ebca085c09d1d7ca8eb893012032e12796e508cdd4c5fcc861d65b"
+      },
+      {
+        "correlation": 0.99904,
+        "index": 597,
+        "inverted_mae": 28.657,
+        "mae": 0.558,
+        "sha256": "c44c402d9306e8292d04e29da0e814bbf14184479546b01a97d8d3ec3c17f407"
+      },
+      {
+        "correlation": 0.99935,
+        "index": 896,
+        "inverted_mae": 34.257,
+        "mae": 0.5,
+        "sha256": "225d94496ff43c4e85c60e87b61609df28c5602e72a3a8d7e140050b810b2665"
+      },
+      {
+        "correlation": 0.99914,
+        "index": 1193,
+        "inverted_mae": 29.681,
+        "mae": 0.562,
+        "sha256": "8c3b76134e434da895f89e00d226002b70cb44293cc10a31d6d21a5b368d9ce6"
+      }
+    ],
+    "video_sha256": "4837d0967c03fe43b85c28f8cb1bdc98deb7b2f4138703db5f6a3cc909374fad"
+  },
+  "sources": [
+    "shadow05",
+    "long04"
+  ],
+  "stills": [
+    {
+      "frame": 7156480,
+      "name": "view-0.png",
+      "observed": 1198,
+      "points": 9483843,
+      "sha": "5554e3730d13410f26a5236edb7163e98c32ea9814ca6f09fe47b9f471191b68",
+      "side": 0,
+      "standing": 1520431,
+      "study": [
+        394,
+        8,
+        7,
+        11
+      ],
+      "tick": 32768,
+      "zoom": 0
+    },
+    {
+      "frame": 7156480,
+      "name": "view-1.png",
+      "observed": 1195,
+      "points": 9215295,
+      "sha": "0aabf33206cecdc406be05ed62e0338173bcb9325519cbb8cd4ae13401dc2c63",
+      "side": 1,
+      "standing": 1544963,
+      "study": [
+        512,
+        7,
+        5,
+        4
+      ],
+      "tick": 32768,
+      "zoom": 0
+    },
+    {
+      "city_pp": 0.7334,
+      "fewer": 317,
+      "frame": 7156480,
+      "more": 324,
+      "name": "view-2.png",
+      "observed": 1193,
+      "road_pp": 8.05222,
+      "same": 552,
+      "sha": "8a33be1c75634b5debec03d5e2a03113bdb3c973d014d8648958d525eb4528bb",
+      "side": 2,
+      "study": [
+        118,
+        -1,
+        -2,
+        -7
+      ],
+      "tick": 32768,
+      "zoom": 0
+    },
+    {
+      "frame": 7156480,
+      "name": "view-3.png",
+      "observed": 1198,
+      "points": 9483843,
+      "sha": "955cb8cfc7c091a4454c662e6d9d5140cbd4741dd5f0ebee7c2cde9a86a86fac",
+      "side": 0,
+      "standing": 1520431,
+      "study": [
+        394,
+        8,
+        7,
+        11
+      ],
+      "tick": 32768,
+      "zoom": 1
+    },
+    {
+      "frame": 7156480,
+      "name": "view-4.png",
+      "observed": 1195,
+      "points": 9215295,
+      "sha": "e12c719c1cf0be099b0ed06f858f0531ffe556d80ed9b750cb1bb47059427459",
+      "side": 1,
+      "standing": 1544963,
+      "study": [
+        512,
+        7,
+        5,
+        4
+      ],
+      "tick": 32768,
+      "zoom": 1
+    },
+    {
+      "city_pp": 0.7334,
+      "fewer": 317,
+      "frame": 7156480,
+      "more": 324,
+      "name": "view-5.png",
+      "observed": 1193,
+      "road_pp": 8.05222,
+      "same": 552,
+      "sha": "f44f4ceb1dae68472a5151818b56a7f3d49898c9a117ac0036b480dd937d39c4",
+      "side": 2,
+      "study": [
+        118,
+        -1,
+        -2,
+        -7
+      ],
+      "tick": 32768,
+      "zoom": 1
+    }
+  ],
+  "study": [
+    35778,
+    5620,
+    35006,
+    2739
+  ],
+  "totals": {
+    "city_pp": 0.7334,
+    "fewer": 317,
+    "frame": 7156480,
+    "more": 324,
+    "observed": 1193,
+    "road_pp": 8.05222,
+    "same": 552,
+    "study": [
+      118,
+      -1,
+      -2,
+      -7
+    ]
+  },
+  "unit": "Study road values are in tenths of a percent or tenths of a percentage point on the change layer.",
+  "whole_map": "4da2d3d7e8544b65a57d85de9c5600e646fe349dd415d0e094509fe740d7840b"
+}

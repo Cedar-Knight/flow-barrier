@@ -1,0 +1,62 @@
+{
+  "action": "street09",
+  "blocked_differences": [
+    {
+      "action": 2097233,
+      "segment": 6359,
+      "shadow": 81
+    }
+  ],
+  "candidates_action": 19,
+  "candidates_shadow": 22,
+  "common_segments": "5586 26249",
+  "descriptive_only": true,
+  "matched": 12,
+  "outcomes": [
+    {
+      "action": "tracked",
+      "count": 11,
+      "shadow": "tracked"
+    },
+    {
+      "action": "untracked",
+      "count": 1,
+      "shadow": "tracked"
+    }
+  ],
+  "planned_tick": 2432,
+  "screen": "Moving",
+  "shadow": "shadow03",
+  "signal_differences": [
+    {
+      "action": 805306369,
+      "segment": 550,
+      "shadow": 805314561
+    },
+    {
+      "action": 4097,
+      "segment": 2204,
+      "shadow": 1
+    },
+    {
+      "action": 805314561,
+      "segment": 13468,
+      "shadow": 805306369
+    },
+    {
+      "action": 20481,
+      "segment": 13691,
+      "shadow": 16385
+    },
+    {
+      "action": 805322817,
+      "segment": 22132,
+      "shadow": 805306433
+    },
+    {
+      "action": 805306385,
+      "segment": 22135,
+      "shadow": 805339153
+    }
+  ]
+}

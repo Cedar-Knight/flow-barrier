@@ -1,0 +1,7 @@
+pair,role,run,city_samples,city_stopped,city_pct,corridor_samples,corridor_stopped,corridor_pct
+Pilot,control,shadow05,9483843,1520431,16.0318,28025,4615,16.46744
+Pilot,trial,long04,9215295,1544963,16.7652,31020,7606,24.51966
+Dry east,control,dryC1,9253717,1873532,20.24626,31911,6856,21.48475
+Dry east,trial,dryT1,9449529,1567021,16.58306,31469,6916,21.97718
+Dry west,control,westC1,9464254,1542703,16.30031,27243,5167,18.96634
+Dry west,trial,westT1,9005443,1509658,16.76384,27962,5307,18.97933

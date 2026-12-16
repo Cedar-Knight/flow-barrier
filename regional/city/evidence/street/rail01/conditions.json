@@ -1,0 +1,19 @@
+{
+  "first_nonzero_before_clamp": -1024,
+  "initial_frame": 7122688,
+  "initial_sha256": "dc88b6ee7a7b7284a76fc3adb09285df586197fea89ec01983f9622df2936db7",
+  "initial_vehicles": 3087,
+  "max_before_clamp": {
+    "cloud": 0.0,
+    "fog": 0.0,
+    "rain": 0.0,
+    "wet": 0.972359061
+  },
+  "nonzero_targets": 0,
+  "observed_nonzero_after_clamp": 0,
+  "physical_nonzero_before_clamp": 1,
+  "prewarm_ticks": 1024,
+  "profile": "dry-v1",
+  "samples": 33793,
+  "weather_corrections": 1
+}

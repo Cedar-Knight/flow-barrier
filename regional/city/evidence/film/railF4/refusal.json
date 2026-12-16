@@ -1,0 +1,47 @@
+{
+  "chapters": [
+    {
+      "event": "ASK",
+      "frame": 40,
+      "source_begin": 640,
+      "source_end": 720,
+      "tick": 2048
+    },
+    {
+      "event": "WITHDRAW",
+      "frame": 100,
+      "source_begin": 1418,
+      "source_end": 1498,
+      "tick": 4320
+    },
+    {
+      "event": "CURB",
+      "frame": 180,
+      "source_begin": 7679,
+      "source_end": 7759,
+      "tick": 23104
+    },
+    {
+      "event": "BODY",
+      "frame": 280,
+      "source_begin": 8014,
+      "source_end": 8094,
+      "tick": 24170
+    },
+    {
+      "event": "CANCEL_SAME_DIRECTION",
+      "frame": 380,
+      "source_begin": 17174,
+      "source_end": 17334,
+      "tick": 51712
+    }
+  ],
+  "decoded": 480,
+  "frames": "0b66bd3cf72dd06104b888682ea100908d4dcd4b6b8c77eec3704a6dc905fefb",
+  "max_error": 1.1242,
+  "mean": 0.7372,
+  "original": "c975e4349ad9cbc3219c7e6eb01f233f9e0485425d7a5b9338ac691d854120fd",
+  "run": "railF4",
+  "seconds": 24.0,
+  "sha256": "73131941d4cff02aa5279e3659b5131d054359efaa2425a30efeb2ba85e2e2d0"
+}

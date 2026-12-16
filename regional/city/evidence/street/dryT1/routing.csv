@@ -1,0 +1,3 @@
+tick,identity,vehicle,target,distance_m,replanned_first,no_longer_tracked,changed_od,failed,confirmed_all
+4864,2665,7368,0,382.9387,1,0,0,0,1
+5120,1572,11347,27103,566.4579,1,0,0,0,1

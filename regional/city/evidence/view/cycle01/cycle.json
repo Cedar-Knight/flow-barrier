@@ -1,0 +1,39 @@
+{
+  "audit": {
+    "crop_margin_px": 58.88,
+    "link_values": 1251328,
+    "matched_views": 512,
+    "max_aim_delta": 3.1e-08,
+    "max_position_m": 0.0001709
+  },
+  "clock_labels": 3000,
+  "decoded": 1500,
+  "direction_readback": "e39731b43bebf231aab0379e45050b2372129de5c8a374bc0b143476297a1406",
+  "directions": "7b4e0b05214b9f50bf4136007aa4d27bda4dfc59d9f579f3bbc2b700da3f5064",
+  "encoder_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "fps": 25,
+  "height": 1440,
+  "images": "4a9da53d45fa059fd8926c7f51230b0293fd0c3833dd2c0cf9067277f154f688",
+  "mapping": "4d75428f79b114f8816e4d798701d07d1e4684c6bacddcb4b476a5e1967c299b",
+  "maps": "3d732db42d8e637d3c8962783cdc03150fc3fd548908402c65887bf33a4cb79a",
+  "max_clock_ratio": 0.215419,
+  "max_direction_mae": 0.0,
+  "max_time_error_ms": 0.0,
+  "min_tab_gap": 139.9848,
+  "native": 1024,
+  "native_log": "a5e6dee06f241a20af95d81f543700664aad6c0745699cc702c2c542b663a697",
+  "overview": "958e0017bed7b635bf65b687770b9338f61ac005981ea7b76bdeafb54fb2fcde",
+  "panels": 18000,
+  "raw_sha256": "0704b0caa443355ca794f313b134695672cf89d824a2c33c218e9f235478ee13",
+  "run": "cycle01",
+  "seconds": 60,
+  "sources": [
+    "shadow05",
+    "long04"
+  ],
+  "stills": 8,
+  "video_sha256": "ee83781245511a6cce34cc66b9715a7a8dc36954e8962a0b8c885acc6335fe3c",
+  "width": 2560,
+  "windows": 255,
+  "worst_region_mae": 2.88429
+}

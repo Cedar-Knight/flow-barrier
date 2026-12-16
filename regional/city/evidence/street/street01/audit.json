@@ -1,0 +1,106 @@
+{
+  "complete": true,
+  "desktop": {
+    "checks": 1057,
+    "cpu_seconds": 402.703,
+    "elapsed_s": 193.793,
+    "first_ms": 70,
+    "foreground_samples": 0,
+    "interactive_window_samples": 0,
+    "lab_visible_max": 0,
+    "max_gap_ms": 281,
+    "working_set_peak_mb": 4459.9
+  },
+  "diagnostics": {
+    "after_quit_request": {
+      "audio_null": 0,
+      "component": 0,
+      "exceptions": 0,
+      "localization": 0,
+      "road_path_errors": 1,
+      "simulation_errors": 15,
+      "tmpe_thread": 15,
+      "unknown_prefabs": 0
+    },
+    "before_shutdown": {
+      "audio_null": 0,
+      "component": 0,
+      "exceptions": 0,
+      "localization": 10,
+      "road_path_errors": 0,
+      "simulation_errors": 0,
+      "tmpe_thread": 0,
+      "unknown_prefabs": 133
+    },
+    "shutdown": {
+      "audio_null": 0,
+      "component": 0,
+      "exceptions": 0,
+      "localization": 0,
+      "road_path_errors": 0,
+      "simulation_errors": 0,
+      "tmpe_thread": 0,
+      "unknown_prefabs": 0
+    }
+  },
+  "files": {
+    "TMPE.log": "cfd08f0bb9d857fe43df0940c61283865f546c1521b5d28a00fdf58f927121fa",
+    "actions.csv": "c95df49880b4d1059291d3bf15777b9d7575cecaf0ad737939699f9dd4afce3e",
+    "audio-ok.txt": "b74b161d6ec2fc6b53456bc66dd86970454302033f0a809f6289ce79070da5ce",
+    "cars.bin": "abb9ca832e542453ee6d9e35dc4808d411b1c7de5a7af7aa932fd74b493dbc57",
+    "census.csv": "19546424d22b5cf63e84fb7bce8770cc565cf0bab6c8f698dac20f5ce2a37c24",
+    "checks.csv": "787a7161ce37d23cc02b2831b3fccbd700a6a9f67c4039f715ea48e97ad74295",
+    "cost.csv": "94bacb44daeab312381931192663d6456d4d8634dbf53366f19a4fb7ff93c3ec",
+    "fleet.csv": "91585767e3074ffb6722b3a57d4de0afc573bd2c2b4825d9359caaab01cd5ee6",
+    "isolation.csv": "10ad29eb44b79e754d22136f01e15233b0559b12b8e897f911d36952f032c0e4",
+    "lab.txt": "816dc21cdba792ed87942ec1e67b6070fbb421f826d3e93e08d0ffb26c6c92ea",
+    "lanes-end.csv": "637c26511e3fac42b0628c3e02dcdd82bc56022fe6125e9da0b0a7b1be4c42b1",
+    "lanes.csv": "e4c849e91374062f4395be30463dd21931e3e0f6d924d4ad2a7d2d6f0820d6c7",
+    "life.csv": "00b8b691de1af43611d118fac128b02c347e19cce4e11ce9db8c43e5e7a8fb1b",
+    "nodes-end.csv": "a9cf116f2554f782e020b2e44706e70c82bf0737f8323a4c0555083dd3059cb4",
+    "nodes.csv": "a9cf116f2554f782e020b2e44706e70c82bf0737f8323a4c0555083dd3059cb4",
+    "player.log": "9fe6f5cd790a7c04b4588f15c72dde9fb015a9e859d58e6b9ba03a128bb0cd7b",
+    "quiet-end.txt": "fc4f83322a852eef870e6d88299f6de0cd78966c7c6baad8d079b4e6892ec7bd",
+    "reservations.csv": "df60c9626da31f18184cc7b048b160aad51d44e8e55e90804221e83709837b31",
+    "routes.csv": "4cfa386840ddcc2212ce6f527b2a374819a79d990c75f4dcf443bd7f8932b8ef",
+    "save-check.txt": "4459a0b100ff243487a6d4794f0c28bec7e230824df0efd89d9eb311a2d175bd",
+    "segments-end.csv": "f7e82d83b6d33b5c383c28779fd8149145b4a701c0aec9bda3504392f877e4fe",
+    "segments.csv": "980d33b1a2db0c71a0cbcc66788848f6f3c080df2e25140c45d7adfe0149e47f",
+    "signals.csv": "b34f828a8739931a760cf53ddd356934b21a7b41995d83ed1d3a61df9f71fdc9",
+    "sound.csv": "f17a6d9d5273e5d78acd78205db1485b095494b6937a5fff0ae74254f7e4671c",
+    "street.txt": "c03928a601eb267d8318a7e5ba7371e5b6edd5970ec9db0dd0b222fcf9c56636",
+    "strip.csv": "cf9c6a07371f0cdff51e0732db2d658a8383664fc12f03dac153cd4a761b21fd",
+    "survey.log": "06f9dd6973e6b09f87cad7e11d3bf54cb0c22edcbe98ba87acec30229412e190",
+    "survey.txt": "41b229bd2b32af3c8fc7f13758888710cf2cb0a4d7e260325fb38b790f15f052",
+    "terminals.csv": "eb417205214cd0fa7e12277b2e7eb65d3ceeba90437be7daba9c310a5344af0f",
+    "turns-end.csv": "17f2f483971c938778e8aa03eec0668af8118a8efb471b66dd3ffcd9bf22e136",
+    "turns.csv": "ade0cbfe7875c2176ce9276b299f97515b0659a68a023cea9c8b34031ae8b92c",
+    "versions.csv": "0de7aa708129509d5c5e6db400821742b17084f63a2de3854f734b3f358bd5e1",
+    "witness.csv": "48b2b3910001e7c10611278fd7ea87e48b9d272394697faa0ef3ba00e6b78907"
+  },
+  "restored": false,
+  "run": "street01",
+  "sound": {
+    "checks": 840,
+    "first_mute_ms": 324,
+    "initial_mutes": [
+      "0"
+    ],
+    "longest_check_gap_ms": 404,
+    "notification_monitor": {},
+    "pre_mix_max": 0.08734131,
+    "pre_mix_nonzero": 17,
+    "process_exit_confirmed_before_restore": false,
+    "reapplications": 0,
+    "restored": 1,
+    "sessions": 1,
+    "unity": {
+      "checks": "7898",
+      "failed": "0",
+      "mixer_checks": "7897",
+      "paused": "1",
+      "resets": "3",
+      "volume": "0"
+    }
+  }
+}

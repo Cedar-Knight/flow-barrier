@@ -1,0 +1,7 @@
+{
+  "approach_search_ticks": 448,
+  "gate_inset_m": 24,
+  "limits": "Uses a frozen turn snapshot from 128 ticks after opening. A direct edge does not guarantee use. A vehicle can have a path before it is first observed.",
+  "scope": "Assigned lane transitions in two consecutive samples. Clock based on entry past the first internal line.",
+  "step": 8
+}

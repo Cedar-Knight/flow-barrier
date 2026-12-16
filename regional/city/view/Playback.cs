@@ -7,15 +7,15 @@ namespace TidalCity {
     public sealed partial class Host {
         private RoadLayer layer;
         private RoadHud hud;
-        private int viewStart,rendered;
-        private bool recorded,clip,manual,rehearse;
+        private int viewStart,rendered,verifyReturn;
+        private bool recorded,clip,manual,rehearse,cycle;
         private float zoomTime,zoomLevel;
         private string fault;
         private Texture2D framePixels;
         private StreamWriter frameInfo;
         private FileStream stream;
         private const int Fps=24;
-        private int Images{get{return layer.Sides*2*(clip?Fps*4:1);}}
+        private int Images{get{return cycle?4*(layer.steps+1):layer.Sides*2*(clip?Fps*4:1);}}
         private bool Playback(){
             if(recorded)return true;
             if(fault!=null)throw new Exception(fault);
@@ -24,7 +24,8 @@ namespace TidalCity {
             if(layer==null){
                 ConfirmAudio("baseline playback");
                 string mode=File.ReadAllText(FileAt("capture.txt")).Trim();
-                clip=mode=="Clip";
+                cycle=mode=="Cycle";
+                clip=mode=="Clip"||cycle;
                 rehearse=mode=="Rehearsal";
                 manual=mode=="Watch";
 #if CITY_WATCH
@@ -36,6 +37,8 @@ namespace TidalCity {
                 cam.DisableFocusEffects();
                 cam.m_freeCamera=false;
                 layer=new RoadLayer();
+                if(cycle&&(layer.steps!=255||layer.Sides!=3||!layer.Overview||layer.intervention==null))
+                    throw new Exception("Missing full cycle");
                 hud=new RoadHud(layer,manual||rehearse||(clip&&layer.Overview));
                 if(manual&&layer.Overview){layer.all=true;hud.Select(2,layer.anchor,false);}
                 layer.enabled=true;
@@ -43,7 +46,8 @@ namespace TidalCity {
                 zoomTime=Time.realtimeSinceStartup;
                 if(!manual){
                 frameInfo=new StreamWriter(FileAt("images.csv"));
-                frameInfo.WriteLine("image,unity,background_frame,source_frame,tick,run,zoom,observed,drawn,mode,x,y,z,rx,ry,rz,fx,fy,fz,width,height,points,outside,x0,x1,y0,y1,clicks,overlay_frame");
+                frameInfo.WriteLine("image,unity,background_frame,source_frame,tick,run,zoom,observed,drawn,mode,x,y,z,rx,ry,rz,fx,fy,fz,width,height,points,outside,x0,x1,y0,y1,clicks,overlay_frame"+
+                    (cycle?",rect_x,rect_y,rect_w,rect_h,pooled,paint32,phase":""));
                 StartCoroutine(Collect());
                 }
             }
@@ -53,9 +57,10 @@ namespace TidalCity {
             int step=layer.anchor;
             if(Time.frameCount-viewStart<5||Time.frameCount%16==0)hud.Isolate();
             if(hud.InClip){
-                if(hud.TickScene())recorded=true;
+                if(hud.TickScene())verifyReturn=Time.frameCount+8;
                 return false;
             }
+            if(verifyReturn>0)return false;
             int i=rendered;
             bool detail;
             float k;
@@ -67,6 +72,13 @@ namespace TidalCity {
                 zoomLevel=Mathf.MoveTowards(zoomLevel,layer.detail?1f:0f,Mathf.Clamp(now-zoomTime,0,.15f)/.72f);
                 zoomTime=now;k=Mathf.SmoothStep(0f,1f,zoomLevel);
                 side=layer.Side;step=layer.selected%layer.steps;detail=layer.detail;
+            }else if(cycle){
+                // Same camera for two complete timelines, then repeat on the
+                // trial road. The last view in each block is a pooled total.
+                int part=layer.steps+1;
+                detail=i>=part*2;k=detail?1f:0f;
+                side=(i/part)%2;
+                step=Math.Min(i%part,layer.steps-1);
             }else if(clip){
                 side=(i/(4*Fps))%layer.Sides;
                 int switchAt=layer.Sides*4*Fps;
@@ -86,7 +98,10 @@ namespace TidalCity {
                 hud.Exercise();
                 if(rehearse||(clip&&layer.Overview)){hud.CheckTransport();hud.TestOverview();}
             }
-            if(!manual)hud.Navigate(side,step,detail);
+            if(cycle){
+                layer.all=(i+1)%(layer.steps+1)==0;
+                hud.Select(side,step,detail);
+            }else if(!manual)hud.Navigate(side,step,detail);
             Vector3 wide=new Vector3(-580,300,-1330);
             Vector3 axis=layer.right-layer.left;
             float yaw=Mathf.Atan2(-axis.z,axis.x)*Mathf.Rad2Deg;
@@ -105,11 +120,18 @@ namespace TidalCity {
                 yield return endFrame;
                 if(layer==null)yield break;
                 if(rehearse&&rendered==Images){
-                    try{hud.SampleScene(framePixels);}
+                    try{
+                        if(verifyReturn>0&&Time.frameCount>=verifyReturn){
+                            hud.VerifyReturn(framePixels);
+                            recorded=true;
+                        }else if(hud.InClip)hud.SampleScene(framePixels);
+                    }
                     catch(Exception e){fault=e.ToString();}
                     continue;
                 }
-                if(Time.frameCount-viewStart<(rendered==0?64:clip?1:rendered==layer.Sides?64:16))continue;
+                int delay=rendered==0?64:clip?1:rendered==layer.Sides?64:16;
+                if(cycle)delay=rendered%(layer.steps+1)==0?96:2;
+                if(Time.frameCount-viewStart<delay)continue;
                 try{
                     WriteImage();
                     viewStart=Time.frameCount;
@@ -138,11 +160,12 @@ namespace TidalCity {
                 if(rgb.Length!=w*h*3)throw new Exception("Readback length");
                 stream.Write(rgb,0,rgb.Length);
             }
-            if(!clip||rendered%96==72)File.WriteAllBytes(FileAt("view-"+rendered+".png"),framePixels.EncodeToPNG());
+            bool archive=cycle?(rendered%(layer.steps+1)==layer.anchor||layer.all):(!clip||rendered%96==72);
+            if(archive)File.WriteAllBytes(FileAt("view-"+rendered+".png"),framePixels.EncodeToPNG());
             frameInfo.WriteLine(rendered+","+Time.frameCount+","+sm.m_currentFrameIndex+","+p.frame+","+p.tick+","+
                 layer.Side+","+(layer.detail?1:0)+","+layer.Observed+","+layer.drawn+","+info.CurrentMode+","+
                 Triple(position)+","+Triple(rotation)+","+Triple(forward)+","+w+","+h+","+
-                layer.Extent(cam)+","+hud.clicks+","+layer.frame);
+                layer.Extent(cam)+","+hud.clicks+","+layer.frame+(cycle?CaptureFields(cam.rect):""));
             if(rendered%24==0||!clip){
                 Log("Replay image "+rendered+" t="+p.tick+" group="+p.run+" draws="+layer.drawn+" mode="+info.CurrentMode+
                     " overlayFrame="+layer.frame+" unity="+Time.frameCount);
@@ -153,6 +176,11 @@ namespace TidalCity {
                 else recorded=true;
                 Log("Replay finished count="+rendered+" draws="+layer.rounds);
             }
+        }
+        private string CaptureFields(Rect rect){
+            return ","+rect.x.ToString("R",Inv)+","+rect.y.ToString("R",Inv)+","+
+                rect.width.ToString("R",Inv)+","+rect.height.ToString("R",Inv)+","+
+                (layer.all?1:0)+","+layer.PaintSignature()+","+(layer.all?"全程":layer.Status(layer.Current));
         }
         private static string Triple(Vector3 v){
             return v.x.ToString("R",Inv)+","+v.y.ToString("R",Inv)+","+v.z.ToString("R",Inv);

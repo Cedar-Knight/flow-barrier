@@ -1,0 +1,24 @@
+{
+  "action_counts": {
+    "CANCEL_SAME_DIRECTION": 1,
+    "DROP": 1,
+    "NO_SIGNAL": 15,
+    "WITHDRAW": 1
+  },
+  "blocked_by_body": 501,
+  "blocked_by_path_scans": 124,
+  "cancelled": 12160,
+  "drop": 512,
+  "dwell": [],
+  "frames": 20480,
+  "hold": 6784,
+  "immediate_holds": 0,
+  "missing_signal_ticks": 511,
+  "opened": null,
+  "protection_ticks": 3968,
+  "raw_disputes": 270200,
+  "request": 8192,
+  "restored": null,
+  "scans": 640,
+  "unknown_scans": 0
+}

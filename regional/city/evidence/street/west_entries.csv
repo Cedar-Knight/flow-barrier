@@ -1,0 +1,5 @@
+run,phase,ticks,inlet,channel,observed,inner,outer,first_after_open_inner,inner_loan,outer_loan,missing_turn,linked_on_entry
+westT1,open,6656,0,0,20,2,18,1,0,0,0,0
+westT1,drain,32,0,0,0,0,0,0,0,0,0,0
+inlet01,open,11008,1,0,23,1,22,1,1,0,0,0
+inlet01,drain,5824,1,0,25,6,19,6,0,0,0,0

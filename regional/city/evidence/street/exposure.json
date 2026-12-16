@@ -1,0 +1,6 @@
+{
+  "limit": "A lifetime can change routes. Age does not identify path creation or eligibility for a lane.",
+  "main_inset_m": 24,
+  "unit": "Observed lifetime in ticks",
+  "window": "Entry after opening, up to and including actual withdrawal. Same ticks in each arm."
+}

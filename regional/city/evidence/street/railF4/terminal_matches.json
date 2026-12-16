@@ -1,0 +1,28 @@
+{
+  "excerpts": "4a362118ff36f19debb4e4b43ed9096944944a8c95284d6d252624bde42b0a5b",
+  "source": {
+    "cars.bin": "3871d21ffa8c70b89f19da23fb9e49dfb91ca5e68857a3a5768a6f33ed14183e",
+    "curb-ends.csv": "2e142fb186716c2eade02583dbb98ff6353ae9099d84618fed4bbfb01d5bb23c",
+    "fleet.csv": "702ec666e8f50a296c36b2d7bd146022ddd3717d5b82664c8c4c55794ffd5159",
+    "life.csv": "570d049cac9c2009124796031bd2d351ccc0fb1a35532fb926df81d26990587f",
+    "segments.csv": "cfa0c615e1e1e74947002c82b1d85af288b755b5e878df4b5027111a36703abd",
+    "strip.csv": "bd4bf6e2e67a0efd7f85e1f4ca206f0de3ccc6a8f94c4c01e2f6034f4edb587f"
+  },
+  "summary": {
+    "endpoint_polls": 1594,
+    "farthest": {
+      "distance_m": 650.69,
+      "identity": 425,
+      "model": "Hearse",
+      "road": "HighwayRampElevated",
+      "tick": 23104,
+      "unit": 103097,
+      "vehicle": 3119
+    },
+    "matched_polls": 1398,
+    "sole_end_polls": 949,
+    "sole_scans": 876,
+    "unique_over_250m": 923,
+    "unique_sole": 949
+  }
+}

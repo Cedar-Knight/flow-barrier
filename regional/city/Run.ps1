@@ -17,9 +17,12 @@ param(
     [switch]$Rail,
     [switch]$Inset,
     [switch]$Centre,
+    [switch]$Bow,
+    [switch]$Grade,
     [switch]$Channel,
     [switch]$CurbFreeze,
     [switch]$ArrivalGate,
+    [switch]$DepartureGate,
     [switch]$EndGuard,
     [switch]$Dry,
     [switch]$Reverse,
@@ -28,7 +31,7 @@ param(
     [ValidateRange(1,8)][int]$Readers=2,
     [ValidateRange(3,16)][int]$Period=8,
     [ValidateRange(0,240)][int]$CaptureRate=0,
-    [ValidateSet('Stills','Clip','Rehearsal','Watch')][string]$Capture='Stills',
+    [ValidateSet('Stills','Clip','Rehearsal','Watch','Cycle','Fixtures')][string]$Capture='Stills',
     [ValidatePattern('^[A-Za-z0-9]+-[A-Za-z0-9]+$')][string]$Compare,
     [switch]$Overview,
     [switch]$Breakdown,
@@ -54,6 +57,9 @@ param(
 )
 $ErrorActionPreference='Stop'
 $watch=$Capture -eq 'Watch'
+if($Grade -and $Capture -ne 'Fixtures'){throw 'Probe the cross section in a paused fixture survey.'}
+if($Capture -eq 'Fixtures' -and ($Mode -ne 'View' -or $Player -ne 'Graphics' -or $Frames -ne 512 -or
+   $Compare -or $Scene -or $Site -ne 3 -or $Reverse)){throw 'Use Fixtures on the paused stock scene only.'}
 if($watch -and ($Mode -ne 'View' -or $Player -ne 'Graphics' -or $Frames -ne 512 -or $Name -notlike 'replay-*')){
     throw 'Watch is reserved for the user-opened, read-only replay.'
 }
@@ -74,8 +80,10 @@ if($DepthProbe -and ($Mode -ne 'Camera' -or $Player -ne 'Graphics' -or $Layout -
 $longCamera=$Mode -eq 'Camera' -and $CaptureRate -gt 0 -and $Frames -ge 12288 -and $Frames -le 32768
 if($longCamera){$extended=$true}
 if($Compare -and $Mode -ne 'View'){throw 'Historical pair requires View mode.'}
-if($Overview -and (!$Compare -or $Capture -notin @('Watch','Rehearsal','Clip'))){throw 'Use the comparison player for the full interval.'}
+if($Overview -and (!$Compare -or $Capture -notin @('Watch','Rehearsal','Clip','Cycle'))){throw 'Use the comparison player for the full interval.'}
 if($Overview -and $Capture -eq 'Clip' -and (!$Breakdown -or $Scene)){throw 'Record the overview with the distribution and directional panel. Street films have a separate source.'}
+if($Capture -eq 'Cycle' -and (!$Overview -or !$Breakdown -or $Scene -or $Site -ne 3 -or
+   $Frames -ne 512 -or $Player -ne 'Graphics')){throw 'Use Cycle with the paired city overview only.'}
 if($Breakdown -and !$Overview){throw 'Full-interval categories require the full map.'}
 if($Scene -and (!$Overview -or $Mode -ne 'View' -or $Site -ne 3)){throw 'Use verified footage with the whole-run comparison.'}
 if($Film -and ($Mode -ne 'Street' -or $Player -ne 'Graphics' -or $Speed -ne 1 -or $CaptureRate -lt 12 -or $CaptureRate -gt 60)){
@@ -104,6 +112,8 @@ if($Rail -and ($Mode -ne 'Street' -or $Shadow -or !$EndSignals -or !$Drain -or $
 if($Rail -and $Reverse -and (!$Inset -or !$Channel -or !$WestInlet -or !$LaneRefresh -or $ArrivalGate -or $CurbFreeze)){
     throw 'West rail requires the measured inset, inner inlet, channel and lane refresh. Leave kerb access in its original state.'
 }
+if($DepartureGate -and (!$Bow -or !$ArrivalGate)){throw 'Departure screen requires the bowed rail and arrival gate.'}
+if($Bow -and (!$Centre -or !$Channel -or !$EndGuard -or !$ArrivalGate)){throw 'Bow requires the screened eastbound road-centre channel.'}
 if($Centre -and (!$Rail -or $Inset -or $Reverse -or !$EndGuard)){throw 'The road-centre profile requires the eastbound rail with EndGuard. Select one initial position.'}
 if($EndGuard -and (!$ArrivalGate -or (!$Inset -and !$Centre) -or $Reverse)){throw 'EndGuard requires the five or six metre eastbound test with ArrivalGate.'}
 if($ArrivalGate -and (!$Channel -or !$LaneRefresh -or $CurbFreeze)){
@@ -155,7 +165,9 @@ if($Mode -in @('Street','Camera','View')){
 if($Mode -eq 'View' -or $Film){$paths+=@("$PSScriptRoot\screen")}
 if($Rail){
     $metres=if($Centre){6}elseif($Inset){5}else{4}
-    & $python -B "$PSScriptRoot\spine\build.py" $metres
+    $shape=@()
+    if($Bow){$refs+='/define:CITY_BOW';$shape=@('bow')}
+    & $python -B "$PSScriptRoot\spine\build.py" $metres @shape
     if($LASTEXITCODE){throw 'Rail preparation failed.'}
     $refs+='/define:CITY_RAIL'
     $paths+=@("$base\spine","$PSScriptRoot\spine")
@@ -174,6 +186,7 @@ if($Channel -or $CurbFreeze){
     if($Channel){$refs+='/define:CITY_CHANNEL'}
     if($EndGuard){$refs+='/define:CITY_END_GUARD'}
     if($ArrivalGate){$refs+='/define:CITY_ARRIVAL'}
+    if($DepartureGate){$refs+='/define:CITY_DEPARTURE'}
     if($CurbFreeze){$refs+='/define:CITY_CURB_FREEZE'}
 }
 if($EndSignals){
@@ -206,8 +219,17 @@ if($Film -or $Scene){
 if($Mode -eq 'View'){
     $refs+='/define:CITY_VIEW'
     if($watch){$refs+='/define:CITY_WATCH'}
-    $paths+=@("$PSScriptRoot\view")
-    $tool+=@("$PSScriptRoot\view\pair.py")
+    if($Capture -eq 'Fixtures'){
+        if($Grade){$refs+='/define:CITY_GRADE'}
+        $harmony=Join-Path (Split-Path -Parent $Workshop) '2040656402\CitiesHarmony.Harmony.dll'
+        $provider=Join-Path $Workshop 'CitiesHarmony.API.dll'
+        $refs+=@("/reference:$harmony","/reference:$provider")
+        $tool+=@($harmony,$provider)
+        $paths+=@("$PSScriptRoot\fixtures")
+    }else{
+        $paths+=@("$PSScriptRoot\view")
+        $tool+=@("$PSScriptRoot\view\pair.py")
+    }
 }
 if($Mode -eq 'Camera'){
     $sensorFiles=Join-Path $base 'optics'
@@ -254,7 +276,7 @@ if($Film){
 }
 if($Mode -eq 'View'){
     if($Scene){
-        Set-Content -LiteralPath "$folder\scene.txt" -Value @($encoder,$clipData.Path,$Scene,"$($clipData.Rate)","$($clipData.Frames)",$clipData.Orientation) -Encoding utf8
+        Set-Content -LiteralPath "$folder\scene.txt" -Value @($encoder,$clipData.Path,$Scene,"$($clipData.Rate)","$($clipData.Frames)",$clipData.Orientation,$clipData.Chapters) -Encoding utf8
         Set-Content -LiteralPath "$folder\scene-digest.txt" -Value $clipData.Digest -Encoding ascii
     }
     $data=Join-Path $PSScriptRoot 'evidence\view'
@@ -288,6 +310,18 @@ if($Mode -eq 'View'){
                 throw 'Wrong directional evidence.'
             }
             Copy-Item -LiteralPath "$data\directions.csv" -Destination $folder
+            $streetDir=Join-Path $PSScriptRoot ("evidence\street\"+$map.comparison.trial)
+            $story=Get-Content -LiteralPath "$streetDir\verification.json" -Raw | ConvertFrom-Json
+            $events=@(Import-Csv -LiteralPath "$streetDir\actions.csv" | Where-Object {
+                $_.action -in @('ASK','WITHDRAW','OPEN','ASK_RETURN','RETURN_WITHDRAW','RESTORED')
+            })
+            if($story.search_gate.verified -ne $true -or
+               ($events.action -join ' ') -cne 'ASK WITHDRAW OPEN ASK_RETURN RETURN_WITHDRAW RESTORED' -or
+               [int]$events[3].tick -ne $story.search_gate.requested -or [int]$events[4].tick -ne $story.search_gate.until -or
+               ($events[1,2,4,5].tick -join ' ') -cne ($map.comparison.stages -join ' ')){
+                throw 'Missing or inconsistent admission clock.'
+            }
+            Set-Content -LiteralPath "$folder\intervention.txt" -Value ($events.tick -join ' ') -Encoding ascii
         }
         $totals=Get-Content "$data\overview.json" -Raw|ConvertFrom-Json
         if(($totals.names -join ' ') -cne ($map.names -join ' ')){throw 'Wrong whole-run inputs.'}
@@ -318,12 +352,21 @@ if($Mode -in @('Street','Camera','View')){
     if($LaneRefresh){Set-Content "$folder\refresh.txt" -Encoding ascii -Value 'lanes-v1'}
     if($WestInlet){Set-Content "$folder\west-inlet.txt" -Encoding ascii -Value 'inner-v1'}
     if($Rail){
-        $profile=if($Centre){'centre-v3'}elseif($Inset){'inset-v2'}else{'surveyed-v1'}
+        $profile=if($Bow){'bow-v4'}elseif($Centre){'centre-v3'}elseif($Inset){'inset-v2'}else{'surveyed-v1'}
         Set-Content "$folder\rail.txt" -Encoding ascii -Value $profile
+        if($Bow){
+            $gate=Join-Path $PSScriptRoot 'evidence\fixtures\lamp-gate.csv'
+            $meta=Get-Content "$PSScriptRoot\evidence\fixtures\gate.json" -Raw | ConvertFrom-Json
+            if($meta.radius_m -ne 0.30 -or $meta.minimum_m -ne 0.05 -or
+               (Get-FileHash -LiteralPath $gate).Hash -ne $meta.files.'lamp-gate.csv'){throw 'Changed lamp survey.'}
+            Copy-Item -LiteralPath $gate -Destination $folder
+            $tool+=@($gate,"$PSScriptRoot\evidence\fixtures\gate.json")
+        }
     }
     if($Channel){Set-Content "$folder\channel.txt" -Encoding ascii -Value 'inside-v1'}
     if($EndGuard){Set-Content "$folder\end-guard.txt" -Encoding ascii -Value 'terminal-v1'}
     if($ArrivalGate){Set-Content "$folder\arrivals.txt" -Encoding ascii -Value 'walk-in-v1'}
+    if($DepartureGate){Set-Content "$folder\departures.txt" -Encoding ascii -Value 'walk-out-v1'}
     if($CurbFreeze){Set-Content "$folder\curb-freeze.txt" -Encoding ascii -Value 'new-offers-v1'}
     if($Mode -eq 'Camera'){
         Set-Content "$folder\capture.txt" -Encoding ascii -Value "$CaptureRate"

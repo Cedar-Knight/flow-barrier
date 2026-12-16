@@ -46,11 +46,17 @@ def publish(rehearsal,clip,overview=None):
                   direction['file']==digest(pair/'directions.csv') and direction['details']==digest(pair/'directions.json')
                   and direction['display']==digest(path/overview/'direction-check.csv'),'Reader lost a direction cell')
             manifest.update(breakdown=True,directions_sha256=direction['file'],direction_spec=direction['details'])
+        if 'intervention' in receipt:
+            check(receipt['action_source']==digest(EVID/'street'/b/'actions.csv') and
+                  [int(v) for v in (RUNS/overview/'intervention.txt').read_text().split()]==receipt['intervention'],
+                  'Phase test changed')
+            manifest.update(intervention=receipt['intervention'],action_source=receipt['action_source'])
         if 'scene' in receipt:
             scene=receipt['scene']
             check(scene['run'].isalnum() and scene['run'] not in (a,b) and scene['return_to_road'] and
                   scene['video_sha256']==digest(EVID.parents[2]/'output/Tidal-City-Street.mp4') and
-                  len(scene['stills'])==5,'Invalid scene viewer evidence')
+                  len(scene['stills'])==5 and len(scene['chapters'])==3 and
+                  scene['chapters']==[r['index'] for r in scene['first_after_seek']],'Invalid scene viewer evidence')
             manifest.update(scene=scene['run'],scene_sha256=scene['video_sha256'])
     to_json(path/'current.json',manifest)
     print(manifest)

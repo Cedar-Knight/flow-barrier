@@ -171,6 +171,17 @@ def review(folder,output,strict=True):
         if __package__:from .direction_check import inspect as check_direction
         else:from direction_check import inspect as check_direction
         result['directions']=check_direction(folder,output,EVID,spec['names'],log,still_ids)
+    if (folder/'intervention.txt').is_file():
+        source=EVID/'street'/spec['names'][1]
+        expected=['ASK','WITHDRAW','OPEN','ASK_RETURN','RETURN_WITHDRAW','RESTORED']
+        steps=[r for r in rows(source/'actions.csv') if r['action'] in expected]
+        ticks=[int(r['tick']) for r in steps]
+        clock=' '.join(map(str,ticks))
+        verify=json.loads((source/'verification.json').read_text())['search_gate']
+        check(whole and verify['verified'] and (folder/'intervention.txt').read_text().strip()==clock and
+              [r['action'] for r in steps]==expected and 'Transport OK stages=9 ' in log and
+              ticks[3:5]==[verify['requested'],verify['until']] and 'Admission clock '+clock in log,'Action marks')
+        result.update(intervention=ticks,action_source=digest(source/'actions.csv'))
     if (folder/'scene.txt').is_file():
         check(whole and rehearsal,'Unexpected scene test')
         from scene_review import inspect as check_scene

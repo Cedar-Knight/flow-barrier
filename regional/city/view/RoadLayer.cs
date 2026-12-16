@@ -27,6 +27,7 @@ namespace TidalCity {
         private const short MissingChange=short.MinValue;
         internal readonly int count,steps,anchor;
         internal readonly int[] trial;
+        internal readonly int[] intervention;
         internal readonly int[] focus;
         internal readonly Vector3 left,right;
         internal readonly float length;
@@ -34,8 +35,18 @@ namespace TidalCity {
         private readonly List<Vector3> district=new List<Vector3>();
         internal readonly Color selectedColor=new Color32(63,196,239,255);
         internal readonly Color clear,busy,blocked,unknown;
-        internal bool enabled,detail;
+        internal bool enabled,detail,screened;
         internal int selected,drawn,rounds,frame;
+        // Immutable map sampled by EndOverlay, before the user can scrub.
+        private short[] painted;
+        internal uint PaintSignature(){
+            if(painted==null||painted.Length!=count)throw new Exception("Missing drawn layer");
+            uint h=2166136261u;
+            unchecked{
+                foreach(short value in painted)h=(h^(ushort)value)*16777619u;
+            }
+            return h;
+        }
         internal int Sides{get{return trial==null?2:3;}}
         internal int Side{get{return selected/steps;}}
         internal bool Changes{get{return Side==2;}}
@@ -105,6 +116,16 @@ namespace TidalCity {
                 if(trial.Length!=5||trial[0]%128!=0||trial[0]-896<trial[2]||trial[0]>=trial[3]||
                    trial[1]>=trial[2]||trial[3]>=trial[4]||trial[4]>steps*128+128)
                     throw new Exception("Invalid intervention clock");
+                if(File.Exists(Host.FileAt("intervention.txt"))){
+                    string clock=File.ReadAllText(Host.FileAt("intervention.txt")).Trim();
+                    intervention=Array.ConvertAll(clock.Split(' '),int.Parse);
+                    if(intervention.Length!=6||intervention[1]!=trial[1]||intervention[2]!=trial[2]||
+                       intervention[4]!=trial[3]||intervention[5]!=trial[4])
+                        throw new Exception("Action clock and map disagree");
+                    for(int j=0;j<6;j++)if(intervention[j]<1||(j>0&&intervention[j]<=intervention[j-1]))
+                        throw new Exception("Action order");
+                    Host.Log("Admission clock "+clock);
+                }
                 anchor=trial[0]/128-2;
                 Host.Log("Scripted comparison anchor="+trial[0]+" opened="+trial[2]+" return="+trial[3]);
             }
@@ -165,8 +186,10 @@ namespace TidalCity {
         internal string Status(Summary record){
             if(trial==null)return record.run==0?"记录 A":"记录 B";
             if(record.run==0)return "未借道  2 + 2";
+            if(intervention!=null&&record.tick>intervention[0]&&record.tick<=trial[1])return "等待封口";
             if(record.tick<=trial[1])return "原向  2 + 2";
             if(record.tick<=trial[2])return "封闭排空";
+            if(intervention!=null&&record.tick>intervention[3]&&record.tick<=trial[3])return "停止新路径";
             if(record.tick<=trial[3])return "已借道  3 + 1";
             if(record.tick<=trial[4])return "归还排空";
             return "已恢复  2 + 2";
@@ -199,7 +222,8 @@ namespace TidalCity {
             return k<=.5f?Color.Lerp(clear,busy,k*2):Color.Lerp(busy,blocked,k*2-1);
         }
         public override void EndOverlay(RenderManager.CameraInfo info){
-            if(!enabled)return;
+            // Never spend the city draw budget behind an opaque film panel.
+            if(!enabled||screened)return;
             try{
                 var overlay=Singleton<RenderManager>.instance.OverlayEffect;
                 var values=Use;
@@ -230,6 +254,7 @@ namespace TidalCity {
                         overlay.DrawBezier(info,selectedColor,line,width,.1f,.1f,-1f,1600f,false,false);
                     }
                 }
+                painted=values;
                 drawn=n;rounds++;frame=Time.frameCount;
             }catch(Exception e){Host.Log("ERROR overlay "+e);enabled=false;}
         }

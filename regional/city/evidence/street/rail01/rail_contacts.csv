@@ -1,0 +1,4 @@
+id,state,begin,end,samples,advancing,worst_tick,pose,min_gap_m,model,identity
+6671,3,18806,18821,16,0,18806,416,-0.325799,Station-wagon,5334
+7910,3,17511,17894,384,0,17559,416,-1.997517,Ambulance,3021
+14654,1,13598,13613,16,0,13598,382,-0.141845,Suv,4565

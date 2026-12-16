@@ -2,6 +2,14 @@
 
 The two earlier centreline runs are motion and vehicle tests. Six lamp origins fall inside the divider at rest. The candidate curve at Site 0 has two more conflicts. No new road, prop or asset is installed. All surveys use a paused copy of Fix the Traffic. Two headings per road probe six sections. Passive observers record active render calls and derive geometry inside the process. A draw call alone does not establish visibility.
 
+## What happened on the road
+
+The [curved trial](../evidence/street/railF3/departure_case.json) cleared the lamp test. All 417 poses left at least 0.1062 m between the horizontal envelopes. One hatchback entered from the curb, crossed the stationary divider and came back. Its lane assignment stayed unchanged across both contacts. The [follow-up](../evidence/street/railF4/end_turn.csv) added a restriction on departures. No reversal followed. A police car changed paths near the road end and still overlapped the resting rail for 16 ticks. Overlap means a geometric flag, without a force or impact model.
+
+A paused survey looked at the road surface. [Grade 1](../evidence/fixtures/grade/grade01/result.json) failed calibration. [Grade 2](../evidence/fixtures/grade/grade02/result.json) measured a centre 300 mm above the inner lanes. Both resolutions (512 and 1,024), the road template and the built section agreed. All ten manhole observations used a decal shader. This result describes the visible road geometry. A wheel crossing that step is unverified.
+
+See the [section check](../checks/section_ledger.py). Rebuild the survey from local raw data with `grade.py grade01` and `grade.py grade02` in that order.
+
 ## Design frozen before railF3
 
 Use the same Site 3 eastbound channel as railF2, with the same 2,048 tick request, 4,096 tick hold input, dry policy, 57,344 tick horizon, end guards and 20 fps recorder. Change only the rail profile and its checks. Keep all failed trials and include every run in the ledger. Never loop until a favourable traffic result appears.

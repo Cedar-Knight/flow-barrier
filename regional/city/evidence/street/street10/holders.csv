@@ -1,0 +1,98 @@
+run,tick,state,returning,physical,current,path_units,references,vehicle_slots,unlinked_slots,service_lifetimes,person_slots,line_slots,unclaimed_units,service_slot_identity
+street10,32,0,0,0,0,60,64,52,1,6,9,0,0,3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse | 12141/1671 Ambulance
+street10,256,0,0,0,0,61,65,54,0,6,8,0,0,3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse | 12141/1671 Ambulance
+street10,512,0,0,1,1,62,66,57,0,6,6,0,0,3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse | 12141/1671 Ambulance
+street10,768,0,0,1,1,61,65,56,0,6,6,0,0,3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse | 12141/1671 Ambulance
+street10,1024,0,0,0,0,62,65,58,0,7,4,0,0,2098/286 Police Car | 3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse | 12141/1671 Ambulance
+street10,1280,0,0,0,0,61,64,57,0,6,4,0,0,3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse | 12141/1671 Ambulance
+street10,1536,0,0,1,1,61,64,56,0,6,5,0,0,3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse | 12141/1671 Ambulance
+street10,1792,0,0,3,4,61,64,56,0,6,5,0,0,3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse | 12141/1671 Ambulance
+street10,2048,0,0,2,3,57,65,54,0,6,11,0,0,3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse | 12141/1671 Ambulance
+street10,2304,1,0,1,1,54,57,53,0,5,4,0,0,3582/483 Ambulance | 4750/640 Hearse | 7232/991 Police Car | 9060/1217 Hearse | 11149/1526 Hearse
+street10,2560,1,0,1,1,18,20,16,0,2,4,0,0,7232/991 Police Car | 9060/1217 Hearse
+street10,2816,1,0,0,0,4,6,2,0,0,4,0,0,
+street10,3072,1,0,0,0,3,5,1,0,0,4,0,0,
+street10,3328,1,0,0,0,3,4,1,0,0,3,0,0,
+street10,3584,1,0,0,0,3,4,1,0,0,3,0,0,
+street10,3840,1,0,0,0,1,2,1,0,0,1,0,0,
+street10,4096,1,0,0,0,1,1,0,0,0,1,0,0,
+street10,4352,1,0,0,0,0,0,0,0,0,0,0,0,
+street10,4608,1,0,0,0,0,0,0,0,0,0,0,0,
+street10,4864,1,0,0,0,0,0,0,0,0,0,0,0,
+street10,5120,1,0,0,0,0,0,0,0,0,0,0,0,
+street10,5376,1,0,0,0,0,0,0,0,0,0,0,0,
+street10,5632,1,0,0,0,0,0,0,0,0,0,0,0,
+street10,5888,3,0,0,0,1,1,0,0,0,1,0,0,
+street10,6144,3,0,0,0,2,2,1,0,0,1,0,0,
+street10,6400,3,0,0,0,6,6,4,0,0,1,0,0,
+street10,6656,3,0,1,1,6,6,5,0,0,0,0,0,
+street10,6912,3,0,1,1,6,6,5,0,0,0,0,0,
+street10,7168,3,0,0,1,6,6,5,0,0,0,0,0,
+street10,7424,3,0,0,0,10,10,6,0,0,3,0,0,
+street10,7680,3,0,0,0,11,11,6,0,0,4,0,0,
+street10,7936,3,0,1,1,12,12,8,0,0,3,0,0,
+street10,8192,3,0,2,2,13,13,11,0,0,1,0,0,
+street10,8448,3,0,3,3,14,14,11,0,0,2,0,0,
+street10,8704,3,0,4,5,14,14,12,0,0,1,0,0,
+street10,8960,3,0,2,2,16,16,13,0,0,2,0,0,
+street10,9216,3,0,4,4,18,18,14,0,0,3,0,0,
+street10,9472,3,0,4,4,21,21,16,0,0,4,0,0,
+street10,9728,3,0,0,0,23,23,17,0,1,5,0,0,9060/1217 Hearse
+street10,9984,3,0,1,2,24,24,20,0,1,3,0,0,9060/1217 Hearse
+street10,10240,3,0,4,4,26,26,22,0,1,2,0,0,9060/1217 Hearse
+street10,10496,3,0,3,4,26,26,22,0,1,2,0,0,9060/1217 Hearse
+street10,10752,3,0,1,1,27,27,23,0,1,2,0,0,9060/1217 Hearse
+street10,11008,2,1,1,1,23,23,20,0,1,2,0,0,9060/1217 Hearse
+street10,11264,2,1,2,1,17,17,16,0,1,1,0,0,9060/1217 Hearse
+street10,11520,2,1,0,1,16,16,16,0,1,0,0,0,9060/1217 Hearse
+street10,11776,2,1,0,0,16,16,16,0,1,0,0,0,9060/1217 Hearse
+street10,12032,2,1,0,0,14,14,14,0,1,0,0,0,9060/1217 Hearse
+street10,12288,2,1,0,0,13,13,13,0,1,0,0,0,9060/1217 Hearse
+street10,12544,2,1,0,0,10,10,10,0,1,0,0,0,9060/1217 Hearse
+street10,12800,2,1,0,0,6,6,6,0,1,0,0,0,9060/1217 Hearse
+street10,13056,2,1,0,0,4,4,4,0,0,0,0,0,
+street10,13312,2,1,0,0,2,2,2,0,0,0,0,0,
+street10,13568,2,1,0,0,1,1,1,0,0,0,0,0,
+street10,13824,2,1,0,0,0,0,0,0,0,0,0,0,
+street10,14080,2,1,0,0,0,0,0,0,0,0,0,0,
+street10,14336,0,1,0,0,0,0,0,0,0,0,0,0,
+street10,14592,0,1,0,0,1,1,0,0,0,1,0,0,
+street10,14848,0,1,0,0,5,5,2,0,2,3,0,0,6053/814 Police Car | 10542/1430 Hearse
+street10,15104,0,1,0,0,9,13,3,0,2,10,0,0,6053/814 Police Car | 10542/1430 Hearse
+street10,15360,0,1,0,0,9,13,7,2,2,6,0,0,6053/814 Police Car | 10542/1430 Hearse
+street10,15616,0,1,0,0,10,13,9,1,3,4,0,0,6053/814 Police Car | 8039/5242 Police Car | 10542/1430 Hearse
+street10,15872,0,1,0,0,18,21,10,0,3,11,0,0,6053/814 Police Car | 8039/5242 Police Car | 10542/1430 Hearse
+street10,16128,0,1,0,0,20,21,12,0,2,8,0,0,8039/5242 Police Car | 10542/1430 Hearse
+street10,16384,0,1,0,0,20,21,17,1,2,3,0,0,8039/5242 Police Car | 10542/1430 Hearse
+street10,16640,0,1,0,0,23,24,18,0,3,5,0,0,5401/729 Hearse | 8039/5242 Police Car | 10542/1430 Hearse
+street10,16896,0,1,0,0,24,25,22,0,3,2,0,0,5401/729 Hearse | 8039/5242 Police Car | 10542/1430 Hearse
+street10,17152,0,1,0,0,24,25,24,0,3,0,0,0,5401/729 Hearse | 8039/5242 Police Car | 10542/1430 Hearse
+street10,17408,0,1,2,2,26,27,25,0,3,1,0,0,5401/729 Hearse | 8039/5242 Police Car | 10542/1430 Hearse
+street10,17664,0,1,2,2,28,29,27,0,3,1,0,0,5401/729 Hearse | 8039/5242 Police Car | 10542/1430 Hearse
+street10,17920,0,1,2,2,29,30,28,0,3,1,0,0,5401/729 Hearse | 8039/5242 Police Car | 10542/1430 Hearse
+street10,18176,0,1,0,0,30,32,28,0,4,3,0,0,5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse
+street10,18432,0,1,1,1,31,34,29,0,4,4,0,0,5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse
+street10,18688,0,1,1,1,34,36,32,0,5,3,0,0,3496/3687 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse
+street10,18944,0,1,1,1,35,36,34,0,7,1,0,0,2876/3072 Police Car | 3496/3687 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,19200,0,1,0,0,34,35,34,0,7,0,0,0,2876/3072 Police Car | 3496/3687 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,19456,0,1,0,0,35,36,34,0,7,1,0,0,2876/3072 Police Car | 3496/3687 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,19712,0,1,0,0,38,39,37,0,9,1,0,0,2876/3072 Police Car | 3496/3687 Police Car | 5401/729 Hearse | 5938/798 Police Car | 7232/991 Police Car | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,19968,0,1,2,2,38,39,37,0,11,2,0,0,2723/363 Police Car | 2876/3072 Police Car | 3496/3687 Police Car | 4257/571 Police Car | 5401/729 Hearse | 5938/798 Police Car | 7232/991 Police Car | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,20224,0,1,3,3,37,38,38,0,10,0,0,0,2723/363 Police Car | 2876/3072 Police Car | 3496/3687 Police Car | 4257/571 Police Car | 5401/729 Hearse | 5938/798 Police Car | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,20480,0,1,3,4,37,38,38,0,10,0,0,0,2723/363 Police Car | 2876/3072 Police Car | 3496/3687 Police Car | 4257/571 Police Car | 5401/729 Hearse | 5938/798 Police Car | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,20736,0,1,1,3,37,38,38,0,10,0,0,0,2723/363 Police Car | 2876/3072 Police Car | 3496/3687 Police Car | 4257/571 Police Car | 5401/729 Hearse | 5938/798 Police Car | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,20992,0,1,0,1,39,45,38,0,10,7,0,0,2876/3072 Police Car | 3496/3687 Police Car | 4257/571 Police Car | 5401/729 Hearse | 5938/798 Police Car | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 10543/1431 Police Car | 15094/2066 Police Car
+street10,21248,0,1,3,3,38,44,36,0,9,7,0,0,2876/3072 Police Car | 3496/3687 Police Car | 4257/571 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 10543/1431 Police Car | 15094/2066 Police Car
+street10,21504,0,1,3,3,38,40,38,0,8,1,0,0,2876/3072 Police Car | 4257/571 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 10543/1431 Police Car | 15094/2066 Police Car
+street10,21760,0,1,4,4,38,40,38,0,8,1,0,0,1532/212 Hearse | 4257/571 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 10542/1430 Hearse | 10543/1431 Police Car | 15094/2066 Police Car
+street10,22016,0,1,4,4,41,43,40,0,9,2,0,0,1532/212 Hearse | 4257/571 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 10542/1430 Hearse | 10543/1431 Police Car | 15094/2066 Police Car
+street10,22272,0,1,2,3,42,44,40,0,9,3,0,0,1532/212 Hearse | 4257/571 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 10542/1430 Hearse | 10543/1431 Police Car | 15094/2066 Police Car
+street10,22528,0,1,0,0,41,43,41,1,10,1,0,0,1532/212 Hearse | 4257/571 Police Car | 4696/6290 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 10542/1430 Hearse | 10543/1431 Police Car | 15094/2066 Police Car
+street10,22784,0,1,1,1,41,43,42,0,11,0,0,0,1532/212 Hearse | 4257/571 Police Car | 4696/6290 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 9293/6332 Police Car | 10542/1430 Hearse | 10543/1431 Police Car | 15094/2066 Police Car
+street10,23040,0,1,3,3,40,42,40,0,10,1,0,0,1532/212 Hearse | 4696/6290 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 9293/6332 Police Car | 10542/1430 Hearse | 10543/1431 Police Car | 15094/2066 Police Car
+street10,23296,0,1,3,3,39,41,39,0,9,1,0,0,1532/212 Hearse | 4696/6290 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 9293/6332 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,23552,0,1,0,0,45,47,39,0,9,7,0,0,1532/212 Hearse | 4696/6290 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 9293/6332 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,23808,0,1,0,0,47,49,39,0,9,9,0,0,1532/212 Hearse | 4696/6290 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 9293/6332 Police Car | 10542/1430 Hearse | 15094/2066 Police Car
+street10,24064,0,1,1,0,44,46,43,2,8,2,0,0,1532/212 Hearse | 4696/6290 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 9293/6332 Police Car | 10542/1430 Hearse
+street10,24320,0,1,1,1,46,48,44,0,8,3,0,0,1532/212 Hearse | 4696/6290 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 9293/6332 Police Car | 10542/1430 Hearse
+street10,24576,0,1,2,2,46,48,46,0,8,1,0,0,1532/212 Hearse | 4696/6290 Police Car | 5401/729 Hearse | 7559/5666 Police Car | 8039/5242 Police Car | 9060/1217 Hearse | 9293/6332 Police Car | 10542/1430 Hearse

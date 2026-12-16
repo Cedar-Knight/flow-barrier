@@ -1,0 +1,40 @@
+[
+  {
+    "all_red_samples": 780,
+    "changes": 196,
+    "clean_release": true,
+    "complete_cycles": 16,
+    "cycle_ticks": 1504,
+    "no_pedestrian_head": 0,
+    "node": 32284,
+    "order": [
+      11887,
+      33584,
+      5586
+    ],
+    "records": 9123,
+    "through_approach_greens": 640,
+    "vehicle_green_arm_samples": 1941,
+    "walk_phase_samples": 320
+  },
+  {
+    "all_red_samples": 756,
+    "changes": 210,
+    "clean_release": true,
+    "complete_cycles": 10,
+    "cycle_ticks": 2336,
+    "no_pedestrian_head": 0,
+    "node": 12489,
+    "order": [
+      26249,
+      103,
+      10430,
+      15853,
+      26386
+    ],
+    "records": 15205,
+    "through_approach_greens": 440,
+    "vehicle_green_arm_samples": 2085,
+    "walk_phase_samples": 200
+  }
+]

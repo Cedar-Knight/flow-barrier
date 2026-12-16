@@ -1,0 +1,36 @@
+{
+  "action": "signal01",
+  "blocked_differences": [],
+  "candidates_action": 20,
+  "candidates_shadow": 19,
+  "common_segments": "5586 26249",
+  "descriptive_only": true,
+  "matched": 10,
+  "outcomes": [
+    {
+      "action": "tracked",
+      "count": 10,
+      "shadow": "tracked"
+    }
+  ],
+  "planned_tick": 2560,
+  "screen": "Verified",
+  "shadow": "shadow04",
+  "signal_differences": [
+    {
+      "action": 805306369,
+      "segment": 11907,
+      "shadow": 805314561
+    },
+    {
+      "action": 805310481,
+      "segment": 20948,
+      "shadow": 805306385
+    },
+    {
+      "action": 805306385,
+      "segment": 22135,
+      "shadow": 805339153
+    }
+  ]
+}

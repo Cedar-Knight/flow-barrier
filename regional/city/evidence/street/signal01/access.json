@@ -1,0 +1,65 @@
+{
+  "enforce_lookup": true,
+  "probes": [
+    {
+      "allow": 1,
+      "matched": 12,
+      "probes": 66,
+      "require": 0,
+      "returned": 66,
+      "state": 0,
+      "tick": 128
+    },
+    {
+      "allow": 1,
+      "matched": 12,
+      "probes": 66,
+      "require": 1,
+      "returned": 66,
+      "state": 0,
+      "tick": 128
+    },
+    {
+      "allow": 0,
+      "matched": 0,
+      "probes": 66,
+      "require": 0,
+      "returned": 66,
+      "state": 3,
+      "tick": 5056
+    },
+    {
+      "allow": 0,
+      "matched": 0,
+      "probes": 66,
+      "require": 1,
+      "returned": 66,
+      "state": 3,
+      "tick": 5056
+    },
+    {
+      "allow": 1,
+      "matched": 12,
+      "probes": 66,
+      "require": 0,
+      "returned": 66,
+      "state": 0,
+      "tick": 14560
+    },
+    {
+      "allow": 1,
+      "matched": 12,
+      "probes": 66,
+      "require": 1,
+      "returned": 66,
+      "state": 0,
+      "tick": 14560
+    }
+  ],
+  "runtime": {
+    "lookups": 63,
+    "probe": 132,
+    "required": 63
+  },
+  "through_template": true
+}

@@ -59,6 +59,40 @@ def projection(records):
     return len(records)//7-1
 
 
+def direct_levels(samples,profile):
+    by={(r['object'],int(r['column'])):r for r in samples}
+    check(set(by)=={(o,i) for o in ('template','built') for i in range(-62,63)}
+          and len(by)==len(samples),'Incomplete surface samples')
+    results={}
+    for label in ('template','built'):
+        readable={int(by[label,i]['readable']) for i in range(-62,63)}
+        check(readable in ({0},{1}),'Uncertain sample access')
+        ok=readable=={1}
+        level={}
+        for i in range(-62,63):
+            r=by[label,i]
+            n=int(r['points'])
+            check(0<=n<=5 and (ok or not n),'Unreadable road data')
+            if not n:
+                check(not r['lower_mm'] and not r['upper_mm'],'Missing height')
+                continue
+            a,b=float(r['lower_mm']),float(r['upper_mm'])
+            check(-2000<=a<=b<=2000,'Surface range')
+            if n==5 and b-a<.5:level[i]=(a+b)/2
+        def around(columns):
+            values=[level[k] for k in columns if k in level]
+            return round(sum(values)/len(values),2) if len(values)==len(columns) and max(values)-min(values)<.5 else None
+        centre=around(range(-8,9))
+        road=around([j*sign for j in range(32,41) for sign in (-1,1)])
+        delta=None if None in (centre,road) else round(centre-road,2)
+        for row in profile.get(label,[]):
+            for result,metric in [(centre,'centre_mm'),(road,'inner_lane_mm')]:
+                if None not in (result,row[metric]):
+                    check(abs(result-row[metric])<=5.1,'Optical and direct measurements disagree')
+        results[label]=dict(readable=ok,centre_mm=centre,inner_lane_mm=road,rise_mm=delta)
+    return results
+
+
 def evaluate(root,ref):
     meta=table(root/'template.csv')
     check({int(r['segment']) for r in meta}==set(SITES[0]+SITES[3]),'Missing section')
@@ -79,16 +113,17 @@ def evaluate(root,ref):
         levels={}
     pick=None if root.name=='grade01' else projection(table(root/'alignment.csv'))
     check(bool(levels)==(pick is not None),'Invalid metrology state')
+    direct={} if root.name=='grade01' else direct_levels(table(root/'samples-y.csv'),levels)
     return dict(sample_count=len(meta),position_count=len(set(positions)),manhole_observations=len(d),
         decal_flags=sum(int(r['decal']) for r in d),shaders=sorted({r['shader'] for r in d}),
-        projection=pick,calibrated=bool(levels),profile=levels)
+        projection=pick,calibrated=bool(levels),profile=levels,**(dict(direct=direct) if direct else {}))
 
 
 def verify(base):
     for p in sorted((base/'fixtures/grade').glob('*/result.json')):
         s=read(p)
         files={'fixtures.csv','materials.csv','template.csv','crossfalls.csv'}
-        if p.parent.name!='grade01':files.add('alignment.csv')
+        if p.parent.name!='grade01':files.update(['alignment.csv','samples-y.csv'])
         check(s['run']==p.parent.name and set(s['files'])==files,
               'Grade inputs')
         for key,item in s['files'].items():

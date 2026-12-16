@@ -1,0 +1,89 @@
+{
+  "files": {
+    "alignment.csv": "dab53105e6bf3efad62b72055714f5bed791e414f52baddaa979751e9f11a1ec",
+    "crossfalls.csv": "849545e27df787e4577ec30700de28ba91d7946d978b0b904138adb51bbe3a8f",
+    "fixtures.csv": "cb967ac2fefa222f86ebc9bc282b6d876c76786dbadd65d3640dfe5630eb97e8",
+    "materials.csv": "d752694dc919df673c1d22f43bb49c2600e0430f8ed231aa6a36f388122a247b",
+    "samples-y.csv": "4e72f8911ddf85c5211b779ea07bb3517cd606c4cb6576955cc479288d46f667",
+    "template.csv": "5488d34cab33795730e3c8f6ce5a2a7b3abd866f4551fe4912246d19613b4749"
+  },
+  "raw": {
+    "alignment.csv": "751abd87ea501afbdb6f61e43dc304f41f38250c795d5da7d91a8f5c18b63f03",
+    "crossfalls.csv": "36bc46e0cee326c36bcd2cfdb7033aad260bff9780d1d4807dab71000dfff61e",
+    "fixtures.csv": "3915c25dd292fd78d7957aea13d3c725ae49619751b059a96b29fbde5eda6dc9",
+    "materials.csv": "7abcf6a368494035e51781d002403bd46bbb3631047cd8d08eacdea926d02437",
+    "samples-y.csv": "fc872e7d52b70a07a59debfa9d5ae3b27dea237f1e60acb3ecbe32e28936035b",
+    "stations.csv": "b4b7161e727eb2bc3ee16a2d0e2450dea1994dde3fc09a3c4983a9c8866bf437",
+    "survey.log": "9dedf93acd1067db3957d875e287d2bb46e233a377c2956a5b3f4af39f135a81",
+    "template.csv": "b29ea32c55ad39707b41f59397e2b5e07ccbbc8bb64fe013b4d98cba7b858680",
+    "versions.csv": "f0f93c638378e34443580cc9ac190ab94623bda66ae6f33689522c0c486f534c"
+  },
+  "run": "grade02",
+  "test": {
+    "calibrated": true,
+    "decal_flags": 10,
+    "direct": {
+      "built": {
+        "centre_mm": 0.0,
+        "inner_lane_mm": -300.0,
+        "readable": true,
+        "rise_mm": 300.0
+      },
+      "template": {
+        "centre_mm": 0.0,
+        "inner_lane_mm": -300.0,
+        "readable": true,
+        "rise_mm": 300.0
+      }
+    },
+    "manhole_observations": 10,
+    "position_count": 5,
+    "profile": {
+      "built": [
+        {
+          "cells": 105,
+          "centre_mm": 0,
+          "first_below_half_m": 3.25,
+          "flat_cells": 105,
+          "inner_lane_mm": -300,
+          "n": 512,
+          "rise_mm": 300
+        },
+        {
+          "cells": 105,
+          "centre_mm": 0,
+          "first_below_half_m": 3.25,
+          "flat_cells": 105,
+          "inner_lane_mm": -300,
+          "n": 1024,
+          "rise_mm": 300
+        }
+      ],
+      "template": [
+        {
+          "cells": 105,
+          "centre_mm": 0,
+          "first_below_half_m": 3.25,
+          "flat_cells": 105,
+          "inner_lane_mm": -300,
+          "n": 512,
+          "rise_mm": 300
+        },
+        {
+          "cells": 105,
+          "centre_mm": 0,
+          "first_below_half_m": 3.25,
+          "flat_cells": 105,
+          "inner_lane_mm": -300,
+          "n": 1024,
+          "rise_mm": 300
+        }
+      ]
+    },
+    "projection": 0,
+    "sample_count": 6,
+    "shaders": [
+      "Custom/Props/Decal/Solid"
+    ]
+  }
+}

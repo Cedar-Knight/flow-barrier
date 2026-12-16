@@ -1,0 +1,29 @@
+{
+  "action": "signal01",
+  "assumptions": "Each arm is one fresh simulation. Diverging traffic is not an estimate of a causal effect.",
+  "checkpoints": 97,
+  "control": "shadow04",
+  "max_calendar_delta_sec": 1663.0,
+  "scope": "descriptive",
+  "times": "measurement before transition, windows (lo, hi]",
+  "units": "vehicle samples, pct or percentage points",
+  "versions_different": [
+    "Audio.cs",
+    "Buildings.cs",
+    "CitiesHarmony.API.dll",
+    "CitiesHarmony.Harmony.dll",
+    "Desktop.cs",
+    "Desktop.exe",
+    "Frontage.cs",
+    "Hooks.cs",
+    "Repath.cs",
+    "Run.ps1",
+    "Street.cs",
+    "TidalCity.dll"
+  ],
+  "weather": {
+    "cloud": 0.0,
+    "fog": 0.3873,
+    "rain": 0.0
+  }
+}

@@ -16,7 +16,7 @@ def build(name):
           'Fixture survey finished views=12' in log,'Survey failed')
     target=EVID/'fixtures/grade'/name
     names=['template.csv','crossfalls.csv','fixtures.csv','materials.csv']
-    if name!='grade01':names.append('alignment.csv')
+    if name!='grade01':names.extend(['alignment.csv','samples-y.csv'])
     for n in names:
         a=list(rows(p/n))
         write_csv(target/n,list(a[0]),(q.values() for q in a))

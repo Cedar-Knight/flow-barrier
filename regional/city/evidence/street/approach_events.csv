@@ -1,0 +1,4 @@
+run,tick,signal_at,permitted_arm,driver,model,entry,lane,linked,other,other_model,along_m,gap_m,samples,first,last
+long02,17895,,,5586,Sports-car,16519,45197,1,4246,Garbage Truck,1.484,-0.3288,4,17895,17898
+dryT1,18955,18952,16519,4672,Garbage Truck,16519,45197,1,5742,Scooter,-1.797,-0.024,32,18955,18986
+line02,21952,21952,16519,6021,Sedan,16012,53007,1,5557,Station-wagon,174.989,-0.6397,16,21952,21967

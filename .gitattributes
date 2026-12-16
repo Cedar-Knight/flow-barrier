@@ -59,3 +59,6 @@
 
 /output/Check-Tidal.ps1 text eol=lf
 /docs/evidence/20261215-receipt.json text eol=lf
+/output/Tidal-City-Day1.html text eol=lf
+/output/Tidal-City-*.png binary
+/output/pdf/Tidal-City-Day1.pdf binary

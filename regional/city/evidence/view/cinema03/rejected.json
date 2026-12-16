@@ -1,0 +1,20 @@
+{
+  "accepted": false,
+  "elapsed_s": 60.59343,
+  "exceptions": [
+    {
+      "count": 2473,
+      "kind": "NullReferenceException",
+      "method": "DefaultTool.OnToolLateUpdate"
+    }
+  ],
+  "files": {
+    "player.log": "2e8be5699a0b8cbddba2fda51c0dcf6732f4d2c2007f7675b1ce8afabda173b8",
+    "scene.csv": "6173cf1f00ab0cb6947cbcb916693b976f31824ff9f4bcda4883132fa6186a8d",
+    "survey.log": "67fd5f7346ed22123bc49b2677457fac80703f3320e59e009b4d92701e3cc8ab"
+  },
+  "frames": 1195,
+  "ledger": "38dbfda3997aebec875483c5972ef1bbf78ea64ff36c70eab96aabef576ec0be",
+  "reason": "Engine exceptions while the clip played",
+  "run": "cinema03"
+}

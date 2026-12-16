@@ -31,6 +31,6 @@ Use the five earlier [road exports](../../data) for geometry only. [layouts.py](
 
 - 36 links exceeded the hinge limit at 10.011°. With 38 links the peak was 8.981° and maximum travel was 0.06409 m per step. This gives a minimum length of 132 m with the same approaches.
 - A fixed 136-link assembly fits 2 of the 32 candidates by length. A fixed 68-link assembly fits 5. Choosing among all passing sizes gives 22. See [profiles](../evidence/siting/layouts/profiles.csv) and [the candidate list](../evidence/siting/layouts/potential.csv).
-- Site 0 has 154.5725 m by surveyed link lengths. It could accommodate up to 48 links by this screen. A dedicated survey must still measure its actual road curve and usable approaches. Only Site 3 has an in-game articulated test here.
+- Site 0 has 154.5725 m by surveyed link lengths. It could accommodate up to 48 links by this screen. The [later survey](../evidence/siting/alignment/summary.csv) gives only 152.174 m of common axial span. With 46 links the approaches are 30.09 m each. Two lamp bases still conflict. Only Site 3 has an in-game articulated test here.
 
 All results are planar. They cover neither wheel loads nor departures from the straight profile. The candidate list cannot authorise a reversal. The earlier signal-matched demand check is [separate](followup.md).

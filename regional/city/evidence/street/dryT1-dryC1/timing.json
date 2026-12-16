@@ -1,0 +1,14 @@
+{
+  "cadence": 8,
+  "cohort": "Observed entry during window (lo, hi]. Completion by end of run. Exit counts are by exit time.",
+  "diagnostic_only": true,
+  "limits": "Durations use linear interpolation of completed passages. Each endpoint is bracketed to eight ticks. Missing continuity never counts as completion.",
+  "main_inset_m": 24,
+  "mechanism_verified": false,
+  "scope": "Straight road between two internal lines. Includes all assigned lanes. Excludes approach and junction waits.",
+  "sensitivity_insets_m": [
+    16,
+    32
+  ],
+  "unit": "simulation tick"
+}

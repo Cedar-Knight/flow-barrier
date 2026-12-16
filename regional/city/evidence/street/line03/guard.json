@@ -1,0 +1,57 @@
+{
+  "action_counts": {
+    "ASK": 1,
+    "ASK_RETURN": 1,
+    "CLEAR_WAIT": 2,
+    "DROP": 1,
+    "INVERT_CLOSED": 2,
+    "NO_SIGNAL": 11,
+    "OPEN": 1,
+    "PROTECTED_HOLD": 6,
+    "REARM": 6,
+    "RESTORED": 1,
+    "RETURN_WITHDRAW": 1,
+    "WITHDRAW": 1
+  },
+  "before_close_ticks": 864,
+  "blocked_by_body": 1600,
+  "blocked_by_path_scans": 452,
+  "cancelled": null,
+  "drop": 384,
+  "dwell": [
+    [
+      18112,
+      18944,
+      416
+    ],
+    [
+      19200,
+      19328,
+      128
+    ],
+    [
+      29504,
+      30240,
+      416
+    ],
+    [
+      30240,
+      30368,
+      128
+    ]
+  ],
+  "frames": 49152,
+  "hold": 9472,
+  "immediate_holds": 6,
+  "minimum_hold": 6656,
+  "missing_signal_ticks": 383,
+  "opened": 19328,
+  "protection_ticks": 17984,
+  "raw_disputes": 494148,
+  "request": 2912,
+  "restored": 30368,
+  "return_wait_ticks": 2816,
+  "scans": 1536,
+  "scheduled": 2048,
+  "unknown_scans": 0
+}

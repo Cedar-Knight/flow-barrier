@@ -37,6 +37,11 @@ namespace TidalCity {
                     }
                 }
             }
+            using(var f=new StreamWriter(Host.FileAt("samples-y.csv"))){
+                f.WriteLine("object,column,readable,points,lower_mm,upper_mm");
+                Surface(tested,"template",f);
+                Surface(mapped,"built",f);
+            }
             var cube=LowerBand.Calibration();
             using(var target=new StreamWriter(Host.FileAt("crossfalls.csv"))){
                 target.WriteLine("resolution,object,column,offset_m,low_mm,median_mm,high_mm,hit");
@@ -48,6 +53,45 @@ namespace TidalCity {
                 }
             }
             Host.Log("Template height probes source="+tested.Count+" built="+mapped.Count);
+        }
+        // Independent intersection at 5 cross-section stations, if the original
+        // mesh was loaded as readable. Only heights leave the render thread.
+        private static void Surface(List<Mesh> parts,string name,StreamWriter file){
+            var zSamples=new float[]{-.1875f,-.0625f,0f,.0625f,.1875f};
+            int count=125*zSamples.Length;
+            float[] surface=new float[count];
+            for(int i=0;i<count;i++)surface[i]=float.NegativeInfinity;
+            bool available=parts.Count>0;
+            foreach(var part in parts){
+                if(part==null||!part.isReadable){available=false;break;}
+                var v=part.vertices;
+                var tri=part.triangles;
+                for(int i=0;i<tri.Length;i+=3){
+                    var a=v[tri[i]];var b=v[tri[i+1]];var c=v[tri[i+2]];
+                    if(Mathf.Min(a.z,Mathf.Min(b.z,c.z))>.1875f||Mathf.Max(a.z,Mathf.Max(b.z,c.z))<-.1875f)continue;
+                    var u=b-a;var w=c-a;
+                    double den=(double)u.x*w.z-(double)u.z*w.x;
+                    if(Math.Abs(den)<1e-9)continue;
+                    for(int k=0;k<count;k++){
+                        double x=(k/5-62)*.125-a.x,z=zSamples[k%5]-a.z;
+                        double s=(x*w.z-z*w.x)/den;
+                        double t=(z*u.x-x*u.z)/den;
+                        if(s< -1e-7||t< -1e-7||s+t>1.0000001)continue;
+                        float y=(float)(a.y+s*u.y+t*w.y);
+                        surface[k]=Mathf.Max(surface[k],y);
+                    }
+                }
+            }
+            for(int j=-62;j<=62;j++){
+                int hits=0;float lo=1000f,hi=-1000f;
+                if(available)for(int k=0;k<5;k++){
+                    float y=surface[(j+62)*5+k];
+                    if(float.IsInfinity(y))continue;
+                    hits++;lo=Mathf.Min(lo,y);hi=Mathf.Max(hi,y);
+                }
+                string levels=hits>0?(lo*1000).ToString("F3",Inv)+","+(hi*1000).ToString("F3",Inv):",";
+                file.WriteLine(name+","+j+","+(available?1:0)+","+hits+","+levels);
+            }
         }
         // DrawMeshNow may replace GL.modelview. Put the rotation in each
         // object's model matrix. Select a projection using only the reference.

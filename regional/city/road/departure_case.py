@@ -32,4 +32,22 @@ def export():
     verify_incident(dst)
 
 
-if __name__=='__main__':export()
+def export_turnback():
+    p=RUNS/'railF4'
+    dst=EVID/'street/railF4'
+    files=json.loads((dst/'audit.json').read_bytes())['files']
+    items={n:digest(p/n) for n in ('cars.bin','near-divider.csv','fleet.csv','life.csv')}
+    check(all(files[n]==sha for n,sha in items.items()),'End turn source')
+    a=np.memmap(p/'cars.bin',dtype=DTYPE,mode='r')
+    lo,hi=np.searchsorted(a['t'],[24080,24257])
+    s=a[lo:hi]
+    sample=dst/'end_turn.csv'
+    write_csv(sample,DTYPE.names,s[s['identity']==4506].tolist())
+    to_json(dst/'end_turn.json',dict(source=items,samples=digest(sample),contacts=digest(dst/'near_contacts.csv')))
+    from incident_ledger import verify_turnback
+    verify_turnback(dst)
+
+
+if __name__=='__main__':
+    export()
+    export_turnback()

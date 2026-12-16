@@ -1,0 +1,16 @@
+{
+  "denied_probes": 4,
+  "departure": {
+    "denied_probes": 4,
+    "probes": 12,
+    "rejected_search_steps": 12814,
+    "released": true,
+    "restored": true,
+    "verified": true
+  },
+  "probes": 48,
+  "rejected_search_steps": 3208,
+  "released": true,
+  "restored": true,
+  "verified": true
+}

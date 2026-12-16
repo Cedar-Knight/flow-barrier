@@ -1,0 +1,2 @@
+tick,action,old,new,physical,parked,current,reservations,unknown,pending,consecutive
+512,WITHDRAW,0,1,1,0,1,52,1615,0,0

@@ -1,0 +1,10 @@
+{
+  "checked_four_tick_samples": 3161,
+  "phase_ticks": {
+    "0": 4330,
+    "1": 300,
+    "2": 75,
+    "3": 2377
+  },
+  "scope": "all_assigned"
+}

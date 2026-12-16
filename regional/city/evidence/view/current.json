@@ -1,12 +1,23 @@
 {
+  "action_source": "a21355a1265f08d44bd674447a8d5c01de270a02ca3f8d63c3d04cd945202758",
   "breakdown": true,
   "clip": "ab01",
   "control": "shadow05",
   "direction_spec": "48d8dc6607a1d2d5fa03369f58e9ff4e822ff2399159c0e1bc4d5efafbe0d6c5",
   "directions_sha256": "7b4e0b05214b9f50bf4136007aa4d27bda4dfc59d9f579f3bbc2b700da3f5064",
+  "intervention": [
+    2048,
+    4608,
+    17344,
+    24000,
+    28640,
+    29248
+  ],
   "maps_sha256": "3d732db42d8e637d3c8962783cdc03150fc3fd548908402c65887bf33a4cb79a",
-  "overview": "whole02",
+  "overview": "cinema04",
   "overview_sha256": "958e0017bed7b635bf65b687770b9338f61ac005981ea7b76bdeafb54fb2fcde",
   "rehearsal": "touch01",
+  "scene": "railF2",
+  "scene_sha256": "4837d0967c03fe43b85c28f8cb1bdc98deb7b2f4138703db5f6a3cc909374fad",
   "trial": "long04"
 }

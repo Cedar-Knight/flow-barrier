@@ -50,6 +50,7 @@ def result(folder,out):
     elif x['cancelled']:
         if (folder/'rail.txt').exists():
             item=articulated.cancelled(folder,out,list(rows(folder/'strip.csv')),x['planned'])
+            rows_out(out/'routes.csv',list(rows(folder/'routes.csv')))
             if (folder/'arrivals.txt').exists():
                 import arrivals
                 policy=arrivals.review(folder,out,inside.SEG)
@@ -101,6 +102,7 @@ def result(folder,out):
     x['rail_profile']=(folder/'rail.txt').read_text().strip() if x['rail'] else ''
     x['end_guard']=int((folder/'end-guard.txt').is_file())
     x['arrival_gate']=int((folder/'arrivals.txt').is_file())
+    x['departure_gate']=int((folder/'departures.txt').is_file())
     x['film']=int((folder/'film.txt').is_file())
     x['channel']=int((folder/'channel.txt').is_file())
     x['curb_freeze']=int((folder/'curb-freeze.txt').is_file())

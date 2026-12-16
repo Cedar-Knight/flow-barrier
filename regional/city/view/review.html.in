@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>潮汐车道 · 第一天实录</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#edf5f8;--mist:#b5c7cf;--sea:#6fd6ef;--edge:#475762;--bar:#253139;--accent:#ffb458}
+body{margin:0;background:radial-gradient(ellipse at top,#30404b,#131b21 75%);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;min-height:100vh;font-variant-numeric:tabular-nums}
+main{max-width:1560px;width:95%;margin:auto;padding:19px 0 24px}
+header,.wordmark,nav,.controls,.below,.links,.result{display:flex;align-items:center;gap:14px}
+header{justify-content:space-between;margin:0 0 18px}
+h1,h2,p{font-size:inherit;margin:0}
+h1{font-size:21px;letter-spacing:.07em}
+.wordmark svg{width:38px;height:38px}
+.subtitle{color:var(--mist);padding-left:14px;border-left:1px solid var(--edge)}
+.subtitle small{font-size:13px;color:var(--sea);margin-right:8px;letter-spacing:.06em}
+button,a,select,input{touch-action:manipulation}
+button,select,a.button{font:inherit;line-height:1.3;color:var(--ink);cursor:pointer;border:1px solid #45545d;border-bottom-color:#20292f;border-radius:5px;background:linear-gradient(#42515c,#26343c);box-shadow:inset 0 1px 0 #ffffff14,0 1px 2px #0d161b5e;min-height:37px;padding:7px 14px;text-decoration:none}
+button:disabled{opacity:.48;cursor:auto}
+a{color:var(--sea);text-underline-offset:4px}
+button:enabled:hover,select:hover,a.button:hover{background:linear-gradient(#527082,#375162);color:white}
+a:hover{color:white}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid #6adaff;outline-offset:3px}
+nav{gap:4px;justify-content:stretch}
+nav button{flex:1;height:44px;border-radius:6px 6px 0 0;border-bottom:0;box-shadow:none;font-weight:600}
+nav span{font-size:12px;color:var(--mist);letter-spacing:.08em;margin-right:11px}
+nav button[aria-pressed=true],#toggle{background:linear-gradient(#41bee4,#197ca7);border-color:#76daf3 #2397bf #175e7f;color:white;text-shadow:0 1px #00527b}
+nav [aria-pressed=true] span{color:white}
+section{background:#334047;box-shadow:0 4px 20px #060b103d;border-radius:0 0 7px 7px;border-top:2px solid #70d6ef;overflow:hidden}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(242px,22%,332px)}
+.film{display:flex;flex-direction:column;justify-content:center;background:#0d1419;min-width:0}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0c151a;cursor:pointer;max-height:74vh;object-fit:contain}
+.film:fullscreen video{max-height:calc(100vh - 68px);flex:1;min-height:0}
+.controls{background:#202c34;padding:10px 13px;gap:9px;flex-wrap:wrap;font-size:14px;min-height:60px}
+.controls button,.controls select{min-height:35px;font-size:14px;padding:6px 10px}
+option{background:#273943}
+#toggle{min-width:67px;font-weight:bold}
+#toggle:enabled:hover{filter:brightness(1.16)}
+#seek{flex:1;min-width:90px;accent-color:#5bd3fb;cursor:pointer;margin:0 3px}
+#counter{font:13px/1.5 Consolas,monospace;white-space:nowrap}
+aside{background:#2c383f;padding:18px 16px;display:flex;flex-direction:column;gap:13px}
+h2{display:flex;align-items:center;justify-content:space-between;gap:7px;font-weight:600}
+h2 small{font-size:12px;color:var(--mist);font-weight:normal}
+#points{display:grid;gap:4px}
+#points button{display:flex;align-items:center;text-align:left;gap:16px;background:#243138;color:#dce8ee;box-shadow:none;border:1px solid #3d4c55;border-radius:3px;padding:9px 11px;min-height:38px;font-size:14px}
+#points button span{color:#b4c6cf;min-width:63px;font:14px Consolas,monospace}
+#points button:hover{background:#3b515d}
+#points button[aria-current=true]{color:white;background:#174d63;border-color:#3b8da9;box-shadow:inset 3px 0 0 var(--sea)}
+#points [aria-current=true] span{color:var(--sea)}
+#note{font-size:14px;color:#cedce2;line-height:1.8}
+#raw{margin-top:auto;font-size:14px;align-self:start}
+#fault{padding:10px;color:var(--accent)}
+.below{padding:11px 18px;justify-content:space-between;border-top:1px solid var(--edge);gap:6px}
+#legend{color:var(--mist);font-size:13px;white-space:nowrap}
+.result{margin:18px 0;align-items:baseline;flex-wrap:wrap;gap:4px 26px}
+.result strong{font-size:16px;color:var(--accent)}
+.result b{color:var(--accent);font-weight:600}
+.links{padding-top:13px;border-top:1px solid #3f4d55;gap:8px 20px;flex-wrap:wrap;font-size:14px}
+.links span{color:var(--mist)}
+#quiet{margin-left:auto;font-size:13px}
+@media(max-width:1150px){.controls{gap:5px;padding:10px 6px}.controls button,.controls select{padding:5px 8px}aside{padding:10px;gap:8px}#points button{padding:5px 10px;min-height:34px}.stage{grid-template-columns:minmax(0,1fr) 225px}#note{line-height:1.55}}
+@media(max-width:960px){main{width:96%}.stage{display:block}#points{grid-template-columns:1fr 1fr}#points button{justify-content:start}aside{padding:14px 16px}nav span{display:none}#quiet{margin-left:0}.below{align-items:start;flex-direction:column}#note{margin-top:5px}.subtitle{font-size:13px}.subtitle small{display:none}.result{gap:4px 14px}}
+@media(max-width:650px){main{padding:13px 0;width:100%}header{margin:0 12px 13px}.subtitle{display:none}h1{font-size:18px}.wordmark{gap:7px}.wordmark svg{width:33px}nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}nav button{border-radius:4px;padding:5px 2px;height:auto;font-size:14px}header a.button{font-size:13px;padding:8px}#points button{gap:4px;padding:6px;font-size:13px}#points button span{font-size:12px;min-width:56px}aside,.below{padding:10px}.result,.links{margin:14px}.controls{justify-content:space-between;gap:7px 3px;padding:6px 8px 10px}#seek{order:-2;flex:1 0 100%;margin:2px 0}#counter{order:-1;flex:1 0 100%;text-align:center}#toggle{min-width:47px}.controls button,.controls select{font-size:13px;padding:6px}.film:fullscreen video{max-height:calc(100vh - 120px)}}
+@media(max-width:355px){#points{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="wordmark"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="#24333b" stroke="#73919f" stroke-width="1.5"/><path d="M10 30V10m-4 5 4-5 4 5M30 10v20m-4-5 4 5 4-5" stroke="#e8f1f6" stroke-width="2.4"/><path d="M20 10v20m-4-15 4-5 4 5m-8 10 4 5 4-5" stroke="#67d7fd" stroke-width="2.4"/></svg>
+<h1>潮汐车道</h1><div class="subtitle"><small>TIDAL &nbsp; / &nbsp; DAY 1</small> Fix the Traffic &nbsp; · &nbsp; 游戏实录</div></div>
+<a class="button" href="pdf/Tidal-City-Day1.pdf" target="_blank" rel="noopener">英文报告 ↗</a>
+</header>
+<nav id="choose" aria-label="选择实录"></nav>
+<section aria-label="录像复核">
+<div class="stage">
+<div class="film" id="film">
+<video controls playsinline muted preload="auto" id="movie" aria-label="试验实录" tabindex="0"></video>
+<div id="fault" hidden role="alert">无法载入录像。请完整解压文件，或用下方链接直接打开 MP4。</div>
+<div class="controls">
+<button id="toggle" aria-label="播放或暂停">播放</button>
+<input id="seek" type="range" min="0" value="0" step="1" aria-label="定位到视频帧">
+<output id="counter" for="seek"></output>
+<button id="prev" title="暂停并退一帧">上一帧</button>
+<button id="next" title="暂停并进一帧">下一帧</button>
+<select id="rate" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+<button id="expand" aria-label="切换全屏">全屏</button>
+</div>
+</div>
+<aside>
+<h2>关键时刻 <small>点击定位并暂停</small></h2>
+<div id="points"></div>
+<p id="note"></p>
+<a id="raw" target="_blank" rel="noopener">单独打开 MP4 ↗</a>
+</aside>
+</div>
+<div class="below"><p id="caption"></p><span id="legend"></span></div>
+</section>
+<div class="result"><strong>第 1 段全城对照未见改善</strong><span>近停占比 &nbsp; @BEFORE@ → @AFTER@</span><span>全城 <b>@CITY@</b> 个百分点</span><span>试验路段 <b>@LOCAL@</b> 个百分点</span></div>
+<div class="links"><span>复核</span><a href="Tidal-City-Overview.png">全城变化图</a><a href="Tidal-City-Corridor.png">试验路段</a><a href="Tidal-City-Incident.png">越栏轨迹</a><a href="Tidal-City-AA.mp4">无干预复跑</a><a href="Tidal-City-Review.mp4">游戏内对照操作</a><span id="quiet">各片段来自不同试验 · 本地无声播放</span></div>
+<noscript>请在本地浏览器启用 JavaScript，或直接打开同目录的四段录像。</noscript>
+</main>
+<script>
+'use strict';
+const films=@FILMS@;
+const el=id=>document.getElementById(id);
+const movie=el('movie'), seek=el('seek'), points=el('points'), choose=el('choose');
+let now, waiting=null;
+function timecode(seconds){
+    const cs=Math.round(seconds*100);
+    return [Math.floor(cs/6000),Math.floor(cs/100)%60,cs%100].map(v=>String(v).padStart(2,'0')).join(':').replace(/:(\d\d)$/,'.$1');
+}
+function button(parent,label,action){
+    const control=document.createElement('button');
+    control.textContent=label;
+    control.addEventListener('click',action);
+    parent.append(control);
+    return control;
+}
+function frame(){
+    return waiting===null?Math.min(now.frames-1,Math.floor(movie.currentTime*now.fps+.0001)):waiting;
+}
+function draw(){
+    const index=frame();
+    seek.value=index;
+    el('prev').disabled=index===0;
+    el('next').disabled=index===now.frames-1;
+    el('counter').textContent=timecode(movie.ended?movie.duration:index/now.fps)+' / '+timecode(now.frames/now.fps);
+    el('legend').textContent='第 '+(index+1)+' / '+now.frames+' 帧　'+now.fps+' fps';
+    el('toggle').textContent=movie.paused?'播放':'暂停';
+    for(const [i,pt] of now.indices.entries()){
+        const active=pt[0]<=index && (i+1===now.indices.length || index<now.indices[i+1][0]);
+        const node=points.children[i];
+        if(node.getAttribute('aria-current')!==String(active))node.setAttribute('aria-current',String(active));
+    }
+}
+function jump(index){
+    movie.pause();
+    const target=Math.max(0,Math.min(now.frames-1,index));
+    waiting=target;
+    if(movie.readyState>=1){
+        waiting=null;
+        movie.currentTime=target ? (target+.12)/now.fps : 0;
+    }
+    draw();
+}
+function toggle(){
+    if(movie.paused){
+        if(movie.ended)jump(0);
+        movie.play().catch(e=>{if(e.name!=='AbortError')el('fault').hidden=false});
+    }else movie.pause();
+}
+function select(i){
+    movie.pause();
+    now=films[i];
+    waiting=null;
+    [...choose.children].forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+    points.replaceChildren();
+    for(const [index,label] of now.indices){
+        const entry=button(points,label,()=>jump(index));
+        const moment=document.createElement('span');
+        moment.textContent=timecode(index/now.fps);
+        entry.prepend(moment);
+    }
+    el('fault').hidden=true;
+    el('raw').href=now.file;
+    movie.setAttribute('aria-label',now.title);
+    el('note').textContent=now.note;
+    el('caption').textContent=now.caption;
+    seek.max=now.frames-1;
+    movie.src=now.file;
+    movie.load();
+    movie.playbackRate=Number(el('rate').value);
+    draw();
+}
+for(const [i,film] of films.entries()){
+    const tab=button(choose,film.title,()=>select(i));
+    const num=document.createElement('span');
+    num.textContent=film.kind;
+    tab.prepend(num);
+}
+movie.controls=false;
+movie.addEventListener('loadedmetadata',()=>{
+    movie.playbackRate=Number(el('rate').value);
+    if(waiting!==null)jump(waiting);
+    draw();
+});
+movie.addEventListener('error',()=>{el('fault').hidden=false});
+for(const name of ['seeked','timeupdate','ended','pause','playing','loadeddata'])movie.addEventListener(name,draw);
+movie.addEventListener('click',toggle);
+movie.addEventListener('keydown',ev=>{
+    if(ev.key===' '||ev.key==='Enter'){toggle();ev.preventDefault()}
+    else if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){jump(frame()+(ev.key==='ArrowLeft'?-1:1));ev.preventDefault()}
+});
+el('toggle').onclick=toggle;
+el('prev').onclick=()=>jump(frame()-1);
+el('next').onclick=()=>jump(frame()+1);
+el('rate').onchange=ev=>{movie.playbackRate=Number(ev.target.value)};
+seek.oninput=ev=>jump(Number(ev.target.value));
+el('expand').hidden=!document.fullscreenEnabled;
+el('expand').onclick=async()=>{
+    try{
+        if(document.fullscreenElement)await document.exitFullscreen();
+        else await el('film').requestFullscreen();
+    }catch(e){el('expand').hidden=true}
+};
+document.addEventListener('fullscreenchange',()=>{el('expand').textContent=document.fullscreenElement?'退出':'全屏'});
+select(0);
+</script>
+</body>
+</html>

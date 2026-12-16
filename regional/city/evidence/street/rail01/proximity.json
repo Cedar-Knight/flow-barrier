@@ -1,0 +1,26 @@
+{
+  "0": {
+    "min_axis_m": -1.0162,
+    "min_opposing_axis_m": 2.8616,
+    "near_20cm_pairs": 13,
+    "occupied_ticks": 8640,
+    "opposing_overlap_pairs": 0,
+    "opposing_overlap_root_pairs": 0,
+    "opposing_pairs": 5569,
+    "overlap_pairs": 5,
+    "overlap_root_pairs": 1,
+    "proximate_pairs": 36678
+  },
+  "3": {
+    "min_axis_m": 0.6073,
+    "min_opposing_axis_m": 0.6073,
+    "near_20cm_pairs": 0,
+    "occupied_ticks": 1830,
+    "opposing_overlap_pairs": 0,
+    "opposing_overlap_root_pairs": 0,
+    "opposing_pairs": 1256,
+    "overlap_pairs": 0,
+    "overlap_root_pairs": 0,
+    "proximate_pairs": 6112
+  }
+}

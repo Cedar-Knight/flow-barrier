@@ -22,6 +22,20 @@ $cuts=Read-SceneRecord "$files\highlight.json"
 $trial=Read-SceneRecord "$street\verification.json"
 $map=Read-SceneRecord "$city\evidence\view\$Pair\maps.json"
 $movie=Join-Path $Root 'output\Tidal-City-Street.mp4'
+$record=Read-SceneRecord "$street\account.json"
+if($Name -ceq 'railF3'){throw 'Rejected overlap case. Use the labelled inspection clip only.'}
+if($Name -ceq 'railF4' -and ($trial.internal_access.arrivals.departure.verified -ne $true -or
+   $trial.internal_access.arrivals.departure.rejected_search_steps -lt 1 -or
+   $trial.vehicles.restored.linked -lt 1)){throw 'Missing native departure filter or restored crossing.'}
+if($record.rail_profile -ceq 'bow-v4' -or $Name -ceq 'railF4'){
+    $evidence="$city\evidence\fixtures\bypass\$Name"
+    $lamps=Read-SceneRecord "$evidence\result.json"
+    if($record.rail_profile -cne 'bow-v4' -or $lamps.trial -cne $Name -or $lamps.pins -cne $trial.rail.files.'pins.csv' -or
+       $lamps.min_gap_m -le 0.05 -or $lamps.gate -ne (Get-FileHash -LiteralPath "$city\evidence\fixtures\lamp-gate.csv").Hash -or
+       $lamps.checks -ne (Get-FileHash -LiteralPath "$evidence\lamp-check.csv").Hash){
+        throw 'Missing or invalid lamp screen.'
+    }
+}
 $sections=Import-Csv -LiteralPath "$street\strip.csv"
 $road=$sections.segment -join ' '
 $back=@($map.comparison.segments)
@@ -48,4 +62,22 @@ foreach($leg in $source.rail.visibility){
 if((Get-FileHash -LiteralPath $movie -Algorithm SHA256).Hash -ne $cuts.video_sha256){
     throw 'The street recording changed.'
 }
-[PSCustomObject]@{ Path=$movie; Orientation=$orientation; Digest=$cuts.video_sha256; Rate=[int]$cuts.fps; Frames=[int]$cuts.decoded }
+# Chapter positions are output frame indices, not the underlying simulation
+# ticks. Only use visible deployment/return and a complete tracked crossing.
+$visible=Import-Csv -LiteralPath "$files\visibility.csv"
+$first=@($visible | Where-Object { $_.returning -eq '0' -and [int]$_.matched -ge 3 } | Select-Object -First 1)
+$second=@($visible | Where-Object { $_.returning -eq '1' -and [int]$_.matched -ge 3 } | Select-Object -First 1)
+if($first.Count -ne 1 -or $second.Count -ne 1){throw 'Missing visible rail positions.'}
+$lookup=@{}
+foreach($f in (Import-Csv -LiteralPath "$files\frame_map.csv")){
+    $lookup[[int]$f.source_frame]=[int]$f.frame
+}
+$points=@()
+foreach($id in @($first[0].frame,$cuts.linked_example.first_frame,$second[0].frame)){
+    if(!$lookup.ContainsKey([int]$id)){throw 'Chapter outside the verified excerpts.'}
+    $k=$lookup[[int]$id]
+    if($k -le 0 -or $k -ge $cuts.decoded -or ($points.Count -and $k -le $points[-1])){throw 'Invalid chapter order.'}
+    $points+=$k
+}
+if([Math]::Abs($points[1]-$cuts.first_passage_second*$cuts.fps) -gt .01){throw 'Unmatched crossing.'}
+[PSCustomObject]@{ Chapters=($points -join ','); Path=$movie; Orientation=$orientation; Digest=$cuts.video_sha256; Rate=[int]$cuts.fps; Frames=[int]$cuts.decoded }

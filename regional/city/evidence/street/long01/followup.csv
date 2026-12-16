@@ -1,0 +1,3 @@
+requested,identity,vehicle,initial_path,service,initial_target,initial_distance,full,track,terminal_if_lost_m,failed_samples,od_changes,path_ready_at_256,booked_at_256
+3456,1562,11347,135536,0,27103,541.8766,1,retained,,0,0,1,0
+2560,2650,14953,66887,0,0,908.9859,1,retained,,0,0,1,0

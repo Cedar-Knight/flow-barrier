@@ -1,0 +1,87 @@
+{
+  "body": {
+    "behaviour": {
+      "active_contacts": 16,
+      "arriving_ticks": 16,
+      "parking_ticks": 0,
+      "raw": "d384a8b5835235b7b0828aed6c74702cbf5231a47832747b4cb6c73640c3bb7c",
+      "samples": 1194,
+      "vehicle_keys": 22,
+      "waiting_ticks": 0
+    },
+    "boxes": 1371050,
+    "closest_tick": 37997,
+    "closest_vehicle": 14161,
+    "contact_while_advancing": 0,
+    "contacts": 16,
+    "min_gap_m": -1.017912,
+    "partway_contacts": 0,
+    "swept_live": 9936,
+    "swept_parked": 0,
+    "vehicles_flagged": 1
+  },
+  "files": {
+    "envelope.csv": "92209039eca865bcc49664a02cc70d706cb9c2b70f5e2afff5416194438f5e22",
+    "pins.csv": "226e16289fc3ef721e3e79e145e6327a0da8f9bd5189e6f93ca5b186b8929845",
+    "rail.csv": "4526c3015859f6ab62e5a03982b5d269a5a66eaf664396a7075ce155880d909c"
+  },
+  "geometry": {
+    "apron_m": 27.9973,
+    "end_lead_m": 5.52,
+    "links": 136,
+    "max_articulation_deg": 0.70306,
+    "max_plan_error_mm": 0.1138,
+    "max_step_m": 0.06226,
+    "max_xyz_error_mm": 0.1574,
+    "screen_radius_m": 0.12,
+    "shift_m": 6,
+    "span_m": 272,
+    "step_count": 416
+  },
+  "interpretation": "Simulation tick projections, conservative rectangular envelope, no structural or real-road validation.",
+  "movement": {
+    "backward": [
+      38465,
+      39345
+    ],
+    "extra_path_scans": 810,
+    "forward": [
+      14721,
+      28016
+    ],
+    "missing_signal_motion": 0,
+    "on_ticks": 832,
+    "spans": [
+      [
+        14721,
+        14736,
+        0,
+        16
+      ],
+      [
+        27617,
+        28016,
+        16,
+        416
+      ],
+      [
+        38465,
+        38831,
+        416,
+        49
+      ],
+      [
+        39297,
+        39345,
+        49,
+        0
+      ]
+    ],
+    "stopped_due": [
+      14737,
+      38832
+    ]
+  },
+  "unknown_ticks": 0,
+  "verified": false
+}

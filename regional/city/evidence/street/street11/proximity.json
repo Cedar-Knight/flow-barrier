@@ -1,0 +1,38 @@
+{
+  "0": {
+    "min_axis_m": -2.6714,
+    "min_opposing_axis_m": -2.6714,
+    "near_20cm_pairs": 0,
+    "occupied_ticks": 1264,
+    "opposing_overlap_pairs": 18,
+    "opposing_overlap_root_pairs": 2,
+    "opposing_pairs": 301,
+    "overlap_pairs": 18,
+    "overlap_root_pairs": 2,
+    "proximate_pairs": 1015
+  },
+  "2": {
+    "min_axis_m": -2.6461,
+    "min_opposing_axis_m": -2.6461,
+    "near_20cm_pairs": 0,
+    "occupied_ticks": 2101,
+    "opposing_overlap_pairs": 97,
+    "opposing_overlap_root_pairs": 7,
+    "opposing_pairs": 957,
+    "overlap_pairs": 113,
+    "overlap_root_pairs": 9,
+    "proximate_pairs": 23160
+  },
+  "3": {
+    "min_axis_m": -3.7944,
+    "min_opposing_axis_m": -3.7944,
+    "near_20cm_pairs": 60,
+    "occupied_ticks": 4851,
+    "opposing_overlap_pairs": 197,
+    "opposing_overlap_root_pairs": 14,
+    "opposing_pairs": 3730,
+    "overlap_pairs": 280,
+    "overlap_root_pairs": 17,
+    "proximate_pairs": 11556
+  }
+}

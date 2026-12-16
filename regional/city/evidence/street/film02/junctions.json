@@ -1,0 +1,20 @@
+[
+  {
+    "all_red_samples": 1428,
+    "changes": 356,
+    "clean_release": true,
+    "complete_cycles": 29,
+    "cycle_ticks": 1504,
+    "no_pedestrian_head": 0,
+    "node": 17368,
+    "order": [
+      16012,
+      16519,
+      35778
+    ],
+    "records": 16803,
+    "through_approach_greens": 1193,
+    "vehicle_green_arm_samples": 3593,
+    "walk_phase_samples": 580
+  }
+]

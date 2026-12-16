@@ -1,0 +1,4 @@
+label,trial,control,result,weather,loan_to,linked,opened,restored,overlap_samples,city_control,city_trial,corridor_control,corridor_trial,city_pp,corridor_pp
+Pilot,long04,shadow05,passed,natural,24701,4,17344,29248,0,16.0318,16.7652,16.46744,24.51966,0.7334,8.05222
+Dry east,dryT1,dryC1,movement_flag,dry-v1,24701,4,12608,20640,32,20.24626,16.58306,21.48475,21.97718,-3.6632,0.49243
+Dry west,westT1,westC1,traffic_or_route,dry-v1,17368,0,6912,14208,0,16.30031,16.76384,18.96634,18.97933,0.46353,0.01299

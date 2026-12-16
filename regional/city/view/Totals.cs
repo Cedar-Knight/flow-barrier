@@ -88,7 +88,7 @@ namespace TidalCity {
             if(scope==null)return;
             scope.text=layer.all?"返回分时回放":"查看全程汇总";
             scopeTitle.text=layer.all?"单路脚本试验  ·  包含封口与归还":"单路脚本试验  ·  过去 256 帧";
-            clockNote.text=layer.all?"底图已暂停  ·  全程样本只统计一次":"底图已暂停  ·  每 128 帧更新着色";
+            clockNote.text=layer.all?"底图已暂停  ·  全程样本只统计一次":"底图已暂停  ·  状态按窗口末帧";
             ShowDistribution();
             DisplayDirections();
             if(!layer.all)return;

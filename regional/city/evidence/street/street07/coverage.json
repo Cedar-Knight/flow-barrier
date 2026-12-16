@@ -1,0 +1,8 @@
+{
+  "checked_four_tick_samples": 420,
+  "phase_ticks": {
+    "0": 142,
+    "3": 64
+  },
+  "scope": "assigned_intersecting_open_phases"
+}

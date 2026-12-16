@@ -1,0 +1,74 @@
+{
+  "enforce_lookup": true,
+  "probes": [
+    {
+      "allow": 1,
+      "matched": 24,
+      "probes": 132,
+      "require": 0,
+      "returned": 132,
+      "state": 0,
+      "tick": 128
+    },
+    {
+      "allow": 1,
+      "matched": 24,
+      "probes": 132,
+      "require": 1,
+      "returned": 132,
+      "state": 0,
+      "tick": 128
+    },
+    {
+      "allow": 0,
+      "matched": 0,
+      "probes": 132,
+      "require": 0,
+      "returned": 132,
+      "state": 3,
+      "tick": 17408
+    },
+    {
+      "allow": 0,
+      "matched": 0,
+      "probes": 132,
+      "require": 1,
+      "returned": 132,
+      "state": 3,
+      "tick": 17408
+    },
+    {
+      "allow": 1,
+      "matched": 24,
+      "probes": 132,
+      "require": 0,
+      "returned": 132,
+      "state": 0,
+      "tick": 28160
+    },
+    {
+      "allow": 1,
+      "matched": 24,
+      "probes": 132,
+      "require": 1,
+      "returned": 132,
+      "state": 0,
+      "tick": 28160
+    }
+  ],
+  "runtime": {
+    "lookups": 213,
+    "probe": 264,
+    "required": 213
+  },
+  "through_template": true,
+  "transfers": {
+    "checks": 48,
+    "denials": {
+      "from": 1987,
+      "probes": 4,
+      "to": 0
+    },
+    "unaffected": 44
+  }
+}

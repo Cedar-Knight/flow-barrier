@@ -54,6 +54,50 @@ def passages(folder):
         else:check(all(x[k]=='' for k in ('mean_ticks','median_ticks','p90_ticks')),'Missing denominator')
     return len(rows)
 
+def check_street_settings(record,inputs):
+    settings={'lane_refresh':'refresh','turn_limit':'turn-limit','west_inlet':'west-inlet','rail':'rail',
+              'end_guard':'end-guard','arrival_gate':'arrivals','departure_gate':'departures',
+              'film':'film','channel':'channel','curb_freeze':'curb-freeze'}
+    for switch,stem in settings.items():
+        check(record.get(switch)==int(stem+'.txt' in inputs),'Wrong setting '+switch+' in '+record['run'])
+    if record['departure_gate']:
+        check(record['arrival_gate'] and 'departures-stopped.csv' in inputs and 'departures.csv' in inputs,
+              'Missing departure record')
+
+
+def attempt_register():
+    root=E/'street'
+    records=table(root/'attempts.csv')
+    log={p.parent.name:read(p) for p in root.glob('*/account.json')}
+    check(records and len(log)==len(records) and set(log)=={x['run'] for x in records},'Missing street attempt')
+    count=Counter()
+    for row in records:
+        name=row['run'];part=log[name]
+        check_street_settings(part,read(root/name/'audit.json')['files'])
+        check(row=={k:'' if v is None else str(v) for k,v in part.items()},'Attempt summary '+name)
+        result=row['screen_result']
+        control=row['mode'] in ('eligibility_only','signal_control')
+        check(control==(result=='control'),'Misclassified control')
+        count['control' if control else 'active']+=1
+        if part['rail']:count['rail']+=1
+        if part['opened']:
+            path=root/name/'vehicles.csv'
+            links=[v for v in table(path) if v['phase']=='borrowed' and v['linked']=='1'] if path.exists() else []
+            check(len({q['identity'] for q in links})==len(links)==part['linked'],'Vehicle witness count '+name)
+        if result!='passed':continue
+        proof=read(root/name/'verification.json')
+        check(not control and part['completed'] and part['original_at_end'] and
+              part['restored']>part['opened']>0 and part['return_probe'] and part['linked']>0 and
+              proof['mechanism_verified'] and proof['vehicles']['borrowed']['linked']==part['linked'],
+              'Unfinished street trial '+name)
+        count['passes']+=1
+        if part['rail']:
+            check(part['rail_approved'] and proof['rail']['verified'] and
+                  part['rail_contacts']==proof['rail']['body']['contacts']==0,'Unresolved rail trial '+name)
+            count['rail_passes']+=1
+    print(f"Trials           {count['control']} controls   {count['passes']}/{count['active']} active passes"
+          f"   {count['rail_passes']}/{count['rail']} articulated passes   mixed configurations")
+
 def results():
     root=E/'street'
     selected=read(root/'selection.json')
@@ -125,6 +169,14 @@ def clearance():
               (begin,finish,finish-begin,len(polls))==tuple(int(row[k]) for k in ('withdraw','opening','delta','scans')),
               'Opening clock')
         owners={int(t['tick']):t for t in table(folder/name/'holders.csv')}
+        import gzip
+        import io
+        raw=gzip.decompress((folder/name/'owners.csv.gz').read_bytes())
+        check(hashlib.sha256(raw).hexdigest()==read(folder/name/'audit.json')['files']['owners.csv'],'Path owner source')
+        details={}
+        for q in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))):
+            details.setdefault(int(q['tick']),[]).append(q)
+        solo=[]
         classes=Counter()
         reserved=[]
         census=[]
@@ -137,12 +189,25 @@ def clearance():
                   ('path_and_body' if path else 'body_only') if body else 'path_only' if path else 'clear_at_poll')
             check(kind==s['kind'],'Unmatched veto class')
             classes[kind]+=1
+            single=False
             if tick%256==0:
                 holder=owners[tick]
+                listings=details.get(tick,[])
+                units={q['unit'] for q in listings}
+                slots={q['id'] for q in listings if q['type']=='vehicle'}
+                check(len(units)==path and len(slots)==int(s['vehicles']),'Raw unit census')
+                single=len(units)>1 and len(slots)==1 and {q['type'] for q in listings}=={'vehicle'}
+                if single:
+                    check(slots=={s['single_holder']} and all(abs(float(q['distance'])-float(s['midpoint_m']))<.0001
+                          for q in listings),'Single holder witness')
+                    solo.append(float(s['midpoint_m']))
                 check(int(holder['path_units'])==path and s['vehicles']==holder['vehicle_slots'] and
                       s['services']==holder['service_lifetimes'],'Owner census mismatch')
                 if path:census.append(int(s['services'])>0)
             else:check(s['vehicles']==s['services']=='','Between-census data')
+            if not single:check(s['single_holder']==s['midpoint_m']=='','Unexpected holder')
+        check(len(solo)==int(row['multiple_units_one_vehicle']) and
+              (str(max(solo)) if solo else '')==row['farthest_single_m'],'Single holder summary')
         for k in ('path_only','path_and_body','body_only','unresolved','signal','clear_at_poll'):
             check(classes[k]==int(row[k]),'Veto class count')
         near(100*classes['path_only']/len(polls),row['path_only_pct'],.000051)
@@ -189,6 +254,50 @@ def release():
             if red+green:near(100*red/(red+green),result['red_fraction_pct'],.00051)
     print(f"West exit   {len(cycles)} greens   {outcomes['beyond']} of {len(observations)} waiting observations outside at green end")
 
+def cinema_record(screen,player):
+    ref=read(screen/'view.json')['scene']
+    name=ref['run']
+    root=E/'film'/name
+    movie=read(root/'highlight.json')
+    source=read(E/'street'/name/'verification.json')
+    timing=read(root/'clock.json')
+    check(name==player['scene']==movie['run'] and name not in (player['trial'],player['control']) and
+          ref['video_sha256']==movie['video_sha256']==player['scene_sha256'] and
+          source['mechanism_verified'] and source['rail']['verified'] and timing['passed'] and
+          timing['rail']==source['rail']['files']['rail.csv'] and ref['return_to_road'],'Scene validity')
+    log=table(screen/'scene.csv')
+    n=movie['decoded']
+    rate=movie['fps']
+    check(n==len(log)==ref['frames'] and ref['rate']==rate and
+          all(int(q['index'])==i and int(q['game_frame'])==ref['game_frame'] and q['detail']==q['whole']=='1'
+              for i,q in enumerate(log)) and len({q['map'] for q in log})==1,'Lost movie or map drift')
+    check(all(int(k['unity'])>int(q['unity']) and float(k['seconds'])>float(q['seconds'])
+              for q,k in zip(log,log[1:])) and int(log[rate]['unity'])-int(log[rate-1]['unity'])==ref['paused_frames']
+          and ref['paused_frames']>=12,'Incomplete pause')
+    positions={int(q['source_frame']):int(q['frame']) for q in table(root/'frame_map.csv')}
+    visible=table(root/'visibility.csv')
+    chapters=[positions[min(int(r['frame']) for r in visible if int(r['returning'])==part and int(r['matched'])>=3)]
+              for part in (0,1)]
+    chapters.insert(1,positions[int(movie['linked_example']['first_frame'])])
+    check(chapters==ref['chapters']==[v['index'] for v in ref['first_after_seek']] and
+          0<chapters[0]<chapters[1]<chapters[2]<n and
+          [v['index'] for v in ref['stills']]==[5,n//4,n//2,3*n//4,n-2],'Chapter order')
+    check(all(s['correlation']>.94 and s['mae']<11 and s['inverted_mae']>s['mae']+8
+              for s in ref['stills']+ref['first_after_seek']),'Misaligned playback')
+    check(round(float(log[-1]['seconds']),3)==ref['elapsed_s'],'Cinema time')
+    if screen.name!='cinema01':
+        rr=ref['redraw']
+        rendered=table(screen/'images.csv')[-1]
+        previous=next(x for x in read(screen/'view.json')['stills'] if x['name']=='view-5.png')
+        check(rr['sim']==ref['game_frame'] and rr['draws']==int(rendered['drawn']) and rr['rounds']>=1 and
+              rr['paint']>0 and rr['uploads']==n+3 and 0<rr['upload_ms']<ref['elapsed_s']*1000 and
+              rr['original']==previous['sha'] and rr['returned']==sha(screen/'restored-map.png') and
+              0<=rr['mae']<6 and 0<=rr['road_mae']<6,'Map return')
+        if screen.name!='cinema02':
+            check(rr['world_restored'] and 0<=rr['masked_frames']<=rr['uploads'] and
+                  (rr['masked_frames']==0 or rr['original_mask']==rr['returned_mask']!=0),'Camera restore')
+    print('Game cinema   ',n,'frames + 3 verified seeks. Map paused and restored')
+
 def playback(selected):
     path=E/'view'
     player=read(path/'current.json')
@@ -233,9 +342,32 @@ def playback(selected):
             screen=path/player['overview']
             stats=verify(pair,E/'street'/pair.name,screen,[player['control'],player['trial']])
             seen=read(screen/'view.json')['directions']
+            if 'intervention' in player:
+                sys.path.insert(0,str(CITY/'checks'))
+                import cycle_ledger
+                check(cycle_ledger.actions(pair)==player['intervention']==read(screen/'view.json')['intervention'] and
+                    player['action_source']==sha(E/'street'/player['trial']/'actions.csv')==read(screen/'view.json')['action_source'],
+                    'Player admission clock')
             check(all(seen[k]==v for k,v in stats.items()) and stats['file']==player['directions_sha256'] and
                   stats['details']==player['direction_spec'],'Directions not bound to selected view')
             print('Directional cells   ',stats['cells'],'    full-run values   ','  '.join(stats['labels']))
+    if player.get('scene'):
+        cinema_record(path/player['overview'],player)
+        rejected=list(path.glob('cinema*/rejected.json'))
+        check(any(p.parent.name=='cinema03' for p in rejected),'Missing camera rejection')
+        for p in rejected:
+            record=read(p)
+            diag=read(p.parent/'audit.json')
+            prior=table(p.parent/'scene.csv')
+            count=diag['diagnostics']['before_shutdown']['exceptions']
+            check(record['run']==diag['run']==p.parent.name!=player['overview'] and record['accepted'] is False
+                  and not (p.parent/'view.json').exists() and count>0
+                  and record['ledger']==sha(p.parent/'scene.csv')
+                  and record['files']['player.log']==diag['files']['player.log']
+                  and sum(e['count'] for e in record['exceptions'])==count
+                  and record['frames']==len(prior) and record['elapsed_s']==float(prior[-1]['seconds']),
+                  'Unrecorded camera error or rejected clip reused')
+            print('Excluded player',p.parent.name,count,'engine exceptions')
     return player
 
 def whole(pair,player,windows):
@@ -300,7 +432,7 @@ def approach_veto(folder):
               'Terminal evidence')
         seen.add(key)
     n=Counter(k for k,_ in seen)
-    motion={int(r['tick']):r for r in table(folder/'motion.csv') if r['due']=='1'}
+    motion={} if record['cancelled'] else {int(r['tick']):r for r in table(folder/'motion.csv') if r['due']=='1'}
     ticks=sorted(set(range(32,record['planned']+1,32))|set(motion))
     check(len(mask)==meta['scans'] and len(paths)==meta['terminal_reads'] and
           [int(v['tick']) for v in mask]==ticks,'Curb sample clock')
@@ -427,12 +559,38 @@ def parking(folder):
         'Parking outcome')
     print(f"{folder.name}   {before} parked observations   lost {lost}   shifted {moved} at next tick")
 
+def cancelled(folder):
+    import gzip,io
+    record=read(folder/'account.json')
+    proof=read(folder/'cancelled_rail.json')
+    check(record['cancelled']==proof['cancelled'] and record['planned']==proof['checked_ticks'] and
+          record['cancelled']-record['withdrawn']==proof['closed_ticks'] and
+          not (record['opened'] or record['restored'] or proof['movement_ticks'] or proof['verified_exchange'])
+          and record['screen_result']=='cancelled' and record['original_at_end'],'Invalid cancelled rail test')
+    raw=gzip.decompress((folder/'cancelled.csv.gz').read_bytes())
+    check(hashlib.sha256(raw).hexdigest()==proof['raw_ledger']==read(folder/'audit.json')['files']['rail.csv'],
+          'Cancelled motion source')
+    total=hits=due=boxes=0
+    for row in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))):
+        total+=1
+        r={k:int(v) for k,v in row.items()}
+        check(r['tick']==total and r['state']==int(record['withdrawn']<total<=record['cancelled']) and
+              r['before']==r['after']==r['returning']==0,'Unrecorded movement')
+        due+=r['due'];hits+=r['contacts'];boxes+=r['boxes']
+    check((total,hits,due,boxes)==(record['planned'],record['rail_contacts'],proof['due_ticks'],proof['body']['boxes'])
+          and hits==proof['body']['contacts'],'Cancelled trial totals')
+    print('Cancelled rail',folder.name,total,'ticks,',proof['closed_ticks'],'closed,',hits,'body overlaps')
+
+
 def rails():
     folders=[p.parent for p in sorted((E/'street').glob('*/rail.json')) if (p.parent/'verification.json').exists()]
     check(folders,'Missing rail evidence')
     for p in folders:
         rail_motion(p)
         if read(p/'account.json').get('end_guard'):approach_veto(p)
+    for file in sorted((E/'street').glob('*/cancelled_rail.json')):
+        cancelled(file.parent)
+        if read(file.parent/'account.json').get('end_guard'):approach_veto(file.parent)
     for file in sorted((E/'street').glob('*/parking.json')):parking(file.parent)
 
 def isolation():
@@ -792,6 +950,34 @@ def full_recording(view,player,movie):
               for i,r in enumerate(seq)),'Full clip timeline')
     print('Full comparison   576 decoded frames   64 matched views   32,768-tick interval')
 
+def refusal_record(movie):
+    path,=[p for p in (E/'film').glob('*/refusal.json') if read(p)['sha256']==sha(movie)]
+    metadata=read(path)
+    parent=read(path.parent/'cancelled.json')
+    clips=table(path.parent/'refusal_frames.csv')
+    control=read(E/'street'/path.parent.name/'account.json')
+    check(metadata['original']==parent['digest'] and metadata['run']==path.parent.name and
+          sha(path.parent/'refusal_frames.csv')==metadata['frames'] and
+          len(clips)==metadata['decoded']==metadata['seconds']*parent['fps'] and metadata['max_error']<6,
+          'Refusal reel mismatch')
+    expected=[('ASK',control['request']),('WITHDRAW',control['withdrawn']),
+              ('CURB',read(E/'street'/path.parent.name/'terminal_matches.json')['summary']['farthest']['tick']),
+              ('BODY',read(E/'street'/path.parent.name/'cancelled_rail.json')['body']['closest_tick']),
+              ('CANCEL_SAME_DIRECTION',control['cancelled'])]
+    cues=metadata['chapters']
+    check([(x['event'],x['tick']) for x in cues]==expected and not control['opened'] and
+          [int(c['source']) for c in clips]==[i for x in cues for i in range(x['source_begin'],x['source_end'])],
+          'Invalid refusal sections')
+    check([int(c['frame']) for c in clips]==list(range(len(clips))) and
+          all(int(c['state']) in (0,1) for c in clips) and all(float(a['tick'])<float(b['tick'])
+              for a,b in zip(clips,clips[1:])) and clips[-1]['displayed']=='CANCEL_SAME_DIRECTION',
+          'Invalid refusal frame order')
+    for item in cues:
+        k=item['frame']
+        check(float(clips[k-1]['tick'])<item['tick']<=float(clips[k]['tick']),'Refusal chapter clock')
+    print('Refusal reel  ',metadata['run'],len(clips),'frames, chronological, no loan')
+
+
 def media(player):
     view=E/'view'
     for name,label in (('clip01','AA'),(player['clip'],'AB')):
@@ -802,6 +988,10 @@ def media(player):
         check(sha(OUT/f'Tidal-City-{suffix}.png')==ref['sha'],'Full-run picture '+suffix)
     full=OUT/'Tidal-City-Review.mp4'
     if full.exists():full_recording(view,player,full)
+    cycle=OUT/'Tidal-City-Cycle.mp4'
+    if cycle.exists():
+        import cycle_ledger
+        cycle_ledger.validate(view,cycle,player)
     choices=list((E/'film').glob('*/highlight.json'))
     film=OUT/'Tidal-City-Street.mp4'
     if film.exists():
@@ -813,6 +1003,8 @@ def media(player):
         check(len(source)==receipt['decoded'] and all(int(p['frame'])==i for i,p in enumerate(source)) and
               all(float(a['tick'])<float(b['tick']) for a,b in zip(source,source[1:])),'Clip sequence')
         print(f"Street video   {len(source)} chronological source frames")
+    denied=OUT/'Tidal-City-Refusal.mp4'
+    if denied.exists():refusal_record(denied)
     diagnostic=OUT/'Tidal-City-Inspection.mp4'
     if diagnostic.exists():inspect_rejection(diagnostic)
     print("A/A and A/B video checksums match")
@@ -821,6 +1013,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--media',action='store_true',help='Also check the locally encoded clips')
     options=cli.parse_args()
+    attempt_register()
     choice=results()
     release()
     clearance()
@@ -831,8 +1024,25 @@ if __name__=='__main__':
     sys.path.insert(0,str(CITY/'checks'))
     import film_clock
     film_clock.validate(E)
+    import fixture_ledger
+    fixture_ledger.verify(E)
+    import lamp_ledger
+    lamp_ledger.verify(E)
+    import section_ledger
+    section_ledger.verify(E)
+    import incident_ledger
+    incident_ledger.verify(E)
+    import access_summary
+    access_summary.verify_page()
     isolation()
     cameras()
     sparse()
-    if options.media:media(viewer)
+    if options.media:
+        import network_ledger
+        network_ledger.verify(E/'siting/layouts')
+        media(viewer)
+        sys.path.insert(0,str(CITY/'view'))
+        import theatre
+        check(theatre.TARGET.read_bytes()==theatre.render().encode('utf8'),'Offline chapter index')
+        print('Review page    Four films, chapter index and data labels verified.')
     print('Summary ledgers verified. Raw source audits require the original game recordings.')

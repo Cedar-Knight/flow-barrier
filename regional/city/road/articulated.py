@@ -215,41 +215,7 @@ def exposure(samples,ledger,points,episodes=None,shift=4):
                     pose=int(phase[worst]),min_gap_m=round(float(gap[worst]),6)))
     return counts
 
-def cancelled(folder,out,strip,end):
-    shift=profile(folder)
-    events=list(rows(folder/'actions.csv'))
-    changes=[r for r in events if r['old']!=r['new']]
-    check([r['action'] for r in changes]==['WITHDRAW','CANCEL_SAME_DIRECTION'],'Unexpected cancellation')
-    begin,stop=[int(r['tick']) for r in changes]
-    ledger=[{k:int(v) for k,v in r.items()} for r in rows(folder/'rail.csv')]
-    check(len(ledger)==end and tuple(ledger[0])==LABELS,'Cancelled rail coverage')
-    for t,r in enumerate(ledger,1):
-        check(t==r['tick'] and r['state']==int(begin<t<=stop) and not r['returning'] and
-              r['after']==r['before']==0 and min(r.values())>=0,'Cancelled after movement')
-    terminals.review(folder,out,ledger)
-    geom,points=knots(folder,strip)
-    body=exposure(np.loadtxt(folder/'envelope.csv',skiprows=1,delimiter=','),ledger,points,shift=shift)
-    result=dict(cancelled=stop,closed_ticks=stop-begin,checked_ticks=end,geometry=geom,body=body,
-                due_ticks=sum(r['due'] for r in ledger),movement_ticks=0,verified_exchange=False,
-                raw_ledger=digest(folder/'rail.csv'))
-    to_json(out/'cancelled_rail.json',result)
-    return result
-
-def review(folder,out,strip,end,partial=False):
-    marker=folder/'rail.txt'
-    if not marker.exists():
-        check(not any((folder/(f+'.csv')).exists() for f in ('pins','rail','envelope')),'Unmarked rail')
-        return None
-    shift=profile(folder)
-    events=defaultdict(list)
-    for e in rows(folder/'actions.csv'):events[int(e['tick'])].append(e)
-    ledger=[{k:int(v) for k,v in r.items()} for r in rows(folder/'rail.csv')]
-    check(len(ledger)==end and tuple(ledger[0])==LABELS,'Rail schema or duration')
-    def keyed(name):
-        return {int(r['tick']):r for r in rows(folder/(name+'.csv'))}
-    terminals.review(folder,out,ledger)
-    timing_result=timing(ledger,keyed('protection'),keyed('checks'),events,partial)
-    geom,pts=knots(folder,strip)
+def body_evidence(folder,out,ledger,pts,shift):
     episodes=[]
     from targets import review as behaviour
     samples=np.loadtxt(folder/'envelope.csv',skiprows=1,delimiter=',')
@@ -268,6 +234,47 @@ def review(folder,out,strip,end,partial=False):
             episode['model']=labels[int(current['model'])] if current else ''
             episode['identity']=int(current['identity']) if current else None
         write_csv(out/'rail_contacts.csv',list(episodes[0]),(r.values() for r in episodes))
+    return body
+
+
+def cancelled(folder,out,strip,end):
+    shift=profile(folder)
+    events=list(rows(folder/'actions.csv'))
+    changes=[r for r in events if r['old']!=r['new']]
+    check([r['action'] for r in changes]==['WITHDRAW','CANCEL_SAME_DIRECTION'],'Unexpected cancellation')
+    begin,stop=[int(r['tick']) for r in changes]
+    ledger=[{k:int(v) for k,v in r.items()} for r in rows(folder/'rail.csv')]
+    check(len(ledger)==end and tuple(ledger[0])==LABELS,'Cancelled rail coverage')
+    for t,r in enumerate(ledger,1):
+        check(t==r['tick'] and r['state']==int(begin<t<=stop) and not r['returning'] and
+              r['after']==r['before']==0 and min(r.values())>=0,'Cancelled after movement')
+    terminals.review(folder,out,ledger)
+    geom,points=knots(folder,strip)
+    body=body_evidence(folder,out,ledger,points,shift)
+    result=dict(cancelled=stop,closed_ticks=stop-begin,checked_ticks=end,geometry=geom,body=body,
+                due_ticks=sum(r['due'] for r in ledger),movement_ticks=0,verified_exchange=False,
+                raw_ledger=digest(folder/'rail.csv'))
+    import gzip
+    (out/'cancelled.csv.gz').write_bytes(gzip.compress((folder/'rail.csv').read_bytes(),mtime=0))
+    to_json(out/'cancelled_rail.json',result)
+    return result
+
+def review(folder,out,strip,end,partial=False):
+    marker=folder/'rail.txt'
+    if not marker.exists():
+        check(not any((folder/(f+'.csv')).exists() for f in ('pins','rail','envelope')),'Unmarked rail')
+        return None
+    shift=profile(folder)
+    events=defaultdict(list)
+    for e in rows(folder/'actions.csv'):events[int(e['tick'])].append(e)
+    ledger=[{k:int(v) for k,v in r.items()} for r in rows(folder/'rail.csv')]
+    check(len(ledger)==end and tuple(ledger[0])==LABELS,'Rail schema or duration')
+    def keyed(name):
+        return {int(r['tick']):r for r in rows(folder/(name+'.csv'))}
+    terminals.review(folder,out,ledger)
+    timing_result=timing(ledger,keyed('protection'),keyed('checks'),events,partial)
+    geom,pts=knots(folder,strip)
+    body=body_evidence(folder,out,ledger,pts,shift)
     unknown=sum(r['unknown']>0 for r in ledger)
     accepted=not partial and body['contacts']==0 and body['min_gap_m']>.0005 and unknown==0
     # Keep every motion and veto record around the stroke, and all close calls.

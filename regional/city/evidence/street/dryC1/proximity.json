@@ -1,0 +1,14 @@
+{
+  "0": {
+    "min_axis_m": -2.3147,
+    "min_opposing_axis_m": 5.6558,
+    "near_20cm_pairs": 13,
+    "occupied_ticks": 23049,
+    "opposing_overlap_pairs": 0,
+    "opposing_overlap_root_pairs": 0,
+    "opposing_pairs": 16322,
+    "overlap_pairs": 208,
+    "overlap_root_pairs": 3,
+    "proximate_pairs": 94806
+  }
+}

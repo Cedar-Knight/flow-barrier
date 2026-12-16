@@ -1,0 +1,4 @@
+tick,identity,vehicle,event,segment,lane,status,first_tick,at_m,offset_m,interior
+6488,3572,2807,enter,23746,104864,observed,6487,28.99,-10.76,1
+7712,3815,7488,enter,34988,84823,observed,7706,113.99,-11.05,1
+8096,3890,1617,enter,23746,104864,observed,8091,40.02,-11.49,1

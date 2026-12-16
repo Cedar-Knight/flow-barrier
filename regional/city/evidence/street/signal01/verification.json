@@ -1,0 +1,292 @@
+{
+  "dry_condition": null,
+  "endpoint_rule": {
+    "enforce_lookup": true,
+    "probes": [
+      {
+        "allow": 1,
+        "matched": 12,
+        "probes": 66,
+        "require": 0,
+        "returned": 66,
+        "state": 0,
+        "tick": 128
+      },
+      {
+        "allow": 1,
+        "matched": 12,
+        "probes": 66,
+        "require": 1,
+        "returned": 66,
+        "state": 0,
+        "tick": 128
+      },
+      {
+        "allow": 0,
+        "matched": 0,
+        "probes": 66,
+        "require": 0,
+        "returned": 66,
+        "state": 3,
+        "tick": 5056
+      },
+      {
+        "allow": 0,
+        "matched": 0,
+        "probes": 66,
+        "require": 1,
+        "returned": 66,
+        "state": 3,
+        "tick": 5056
+      },
+      {
+        "allow": 1,
+        "matched": 12,
+        "probes": 66,
+        "require": 0,
+        "returned": 66,
+        "state": 0,
+        "tick": 14560
+      },
+      {
+        "allow": 1,
+        "matched": 12,
+        "probes": 66,
+        "require": 1,
+        "returned": 66,
+        "state": 0,
+        "tick": 14560
+      }
+    ],
+    "runtime": {
+      "lookups": 63,
+      "probe": 132,
+      "required": 63
+    },
+    "through_template": true
+  },
+  "expanded_screen": true,
+  "guard": {
+    "action_counts": {
+      "CLEAR_WAIT": 2,
+      "DROP": 1,
+      "INVERT_CLOSED": 2,
+      "NO_SIGNAL": 11,
+      "OPEN": 1,
+      "PROTECTED_HOLD": 2,
+      "REARM": 2,
+      "RESTORED": 1,
+      "RETURN_WITHDRAW": 1,
+      "WITHDRAW": 1
+    },
+    "blocked_by_body": 3185,
+    "blocked_by_path_scans": 140,
+    "cancelled": null,
+    "drop": 384,
+    "dwell": [
+      [
+        4384,
+        4800,
+        416
+      ],
+      [
+        4800,
+        4928,
+        128
+      ],
+      [
+        13888,
+        14304,
+        416
+      ],
+      [
+        14304,
+        14432,
+        128
+      ]
+    ],
+    "frames": 24576,
+    "hold": 6144,
+    "immediate_holds": 2,
+    "missing_signal_ticks": 383,
+    "opened": 4928,
+    "protection_ticks": 6240,
+    "raw_disputes": 236191,
+    "request": 2048,
+    "restored": 14432,
+    "scans": 768,
+    "unknown_scans": 0
+  },
+  "interior_endpoint_events": 0,
+  "mechanical_sequence_and_traffic": true,
+  "mechanism_verified": false,
+  "movement_screen_passed": false,
+  "network": [
+    {
+      "connected": true,
+      "entry_lanes": [
+        63639,
+        67638,
+        96833,
+        144570,
+        161564,
+        167436,
+        178784
+      ],
+      "exit_lanes": [
+        143952,
+        163326
+      ],
+      "ids": [
+        88915,
+        10908
+      ],
+      "net_lanes": 3198,
+      "net_transitions": 9946,
+      "phase": "original",
+      "query_t": 128,
+      "route": [
+        88915,
+        10908
+      ],
+      "route_verified": true
+    },
+    {
+      "connected": true,
+      "entry_lanes": [
+        79255,
+        260902
+      ],
+      "exit_lanes": [
+        9710,
+        54037,
+        147501,
+        156340,
+        200236,
+        220498,
+        227098
+      ],
+      "ids": [
+        10908,
+        88915
+      ],
+      "net_lanes": 3198,
+      "net_transitions": 9934,
+      "phase": "borrowed",
+      "query_t": 5056,
+      "route": [
+        10908,
+        88915
+      ],
+      "route_verified": true
+    },
+    {
+      "connected": true,
+      "entry_lanes": [
+        63639,
+        67638,
+        96833,
+        144570,
+        161564,
+        167436,
+        178784
+      ],
+      "exit_lanes": [
+        143952,
+        163326
+      ],
+      "ids": [
+        88915,
+        10908
+      ],
+      "net_lanes": 3198,
+      "net_transitions": 9946,
+      "phase": "end",
+      "query_t": 14560,
+      "route": [
+        88915,
+        10908
+      ],
+      "route_verified": true
+    }
+  ],
+  "opposing_overlap_pair_samples": 32,
+  "repath": {
+    "changed_od": 0,
+    "confirmed_all": 27,
+    "failed": 0,
+    "no_longer_tracked": 0,
+    "replanned_first": 27,
+    "requests": 27
+  },
+  "schedule": "scripted",
+  "search_gate": null,
+  "search_gate_passed": true,
+  "signal_control": [
+    {
+      "all_red_samples": 780,
+      "changes": 196,
+      "clean_release": true,
+      "complete_cycles": 16,
+      "cycle_ticks": 1504,
+      "no_pedestrian_head": 0,
+      "node": 32284,
+      "order": [
+        11887,
+        33584,
+        5586
+      ],
+      "records": 9123,
+      "through_approach_greens": 640,
+      "vehicle_green_arm_samples": 1941,
+      "walk_phase_samples": 320
+    },
+    {
+      "all_red_samples": 756,
+      "changes": 210,
+      "clean_release": true,
+      "complete_cycles": 10,
+      "cycle_ticks": 2336,
+      "no_pedestrian_head": 0,
+      "node": 12489,
+      "order": [
+        26249,
+        103,
+        10430,
+        15853,
+        26386
+      ],
+      "records": 15205,
+      "through_approach_greens": 440,
+      "vehicle_green_arm_samples": 2085,
+      "walk_phase_samples": 200
+    }
+  ],
+  "upstream_followup_passed": true,
+  "vehicles": {
+    "borrowed": {
+      "connected": 7,
+      "linked": 7,
+      "moving": 9,
+      "opposed": 0,
+      "through": 8,
+      "touched": 11
+    },
+    "original": {
+      "connected": 0,
+      "linked": 0,
+      "moving": 1,
+      "opposed": 0,
+      "through": 1,
+      "touched": 1
+    },
+    "restored": {
+      "connected": 0,
+      "linked": 0,
+      "moving": 3,
+      "opposed": 0,
+      "through": 0,
+      "touched": 3
+    }
+  }
+}

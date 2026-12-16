@@ -15,10 +15,15 @@ $frames=if($Video -eq 'Street'){
     $sha=(Get-FileHash -LiteralPath $movie).Hash
     $found=@(Get-ChildItem "$city\evidence\film\*\highlight.json" | ForEach-Object {
         $info=Get-Content $_.FullName -Raw|ConvertFrom-Json
-        if($info.video_sha256 -eq $sha){$info.decoded}
+        if($info.video_sha256 -eq $sha){$info}
     })
     if($found.Count -ne 1){throw 'No unique source.'}
-    [int]$found[0]
+    [int]$found[0].decoded
 }elseif($Video -eq 'AB'){576}else{384}
-& $bin $tool $movie "$frames"
+if($Video -eq 'Street'){
+    $index=& "$city\view\Stage.ps1" -Name $found[0].run -Root $root -Pair 'long04-shadow05'
+    & $bin $tool $movie "$frames" "$($index.Rate)" "$($index.Chapters)"
+}else{
+    & $bin $tool $movie "$frames"
+}
 if($LASTEXITCODE){throw 'Scene decoder failed.'}

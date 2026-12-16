@@ -18,12 +18,13 @@ namespace TidalCity {
         private readonly int count;
         private bool quit,done;
         private string error;
-        internal SceneReader(string exe,string path,int n){
-            count=n;
-            if(n<1||!File.Exists(exe)||!File.Exists(path)||path.IndexOf('"')>=0)
+        internal SceneReader(string exe,string path,int n,int startFrame,int rate){
+            count=n-startFrame;
+            if(count<1||startFrame<0||rate<1||!File.Exists(exe)||!File.Exists(path)||path.IndexOf('"')>=0)
                 throw new IOException("Missing recording");
             for(int i=0;i<Capacity;i++)pool.Enqueue(new byte[W*H*3]);
-            string args="-nostdin -hide_banner -loglevel error -threads 2 -i \""+path+
+            string seek=startFrame>0?" -ss "+((double)startFrame/rate).ToString("F8",System.Globalization.CultureInfo.InvariantCulture):"";
+            string args="-nostdin -hide_banner -loglevel error -threads 2"+seek+" -i \""+path+
                 "\" -map 0:v:0 -an -sn -dn -filter_threads 1 -vf vflip -pix_fmt rgb24 -f rawvideo pipe:1";
             var start=new ProcessStartInfo(exe,args);
             start.CreateNoWindow=true;start.WindowStyle=ProcessWindowStyle.Hidden;

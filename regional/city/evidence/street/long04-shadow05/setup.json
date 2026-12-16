@@ -1,0 +1,41 @@
+{
+  "after_warmup": {
+    "control": {
+      "population": 31128,
+      "stationary": 220,
+      "tracked": 2203,
+      "vehicles": 2233
+    },
+    "difference": {
+      "population": 3,
+      "stationary": 21,
+      "tracked": 12,
+      "vehicles": 9
+    },
+    "trial": {
+      "population": 31131,
+      "stationary": 241,
+      "tracked": 2215,
+      "vehicles": 2242
+    }
+  },
+  "checkpoints": 129,
+  "max_calendar_delta_sec": 1483.0,
+  "versions_different": [
+    "Admission.cs",
+    "CitiesHarmony.API.dll",
+    "CitiesHarmony.Harmony.dll",
+    "Desktop.exe",
+    "Drain.cs",
+    "Frontage.cs",
+    "Guard.cs",
+    "Lab.cs",
+    "Run.ps1",
+    "TidalCity.dll"
+  ],
+  "weather": {
+    "cloud": 0.0,
+    "fog": 0.0,
+    "rain": 0.8273
+  }
+}

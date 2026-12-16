@@ -1,0 +1,22 @@
+run,tick,state,returning,physical,current,path_units,references,vehicle_slots,unlinked_slots,service_lifetimes,person_slots,line_slots,unclaimed_units,service_slot_identity
+street02,32,0,0,0,0,52,52,49,0,6,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse | 12141/1686 Ambulance
+street02,256,0,0,0,0,52,52,49,0,6,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse | 12141/1686 Ambulance
+street02,512,0,0,1,1,52,52,48,0,6,1,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse | 12141/1686 Ambulance
+street02,768,1,0,1,1,52,52,49,0,6,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse | 12141/1686 Ambulance
+street02,1024,1,0,0,0,49,49,46,0,6,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse | 12141/1686 Ambulance
+street02,1280,1,0,0,0,47,47,45,0,6,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse | 12141/1686 Ambulance
+street02,1536,1,0,0,0,46,46,44,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,1792,1,0,0,0,44,44,42,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,2048,1,0,0,0,42,42,40,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,2304,1,0,0,0,40,40,39,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,2560,1,0,0,0,40,40,39,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,2816,1,0,0,0,39,39,38,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,3072,1,0,0,0,35,35,35,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,3328,1,0,0,0,33,33,33,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,3584,1,0,0,0,32,32,32,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,3840,1,0,0,0,32,32,32,0,5,0,0,0,3582/501 Ambulance | 4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,4096,1,0,0,0,28,28,28,0,4,0,0,0,4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,4352,1,0,0,0,25,25,25,0,4,0,0,0,4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,4608,1,0,0,0,23,23,23,0,4,0,0,0,4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,4864,1,0,0,0,22,22,22,0,4,0,0,0,4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse
+street02,5120,1,0,0,0,20,20,20,0,4,0,0,0,4750/658 Hearse | 7232/1002 Police Car | 9060/1238 Hearse | 11149/1552 Hearse

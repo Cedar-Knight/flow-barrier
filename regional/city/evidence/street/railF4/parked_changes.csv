@@ -1,0 +1,5 @@
+tick,event,offset,initial,current,retained,lost,new,moved_10cm,max_shift_m
+4320,WITHDRAW,1,39,39,39,0,0,0,0.0
+4320,WITHDRAW,32,39,38,38,1,0,0,0.0
+51712,CANCEL_SAME_DIRECTION,1,36,36,36,0,0,0,0.0
+51712,CANCEL_SAME_DIRECTION,32,36,36,36,0,0,0,0.0

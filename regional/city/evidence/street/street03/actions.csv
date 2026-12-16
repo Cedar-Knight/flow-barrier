@@ -1,0 +1,4 @@
+tick,action,old,new,physical,parked,current,reservations,unknown,pending,consecutive
+768,WITHDRAW,0,1,0,0,0,38,0,0,0
+1472,MOVE_START,1,1,0,0,0,0,0,0,2
+1485,PROTECTED_HOLD,1,1,1,0,0,0,0,0,2

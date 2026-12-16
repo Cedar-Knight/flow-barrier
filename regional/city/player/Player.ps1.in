@@ -42,7 +42,7 @@ if(!$Baseline -and $info.scene){
     $decoder=$info.scene.decoder
     if((Test-Path -LiteralPath $decoder -PathType Leaf) -and
        (Get-FileHash -LiteralPath $decoder).Hash -eq $info.scene.decoder_hash){
-        $extra=@($decoder,$movie,$info.scene.name,"$($info.scene.rate)","$($info.scene.frames)",$info.scene.orientation)
+        $extra=@($decoder,$movie,$info.scene.name,"$($info.scene.rate)","$($info.scene.frames)",$info.scene.orientation,$info.scene.chapters)
     }else{
         Write-Warning 'The local video decoder is unavailable. Map playback remains available.'
     }

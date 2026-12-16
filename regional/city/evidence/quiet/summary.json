@@ -1,0 +1,15 @@
+{
+  "checks": 176430,
+  "desktop_samples": 197144,
+  "earlier_restore_runs": 29,
+  "foreground_hits": 0,
+  "longest_gap_ms": 1457,
+  "max_first_ms": 3501,
+  "reapply": 0,
+  "restored": 86,
+  "runs": 85,
+  "scope": "Runs with PID session telemetry, regardless of simulation result. Samples cannot measure physical sound.",
+  "sessions": 86,
+  "verified_through_exit": 56,
+  "visible_to_user": 0
+}

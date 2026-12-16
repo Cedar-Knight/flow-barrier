@@ -3,7 +3,7 @@ import unittest
 
 from fixture_ledger import nearest,series
 from band import gauge
-from section_ledger import elevation,projection
+from section_ledger import elevation,projection,direct_levels
 
 
 class HorizontalScreen(unittest.TestCase):
@@ -37,6 +37,20 @@ class HorizontalScreen(unittest.TestCase):
         with self.assertRaises(ValueError):elevation(controls[:-1])
         controls[42]['low_mm']=-400
         with self.assertRaises(ValueError):elevation(controls)
+
+    def test_independent_road_sample(self):
+        data=[]
+        for n in range(-62,63):
+            level=0 if abs(n)<=20 else -300
+            data.append(dict(object='template',column=n,readable=1,points=5,lower_mm=level,upper_mm=level))
+        data.extend(dict(object='built',column=k,readable=0,points=0,lower_mm='',upper_mm='') for k in range(-62,63))
+        opt={'template':[dict(centre_mm=0,inner_lane_mm=-300)]}
+        stats=direct_levels(data,opt)
+        self.assertFalse(stats['built']['readable'])
+        self.assertEqual(stats['template']['rise_mm'],300)
+        opt['template'][0]['centre_mm']=-300
+        with self.assertRaises(ValueError):direct_levels(data,opt)
+        with self.assertRaises(ValueError):direct_levels(data[1:],{})
 
     def test_projection(self):
         trials=[dict(variant=test,cut_mm=h,mask=0 if test==0 else m,expected=m)

@@ -52,8 +52,8 @@ def exercise(stage,ps,need,profiles,scene):
         if tag=='AB' and scene:
             expected.add('scene.txt')
             setup=(fresh/'scene.txt').read_text(encoding='utf-8-sig').splitlines()
-            need(len(setup)==6 and Path(setup[1])==workspace/'Tidal-City-Street.mp4' and
-                 setup[2:]==[scene['name'],str(scene['rate']),str(scene['frames']),scene['orientation']],'Scene file')
+            need(len(setup)==7 and Path(setup[1])==workspace/'Tidal-City-Street.mp4' and
+                 setup[2:]==[scene['name'],str(scene['rate']),str(scene['frames']),scene['orientation'],scene['chapters']],'Scene file')
         need({f.name for f in fresh.iterdir()}==expected and
              all((fresh/key).read_bytes()==(stage/tag/key).read_bytes() for key in profiles[tag]) and
              not mod.exists(),'Staged data or temporary mod cleanup')

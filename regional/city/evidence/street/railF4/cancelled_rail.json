@@ -1,0 +1,43 @@
+{
+  "body": {
+    "behaviour": {
+      "active_contacts": 16,
+      "arriving_ticks": 0,
+      "parking_ticks": 0,
+      "raw": "e1a9d06631d77344b5ecf21516e8c89859bd1396f3321edc94611b45cf92cd56",
+      "samples": 20,
+      "vehicle_keys": 1,
+      "waiting_ticks": 0
+    },
+    "boxes": 1378737,
+    "closest_tick": 24170,
+    "closest_vehicle": 10377,
+    "contact_while_advancing": 0,
+    "contacts": 16,
+    "min_gap_m": -2.405865,
+    "partway_contacts": 0,
+    "swept_live": 3984,
+    "swept_parked": 0,
+    "vehicles_flagged": 1
+  },
+  "cancelled": 51712,
+  "checked_ticks": 57344,
+  "closed_ticks": 47392,
+  "due_ticks": 0,
+  "geometry": {
+    "apron_m": 27.9973,
+    "end_lead_m": 5.5311,
+    "links": 136,
+    "max_articulation_deg": 1.40756,
+    "max_plan_error_mm": 0.1056,
+    "max_step_m": 0.062234,
+    "max_xyz_error_mm": 0.1535,
+    "screen_radius_m": 0.12,
+    "shift_m": 6,
+    "span_m": 272,
+    "step_count": 416
+  },
+  "movement_ticks": 0,
+  "raw_ledger": "0841574c93baf2a9833e41d70b66e207279e43ab92828a0b61f8a7f65eb0d0e8",
+  "verified_exchange": false
+}

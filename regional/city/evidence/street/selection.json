@@ -1,0 +1,6 @@
+{
+  "control": "shadow05",
+  "criterion": "Mechanism and completed observation only. No traffic outcome threshold.",
+  "scope": "Scripted city corridor. Use the first passed dry pair, or the passed descriptive pilot.",
+  "trial": "long04"
+}

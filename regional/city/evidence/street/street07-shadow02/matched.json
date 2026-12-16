@@ -1,0 +1,44 @@
+{
+  "action": "street07",
+  "candidates_action": 29,
+  "candidates_shadow": 29,
+  "common_segments": "33685 10430",
+  "matched": 12,
+  "outcomes": [
+    {
+      "action": "released",
+      "count": 1,
+      "shadow": "released"
+    },
+    {
+      "action": "tracked",
+      "count": 11,
+      "shadow": "tracked"
+    }
+  ],
+  "planned_tick": 3456,
+  "screen": "Moving",
+  "shadow": "shadow02",
+  "signal_differences": [
+    {
+      "action": 4097,
+      "segment": 2885,
+      "shadow": 1
+    },
+    {
+      "action": 805314561,
+      "segment": 13468,
+      "shadow": 805339137
+    },
+    {
+      "action": 805322817,
+      "segment": 22132,
+      "shadow": 805306433
+    },
+    {
+      "action": 805339153,
+      "segment": 22135,
+      "shadow": 805306385
+    }
+  ]
+}

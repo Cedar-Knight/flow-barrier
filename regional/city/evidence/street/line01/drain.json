@@ -1,0 +1,14 @@
+{
+  "added_or_changed_positions": 0,
+  "cleared": false,
+  "last_bookings": 4,
+  "later_search_edges_rejected": 201,
+  "negative_route": true,
+  "parallel_route": true,
+  "probe_rejections": 1,
+  "requested": 31616,
+  "scans": 37,
+  "start_bookings": 5,
+  "until": 32768,
+  "verified": false
+}

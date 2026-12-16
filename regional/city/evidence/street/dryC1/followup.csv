@@ -1,0 +1,7 @@
+requested,identity,vehicle,initial_path,service,initial_target,initial_distance,full,track,terminal_if_lost_m,failed_samples,od_changes,path_ready_at_256,booked_at_256
+2560,1575,11347,135536,0,27103,540.9134,1,retained,,0,0,1,1
+3072,2584,7069,64987,0,0,2024.5730,1,retained,,0,0,1,1
+5376,3213,9680,141084,0,0,403.7099,1,retained,,0,0,1,1
+11392,4405,1932,137399,0,0,1623.9410,1,retained,,0,0,1,1
+17664,5437,5391,183431,0,15009,435.0008,1,retained,,0,0,1,1
+29440,7142,6140,100880,0,0,1769.7700,1,retained,,0,0,1,1
