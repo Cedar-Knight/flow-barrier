@@ -1,0 +1,9 @@
+{
+  "runs": [
+    {"name": "compileCityA", "params": {"Mode": "Base", "Player": "Headless", "Frames": 8192}},
+    {"name": "compileCityB", "params": {"Mode": "Base", "Player": "Headless", "Frames": 8192}},
+    {"name": "compileRoadA", "params": {"Mode": "Street", "Site": 3, "Player": "Headless", "Frames": 32768, "Request": 2048, "Hold": 6656, "Drop": 384, "Dry": true, "EndSignals": true, "Shadow": true, "Gap": true}},
+    {"name": "compileRoadB", "params": {"Mode": "Street", "Site": 3, "Player": "Headless", "Frames": 32768, "Request": 2048, "Hold": 6656, "Drop": 384, "Dry": true, "EndSignals": true, "Repath": true, "Drain": true, "Gap": true}}
+  ],
+  "pairs": [["compileCityA", "compileCityB"], ["compileRoadA", "compileRoadB"]]
+}

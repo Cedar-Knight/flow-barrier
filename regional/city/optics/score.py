@@ -48,7 +48,7 @@ def reference(cars,pose,length):
                 done.add((ident,side));entry.pop(ident)
     return counts,events
 
-def evaluate(folder,estimates=None):
+def evaluate(folder,estimates=None,*,sources=None):
     budgets,w=(folder/'optics.txt').read_text().splitlines()[:2]
     budgets=list(map(int,budgets.split(',')));w=int(w)
     poses=list(rows(folder/'poses.csv'))
@@ -67,6 +67,7 @@ def evaluate(folder,estimates=None):
                 image=available[-1] if available else None
                 valid=bool(image and t-float(image['t'])<=28 and float(image['valid'])>=104 and
                            float(image['gap'])<=21 and float(image['model_ms'])>=0)
+                if sources is not None:sources[b,i,t]=image
                 ground=[];measured=[]
                 data=[]
                 for side,name in enumerate(('f','b')):

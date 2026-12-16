@@ -124,9 +124,9 @@ def measure(folder,spans):
                     p90_ticks=round(float(np.quantile(values,.9)),2) if values else None))
     return records,stats
 
-def analyse(action,control,out,diagnostic=False):
+def analyse(action,control,out,diagnostic=False,*,evidence=EVID):
     match(action,control)
-    proof=json.loads((EVID/'street'/action.name/'verification.json').read_text())
+    proof=json.loads((evidence/'street'/action.name/'verification.json').read_text())
     passed=proof['mechanism_verified']
     check(passed or diagnostic,'Use --diagnostic for a failed run with a complete phase ledger')
     config=safety(action)
@@ -134,7 +134,7 @@ def analyse(action,control,out,diagnostic=False):
     spans=periods(config)
     all_cars=[];all_groups=[]
     for folder in (control,action):
-        audit=json.loads((EVID/'street'/folder.name/'audit.json').read_text())
+        audit=json.loads((evidence/'street'/folder.name/'audit.json').read_text())
         for filename in ('street.txt','nodes.csv','strip.csv','cars.bin'):
             check(digest(folder/filename)==audit['files'][filename],'Raw timing input changed')
         cars,groups=measure(folder,spans)

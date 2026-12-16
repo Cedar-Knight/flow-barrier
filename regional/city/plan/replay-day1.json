@@ -1,0 +1,20 @@
+{
+  "runs": [
+    "quietB", "quietC",
+    "shadow05", "long04", "dryC1", "dryT1", "westC1", "westT1",
+    "railF1", "railF2", "railF3", "railF4", "street05", "street08",
+    "film01", "film02", "inlet01", "line01", "line02", "line03", "line04", "line05",
+    "long01", "long02", "long03", "rail01", "res01", "shadow01", "shadow02", "shadow03",
+    "shadow04", "signal01", "street01", "street02", "street03", "street04", "street06",
+    "street07", "street09", "street10", "street11", "turn01",
+    "eye01", "pace01", "pace02", "pace03", "pace04", "pace05", "speed02", "speed03",
+    "speed04", "chain01", "chain02", "rank01", "rank02r"
+  ],
+  "pairs": [
+    ["quietB", "quietC"],
+    ["shadow05", "long04"],
+    ["dryC1", "dryT1"],
+    ["westC1", "westT1"]
+  ],
+  "depth": ["depth01", "depth02"]
+}

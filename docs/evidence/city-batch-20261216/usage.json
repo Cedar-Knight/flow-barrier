@@ -1,0 +1,306 @@
+{
+  "after_receipt": {
+    "begin": "2026-12-16T03:15:11.262+00:00",
+    "finish": "2026-12-16T03:15:26.224+00:00",
+    "mode": "review",
+    "quality": {
+      "archive": {
+        "files": 1322,
+        "links": 73,
+        "outputs": 12
+      },
+      "attempts": 40,
+      "checks": [
+        "ledger",
+        "archive",
+        "player",
+        "links"
+      ],
+      "completed": 38,
+      "contacts": {
+        "episodes": 3,
+        "matched_frames": 16,
+        "unobserved": 0
+      },
+      "local_links": 62,
+      "pair_results": [
+        {
+          "city_pp": 0.7334,
+          "control": "shadow05",
+          "corridor_pp": 8.05222,
+          "result": "passed",
+          "trial": "long04"
+        },
+        {
+          "city_pp": -3.6632,
+          "control": "dryC1",
+          "corridor_pp": 0.49243,
+          "result": "movement_flag",
+          "trial": "dryT1"
+        },
+        {
+          "city_pp": 0.46353,
+          "control": "westC1",
+          "corridor_pp": 0.01299,
+          "result": "traffic_or_route",
+          "trial": "westT1"
+        }
+      ],
+      "paired": 3,
+      "passed": 1,
+      "player_files": 31
+    },
+    "seconds": 14.961,
+    "state": "checked"
+  },
+  "analysis_units": {
+    "complete_road_runs": 38,
+    "mechanism_pass": 1,
+    "paired_reports": 3,
+    "per_complete_road_run_equivalent": {
+      "after": 11.8947,
+      "before": 75.8421
+    },
+    "road_attempts": 40
+  },
+  "baseline_note": "The earlier link check mistook an implicit ZIP folder for a missing file, then verified all documents. The new command handles folders directly.",
+  "counters": "Cumulative token_count changes, previous snapshot through the last command result. Combined = uncached input + output. Reasoning is part of output. Counts are not charges.",
+  "files": {
+    "baseline.csv": "004409b9c3da74789b49c602b6ba1edc17ecbd0c19020c211ce2380751b4f6b1",
+    "contact_frames.csv": "ecd79c955883f77dd6e763b315ac23e8979ae52fb6cf25e5cd07686610f57784",
+    "exceptions.csv": "63868ff5983205287cf91a6728ed8a9c48522adb46d66abfc048357069401c03",
+    "street.csv": "b4307df9fb9cabb91bf0ef99958560ae57f7721d87892417b514121f68d1dd7d"
+  },
+  "implementation_through_precheck": {
+    "active_elapsed_s": 1627.621,
+    "cached_input_tokens": 15857428,
+    "calls": 90,
+    "combined": 142918,
+    "elapsed_s": 2560.051,
+    "end": "2026-12-16T03:15:03.928Z",
+    "input_tokens": 15951628,
+    "output_tokens": 48718,
+    "reasoning_output_tokens": 16467,
+    "start": "2026-12-16T02:32:23.877Z",
+    "uncached_input": 94200,
+    "work_requested_utc": "2026-12-16T02:47:56.307Z"
+  },
+  "include_next_event": {
+    "after": {
+      "cached_input_tokens": 430584,
+      "calls": 2,
+      "combined": 892,
+      "elapsed_s": 30.054,
+      "end": "2026-12-16T03:15:33.982Z",
+      "input_tokens": 431187,
+      "output_tokens": 289,
+      "per_valid": {
+        "calls": 2.0,
+        "combined": 892.0,
+        "output_tokens": 289.0,
+        "uncached_input": 603.0
+      },
+      "reasoning_output_tokens": 70,
+      "start": "2026-12-16T03:15:03.928Z",
+      "uncached_input": 603,
+      "valid_per_hour": 119.784
+    },
+    "before": {
+      "cached_input_tokens": 489261,
+      "calls": 6,
+      "combined": 3687,
+      "elapsed_s": 39.533,
+      "end": "2026-12-16T00:37:22.917Z",
+      "input_tokens": 491877,
+      "output_tokens": 1071,
+      "per_valid": {
+        "calls": 6.0,
+        "combined": 3687.0,
+        "output_tokens": 1071.0,
+        "uncached_input": 2616.0
+      },
+      "reasoning_output_tokens": 214,
+      "start": "2026-12-16T00:36:43.384Z",
+      "uncached_input": 2616,
+      "valid_per_hour": 91.063
+    },
+    "reduction_pct": {
+      "calls": 66.667,
+      "combined": 75.807,
+      "output_tokens": 73.016,
+      "uncached_input": 76.95
+    },
+    "units": 1
+  },
+  "mixed_reference": {
+    "cached_input_tokens": 665773909,
+    "calls": 4556,
+    "combined": 5575224,
+    "elapsed_s": 52193.884,
+    "end": "2026-12-16T02:29:51.905Z",
+    "input_tokens": 670180914,
+    "output_tokens": 1168219,
+    "reasoning_output_tokens": 281832,
+    "start": "2026-12-15T11:59:58.021Z",
+    "uncached_input": 4407005
+  },
+  "one_time_work": {
+    "cached_input_tokens": 19158624,
+    "calls": 105,
+    "combined": 159320,
+    "cutoff": "2026-12-16T03:19:27.180Z",
+    "excludes": "Timed review only. Includes preparation, implementation, historical replay, regression, metering and follow-up verification through cutoff. Later report writing is outside the interval.",
+    "input_tokens": 19262781,
+    "output_tokens": 55163,
+    "reasoning_output_tokens": 19480,
+    "uncached_input": 104157
+  },
+  "paired": {
+    "after": {
+      "cached_input_tokens": 215166,
+      "calls": 1,
+      "combined": 452,
+      "elapsed_s": 22.416,
+      "end": "2026-12-16T03:15:26.344Z",
+      "input_tokens": 215453,
+      "output_tokens": 165,
+      "per_valid": {
+        "calls": 1.0,
+        "combined": 452.0,
+        "output_tokens": 165.0,
+        "uncached_input": 287.0
+      },
+      "reasoning_output_tokens": 44,
+      "start": "2026-12-16T03:15:03.928Z",
+      "uncached_input": 287,
+      "valid_per_hour": 160.6
+    },
+    "before": {
+      "cached_input_tokens": 406829,
+      "calls": 5,
+      "combined": 2882,
+      "elapsed_s": 33.599,
+      "end": "2026-12-16T00:37:16.983Z",
+      "input_tokens": 408816,
+      "output_tokens": 895,
+      "per_valid": {
+        "calls": 5.0,
+        "combined": 2882.0,
+        "output_tokens": 895.0,
+        "uncached_input": 1987.0
+      },
+      "reasoning_output_tokens": 166,
+      "start": "2026-12-16T00:36:43.384Z",
+      "uncached_input": 1987,
+      "valid_per_hour": 107.146
+    },
+    "reduction_pct": {
+      "calls": 80.0,
+      "combined": 84.316,
+      "output_tokens": 81.564,
+      "uncached_input": 85.556
+    },
+    "units": 1
+  },
+  "post_measurement_validation": {
+    "cached_input_tokens": 3301196,
+    "calls": 15,
+    "combined": 16402,
+    "elapsed_s": 240.836,
+    "end": "2026-12-16T03:19:27.180Z",
+    "input_tokens": 3311153,
+    "output_tokens": 6445,
+    "reasoning_output_tokens": 3013,
+    "start": "2026-12-16T03:15:26.344Z",
+    "uncached_input": 9957
+  },
+  "regression": {
+    "builds": 4,
+    "playback": [
+      "Checked 1500 synchronized frames and 255 paired windows.",
+      "Checked 1195 overlay frames, 747 time-aligned marker appearances.",
+      "Local Edge offline, muted. 4 films, 29 chapters, 7 links. Seeking, rate, play, pause, frame steps and width checks passed."
+    ],
+    "seconds": 42.126,
+    "tests": 237
+  },
+  "replay": {
+    "all_contacts": [
+      {
+        "distinct_rail_ticks": 736,
+        "rail_vehicle_samples": 816,
+        "run": "line02"
+      },
+      {
+        "distinct_rail_ticks": 416,
+        "rail_vehicle_samples": 416,
+        "run": "rail01"
+      },
+      {
+        "distinct_rail_ticks": 96,
+        "rail_vehicle_samples": 96,
+        "run": "line01"
+      },
+      {
+        "distinct_rail_ticks": 48,
+        "rail_vehicle_samples": 48,
+        "run": "line04"
+      },
+      {
+        "distinct_rail_ticks": 32,
+        "rail_vehicle_samples": 32,
+        "run": "line03"
+      },
+      {
+        "distinct_rail_ticks": 32,
+        "rail_vehicle_samples": 32,
+        "run": "railF3"
+      },
+      {
+        "distinct_rail_ticks": 16,
+        "rail_vehicle_samples": 16,
+        "run": "line05"
+      },
+      {
+        "distinct_rail_ticks": 16,
+        "rail_vehicle_samples": 16,
+        "run": "railF4"
+      }
+    ],
+    "audio_sessions": 56,
+    "balanced_intervals": 154944,
+    "camera_windows": 5392,
+    "completed": 53,
+    "depth": {
+      "depth01": {
+        "count_mismatches": 7,
+        "frames": 325,
+        "selected": 4
+      },
+      "depth02": {
+        "count_mismatches": 81,
+        "frames": 325,
+        "selected": 9
+      }
+    },
+    "depth_mismatches": 88,
+    "exact_depth_samples": 13,
+    "inputs": 55,
+    "proof": {
+      "accuracy_rows": 52,
+      "baseline_pairs": 1,
+      "blocks_rows": 52,
+      "exact_frames": 13,
+      "flagged": 29,
+      "intervals": 154944,
+      "paired_tables": 12,
+      "raw_hashes": 2267,
+      "sites_rows": 672,
+      "street_rows": 40
+    },
+    "seconds": 815.902,
+    "through_exit_runs": 34
+  },
+  "scope": "One matched verification of a published city experiment batch. No new game simulations.",
+  "units": "One completed review, 40 original attempts, 38 completed, three matched pairs, one with verified lane traversal and restoration."
+}

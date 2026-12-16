@@ -31,7 +31,7 @@
 - **未验证**　关键场景未触发、样本缺失、无法判断轮地接触或连续间隙时注明缺口。保守包围盒报警要用更精确的几何和同期画面复核，未排除的疑点不得计作通过。
 - **场景分开**　先测原路，再评估适配路面或接入原城的专用段。对照两组用同一路面。替代路段通过只代表该路段，原路的失败记录仍保留。游戏内几何验收不推断真实机械受力。
 
-第 2 天按需读取改动，复用[断面检查](../regional/city/checks/section_ledger.py)、[护栏几何](../regional/city/checks/axis_audit.py)、[越栏检查](../regional/city/checks/incident_ledger.py)与[录像时钟](../regional/city/checks/film_clock.py)。补齐缺少的检查后在本机批量运行。上下文只加载关键指标、异常和必要帧，出现疑点再回查原始记录。保留完整测试、失败证据与实录，验收标准不变。
+第 2 天先用[批处理入口](../regional/city/Batch.md)复查现有失败样本。按需读取改动，复用[断面检查](../regional/city/checks/section_ledger.py)、[护栏几何](../regional/city/checks/axis_audit.py)、[越栏检查](../regional/city/checks/incident_ledger.py)与[录像时钟](../regional/city/checks/film_clock.py)。补齐缺少的检查后在本机批量运行。上下文只加载关键指标、异常和必要帧，出现疑点再回查原始记录。保留完整测试、失败证据与实录，验收标准不变。
 
 ## 验收之后
 

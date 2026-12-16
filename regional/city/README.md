@@ -38,6 +38,10 @@ The [last restriction test](../../output/Tidal-City-Refusal.mp4) added a departu
 - [Camera timing](evidence/eyes/blocks.csv) measures images, coverage, result age and simulation speed. [Camera accuracy](evidence/eyes/accuracy.csv) compares the resulting observations to a separate eight-tick planar reference. The reference does not label visibility or provide a runtime decision input.
 - [Candidate streets](plan/streets.csv) and [camera poses](plan/poses.csv) are proposals. Observed positions from a previous survey helped shortlist the roads. No cross-map generalisation can be inferred from this scene.
 
+## Batch checks
+
+Run the [batch entry point](Batch.md) for a compact result and the full local receipts. The default `review` command checks the published ledgers, recordings and both archives offline. Use `regression` for tests and playback checks, or `replay` with the [Day 1 list](plan/replay-day1.json) to rebuild results from raw records. Only an explicit live command can launch a new experiment.
+
 ## Local storage
 
 Run `python -I -B regional/city/checks/storage.py` to list the size of eligible raw recordings. With `--apply` and optional trial names, the [storage tool](checks/storage.py) uses NTFS compression on large files from completed trials. It skips linked files, checks the original modification time and size, then compares the SHA-256 of a memory-mapped read to the original stream. Receipts stay in `build/regional/city`. This has no effect on saved games or the distributed archives. It is optional.

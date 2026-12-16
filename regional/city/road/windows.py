@@ -118,16 +118,16 @@ def movement(path,spans,active):
             yield row(phase,l,r,key,len(selected_rows),int(np.count_nonzero(selected_rows['v100']<10)),
                       len(np.unique(selected_rows['identity'])))
 
-def analyse(action,control,out):
+def analyse(action,control,out,*,evidence=EVID):
     details=match(action,control)
     control_clock=safety(action)
-    proof=json.loads((EVID/'street'/action.name/'verification.json').read_text())
+    proof=json.loads((evidence/'street'/action.name/'verification.json').read_text())
     check(control_clock['opened'] and control_clock['restored'] and json.loads(json.dumps(control_clock))==proof['guard'],
           'Incomplete or changed phase ledger')
     spans=periods(control_clock)
     ledger=[]
     for path,treatment in ((control,False),(action,True)):
-        audited=EVID/'street'/path.name/'audit.json'
+        audited=evidence/'street'/path.name/'audit.json'
         info=json.loads(audited.read_text())
         check(info['mode']=='Street' and info['run']==path.name and info['end']==spans[-1][2],'Unverified run')
         for key in ('census.csv','cars.bin','street.txt','lanes.csv','segments.csv','cost.csv','versions.csv'):

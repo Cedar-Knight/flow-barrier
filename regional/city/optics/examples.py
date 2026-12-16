@@ -13,13 +13,13 @@ def validate(raw,entry):
           abs(float(witness.std())-float(entry['sd']))<=.0051,'Statistics do not match the exposure')
     return flat.reshape(360,640,3)[::-1]
 
-def run(name,write=False,review=None):
+def run(name,write=False,review=None,*,out=None):
     check(name.isalnum(),'Bad identifier')
     folder=RUNS/name
     poses=list(rows(folder/'poses.csv'))
     depth=review is not None
     if depth:check((folder/'depth.txt').read_text().strip()=='sample-1-of-6','Missing depth marker')
-    destination=review if depth else EVID/'eyes'/name
+    destination=out if out is not None else (review if depth else EVID/'eyes'/name)
     destination.mkdir(exist_ok=True,parents=True)
     records=[]
     expected=set()
@@ -46,6 +46,7 @@ def run(name,write=False,review=None):
     save(destination,'examples.csv',records)
     print(name,len(records),'samples,',sum(r['scene_detail'] for r in records),'with visible texture,',
           sum(bool(r['png']) for r in records),'lossless exports')
+    return records
 
 if __name__=='__main__':
     cli=ArgumentParser()

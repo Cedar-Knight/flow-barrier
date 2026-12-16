@@ -1,0 +1,4 @@
+run,model,begin,end,contact_ticks,min_gap_m,worst_tick,video,matched_frames,frames,nearest_source,frame_tick,seconds
+railF3,Hatchback,44046,44061,16,-1.948159,44046,output/Tidal-City-Inspection.mp4,6,937 938 939 940 941 942,14679,44046.780045986176,46.85
+railF3,Hatchback,44078,44093,16,-1.784145,44078,output/Tidal-City-Inspection.mp4,5,948 949 950 951 952,14690,44079.780535459518,47.4
+railF4,Police Car,24170,24185,16,-2.405865,24170,output/Tidal-City-Refusal.mp4,5,280 281 282 283 284,8054,24171.05721282959,14.0

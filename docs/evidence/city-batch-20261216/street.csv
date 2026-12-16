@@ -1,0 +1,4 @@
+control,trial,result,city_pp,corridor_pp,opposite_pp,passage_rows
+shadow05,long04,passed,0.7334,8.05222,6.19053,1352
+dryC1,dryT1,movement_flag,-3.6632,0.49243,-2.28878,1465
+westC1,westT1,traffic_or_route,0.46353,0.01299,-0.17449,1337
