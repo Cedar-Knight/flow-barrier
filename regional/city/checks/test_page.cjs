@@ -63,6 +63,80 @@ async function test(){
                     await page.setViewportSize({width:1240,height:850});
                 }
             }
+            assert.equal(await page.locator('#metrics').isVisible(),i===0);
+            if(i===0){
+                const moves=await page.evaluate(()=>{
+                    const covered=new Set();
+                    for(let k=0;k<1500;k++){
+                        renderWindow(k);
+                        const j=k<100||k>=1375?255:Math.floor((k-100)/5);
+                        const [a,b]=now.windows[j].slice(2);
+                        for(let n=0;n<4;n++){
+                            if((a[n][0]<8||b[n][0]<8)!==(valueRows[2][n].textContent==='—'))throw Error('Empty display '+k);
+                        }
+                        if(j===255&&valueRows[2].map(d=>d.textContent).join('/')!=='+0.733/+8.052/+0.176/+6.191')throw Error('Wrong totals');
+                        covered.add(shownWindow);
+                    }
+                    draw();
+                    return covered.size;
+                });
+                assert.equal(moves,257);
+                await page.locator('#points button').first().click();await seek(0);
+                await page.click('#newer');await seek(100);
+                assert.equal(await page.locator('#period').textContent(),'1 – 256 刻');
+                assert.equal(await page.locator('#values tbody tr').first().locator('td').last().textContent(),'—');
+                assert((await page.locator('#points [aria-current=true]').textContent()).includes('申请前'));
+                for(const width of [320,375,650,720,959,961,1024,1151,1366,1920]){
+                    await page.setViewportSize({width,height:790});
+                    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'paired width '+width);
+                }
+                await screen('deck-window',390,844);
+                await page.setViewportSize({width:1240,height:850});
+                await page.click('#older');await seek(0);
+                await page.locator('#points button').last().click();await seek(indices.at(-1)[0]);
+                assert.equal(await page.locator('#newer').isDisabled(),true);
+                assert.equal(await page.locator('#period').textContent(),'全程 32,768 刻');
+                assert.deepEqual(await page.locator('#values tr td:first-of-type').allTextContents(),
+                                 ['16.032%','16.765%','+0.733']);
+                console.log('Checked 1500 synchronized frames and 255 paired windows.');
+            }
+            assert.equal(await page.locator('#passage').isVisible(),i===1);
+            if(i===1){
+                await page.click('#meet');await seek(657);
+                assert.deepEqual(await page.locator('.tracer span').allTextContents(),['165.2 m','159.2 m','146.2 m']);
+                assert.equal(await page.locator('.tracer em:visible').count(),3);
+                assert((await page.locator('#sampletime').textContent()).includes('39,984'));
+                await screen('deck-cars',1440,960);
+                await screen('deck-cars-small',390,844);
+                await page.setViewportSize({width:1240,height:850});
+                let n=await page.evaluate(()=>{
+                    let count=0;
+                    for(let k=0;k<1195;k++){
+                        renderTraces(k);
+                        const ref=now.passage.active[k];
+                        const marks=document.querySelectorAll('.tracer em');
+                        for(let j=0;j<3;j++){
+                            const value=ref&&ref[j+1];
+                            if(marks[j].hidden!==(value==null))throw Error('Missing sample '+k);
+                            if(value!=null){
+                                if(Math.abs(parseFloat(marks[j].style.left)*3.28-value)>.005)throw Error('Distance '+k);
+                                count++;
+                            }
+                        }
+                    }
+                    draw();
+                    return count;
+                });
+                assert.equal(n,747);
+                await page.click('#toggle');
+                await page.waitForFunction(()=>!movie.paused && movie.currentTime>33.1 &&
+                    el('sampletime').textContent!=='采样刻 39,984');
+                await page.click('#toggle');
+                await page.locator('#points button').last().click();
+                await seek(indices.at(-1)[0]);
+                assert.equal(await page.locator('.tracer em:visible').count(),0);
+                console.log('Checked 1195 overlay frames,',n,'time-aligned marker appearances.');
+            }
             let end=indices.at(-1)[0];
             await page.click('#prev');await seek(end-1);
             await page.click('#next');await seek(end);

@@ -2,7 +2,7 @@
 
 This lab runs a disposable copy of **Fix the Traffic** in the locally installed Cities: Skylines. The city, road meshes, cars, drivers, path finder, signals and UI come from the game and installed mods. The experiments do not save a city. The older [3.0 demonstration](../sight/README.md) uses a different test road.
 
-Open the [offline player](../../output/Tidal-City-Day1.html) for the four recordings in the [evidence archive](../../output/Tidal-City-Day1.zip). Unpack all files first. Click a time to pause at that frame. The second film shows the divider shift at 14.00 s, vehicle entry at 26.05 s and the return at 46.50 s. The third and fourth films document failed tests.
+Open the [offline player](../../output/Tidal-City-Day1.html) for the four recordings in the [evidence archive](../../output/Tidal-City-Day1.zip). Unpack all files first. Click a time to pause at that frame. Film 1 pairs 255 time windows with near-stop rates for the city, road and each direction. Its totals count each sample once. Film 2 shows the divider shift at 14.00 s, vehicle entry at 26.05 s and the return at 46.50 s. Select **三车同段** at 32.85 s to see three cars in the same lane. B made a westbound detour earlier. The [position check](view/passage.py) joins 280 measurements to the frame clock and leaves missing observations blank. These data are for playback only. The third and fourth films document failed tests.
 
 [Day 1 results](../../output/pdf/Tidal-City-Day1.pdf) include the failed vehicle clearance review on page 10. The [inspection video](../../output/Tidal-City-Inspection.mp4) first shows a red marker at 46.85 s. Compare it with the [six measured positions](../../output/Tidal-City-Incident.png) and the [access ledger](evidence/street/access.md). A vehicle can make a full crossing after turning around beyond the study road.
 
@@ -37,6 +37,10 @@ The [last restriction test](../../output/Tidal-City-Refusal.mp4) added a departu
 - [Road trials](evidence/street/attempts.csv) use a scripted request. Each row retains the final state, follow-up on rerouting, and the strongest available evidence of real travel. A completed data file can describe an unsuccessful test. No vehicle is generated, removed or moved by the test code.
 - [Camera timing](evidence/eyes/blocks.csv) measures images, coverage, result age and simulation speed. [Camera accuracy](evidence/eyes/accuracy.csv) compares the resulting observations to a separate eight-tick planar reference. The reference does not label visibility or provide a runtime decision input.
 - [Candidate streets](plan/streets.csv) and [camera poses](plan/poses.csv) are proposals. Observed positions from a previous survey helped shortlist the roads. No cross-map generalisation can be inferred from this scene.
+
+## Local storage
+
+Run `python -I -B regional/city/checks/storage.py` to list the size of eligible raw recordings. With `--apply` and optional trial names, the [storage tool](checks/storage.py) uses NTFS compression on large files from completed trials. It skips linked files, checks the original modification time and size, then compares the SHA-256 of a memory-mapped read to the original stream. Receipts stay in `build/regional/city`. This has no effect on saved games or the distributed archives. It is optional.
 
 ## Isolation
 

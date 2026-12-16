@@ -55,6 +55,7 @@ def files():
     yield CITY/'optics/instant.py'
     yield CITY/'view/direction_check.py'
     yield CITY/'view/theatre.py'
+    yield CITY/'view/passage.py'
     yield CITY/'view/review.html.in'
     yield OUTPUT/'Tidal-City-Day1.html'
     yield CITY/'protocol.md'

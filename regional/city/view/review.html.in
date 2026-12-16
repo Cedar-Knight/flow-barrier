@@ -67,6 +67,40 @@ h2 small{font-size:12px;color:var(--mist);font-weight:normal}
 @media(max-width:960px){main{width:96%}.stage{display:block}#points{grid-template-columns:1fr 1fr}#points button{justify-content:start}aside{padding:14px 16px}nav span{display:none}#quiet{margin-left:0}.below{align-items:start;flex-direction:column}#note{margin-top:5px}.subtitle{font-size:13px}.subtitle small{display:none}.result{gap:4px 14px}}
 @media(max-width:650px){main{padding:13px 0;width:100%}header{margin:0 12px 13px}.subtitle{display:none}h1{font-size:18px}.wordmark{gap:7px}.wordmark svg{width:33px}nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}nav button{border-radius:4px;padding:5px 2px;height:auto;font-size:14px}header a.button{font-size:13px;padding:8px}#points button{gap:4px;padding:6px;font-size:13px}#points button span{font-size:12px;min-width:56px}aside,.below{padding:10px}.result,.links{margin:14px}.controls{justify-content:space-between;gap:7px 3px;padding:6px 8px 10px}#seek{order:-2;flex:1 0 100%;margin:2px 0}#counter{order:-1;flex:1 0 100%;text-align:center}#toggle{min-width:47px}.controls button,.controls select{font-size:13px;padding:6px}.film:fullscreen video{max-height:calc(100vh - 120px)}}
 @media(max-width:355px){#points{grid-template-columns:1fr}}
+.observed:not(:fullscreen) video{max-height:clamp(320px,calc(100vh - 332px),74vh)}
+#passage{background:#26363e;padding:8px 15px 10px;border-top:1px solid #4a626e}
+#passage[hidden]{display:none}
+.chartline{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.chartline strong{font-size:14px;color:#e7f4f7}
+#sampletime{font-size:13px;color:var(--sea)}
+#meet{font-size:13px;padding:5px 10px;min-height:30px}
+.tracer{display:grid;grid-template-columns:32px 1fr 68px;align-items:center;gap:8px;font-size:13px;line-height:1.5;color:var(--sea)}
+.tracer[data-car="B"]{color:#ffd081}
+.tracer[data-car="C"]{color:#ace08a}
+.tracer i{display:block;height:12px;position:relative;background:#152228;border-radius:2px;box-shadow:0 1px #42555f}
+.tracer i b{position:absolute;top:0;bottom:0;border-left:2px solid #526671}
+.tracer i em{position:absolute;width:11px;height:8px;top:2px;transform:translateX(-50%);border-radius:2px 5px 5px 2px;background:currentColor;box-shadow:0 0 0 1px #101d23}
+.tracer span{font:13px/1.3 Consolas,monospace;text-align:right;white-space:nowrap}
+#stripnote{margin-top:4px;font-size:12px;color:var(--mist)}
+@media(max-width:650px){#passage{padding:9px}#sampletime{font-size:12px}.chartline strong{font-size:13px}.tracer{grid-template-columns:25px 1fr 53px;gap:7px}#meet{padding:4px 7px;font-size:12px}.observed:not(:fullscreen) video{max-height:60vh}}
+@media(max-height:550px){.film:fullscreen #passage{display:none}}
+.film.paired:not(:fullscreen) video{max-height:clamp(305px,calc(100vh - 345px),74vh)}
+#metrics{background:#26363e;padding:9px 15px 10px;border-top:1px solid #4a626e;font-size:14px}
+#metrics .chartline{margin-bottom:4px}
+#metrics button{padding:5px 10px;font-size:13px;min-height:30px}
+#period{color:var(--sea);font-weight:normal;margin-left:10px}
+#values{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+#values td,#values th{text-align:right;width:20%;padding:0 9px;white-space:nowrap}
+#values th{color:var(--mist);font-weight:normal;font-size:13px}
+#values tr>:first-child{text-align:left;width:20%}
+#values tbody tr:first-child{background:#1c2930}
+#values td[data-sign="up"]{color:#ffb37d}
+#values td[data-sign="down"]{color:#aee08a}
+#values td[data-sign="missing"]{color:#94a4ac}
+#measurekey{font-size:12px;color:var(--mist);margin-left:6px}
+@media(max-width:650px){#metrics{padding:8px}#metrics .chartline strong{font-size:13px}#metrics button{padding:5px 7px;font-size:12px}#values th,#values td{font-size:12px;padding:1px 2px}#period{margin-left:4px}#measurekey{font-size:11px;margin-left:3px}}
+@media(max-width:375px){#values th,#values td{font-size:11px}#measurekey{font-size:10px}}
+@media(max-height:550px){.film:fullscreen #metrics{display:none}}
 </style>
 </head>
 <body>
@@ -91,6 +125,26 @@ h2 small{font-size:12px;color:var(--mist);font-weight:normal}
 <select id="rate" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
 <button id="expand" aria-label="切换全屏">全屏</button>
 </div>
+<div id="metrics" hidden>
+<div class="chartline">
+<strong>近停占比<span id="period"></span></strong>
+<div><button id="older">上一时段</button> <button id="newer">下一时段</button></div>
+</div>
+<table id="values" aria-label="本时段的近停占比，按全城、试验路段与方向分组">
+<thead><tr><th scope="col">方案</th><th scope="col">全城</th><th scope="col">试验路段</th><th scope="col">增道方向</th><th scope="col">减道方向</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="measurekey">差值用原始样本计算，单位为百分点。橙色上升，绿色下降。少于 8 个样本显示横线。</p>
+</div>
+<div id="passage" hidden>
+<div class="chartline">
+<strong>距西端的实测位置　0 → 328 米</strong>
+<span id="sampletime"></span>
+<button id="meet">三车同段</button>
+</div>
+<div id="traces"></div>
+<p id="stripnote">同一条借用车道，按车分行。竖线为路段分界。每 8 刻采样，缺少匹配时留空。B 车曾从西端绕回。</p>
+</div>
 </div>
 <aside>
 <h2>关键时刻 <small>点击定位并暂停</small></h2>
@@ -101,7 +155,7 @@ h2 small{font-size:12px;color:var(--mist);font-weight:normal}
 </div>
 <div class="below"><p id="caption"></p><span id="legend"></span></div>
 </section>
-<div class="result"><strong>第 1 段全城对照未见改善</strong><span>近停占比 &nbsp; @BEFORE@ → @AFTER@</span><span>全城 <b>@CITY@</b> 个百分点</span><span>试验路段 <b>@LOCAL@</b> 个百分点</span></div>
+<div class="result"><strong>全城近停占比上升 · 第 1 段全程</strong><span>近停占比 &nbsp; @BEFORE@ → @AFTER@</span><span>全城 <b>@CITY@</b> 个百分点</span><span>试验路段 <b>@LOCAL@</b> 个百分点</span></div>
 <div class="links"><span>复核</span><a href="Tidal-City-Overview.png">全城变化图</a><a href="Tidal-City-Corridor.png">试验路段</a><a href="Tidal-City-Incident.png">越栏轨迹</a><a href="Tidal-City-AA.mp4">无干预复跑</a><a href="Tidal-City-Review.mp4">游戏内对照操作</a><span id="quiet">各片段来自不同试验 · 本地无声播放</span></div>
 <noscript>请在本地浏览器启用 JavaScript，或直接打开同目录的四段录像。</noscript>
 </main>
@@ -125,8 +179,96 @@ function button(parent,label,action){
 function frame(){
     return waiting===null?Math.min(now.frames-1,Math.floor(movie.currentTime*now.fps+.0001)):waiting;
 }
-function draw(){
-    const index=frame();
+let observer=0,shownWindow=-1;
+const valueRows=['未借道','换向试验','变化'].map((title)=>{
+    const row=el('values').tBodies[0].insertRow();
+    const name=document.createElement('th');
+    name.scope='row';name.textContent=title;row.append(name);
+    return Array.from({length:4},()=>row.insertCell());
+});
+function renderWindow(index){
+    if(!now.windows)return;
+    const pos=index<100?0:index>=1375?256:1+Math.floor((index-100)/5);
+    if(pos===shownWindow)return;
+    shownWindow=pos;
+    const pooled=pos===0||pos===256;
+    const [first,last,a,b]=now.windows[pooled?255:pos-1];
+    el('period').textContent=pooled?'全程 32,768 刻':first.toLocaleString('en-US')+' – '+last.toLocaleString('en-US')+' 刻';
+    el('older').disabled=pos===0;
+    el('newer').disabled=pos===256;
+    const rate=([total,slow])=>total<8?null:100*slow/total;
+    for(let col=0;col<4;col++){
+        const x=rate(a[col]),y=rate(b[col]);
+        for(const [i,t] of [x,y].entries()){
+            const cell=valueRows[i][col];
+            const [n,s]=(i?b:a)[col];
+            cell.textContent=t===null?'—':t.toFixed(3)+'%';
+            cell.title=s.toLocaleString('en-US')+' 个近停样本 / 共 '+n.toLocaleString('en-US')+' 个车辆样本';
+            cell.dataset.sign=t===null?'missing':'';
+        }
+        const diff=valueRows[2][col];
+        const d=x===null||y===null?null:Number((y-x).toFixed(3));
+        diff.textContent=d===null?'—':(d>0?'+':'')+d.toFixed(3);
+        diff.dataset.sign=d===null?'missing':d>0?'up':d<0?'down':'';
+    }
+}
+function stepWindow(delta){
+    const p=Math.min(256,Math.max(0,shownWindow+delta));
+    jump(p===0?0:100+(p-1)*5);
+}
+el('older').onclick=()=>stepWindow(-1);
+el('newer').onclick=()=>stepWindow(1);
+function setTraces(){
+    const record=now.passage;
+    el('passage').hidden=!record;
+    el('film').classList.toggle('observed',!!record);
+    el('traces').replaceChildren();
+    if(!record)return;
+    el('meet').textContent=timecode(record.focus/now.fps)+' 三车同段';
+    el('meet').onclick=()=>jump(record.focus);
+    for(const code of ['A','B','C']){
+        const row=document.createElement('div');
+        row.className='tracer';row.dataset.car=code;
+        const name=document.createElement('strong');
+        name.textContent=code==='B'?'B ↺':code;
+        const track=document.createElement('i');
+        track.setAttribute('aria-hidden','true');
+        for(const m of record.marks){
+            const mark=document.createElement('b');
+            mark.style.left=100*m/record.span+'%';
+            track.append(mark);
+        }
+        track.append(document.createElement('em'));
+        row.append(name,track,document.createElement('span'));
+        el('traces').append(row);
+    }
+}
+function renderTraces(index){
+    if(!now.passage)return;
+    const row=now.passage.active[index];
+    el('sampletime').textContent=row?'采样刻 '+row[0].toLocaleString('en-US'):'本帧无匹配位置';
+    for(const [i,track] of [...el('traces').children].entries()){
+        const val=row&&row[i+1];
+        const dot=track.querySelector('em');
+        dot.hidden=val==null;
+        track.querySelector('span').textContent=val==null?'—':val.toFixed(1)+' m';
+        if(val!=null)dot.style.left=100*val/now.passage.span+'%';
+    }
+}
+function followFrame(token){
+    if(token!==observer||!movie.requestVideoFrameCallback)return;
+    movie.requestVideoFrameCallback((_,meta)=>{
+        if(token!==observer)return;
+        if(!movie.paused&&!movie.seeking&&waiting===null){
+            draw(Math.min(now.frames-1,Math.round(meta.mediaTime*now.fps)));
+        }
+        followFrame(token);
+    });
+}
+function draw(at){
+    const index=Number.isInteger(at)?at:frame();
+    renderTraces(index);
+    renderWindow(index);
     seek.value=index;
     el('prev').disabled=index===0;
     el('next').disabled=index===now.frames-1;
@@ -159,6 +301,11 @@ function select(i){
     movie.pause();
     now=films[i];
     waiting=null;
+    observer++;
+    setTraces();
+    shownWindow=-1;
+    el('metrics').hidden=!now.windows;
+    el('film').classList.toggle('paired',!!now.windows);
     [...choose.children].forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
     points.replaceChildren();
     for(const [index,label] of now.indices){
@@ -175,6 +322,7 @@ function select(i){
     seek.max=now.frames-1;
     movie.src=now.file;
     movie.load();
+    if(now.passage||now.windows)followFrame(observer);
     movie.playbackRate=Number(el('rate').value);
     draw();
 }
@@ -191,7 +339,10 @@ movie.addEventListener('loadedmetadata',()=>{
     draw();
 });
 movie.addEventListener('error',()=>{el('fault').hidden=false});
-for(const name of ['seeked','timeupdate','ended','pause','playing','loadeddata'])movie.addEventListener(name,draw);
+for(const name of ['seeked','ended','pause','playing','loadeddata'])movie.addEventListener(name,draw);
+movie.addEventListener('timeupdate',()=>{
+    if(!(now.passage||now.windows)||movie.paused||movie.seeking||!movie.requestVideoFrameCallback)draw();
+});
 movie.addEventListener('click',toggle);
 movie.addEventListener('keydown',ev=>{
     if(ev.key===' '||ev.key==='Enter'){toggle();ev.preventDefault()}

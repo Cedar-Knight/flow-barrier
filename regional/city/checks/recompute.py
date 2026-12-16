@@ -1037,11 +1037,16 @@ if __name__=='__main__':
     isolation()
     cameras()
     sparse()
+    sys.path.insert(0,str(CITY/'view'))
+    import passage
+    positions=passage.make(table(E/'film/railF2/frame_map.csv'),E)
+    check(positions['counts']==[98,94,88] and positions['focus']==657 and
+          positions['active']['657']==[39984,165.2,159.2,146.2],'Position labels')
+    print('Street tracks  280 matched samples, three cars on one section at 32.85 s.')
     if options.media:
         import network_ledger
         network_ledger.verify(E/'siting/layouts')
         media(viewer)
-        sys.path.insert(0,str(CITY/'view'))
         import theatre
         check(theatre.TARGET.read_bytes()==theatre.render().encode('utf8'),'Offline chapter index')
         print('Review page    Four films, chapter index and data labels verified.')
